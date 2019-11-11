@@ -18,7 +18,7 @@ This page covers a range of topics to serve as a primer for building data-driven
 
 In covering Parse SDK functionality, we will be using example of building an Instagram like application from ground up (i.e. with your own backend). In each of the following section we will following use cases to build a basic version of the application:
 
-* User account creation, user login and sesssion persistence
+* User account creation, user login and session persistence
 * User can take a photo, add a caption, and post it to "Instagram"
 * User can view the last 20 posts submitted to "Instagram"
 
