@@ -1,4 +1,4 @@
-_Updated with iOS 10.3, Xcode 8.3.3 and Swift 3
+_Updated with iOS 10.3, Xcode 8.3.3 and Swift 3_
 
 ## Overview
 
