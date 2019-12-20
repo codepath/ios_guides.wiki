@@ -32,4 +32,4 @@ For example:
     }
 ```
 
-If you are using a storyboard you simply specify specify the "main interface" in your project settings. (Remember to also set the initial view controller on the storyboard)
+If you are using a storyboard you simply specify the "main interface" in your project settings. (Remember to also set the initial view controller on the storyboard)
