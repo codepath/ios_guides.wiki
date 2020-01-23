@@ -1,3 +1,5 @@
+1. 
+***
 _Updated with iOS 10.3, Xcode 8.3.3 and Swift 3_
 
 ## Overview
@@ -159,7 +161,8 @@ class ColorPickerViewController: UIViewController {
 ## Further reading
 * [Our navigation controller guide](Navigation-Controller#) provides a
   more in depth look at navigation controllers
-* [Apple's navigation controller guide][appleguide] covers some of the more
+* [Apple's navigation controller guide][] covers some of the more
   technical aspects of navigation controllers
 
 [appleguide]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/NavigationControllers.html
+``
