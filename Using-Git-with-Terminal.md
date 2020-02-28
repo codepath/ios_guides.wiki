@@ -241,3 +241,5 @@ Inevitably, there will come a time when you AND a collaborator will make changes
 - Finally, **push** your local changes to the remote repository.
 
   git config --global user.name "Roman Ferrara"
+
+git config --global user.email roman.ferrara@pinecrest.edu
