@@ -199,7 +199,7 @@ In other languages like Java, NullPointerException's (exceptions that are fired 
 When using optionals in string interpolation, the value with either be `Optional(...)` or `nil` without being explicitly unwrapped. When the inner value is needed, the optional must be unwrapped.
 
 ```swift
-let maybeString: String! = "value"
+let maybeString: String? = "value"
 
 print("\(maybeString)")  // prints -> Optional("value")
 print("\(maybeString!)")  // prints -> "value"
