@@ -224,7 +224,8 @@ We can extend this function to be a little more personable by taking in a name a
 ```swift
 // Takes in a "personName" parameter of type String and returns the greeting as a String
 func sayHello(personName: String) -> String {
-    return "Hello \(personName)!"
+    // Implicitly returns when there is a single statement
+    "Hello \(personName)!"
 }
 
 // Calls this function
@@ -237,7 +238,7 @@ Things get a little more interesting when you start to have multiple parameters 
 // "to" + "and" are the external parameter names
 // "person" + "anotherPerson" are the local parameter names
 func sayHello(to person: String, and anotherPerson: String) -> String {
-    return "Hello \(person) and \(anotherPerson)!"
+    "Hello \(person) and \(anotherPerson)!"
 }
 
 // Calls this function using the "external" parameter names
@@ -329,7 +330,7 @@ class Person {
     // Computed Property - computes "fullName" from "firstName" and "lastName"
     var fullName: String {
     	get {
-            return "\(firstName) \(lastName)"
+            "\(firstName) \(lastName)"
     	}
     }
 
@@ -599,7 +600,7 @@ class Profile {
     }
     
     func getBMI() -> Double {
-        return self.BMI
+        self.BMI
     }
     
     func updateBMI() {
@@ -628,7 +629,7 @@ class Profile {
     }
     
     func getBMI() -> Double {
-        return self.BMI
+        self.BMI
     }
     
     func updateBMI() {
