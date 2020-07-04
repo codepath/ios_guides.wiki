@@ -85,7 +85,7 @@ If you are using Heroku, you can verify whether the objects were created by clic
 
 <img src="https://imgur.com/snPqYkz.png"/> -->
 
-### 3.2 Parse Dashboard
+### 3.1 Parse Dashboard
 
 You can also install Parse's open source dashboard locally. Download [NodeJS v4.3](https://nodejs.org/en/download/) or higher.  Make sure you have at least Parse server v2.1.3 or higher (later versions include a `/parse/serverInfo` that is needed).
 
@@ -102,7 +102,7 @@ Connect to your dashboard at [http://0.0.0.0:4040](http://0.0.0.0:4040/) or [htt
 
 <img src="https://imgur.com/Z0Rz5Xs.png"/>
 
-### 3.3 Robomongo
+### 3.2 Robomongo
 
 You can also setup [Robomongo](https://robomongo.org/download) to connect to your remote mongo database hosted on Heroku to get a better data browser and dashboard for your app.
 
