@@ -75,7 +75,7 @@ Be sure to **replace the values** for `myAppId` and the server URL. If these com
 
 There are several options that allow you to view the data.  First, you can use the `mLab` viewer to examine the store data.  Second, you can setup the open source verson of the Parse Dashboard, which gives you a similar UI used in hosted Parse.  Finally, you can use Robomongo.
 
-### 3.1 mLab
+<!-- ### 3.1 mLab
 
 The hosted Parse instance deployed uses [mLab](https://mlab.com/) (previously called MongoLab) to store all of your data. mLab is a hosted version of [MongoDB](https://www.mongodb.org/) which is a document-store which uses JSON to store your data.
 
@@ -83,7 +83,7 @@ If you are using Heroku, you can verify whether the objects were created by clic
 
 <img src="https://imgur.com/bbj2e9N.png"/>
 
-<img src="https://imgur.com/snPqYkz.png"/>
+<img src="https://imgur.com/snPqYkz.png"/> -->
 
 ### 3.2 Parse Dashboard
 
