@@ -726,7 +726,7 @@ postQuery.limit = 20;
 
 ### Adding `ParseUI` cocoapod
 
-Add `pod 'ParseUI'` under target in your Podfile and run `pod install`. For more detailed instructions see this <a href="http://guides.codepath.com/ios/CocoaPods#adding-a-pod" target="_blank">link</a>.
+Add `pod 'Parse/UI'` under target in your Podfile and run `pod install`. For more detailed instructions see this <a href="http://guides.codepath.com/ios/CocoaPods#adding-a-pod" target="_blank">link</a>.
 
 ### Displaying images via `PFImageView`
 
@@ -737,7 +737,6 @@ Following code snippet show how to use a `PFImageView` to display images stored 
 ```swift
 import UIKit
 import Parse
-import ParseUI
 
 class InstagramPostTableViewCell: UITableViewCell {
 
@@ -755,7 +754,7 @@ class InstagramPostTableViewCell: UITableViewCell {
 //  InstagramPostTableViewCell.h
 #import <UIKit/UIKit.h>
 #import "Post.h"
-@import ParseUI;
+@import Parse;
 
 @interface InstagramPostTableViewCell : UITableViewCell
 @property (strong, nonatomic) IBOutlet PFImageView *photoImageView;
@@ -777,8 +776,7 @@ class InstagramPostTableViewCell: UITableViewCell {
 ```
 
 ##### Notes
-1. **Make sure to import `ParseUI`** wherever you want to use it's components
-2. Make sure that you have set the `UIImageView` class to `PFImageView` in Interface Builder
+1. Make sure that you have set the `UIImageView` class to `PFImageView` in Interface Builder
 <img src="https://i.imgur.com/ZV0BMn6.gif" alt="Parse Quickstart" width="750"/>
 
 ## Push Notifications
