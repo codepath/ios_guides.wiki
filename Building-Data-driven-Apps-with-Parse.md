@@ -720,11 +720,11 @@ postQuery.limit = 20;
 }];
 ```
 
-## `ParseUI`
+## `Parse/UI`
 
-`ParseUI` is a collection of a handy user interface components to be used with Parse iOS SDK, which streamline and simplify logging in/signing up PFUsers and displaying a list of PFObjects.
+`Parse/UI` is a collection of a handy user interface components to be used with Parse iOS SDK, which streamline and simplify logging in/signing up PFUsers and displaying a list of PFObjects.
 
-### Adding `ParseUI` cocoapod
+### Adding `Parse/UI` cocoapod
 
 Add `pod 'Parse/UI'` under target in your Podfile and run `pod install`. For more detailed instructions see this <a href="http://guides.codepath.com/ios/CocoaPods#adding-a-pod" target="_blank">link</a>.
 
@@ -889,4 +889,4 @@ Please refer to this comprehensive <a href="http://stackoverflow.com/a/14865695"
 ## Reference
 
 * [Parse Documentation](http://docs.parseplatform.org/ios/guide/#getting-started)
-* [Parse UI Cocoapods](https://cocoapods.org/pods/ParseUI)
+* [Parse/UI Cocoapods](https://cocoapods.org/pods/Parse/UI)
