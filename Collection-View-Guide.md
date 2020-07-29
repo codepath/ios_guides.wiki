@@ -323,8 +323,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         flowLayout.minimumInteritemSpacing = 0
         flowLayout.sectionInset = UIEdgeInsetsMake(0, 0, 0, 10)
    }
-	...
-    
+
     // MARK: UICollectionViewDelegateFlowLayout methods 
     func collectionView(collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAtIndexPath indexPath: NSIndexPath) -> CGSize {
         let totalwidth = collectionView.bounds.size.width;
