@@ -220,12 +220,17 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         
         collectionView.delegate = self
         collectionView.dataSource = self
+    }
+
+        override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
 
         flowLayout.scrollDirection = .Horizontal
         flowLayout.minimumLineSpacing = 0
         flowLayout.minimumInteritemSpacing = 0
         flowLayout.sectionInset = UIEdgeInsetsMake(0, 0, 0, 10)
-    }
+}
+
 }
 ```
 
@@ -246,9 +251,14 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+
     self.collectionView.dataSource = self;
     self.collectionView.delegate = self;
-    
+}
+
+- (void)viewDidLayoutSubviews {
+   [super viewDidLayoutSubviews];
+
     self.flowLayout.scrollDirection = UICollectionViewScrollDirectionHorizontal;
     self.flowLayout.minimumLineSpacing = 0;
     self.flowLayout.minimumInteritemSpacing = 0;
