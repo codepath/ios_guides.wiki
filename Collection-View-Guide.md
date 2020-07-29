@@ -311,7 +311,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     override func viewDidLoad() {
         super.viewDidLoad()
 
-		...
+	self.collectionView.dataSource = self
+        self.collectionView.delegate = self
    }
 	
     override func viewDidLayoutSubviews() {
@@ -356,8 +357,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    ...
-    
+    self.collectionView.dataSource = self;
+    self.collectionView.delegate = self;   
 }
 
 - (void)viewDidLayoutSubviews {
