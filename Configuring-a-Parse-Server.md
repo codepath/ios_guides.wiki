@@ -21,35 +21,59 @@ Many of the options need to be configured by tweaking your own configuration.  Y
 
 ## 2. Setting a new Parse Server
 
-The steps described in [this guide](https://devcenter.heroku.com/articles/deploying-a-parse-server-to-heroku) walk through most of the process of setting an open source version with Parse. There are obviously many other hosting options, but the one-click deploy made available with Heroku as discussed in [this guide](https://github.com/ParsePlatform/parse-server-example) is the simplest. **Note:** You are likely to need a credit card attached to your account to activate.
+We will be using back4app.com to host our Parse dashboard. 
 
-### 2.1 Signing up with Heroku
+If you are interested in hosting your Parse dashboard in another platform (i.e. AWS, Azure, Google GCP, etc.), check out [this guide](https://github.com/parse-community/parse-server). 
 
-Use Heroku if you have little or no experience with setting up web sites. Heroku allows you to manage changes to deploy easily by specifying a GitHub repository to use.  In addition, it comes with a UI data viewer from MongoLabs.  
+:::warning
+**Note:** Most other hosts require a credit card to get started with a Parse dashboard.
+:::
 
-1. Sign Up / Sign In at [Heroku](https://www.heroku.com)
 
-2. Click on the button below to create a Parse App
+Below are the steps for deploying your Parse server on back4app.
 
-      <a href="https://dashboard.heroku.com/new?button-url=https%3A%2F%2Fgithub.com%2FParsePlatform%2Fparse-server-example&template=https%3A%2F%2Fgithub.com%2FParsePlatform%2Fparse-server-example"><img src="https://camo.githubusercontent.com/c0824806f5221ebb7d25e559568582dd39dd1170/68747470733a2f2f7777772e6865726f6b7563646e2e636f6d2f6465706c6f792f627574746f6e2e706e67" alt="Deploy" data-canonical-src="https://www.herokucdn.com/deploy/button.png" style="max-width:100%;"></a>
+### Sign up to back4app
 
-2. Make sure to enter an App Name.  Scroll to the bottom of the page.
+Back4app is a platform that helps minimizing the workload of setting up the backend. Basically, they set up all the backend for you. Due to the nature of our course, we will mainly focus on how to connect an iOS app to your own backend server rather than teach the nitty gritties of creating a backend from scratch. 
 
-      <img src="https://imgur.com/0JcJrn5.png">
+1. Sign Up for [Back4app](https://www.back4app.com)
+2. Create a new Parse App
 
-3. Make sure to change the config variables.
-      <img src="https://i.imgur.com/dArCPmZ.png"/>
-      * Leave `PARSE_MOUNT` to be `/parse`.  It does not need to be changed.
-      * Set `APP_ID` for the app identifier.  If you do not set one, the default is set as `myAppId`.  You will need this info for the Client SDK setup.
-      * Set `MASTER_KEY` to be the master key used to read/write all data.  You will only use this key if you intend to setup the Parse Dashboard. 
-      * Set `SERVER_URL` to correspond to match the App Name you defined in step #2 along with the PARSE_MOUNT  (e.g. https://yourappname.herokuapp.com/parse)
-      * If you intend to use Parse's Facebook authentication, set `FACEBOOK_APP_ID` to be the [FB application ID](https://developers.facebook.com/apps).
+![](https://i.imgur.com/tgZEmUa.png)
 
-4. Deploy the Heroku app.  The app should be hosted at `https://<app name>.herokuapp.com`.
+3. Save your **config variables** (located on Core settings):
 
-If you ever need to change these values later, you can go to (`https://dashboard.heroku.com/apps/<app name>/settings`).
+  ![](https://i.imgur.com/Cq4eeIZ.png)
 
-### 2.2 Testing Deployment
+  * Leave `PARSE_MOUNT` to be `/parse`.  It does not need to be changed.
+  * Set `APP_ID` for the app identifier.  If you do not set one, the default is set as `myAppId`.  You will need this info for the Client SDK setup.
+  * Set `MASTER_KEY` to be the master key used to read/write all data.  You will only use this key if you intend to setup the Parse Dashboard. 
+  * Set `SERVER_URL` to correspond to match the App Name you defined in step #2 along with the PARSE_MOUNT  (e.g. https://yourappname.herokuapp.com/parse)
+  * If you intend to use Parse's Facebook authentication, set `FACEBOOK_APP_ID` to be the [FB application ID](https://developers.facebook.com/apps).
+
+4. ^^Using the config variables, [connect your app](https://docs.parseplatform.org/ios/guide/):
+
+    ```Swift
+    // AppDelegate.swift
+
+
+    // Don't forget to install Parse pods!
+    import Parse
+
+    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+            let parseConfig = ParseClientConfiguration {
+                $0.applicationId = "parseAppId"
+                $0.clientKey = "parseClientKey"
+                $0.server = "parseServerUrlString"
+            }
+            Parse.initialize(with: parseConfig)
+            return true
+    }
+    ```
+
+You can change the core setting values to whatever you would like!
+
+<!-- ### 2.2 Testing Deployment
 
 After deployment, open the url (`https://<app name>.herokuapp.com`) in a browser.  You should see `I dream of being a web site.` if the site loaded correctly.   If you try to open `https://<app name>.herokuapp.com/parse`, you should see `{error: "unauthorized"}`.  If both tests pass, the basic configuration is successful.
 
@@ -70,10 +94,13 @@ https://yourappname.herokuapp.com/parse/classes/GameScore
 ```
 
 Be sure to **replace the values** for `myAppId` and the server URL. If these commands work as expected, then your Parse instance is now setup and ready to be used!
-
+ -->
+ 
 ## 3. Browsing Parse Data
 
-There are several options that allow you to view the data.  First, you can use the `mLab` viewer to examine the store data.  Second, you can setup the open source verson of the Parse Dashboard, which gives you a similar UI used in hosted Parse.  Finally, you can use Robomongo.
+What's also good about Back4app.com is that it provides the dashboard for you so you can view the Parse data. Here is a screenshot of where your Parse data is stored:
+
+![](https://i.imgur.com/sxy8KQH.png)
 
 <!-- ### 3.1 mLab
 
@@ -83,7 +110,7 @@ If you are using Heroku, you can verify whether the objects were created by clic
 
 <img src="https://imgur.com/bbj2e9N.png"/>
 
-<img src="https://imgur.com/snPqYkz.png"/> -->
+<img src="https://imgur.com/snPqYkz.png"/>
 
 ### 3.1 Parse Dashboard
 
@@ -102,6 +129,7 @@ Connect to your dashboard at [http://0.0.0.0:4040](http://0.0.0.0:4040/) or [htt
 
 <img src="https://imgur.com/Z0Rz5Xs.png"/>
 
+
 ### 3.2 Robomongo
 
 You can also setup [Robomongo](https://robomongo.org/download) to connect to your remote mongo database hosted on Heroku to get a better data browser and dashboard for your app.
@@ -119,6 +147,8 @@ password: dbpassword
 ```
 
 Using that cross-platform app to easily access and modify the data for your Parse MongoDB data. 
+
+-->
 
 ## 4. Add Parse client to an Xcode project
 
