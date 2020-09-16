@@ -61,15 +61,13 @@ Back4app is a platform that helps minimizing the workload of setting up the back
     import Parse
 
     func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-    
-        // Initialize Parse
-        // Set applicationId and server based on the values in the Heroku settings.
-        Parse.initialize(
-            with: ParseClientConfiguration(block: { (configuration: ParseMutableClientConfiguration) -> Void in
-                configuration.applicationId = "myAppId"
-                configuration.server = "https://myAppName.herokuapp.com/parse"
-            }))
-            
+            let parseConfig = ParseClientConfiguration {
+                $0.applicationId = "parseAppId"
+                $0.clientKey = "parseClientKey"
+                $0.server = "parseServerUrlString"
+            }
+            Parse.initialize(with: parseConfig)
+            return true
     }
     ```
 
@@ -194,7 +192,7 @@ Using that cross-platform app to easily access and modify the data for your Pars
 
         // ...
 
-        func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: ...) -> Bool {
+        func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
             // Initialize Parse
             // Set applicationId and server based on the values in the Heroku settings.
@@ -206,7 +204,7 @@ Using that cross-platform app to easily access and modify the data for your Pars
             )
     ```
     
-   
+    
     ```objc
     #import "AppDelegate.h"
     #import "Parse/Parse.h"
@@ -231,7 +229,7 @@ Using that cross-platform app to easily access and modify the data for your Pars
         return YES;
     }
     ```
- 
+
 The `/parse` path needs to match the `PARSE_MOUNT` environment variable, which is set to this value by default.
 
 ## 5. Adding Support for Live Queries
