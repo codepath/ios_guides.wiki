@@ -23,7 +23,7 @@ Many of the options need to be configured by tweaking your own configuration.  Y
 
 We will be using back4app.com to host our Parse dashboard. Below are the steps for deploying your Parse server on back4app.
 
-If you are interested in hosting your Parse dashboard in another platform (i.e. AWS, Azure, Google'S GCP, etc.), check out [this guide](https://github.com/parse-community/parse-server).**NOTE:** Most other hosts require a credit card to get started with a Parse dashboard.
+If you are interested in hosting your Parse dashboard in another platform (i.e. AWS, Azure, Google'S GCP, etc.), check out [this guide](https://github.com/parse-community/parse-server). **NOTE:** Most other hosts require a credit card to get started with a Parse dashboard.
 
 ### Sign up to back4app
 
