@@ -25,7 +25,10 @@ We will be using back4app.com to host our Parse dashboard.
 
 If you are interested in hosting your Parse dashboard in another platform (i.e. AWS, Azure, Google GCP, etc.), check out [this guide](https://github.com/parse-community/parse-server). 
 
+:::warning
 **Note:** Most other hosts require a credit card to get started with a Parse dashboard.
+:::
+
 
 Below are the steps for deploying your Parse server on back4app.
 
@@ -154,7 +157,7 @@ Using that cross-platform app to easily access and modify the data for your Pars
     ```
     pod init
     ```
-1. Add dependencies in your Podfile (Don't forget to save your Podfile):
+2. Add dependencies in your Podfile (Don't forget to save your Podfile):
 
     ```ruby
     # Uncomment the next line to define a global platform for your project
@@ -170,13 +173,13 @@ Using that cross-platform app to easily access and modify the data for your Pars
       ...
     ```
 
-1. Install the new pods:
+3. Install the new pods:
 
     ```bash
     pod install
     ```
 
-1. Initialize Parse in your `AppDelegate` to point to your own server:
+4. Initialize Parse in your `AppDelegate` to point to your own server:
 
     ```swift
     // AppDelegate.swift
@@ -200,6 +203,8 @@ Using that cross-platform app to easily access and modify the data for your Pars
                 })
             )
     ```
+    
+<!--     
     ```objc
     #import "AppDelegate.h"
     #import "Parse/Parse.h"
@@ -224,7 +229,8 @@ Using that cross-platform app to easily access and modify the data for your Pars
         return YES;
     }
     ```
-
+ -->
+ 
 The `/parse` path needs to match the `PARSE_MOUNT` environment variable, which is set to this value by default.
 
 ## 5. Adding Support for Live Queries
