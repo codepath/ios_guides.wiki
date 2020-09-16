@@ -60,7 +60,7 @@ Back4app is a platform that helps minimizing the workload of setting up the back
     // Don't forget to install Parse pods!
     import Parse
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) {
             let parseConfig = ParseClientConfiguration {
                 $0.applicationId = "parseAppId"
                 $0.clientKey = "parseClientKey"
