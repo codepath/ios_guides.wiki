@@ -74,7 +74,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
   	![](https://i.imgur.com/Cq4eeIZ.png)
 
 
-4. ^Using the config variables, [connect your app](https://docs.parseplatform.org/ios/guide/):
+4. ^Using the config variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk):
 
 	Swift
 	
