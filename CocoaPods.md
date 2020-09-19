@@ -7,6 +7,8 @@ Cocoa-based) projects.  It is very similar in function and usage to
 ## Installing CocoaPods
 CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
 
+Note: If you are running MacOS Catalina (MacOS 10.15.X) or Big Sur (MacOS 11) follow [this guide](https://hackmd.io/@sBJPlhRESGqCKCqV8ZjP1A/S1UY3W7HP) before running the following command
+
 ```bash
 sudo gem install -n /usr/local/bin cocoapods     # Install CocoaPods gem
 pod setup                                        # Clones the CocoaPods specs repo to ~/.cocoapods
