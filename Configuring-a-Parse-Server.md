@@ -74,7 +74,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
   	![](https://i.imgur.com/Cq4eeIZ.png)
 
 
-4. ^Using the config variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk):
+4. ^Using the config variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration under the function `didFinishLaunchingWithOptions` like this:
 
 	Swift
 	
@@ -84,15 +84,24 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 	// Don't forget to install Parse pods!
 	import Parse
 
-	func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) {
+	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+		// Override point for customization after application launch.
+
+		// --- Copy this only
+		
 		let parseConfig = ParseClientConfiguration {
-			$0.applicationId = "parseAppId"
-			$0.clientKey = "parseClientKey"
-			$0.server = "https://parseapi.back4app.com"
+				$0.applicationId = "AppId"
+				$0.clientKey = "ClientKey"
+				$0.server = "https://parseapi.back4app.com"
 		}
 		Parse.initialize(with: parseConfig)
+		
+		// --- end copy
+
+
 		return true
 	}
+
 	```
   
 	Objective-C
