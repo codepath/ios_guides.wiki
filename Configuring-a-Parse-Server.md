@@ -74,7 +74,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
   	![](https://i.imgur.com/Cq4eeIZ.png)
 
 
-4. ^Using the config variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration under the function `didFinishLaunchingWithOptions` like this:
+4. ^Using the config variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
 
 	Swift
 	
@@ -132,7 +132,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 The `/parse` path needs to match the `PARSE_MOUNT` environment variable, which is set to this value by default.
 
-## 5. Adding Support for Live Queries
+## 5. (Optional) Adding Support for Live Queries
 
 One of the newer features of Parse is that you can monitor for live changes made to objects in your database (i.e. creation, updates, and deletes)  To get started, make sure you have defined the ParseObjects that you want in your NodeJS server.  Make sure to define a list of all the objects by declaring it in the `liveQuery` and `classNames listing`:
 
@@ -151,7 +151,7 @@ See [this guide](http://parseplatform.org/docs/parse-server/guide/#live-queries)
 
 Websocket URLs are usually prefixed with ws:// or wss:// (secure) URLs.  Heroku instances already provide websocket support, but if you are deploying to a different server (Amazon), you may need to make sure that TCP port 80 or TCP port 443 are available.
 
-## 6. Troubleshooting
+## 6. (Optional) Troubleshooting
 
 * If you see `Application Error` or `An error occurred in the application and your page could not be served. Please try again in a few moments.`, double-check that you set a `MASTER_KEY` in the environment settings for that app.
 
@@ -161,7 +161,7 @@ Websocket URLs are usually prefixed with ws:// or wss:// (secure) URLs.  Heroku 
 	![Back4App Help](https://i.imgur.com/ZUZz7AF.png)
 
 
-## 7. Enabling Push Notifications
+## 7. (Optional) Enabling Push Notifications
 
 Check out [**Back4App's push notifications guide**](https://www.back4app.com/docs/ios/push-notifications/ios-send-push-notification-from-server) to enable notifications on your App!
 
