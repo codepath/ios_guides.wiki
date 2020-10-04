@@ -130,7 +130,8 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 	}
 	```
 
-The `/parse` path needs to match the `PARSE_MOUNT` environment variable, which is set to this value by default.
+🎊 Congrats! You have successfully finished setting up your own parse server and connected it to your iOS App!
+
 
 ## 5. (Optional) Adding Support for Live Queries
 
