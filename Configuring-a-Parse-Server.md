@@ -73,9 +73,10 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
   	![](https://i.imgur.com/Cq4eeIZ.png)
 
-	- Copy down your `App Id` and your `ClientKey`. They should look something like this:
-		![](https://i.imgur.com/sE7BNTS.png)
-		![](https://i.imgur.com/7a0gsDS.png)
+- Copy down your `App Id` and your `ClientKey`. They should look something like this:
+
+	![](https://i.imgur.com/sE7BNTS.png)
+	![](https://i.imgur.com/7a0gsDS.png)
 		
 
 
