@@ -73,8 +73,15 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
   	![](https://i.imgur.com/Cq4eeIZ.png)
 
+	- Copy down your `App Id` and your `ClientKey`. They should look something like this:
+		![](https://i.imgur.com/sE7BNTS.png)
+		![](https://i.imgur.com/7a0gsDS.png)
+		
 
-4. ^Using the config variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
+
+
+
+5. ^Using the `App Id` and `ClientKey` variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
 
 	Swift
 	
