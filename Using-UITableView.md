@@ -10,11 +10,14 @@ Table views are the center of many iOS applications and have many features to cu
 
 Create a view controller, and drag a UITableView into the view, as shown below.
 
-<img src="https://i.imgur.com/uDwEPMA.gif" />
+![Create Table View](https://i.imgur.com/ZO0mCXe.gif)
+
 
 #### Step 2: Create a table view outlet
 
 Control-drag from the view to the implementation file to create an outlet to the UITableView.
+
+![Control-drag](https://i.imgur.com/vHX8OXX.gif)
 
 #### Step 3: Set the datasource and delegate
 
@@ -34,7 +37,7 @@ class YourViewController: UIViewController, UITableViewDataSource, UITableViewDe
 @end
 ```
 
-In viewDidLoad, configure the datasource and delegate of the table view.
+In `viewDidLoad()`, configure the datasource and delegate of the table view.
 
 ```swift
 override func viewDidLoad() {
@@ -90,13 +93,25 @@ In practice, a UITableViewCell is rarely appropriate for your table views. Inste
 
 #### Step 1: Create the custom cell
 
-Create a new CocoaTouch Class for the custom cell (In Xcode, select File->New->File and select CocoaTouch Class in the wizard). It should be a subclass of UITableViewCell. In Storyboard, drag a UITableViewCell onto the table view. Select the UITableViewCell in Storyboard and type in the name of the custom cell in the Identity Inspector.
+**Create Custom Cell File**
 
-![Identity](https://i.imgur.com/TMmgLJh.png)
+Create a new **CocoaTouch** Class for the custom cell (In Xcode, select `File`->`New`->`File` and select `CocoaTouch Class` in the wizard). It should be a subclass of UITableViewCell:
+
+![Cell File](https://i.imgur.com/U1kK2Xb.png)
+
+**Connect Custom Cell to Storyboard**
+
+In Storyboard, drag a UITableViewCell onto the table view.
+
+![StoryboardCell](https://i.imgur.com/LohFasy.gif)
+
+Select the UITableViewCell in Storyboard and type in the name of the custom cell in the Identity Inspector.
+
+![Identity](https://i.imgur.com/WNQljpT.png)
 
 Then, in the Attribute Inspector, set the Identifier of the custom cell.
 
-![Attribute](https://i.imgur.com/WTGsMc8.png)
+![Attribute](https://i.imgur.com/Kzde9GF.png)
 
 Create outlets to the custom cell class for any view you want to configure in code.
 
