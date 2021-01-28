@@ -97,7 +97,7 @@ In practice, a UITableViewCell is rarely appropriate for your table views. Inste
 
 Create a new **CocoaTouch** Class for the custom cell (In Xcode, select `File`->`New`->`File` and select `CocoaTouch Class` in the wizard). It should be a subclass of UITableViewCell:
 
-![Cell File](https://i.imgur.com/U1kK2Xb.png)
+<img src="https://i.imgur.com/U1kK2Xb.png" width=500><br>
 
 **Connect Custom Cell to Storyboard**
 
@@ -105,13 +105,14 @@ In Storyboard, drag a UITableViewCell onto the table view.
 
 ![StoryboardCell](https://i.imgur.com/LohFasy.gif)
 
+
 Select the UITableViewCell in Storyboard and type in the name of the custom cell in the Identity Inspector.
 
-![Identity](https://i.imgur.com/WNQljpT.png)
+<img src="https://i.imgur.com/WNQljpT.png" width=500><br>
 
 Then, in the Attribute Inspector, set the Identifier of the custom cell.
 
-![Attribute](https://i.imgur.com/Kzde9GF.png)
+<img src="https://i.imgur.com/Kzde9GF.png" width=500><br>
 
 Create outlets to the custom cell class for any view you want to configure in code.
 
