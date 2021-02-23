@@ -6,9 +6,8 @@ Cocoa-based) projects.  It is very similar in function and usage to
 
 ## Installing CocoaPods
 
-
-### ⚠️ M1 Macbook Computers
-Please follow these steps **if you have an M1 macbook computer:**
+### ⚠️ Common Issues
+Please refer to these steps **if you encounter issues when installing cocoapods.**
 
 **On your terminal**
 
@@ -22,12 +21,9 @@ Re-install dependency
 
 [**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
 
-
-💡 **Getting issues?**
 Try out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter issues.
 
 ---
-
 
 CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
 
