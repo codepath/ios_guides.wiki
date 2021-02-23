@@ -34,16 +34,14 @@ You only need a single Podfile per project. The Podfile is a plain text file whe
     # Uncomment the next line to define a global platform for your project
     # platform :ios, '9.0'
 
-    target 'MyApp' do
+    # NOTE: Change the string below to the name of your project
+    target 'YOUR_APP_NAME' do
       # Comment the next line if you're not using Swift and don't want to use dynamic frameworks
       use_frameworks!
 
       # Pods for MyApp
-      # This pulls in the latest version of Alamofire >= 4.4 but less than 5.0.
-      pod 'Alamofire', '~> 4.4'
-      # Add additional dependencies
-      pod 'OAuthSwift', '~> 1.1.0'
-      pod 'OAuthSwiftAlamofire'
+      # This pulls in the latest version of Alamofire. IF you have an older version of Xcode, please use version 4.0 or check their documentation!
+      pod 'Alamofire'
       
     end
     ```
