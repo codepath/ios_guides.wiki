@@ -5,6 +5,31 @@ Cocoa-based) projects.  It is very similar in function and usage to
 [Bundler](http://bundler.io/) for Ruby.
 
 ## Installing CocoaPods
+
+
+### :warning: M1 Macbook Computers
+Please follow these steps **if you have an M1 macbook computer:**
+
+**On your terminal**
+
+Install ffi
+`sudo arch -x86_64 gem install ffi`
+
+Re-install dependency
+`arch -x86_64 pod install`
+
+[**Install Brew**](https://brew.sh/)
+
+[**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
+
+:::warning
+:bulb: **Getting issues?**
+Try out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter issues.
+:::
+
+---
+
+
 CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
 
 Note: If you are running MacOS Catalina (MacOS 10.15.X) or Big Sur (MacOS 11) follow [this guide](https://hackmd.io/@sBJPlhRESGqCKCqV8ZjP1A/S1UY3W7HP) before running the following command
