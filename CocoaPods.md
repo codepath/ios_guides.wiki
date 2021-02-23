@@ -7,7 +7,7 @@ Cocoa-based) projects.  It is very similar in function and usage to
 ## Installing CocoaPods
 
 
-### :warning: M1 Macbook Computers
+### ⚠️ M1 Macbook Computers
 Please follow these steps **if you have an M1 macbook computer:**
 
 **On your terminal**
@@ -23,7 +23,7 @@ Re-install dependency
 [**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
 
 :::warning
-:bulb: **Getting issues?**
+💡 **Getting issues?**
 Try out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter issues.
 :::
 
