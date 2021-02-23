@@ -41,7 +41,7 @@ You only need a single Podfile per project. The Podfile is a plain text file whe
 
       # Pods for MyApp
       # This pulls in the latest version of Alamofire. IF you have an older version of Xcode, please use version 4.0 or check their documentation!
-      pod 'Alamofire'
+      pod 'AlamofireImage'
       
     end
     ```
