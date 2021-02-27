@@ -11,6 +11,8 @@ Please refer to these steps **if you encounter issues when installing cocoapods.
 
 **On your terminal**
 
+[**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
+
 Install ffi
 `sudo arch -x86_64 gem install ffi`
 
@@ -18,8 +20,6 @@ Re-install dependency
 `arch -x86_64 pod install`
 
 [**Install Brew**](https://brew.sh/)
-
-[**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
 
 Try out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter issues.
 
