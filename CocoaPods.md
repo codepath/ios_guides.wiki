@@ -11,27 +11,35 @@ Please refer to these steps **if you encounter issues when installing cocoapods.
 
 **On your terminal**
 
-[**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
-
 Install ffi
+> If you get an error saying something like this: "need to install using arch" try this
 `sudo arch -x86_64 gem install ffi`
 
-Re-install dependency
+Re-installing dependency
+> If "pod install" doen't work, try this
 `arch -x86_64 pod install`
 
+If you are having issues installing Ruby, gems, or cocoapods, try these:
+
+[**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
 [**Install Brew**](https://brew.sh/)
 
-Try out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter issues.
+Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter even more issues.
 
 ---
 
 CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
 
-Note: If you are running MacOS Catalina (MacOS 10.15.X) or Big Sur (MacOS 11) follow [this guide](https://hackmd.io/@sBJPlhRESGqCKCqV8ZjP1A/S1UY3W7HP) before running the following command
-
 ```bash
-sudo gem install -n /usr/local/bin cocoapods     # Install CocoaPods gem
-pod setup                                        # Clones the CocoaPods specs repo to ~/.cocoapods
+
+# Install Xcode Component Tools
+xcode-select --install
+# Install CocoaPods gem
+sudo gem install -n /usr/local/bin cocoapods
+# Install Ruby ffi gem
+sudo arch -x86_64 gem install ffi
+# Clones the CocoaPods specs repo to ~/.cocoapods
+pod setup
 ```
 
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
