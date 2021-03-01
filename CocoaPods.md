@@ -22,6 +22,7 @@ Re-installing dependency
 If you are having issues installing Ruby, gems, or cocoapods, try these:
 
 [**Install RVM**](https://nrogap.medium.com/install-rvm-in-macos-step-by-step-d3b3c236953b)
+
 [**Install Brew**](https://brew.sh/)
 
 Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter even more issues.
