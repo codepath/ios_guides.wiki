@@ -31,8 +31,10 @@ Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/
 
 CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
 
-```bash
 
+**Non-M1 Macbook Installation**
+
+```bash
 # Install Xcode Component Tools
 xcode-select --install
 # Install CocoaPods gem
@@ -41,6 +43,17 @@ sudo gem install -n /usr/local/bin cocoapods
 sudo arch -x86_64 gem install ffi
 # Clones the CocoaPods specs repo to ~/.cocoapods
 pod setup
+```
+
+**M1 Macbook Installation (sudo-less)**
+
+```bash
+export GEM_HOME=$HOME/.gem
+export PATH=$GEM_HOME/bin:$PATH
+
+gem install cocoapods --user-install
+# Verify cocoapods installation
+gem which cocoapods
 ```
 
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
@@ -53,7 +66,10 @@ You only need a single Podfile per project. The Podfile is a plain text file whe
 - From a terminal in the root directory of your project, run...
 
     ```bash 
+    # Non-M1 computers
     pod init
+
+   
     ```
 
 ### Add dependencies to the Podfile
