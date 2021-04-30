@@ -38,11 +38,7 @@ CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installation
 # Install Xcode Component Tools
 xcode-select --install
 # Install CocoaPods gem
-sudo gem install -n /usr/local/bin cocoapods
-# Install Ruby ffi gem
-sudo arch -x86_64 gem install ffi
-# Clones the CocoaPods specs repo to ~/.cocoapods
-pod setup
+sudo gem install cocoapods
 ```
 
 **M1 Macbook Installation (sudo-less)**
