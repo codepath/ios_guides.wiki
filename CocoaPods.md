@@ -62,10 +62,7 @@ You only need a single Podfile per project. The Podfile is a plain text file whe
 - From a terminal in the root directory of your project, run...
 
     ```bash 
-    # Non-M1 computers
     pod init
-
-   
     ```
 
 ### Add dependencies to the Podfile
