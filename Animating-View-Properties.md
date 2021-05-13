@@ -9,7 +9,7 @@ Many UIView properties can be animated, including:
    - scale
    - translation
 
-### Basic Animation:
+### Basic Animation
 
 In order to animate one or more views, simply create an animation block. The animation block will animate from the current value to the value that's set within the block. You can call multiple views within the block.
 
@@ -21,10 +21,10 @@ UIView.animate(withDuration:0.4, animations: {
     // This causes first view to fade in and second view to fade out
     self.firstView.alpha = 1
     self.secondView.alpha = 0
-}      
+})      
 ```
 
-### Animation with Completion Block:
+### Animation with Completion Block
 
 If you want to run code after the animation has finished, you can use the animation with completion block method.
 
@@ -36,7 +36,7 @@ UIView.animate(withDuration: 0.3, animations: {
 }
 ```
 
-### Animation Options:
+### Animation Options
 
 ![Animation Options gif|250](https://i.imgur.com/KJ8QWAv.gif)
 
@@ -60,7 +60,7 @@ UIView.animate(withDuration:0.4, delay: 0.0,
    }, completion: nil)
 ```
 
-### Spring Animation:
+### Spring Animation
 
 ![spring animation gif|250](https://i.imgur.com/kkG0GXf.gif) 
   
