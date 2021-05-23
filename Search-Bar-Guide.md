@@ -201,7 +201,7 @@ a separate search interface.
 ### Example searching a collection view
 
 Since the `UISearchBar` is quite simple, it can be combined with any
-abitrary view to build your own search interface.  Here's what it might
+arbitrary view to build your own search interface.  Here's what it might
 look like paired with a collection view.
 
 <a href="https://imgur.com/PKY6m7O"><img src="https://i.imgur.com/PKY6m7O.gif" title="source: imgur.com" /></a>
@@ -259,11 +259,11 @@ how your search results are displayed.
 
 There is currently no built-in object in the Interface Builder Object
 Library for a `UISearchController`.  The easiest way to create one is to
-do it programatically.  This also creates a `UISearchBar` and sets the
+do it programmatically.  This also creates a `UISearchBar` and sets the
 search controller's
 [`searchBar`](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchController/#//apple_ref/occ/instp/UISearchController/searchBar)
 property to it.  You can add this search bar to your view hierarchy
-programatically.
+programmatically.
 
 In order to update your search results you'll have to implement the
 [`UISearchResultsUpdating`](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchResultsUpdating_ClassRef/)
@@ -276,11 +276,11 @@ search interface.
 
 Putting it all together the code looks like this.  Notice that we have
 to read the search text from the search bar in
-`updateSearchResultsForSearchController`.  One other thing to note is
+`updateSearchResults`. Another thing to note is
 that we set this view controller's `definesPresentationContext` property
-to true.  This means that the search controller should use this view
-controller's frame (as oppposed to the root view controller) when
-presenting the search interface.  In this case it means that the search
+to true. This means the search controller should use this view
+controller's frame (as opposed to the root view controller) when
+presenting the search interface. In this case, the search
 interface will expand above the carrier bar.
 
 ```swift
@@ -321,7 +321,7 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
     }
 
     func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier("TableCell") as UITableViewCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: "TableCell")!
         cell.textLabel?.text = filteredData[indexPath.row]
         return cell
     }
@@ -330,7 +330,7 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
         return filteredData.count
     }
 
-    func updateSearchResultsForSearchController(searchController: UISearchController) {
+    func updateSearchResults(for searchController: UISearchController) {
         if let searchText = searchController.searchBar.text {
             filteredData = searchText.isEmpty ? data : data.filter({(dataString: String) -> Bool in
                 return dataString.rangeOfString(searchText, options: .CaseInsensitiveSearch) != nil
@@ -471,7 +471,7 @@ bar.
 
 <a href="https://imgur.com/RDnRxNO"><img src="https://i.imgur.com/RDnRxNO.gif" title="source: imgur.com" /></a>
 
-This can be configured programatically in your view controller's
+This can be configured programmatically in your view controller's
 `viewDidLoad` as follows.
 
 **When working directly with a search bar:**
