@@ -50,6 +50,11 @@ export PATH=$GEM_HOME/bin:$PATH
 gem install cocoapods --user-install
 # Verify cocoapods installation
 gem which cocoapods
+
+# ––– In your project directory –––
+# Install pods for your project using the directory from "gem which cocoapods"
+/Users/{PATH}/.gem/ruby/{VERSION}/bin/pod init
+/Users/{PATH}/.gem/ruby/{VERSION}/bin/pod install
 ```
 
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
