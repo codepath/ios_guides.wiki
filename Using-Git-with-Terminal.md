@@ -19,8 +19,8 @@ The Terminal is much like the finder, but less pretty. There are just a few basi
 
 ### Creating a Local Git Repository
   
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=Fxe8BW8QWa0
-" target="_blank"><img src="http://img.youtube.com/vi/Fxe8BW8QWa0/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=Fxe8BW8QWa0
+" target="_blank"><img src="https://img.youtube.com/vi/Fxe8BW8QWa0/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a>  
  
 Local Git repositories are created and managed locally on your computer. 
@@ -37,8 +37,8 @@ If you already have a project, where a Git repository was not created when you m
 
 ### Creating a .gitignore File
   
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=N6wQ28h-MmE
-" target="_blank"><img src="http://img.youtube.com/vi/N6wQ28h-MmE/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=N6wQ28h-MmE
+" target="_blank"><img src="https://img.youtube.com/vi/N6wQ28h-MmE/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a>  
    
 When collaborating using Git, you will inevitably run into "merge conflicts". However, you will save yourself from a lot of extraneous conflicts by adding a `.gitignore` file with the proper content.
@@ -57,8 +57,8 @@ When collaborating using Git, you will inevitably run into "merge conflicts". Ho
 
 ### Create and Configure .gitattributes File
   
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=MNYxq3eoCN4
-" target="_blank"><img src="http://img.youtube.com/vi/MNYxq3eoCN4/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=MNYxq3eoCN4
+" target="_blank"><img src="https://img.youtube.com/vi/MNYxq3eoCN4/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a>  
   
 This file allows us to tell Git how we want certain files to be treated. We will add a file to the `.gitattributes` that tells Git to treat any file with `.pbxproj` as binary.
@@ -91,8 +91,8 @@ This file allows us to tell Git how we want certain files to be treated. We will
 
 ### Adding and Committing Changes to Local Repository
   
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=G9l7YJ6K0zc
-" target="_blank"><img src="http://img.youtube.com/vi/G9l7YJ6K0zc/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=G9l7YJ6K0zc
+" target="_blank"><img src="https://img.youtube.com/vi/G9l7YJ6K0zc/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a>  
   
 Now that your local Git is all setup from the last step, you can update your local Git repository with any changes you make to your project.
@@ -124,8 +124,8 @@ Now that your local Git is all setup from the last step, you can update your loc
 
 ### Linking to a Remote Repository
   
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=8JVmXZ_xreQ
-" target="_blank"><img src="http://img.youtube.com/vi/8JVmXZ_xreQ/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=8JVmXZ_xreQ
+" target="_blank"><img src="https://img.youtube.com/vi/8JVmXZ_xreQ/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a>  
   
 There are many remote repository options. In this guide we will be using [GitHub](https://github.com/). You will need a GitHub account if you don't have one already.
@@ -163,7 +163,7 @@ git push origin master
   
     ![Link to the remote repository gif|800](https://i.imgur.com/48uur3D.gif)  
 
-   - NOTE: Decide if you want the remote to use [SSH or HTTPS](http://guides.codepath.com/ios/Using-Git-with-Terminal#ssh-setup) before setting your remote in the next step. I like ssh for the convenience of not always having to input my credentials.  
+   - NOTE: Decide if you want the remote to use [SSH or HTTPS](https://guides.codepath.com/ios/Using-Git-with-Terminal#ssh-setup) before setting your remote in the next step. I like ssh for the convenience of not always having to input my credentials.  
 
     ```bash
     git remote add origin https://github.com/yourUserName/yourRepoName.git
@@ -188,8 +188,8 @@ When you have made changes to your project and used the `git add .`, `git status
 
 ### Cloning a Remote Repository
   
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=2-nFvX6vEoI
-" target="_blank"><img src="http://img.youtube.com/vi/2-nFvX6vEoI/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=2-nFvX6vEoI
+" target="_blank"><img src="https://img.youtube.com/vi/2-nFvX6vEoI/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a>
   
 If you are collaborating on a project, or just want access to your project from a different computer, you will need to **clone** from the remote repository.
@@ -206,8 +206,8 @@ If you are collaborating on a project, or just want access to your project from 
 
 ### Dealing With Merge Conflicts
   
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=lo8oLnY7H_4
-" target="_blank"><img src="http://img.youtube.com/vi/lo8oLnY7H_4/0.jpg" 
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=lo8oLnY7H_4
+" target="_blank"><img src="https://img.youtube.com/vi/lo8oLnY7H_4/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a> 
   
 Inevitably, there will come a time when you AND a collaborator will make changes to the same file and both try to **push** to the remote repository. This will result in a **Merge Conflict**.
