@@ -128,8 +128,9 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 			ParseClientConfiguration *config = [ParseClientConfiguration   configurationWithBlock:^(id<ParseMutableClientConfiguration> configuration) {
 
-					configuration.applicationId = @"codepathInstagram";
-					configuration.server = @"https://parseapi.back4app.com";
+				configuration.applicationId = @"YOUR_APP_ID"; // <- UPDATE 
+                                configuration.clientKey = @"YOUR_CLIENT_KEY"; // <- UPDATE
+				configuration.server = @"https://parseapi.back4app.com";
 			}];
 
 			[Parse initializeWithConfiguration:config];
