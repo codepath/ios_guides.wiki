@@ -71,7 +71,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 4. Get your **config variables** of your parse server (`App ID`, `Client Key`) located on Core settings:
 
-	![](https://i.imgur.com/tzglJp2.gif)
+	![](https://i.imgur.com/1nZPBBy.gif)
 
 - Copy down your `App Id` and your `ClientKey`. They should look something like this:
 
