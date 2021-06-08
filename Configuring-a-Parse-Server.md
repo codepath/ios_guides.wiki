@@ -83,8 +83,6 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 
 5. ^Using the `App Id` and `ClientKey` variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
-
-	Swift
 	
 	```swift
 	// AppDelegate.swift
@@ -110,9 +108,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 		return true
 	}
 
-	```
-  
-	Objective-C
+	```  
 	```objc
 	#import "AppDelegate.h"
 	#import "Parse/Parse.h"
