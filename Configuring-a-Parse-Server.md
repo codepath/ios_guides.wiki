@@ -69,7 +69,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
     pod install
     ```
 
-4. Get your **config variables** of your parse server (`App ID`, `Client Key`) located on Core settings:
+4. From the <a href="https://dashboard.back4app.com/apps" target=blank> Back4App dashboard </a>, get your **config variables** of your parse server (`App ID`, `Client Key`) located on Core settings:
 
 	![](https://i.imgur.com/1nZPBBy.gif)
 
