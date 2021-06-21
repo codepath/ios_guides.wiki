@@ -54,7 +54,6 @@ class PhotoMapViewController: UIViewController, UIImagePickerControllerDelegate,
 let vc = UIImagePickerController()
 vc.delegate = self
 vc.allowsEditing = true
-vc.sourceType = UIImagePickerControllerSourceType.camera
 
 // The Xcode simulator does not support taking pictures, so let's first check that the camera is indeed supported on the device before trying to present it.
 if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -71,7 +70,6 @@ self.present(vc, animated: true, completion: nil)
 UIImagePickerController *imagePickerVC = [UIImagePickerController new];
 imagePickerVC.delegate = self;
 imagePickerVC.allowsEditing = YES;
-imagePickerVC.sourceType = UIImagePickerControllerSourceTypeCamera;
 
 // The Xcode simulator does not support taking pictures, so let's first check that the camera is indeed supported on the device before trying to present it.
 if ([UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera]) {
