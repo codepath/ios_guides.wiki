@@ -24,6 +24,7 @@ If you opened `Info.plist` as a property list, add the following two keys:
 2. `Privacy - Camera Usage Description` with the value `Need camera access to take pictures`.
 
 **Alternative Method: Creating a Key**
+
 Instead of opening `Info.plist` in Source Code view, you can open it in regular view and manually create the correct keys using Xcode's interface...
 
 1. Hover over the top cell that says `Information Property List`
