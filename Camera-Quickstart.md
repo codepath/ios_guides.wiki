@@ -56,6 +56,15 @@ vc.delegate = self
 vc.allowsEditing = true
 vc.sourceType = UIImagePickerControllerSourceType.camera
 
+// The Xcode simulator does not support taking pictures, so let's first check that the camera is indeed supported on the device before trying to present it.
+if UIImagePickerController.isSourceTypeAvailable(.camera) {
+   print("Camera is available 📸")
+   vc.sourceType = .camera
+} else {
+   print("Camera 🚫 available so we will use photo library instead")
+   vc.sourceType = .photoLibrary
+}
+
 self.present(vc, animated: true, completion: nil)
 ```
 ```objc
@@ -64,21 +73,7 @@ imagePickerVC.delegate = self;
 imagePickerVC.allowsEditing = YES;
 imagePickerVC.sourceType = UIImagePickerControllerSourceTypeCamera;
 
-[self presentViewController:imagePickerVC animated:YES completion:nil];
-```
-
-**NOTE:** The Xcode simulator does not support taking pictures, so you may want to check that the camera is indeed supported on the device before trying to present it.
-
-```swift
-if UIImagePickerController.isSourceTypeAvailable(.camera) {
-   print("Camera is available 📸")
-   vc.sourceType = .camera
-} else {
-   print("Camera 🚫 available so we will use photo library instead")
-   vc.sourceType = .photoLibrary
-}
-```
-```objc
+// The Xcode simulator does not support taking pictures, so let's first check that the camera is indeed supported on the device before trying to present it.
 if ([UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera]) {
     imagePickerVC.sourceType = UIImagePickerControllerSourceTypeCamera;
 }
@@ -86,6 +81,8 @@ else {
     NSLog(@"Camera 🚫 available so we will use photo library instead");
     imagePickerVC.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
 }
+
+[self presentViewController:imagePickerVC animated:YES completion:nil];
 ```
 
 ### Step 3: Implement the delegate method
