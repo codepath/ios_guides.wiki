@@ -6,7 +6,7 @@ This is a quickstart guide for using the taking a photo or picking an image from
 As of iOS 10, the following camera and photo library usage descriptions are required in the `Info.plist`. The description you enter will be shown to the user when prompted to allow permissions to the camera or photo library.
 
 ### Step 1: Open `Info.plist`
-Select the `Info.plist`file in the documents outline.  There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on whether you view the file as source code or as a property list.  You can view it in XML by right-clicking the file name, going to "Open As" and selecting "Source Code."    Alternatively, you can right-click the file name, go to "Open As" and select "Property List".  XCode defaults to opening the `Info.plist` file in the Property List view.   
+Select the `Info.plist`file in the documents outline.  There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on whether you view the file as source code or as a property list.  You can view it in XML by right-clicking the file name, going to "Open As" and selecting "Source Code." Alternatively, you can right-click the file name, go to "Open As" and select "Property List".  XCode defaults to opening the `Info.plist` file in the Property List view.   
 
 ### Step 2: Add Permissions
 
@@ -23,7 +23,9 @@ If you opened `Info.plist` as a property list, add the following two keys:
 1. `Privacy - Photo Library Usage Description` with the value `Need library access to upload images`
 2. `Privacy - Camera Usage Description` with the value `Need camera access to take pictures`.
 
-**Creating a Key**
+**Alternative Method: Creating a Key**
+Instead of opening `Info.plist` in Source Code view, you can open it in regular view and manually create the correct keys using Xcode's interface...
+
 1. Hover over the top cell that says `Information Property List`
 2. Click the grey plus button that appears.  A new cell will now appear nested under the `Information Property List`
 3. In thew new cell, start typing the key for your new property. E.g. "Privacy - Photo Library Usage Description" (without the quotes).  XCode will search for properties starting with the text you have entered and you can select yours when you see it.
