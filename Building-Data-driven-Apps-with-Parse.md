@@ -230,7 +230,7 @@ Once a user successfully logs into your application, Parse caches the logged in 
 ```
 
 
-⚠️ If you get an error about `-[AppDelegate window]: unrecognized selector sent to instance`, you will need to move the above code to your SceneDelegate file instead, **as shown below...**
+🚨 If you get an error about `-[AppDelegate window]: unrecognized selector sent to instance`, you will need to move the above code to your SceneDelegate file instead, **as shown below...**
 
 
 ```swift
