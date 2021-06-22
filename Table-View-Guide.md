@@ -2155,8 +2155,35 @@ _to be completed..._
 
 ## Adding Infinite Scroll
 
-As a user is going through the table view, they will eventually reach the end. When they reach the end, the service may still have more data for them. In order to provide the user with a smooth experience, and avoid pagination, we implement infinite scrolling to a table view.
+As a user is going through the table view, they will eventually reach the end. When they reach the end, the service may still have more data for them. In order to provide the user with a smooth experience, and avoid pagination, we implement infinite scrolling to a table view. There's two ways we can accomplish this:
 
+##1. Using the `willDisplayCell` method
+###
+Inorder to implement Infinite Scrolling, you’ll need to have a method that detects when you’re at the bottom cell in the tableview, UITableView has a method that we can use to achieve this. Add the following method and its contents to your view controller:
+```swift
+   override func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath:IndexPath) {
+    
+        if indexPath.row + 1 == self.data.count {
+            loadMoreTweets()
+        }
+    }
+ 
+
+
+```
+
+```objc
+- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
+    if(indexPath.row + 1 == [self.data count]){
+        [self loadMoreData:[self.data count] + 20];
+    }
+}
+
+```
+Don’t forget to reload your tableview.
+  
+
+##2. Using a `UIScrollViewDelegate`
 Implementing infinite scroll behavior involves the following:
 
 1. Detect when to request more data
