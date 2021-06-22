@@ -229,9 +229,9 @@ Once a user successfully logs into your application, Parse caches the logged in 
 }
 ```
 
-:::warning
+
 💡 If you get an error about `-[AppDelegate window]: unrecognized selector sent to instance`, you will need to move the above code to your SceneDelegate file instead, **as shown below...**
-:::
+
 
 ```swift
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
