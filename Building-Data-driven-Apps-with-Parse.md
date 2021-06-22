@@ -228,6 +228,44 @@ Once a user successfully logs into your application, Parse caches the logged in 
     return YES;
 }
 ```
+
+	:::warning
+	💡 If you get an error about `-[AppDelegate window]: unrecognized selector sent to instance`, you will need to move the above code to your SceneDelegate file instead, **as shown below...**
+	:::
+
+```swift
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+
+        // Code to initialize Parse
+        // (See above section 'Parse `initializeWithConfiguration` vs `setApplicationId`', if you have not already set it up)
+
+        // check if user is logged in.
+        if PFUser.current() != nil {
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            // view controller currently being set in Storyboard as default will be overridden
+            window?.rootViewController = storyboard.instantiateViewController(withIdentifier: "AuthenticatedViewController")
+        }
+
+        return true
+    }
+```
+```objc
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
+    
+    // Code to initialize Parse
+    // (See above section 'Parse `initializeWithConfiguration` vs `setApplicationId`', if you have not already set it up)
+    
+    if (PFUser.currentUser) {        
+        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+        
+        self.window.rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"AuthenticatedViewController"];
+    }
+
+    return YES;
+}
+```
+
+
 ## 7. User Logout
 
 You can clear the current user by calling following class function on `PFUser`:
