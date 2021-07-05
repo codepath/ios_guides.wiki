@@ -118,16 +118,16 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 	- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(  NSDictionary *)launchOptions {
 
-			ParseClientConfiguration *config = [ParseClientConfiguration   configurationWithBlock:^(id<ParseMutableClientConfiguration> configuration) {
+		ParseClientConfiguration *config = [ParseClientConfiguration  configurationWithBlock:^(id<ParseMutableClientConfiguration> configuration) {
 
-				configuration.applicationId = @"YOUR_APP_ID"; // <- UPDATE 
-                                configuration.clientKey = @"YOUR_CLIENT_KEY"; // <- UPDATE
-				configuration.server = @"https://parseapi.back4app.com";
-			}];
+			configuration.applicationId = @"YOUR_APP_ID"; // <- UPDATE 
+			configuration.clientKey = @"YOUR_CLIENT_KEY"; // <- UPDATE
+			configuration.server = @"https://parseapi.back4app.com";
+		}];
 
-			[Parse initializeWithConfiguration:config];
+		[Parse initializeWithConfiguration:config];
 
-			return YES;
+		return YES;
 	}
 	```
 
