@@ -25,10 +25,11 @@ If you opened `Info.plist` **as Source Code**, add the XML lines below inside th
 
 Alternatively, if you opened `Info.plist` **as a Property List** instead of opening it as Source Code, add the following two keys:
 
-1. `Privacy - Photo Library Usage Description` with the value `Need library access to upload images`
-2. `Privacy - Camera Usage Description` with the value `Need camera access to take pictures`.
+- Key 1: `Privacy - Photo Library Usage Description` with the value `Need library access to upload images`
+- Key 2: `Privacy - Camera Usage Description` with the value `Need camera access to take pictures`.
 
-**Alternative Method: Creating a Key**
+To create these two keys in the Property List view:
+
 1. Hover over the top cell that says `Information Property List`
 2. Click the grey plus button that appears.  A new cell will now appear nested under the `Information Property List`
 3. In thew new cell, start typing the key for your new property. E.g. "Privacy - Photo Library Usage Description" (without the quotes).  XCode will search for properties starting with the text you have entered and you can select yours when you see it.
