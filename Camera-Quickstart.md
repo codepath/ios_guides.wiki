@@ -59,6 +59,8 @@ class PhotoMapViewController: UIViewController, UIImagePickerControllerDelegate,
 
 ### Step 2: Instantiate a UIImagePickerController
 
+Add the below code for a button to modally present a UIImagePickerController screen.
+
 ```swift
 let vc = UIImagePickerController()
 vc.delegate = self
@@ -76,8 +78,6 @@ if UIImagePickerController.isSourceTypeAvailable(.camera) {
 self.present(vc, animated: true, completion: nil)
 ```
 ```objc
-// PhotoMapViewController.m
-
 UIImagePickerController *imagePickerVC = [UIImagePickerController new];
 imagePickerVC.delegate = self;
 imagePickerVC.allowsEditing = YES;
@@ -142,6 +142,8 @@ class PhotoMapViewController: UIViewController, UIImagePickerControllerDelegate,
 ```
 ### Step 2: Instantiate a UIImagePickerController
 
+Add the below code for a button to modally present a UIImagePickerController screen.
+
 ```swift
 let vc = UIImagePickerController()
 vc.delegate = self
@@ -151,8 +153,6 @@ vc.sourceType = UIImagePickerControllerSourceType.photoLibrary
 self.present(vc, animated: true, completion: nil)
 ```
 ```objc
-// PhotoMapViewController.m
-
 UIImagePickerController *imagePickerVC = [UIImagePickerController new];
 imagePickerVC.delegate = self;
 imagePickerVC.allowsEditing = YES;
