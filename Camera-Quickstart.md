@@ -6,10 +6,10 @@ This is a quickstart guide for using the taking a photo or picking an image from
 As of iOS 10, the following camera and photo library usage descriptions are required in the `Info.plist`. The description you enter will be shown to the user when prompted to allow permissions to the camera or photo library.
 
 ### Step 1: Open `Info.plist`
-Select the `Info.plist`file in the documents outline. There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on **whether you view the file as Source Code or as a Property List**...
+Select the `Info.plist`file in the documents outline. There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on whether you view the file as Source Code or as a Property List...
 
-- You can view it in XML by right-clicking the file name, going to "Open As" and selecting "Source Code."
-- Alternatively, you can right-click the file name, go to "Open As" and select "Property List".
+- You can view it in XML by right-clicking the file name, going to "Open As" and selecting **"Source Code."**
+- Alternatively, you can right-click the file name, go to "Open As" and select **"Property List."**
 
 If you've never opened as Source Code before, Xcode will default to opening the `Info.plist` file in the Property List view.
 
