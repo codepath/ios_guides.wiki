@@ -50,7 +50,10 @@ class PhotoMapViewController: UIViewController, UIImagePickerControllerDelegate,
 }
 ```
 ```objc
-#import <UIKit/UIKit.h>
+// PhotoMapViewController.h
+
+// ...
+
 @interface PhotoMapViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIImagePickerControllerDelegate, UINavigationControllerDelegate>
 ```
 
@@ -129,7 +132,10 @@ class PhotoMapViewController: UIViewController, UIImagePickerControllerDelegate,
 }
 ```
 ```objc
-#import <UIKit/UIKit.h>
+// PhotoMapViewController.h
+
+// ...
+
 @interface PhotoMapViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIImagePickerControllerDelegate, UINavigationControllerDelegate>
 ```
 ### Step 2: Instantiate a UIImagePickerController
