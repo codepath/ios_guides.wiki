@@ -6,11 +6,16 @@ This is a quickstart guide for using the taking a photo or picking an image from
 As of iOS 10, the following camera and photo library usage descriptions are required in the `Info.plist`. The description you enter will be shown to the user when prompted to allow permissions to the camera or photo library.
 
 ### Step 1: Open `Info.plist`
-Select the `Info.plist`file in the documents outline.  There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on whether you view the file as source code or as a property list.  You can view it in XML by right-clicking the file name, going to "Open As" and selecting "Source Code." Alternatively, you can right-click the file name, go to "Open As" and select "Property List".  XCode defaults to opening the `Info.plist` file in the Property List view.   
+Select the `Info.plist`file in the documents outline. There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on **whether you view the file as Source Code or as a Property List**...
+
+- You can view it in XML by right-clicking the file name, going to "Open As" and selecting "Source Code."
+- Alternatively, you can right-click the file name, go to "Open As" and select "Property List".
+
+If you've never opened as Source Code before, Xcode will default to opening the `Info.plist` file in the Property List view.
 
 ### Step 2: Add Permissions
 
-If you opened `Info.plist` as source code, add the XML lines below inside the `<dict>`.
+If you opened `Info.plist` **as Source Code**, add the XML lines below inside the `<dict>`.
 ```xml
 <key>NSPhotoLibraryUsageDescription</key>               <!-- added this for photo library permission -->
 <string>Need library access to upload images</string> <!-- added this for photo library permission -->
@@ -18,7 +23,7 @@ If you opened `Info.plist` as source code, add the XML lines below inside the `<
 <string>Need camera access to take pictures</string> <!-- added this for camera permission -->
 ```
 
-Alternatively, if you opened `Info.plist` as a Property List instead of opening it as Source Code, add the following two keys:
+Alternatively, if you opened `Info.plist` **as a Property List** instead of opening it as Source Code, add the following two keys:
 
 1. `Privacy - Photo Library Usage Description` with the value `Need library access to upload images`
 2. `Privacy - Camera Usage Description` with the value `Need camera access to take pictures`.
