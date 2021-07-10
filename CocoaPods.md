@@ -6,6 +6,64 @@ Cocoa-based) projects.  It is very similar in function and usage to
 
 ## Installing CocoaPods
 
+CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
+
+
+### Non-M1 Macbook Installation
+
+```bash
+# Install Xcode Component Tools
+xcode-select --install
+# Install CocoaPods gem
+sudo gem install cocoapods
+```
+
+### M1 Macbook Installation
+
+**Step 1: Install Brew**
+
+```bash
+# Update your xcode dev tools and wait for installation
+xcode-select --install
+
+# Install Brew (package manager)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Add 'brew' as a command on terminal
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/josearosemena/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Verify Installation
+which brew
+```
+
+**Step 2: Install cocoapods using Brew**
+
+```bash
+brew install cocoapods
+
+# Verify the installation from brew and get the Version number:
+brew info cocoapods
+# ^example output: cocoapods: stable 1.10.1 (bottled)
+
+# Install pods (REMEMBER to run this in your project folder)
+opt/homebrew/Cellar/cocoapods/{VERSION}/bin/pod install
+```
+0**⚠️ NOTE** Get the `{VERSION}` from the `brew install cocoapods` command
+
+Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
+
+## Adding a Pod
+You can find available Pods using the search box on the [official CocoaPods site](http://cocoapods.org/) or using the [Wantedly search](http://cocoapods.wantedly.com/). When you find a pod you want to add to your project, follow these steps:
+
+### Create the Podfile
+You only need a single Podfile per project. The Podfile is a plain text file where you can add multiple pods.
+- From a terminal in the root directory of your project, run...
+
+    ```bash 
+    pod init
+    ```
+
 ### ⚠️ Common Issues
 Please refer to these steps **if you encounter issues when installing cocoapods.**
 
@@ -26,49 +84,6 @@ If you are having issues installing Ruby, gems, or cocoapods, try these:
 [**Install Brew**](https://brew.sh/)
 
 Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter even more issues.
-
----
-
-CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
-
-
-**Non-M1 Macbook Installation**
-
-```bash
-# Install Xcode Component Tools
-xcode-select --install
-# Install CocoaPods gem
-sudo gem install cocoapods
-```
-
-**M1 Macbook Installation (sudo-less)**
-
-```bash
-export GEM_HOME=$HOME/.gem
-export PATH=$GEM_HOME/bin:$PATH
-
-gem install cocoapods --user-install
-# Verify cocoapods installation
-gem which cocoapods
-
-# ––– In your project directory –––
-# Install pods for your project using the directory from "gem which cocoapods"
-/Users/{PATH}/.gem/ruby/{VERSION}/bin/pod init
-/Users/{PATH}/.gem/ruby/{VERSION}/bin/pod install
-```
-
-Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
-
-## Adding a Pod
-You can find available Pods using the search box on the [official CocoaPods site](http://cocoapods.org/) or using the [Wantedly search](http://cocoapods.wantedly.com/). When you find a pod you want to add to your project, follow these steps:
-
-### Create the Podfile
-You only need a single Podfile per project. The Podfile is a plain text file where you can add multiple pods.
-- From a terminal in the root directory of your project, run...
-
-    ```bash 
-    pod init
-    ```
 
 ### Add dependencies to the Podfile
 - In the example below, we'll add Alamofire and a few others:
