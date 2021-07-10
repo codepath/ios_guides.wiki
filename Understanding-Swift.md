@@ -2,6 +2,11 @@
 
 This guide covers the main Swift concepts you'll need as you start building apps. It is meant to introduce each topic in a way that provides enough background to get you started and defers to the [iBook on Swift](https://itunes.apple.com/us/book/swift-programming-language/id881256329) for more in depth coverage.
 
+* Apple's <a href="https://docs.swift.org/swift-book/GuidedTour/GuidedTour.html" target=blank> **Official Swift Guide** </a>.
+<a href="" target=blank> </a>
+* Download the <a href="https://docs.swift.org/swift-book/GuidedTour/GuidedTour.playground.zip" target=blank> **Swift 5 Playground** </a> to experiment with the Swift 5 syntax.
+* You can also find more resources <a href="https://developer.apple.com/swift/resources/" target=blank> **here** </a>.
+
 ## Hello World
 
 It is common to start any tutorial for a new language with the **Hello World** example so we'll start out by showing how easy this is to do in Swift:
