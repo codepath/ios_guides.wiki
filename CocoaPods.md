@@ -29,8 +29,8 @@ xcode-select --install
 # Install Brew (package manager)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# Add 'brew' as a command on terminal
-echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/josearosemena/.zprofile
+# Add 'brew' as a terminal command (change {USER_NAME})
+echo 'eval $(/opt/homebrew/bin/brew shellenv)' >> /Users/{USER_NAME}/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Verify Installation
@@ -46,10 +46,13 @@ brew install cocoapods
 brew info cocoapods
 # ^example output: cocoapods: stable 1.10.1 (bottled)
 
+# Go to your project directory
+cd path/to/project
+
 # Install pods (REMEMBER to run this in your project folder)
 opt/homebrew/Cellar/cocoapods/{VERSION}/bin/pod install
 ```
-0**⚠️ NOTE** Get the `{VERSION}` from the `brew info cocoapods` command
+**⚠️ NOTE** Get the `{VERSION}` from the `brew info cocoapods` command
 
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
 
