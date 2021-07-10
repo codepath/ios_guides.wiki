@@ -50,6 +50,7 @@ brew info cocoapods
 cd path/to/project
 
 # Install pods (REMEMBER to run this in your project folder)
+opt/homebrew/Cellar/cocoapods/{VERSION}/bin/pod init
 opt/homebrew/Cellar/cocoapods/{VERSION}/bin/pod install
 ```
 **⚠️ NOTE** Get the `{VERSION}` from the `brew info cocoapods` command
