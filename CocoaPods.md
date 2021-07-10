@@ -49,7 +49,7 @@ brew info cocoapods
 # Install pods (REMEMBER to run this in your project folder)
 opt/homebrew/Cellar/cocoapods/{VERSION}/bin/pod install
 ```
-0**⚠️ NOTE** Get the `{VERSION}` from the `brew install cocoapods` command
+0**⚠️ NOTE** Get the `{VERSION}` from the `brew info cocoapods` command
 
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
 
