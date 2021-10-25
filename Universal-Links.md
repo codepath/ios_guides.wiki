@@ -64,7 +64,7 @@ Use the Console app, click on the Devices, and look for `applinks` in the system
 Click on the Home button and make sure the app is currently not in the foreground.  To launch the simulator, you can type this command at the Terminal prompt:
 
 ```bash
-xcrun simctl openurl booted “https://www.example.com/content?id=2”
+xcrun simctl openurl booted "https://www.example.com/content?id=2"
 ```
 
 ### Limitations
