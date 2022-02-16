@@ -740,4 +740,3 @@ We highly recommend checking out Playgrounds while you are learning Swift.
 * [WWDC 2014: Introduction to Swift](https://developer.apple.com/videos/wwdc/2014/#402)
 * [iOS Developer Library: A Swift Tour](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/Swift_Programming_Language/GuidedTour.html)
 * [iBooks: The Swift Programming Language](https://itunes.apple.com/us/book/swift-programming-language/id881256329)
-* [Swift Type Casting](https://www.murage.ca/downcasting-in-swift-1-2-with-as-exclamation)
