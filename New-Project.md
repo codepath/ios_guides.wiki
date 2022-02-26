@@ -12,15 +12,16 @@
 
 1. You'll be presented with a number of options.
    - **Product Name** - The product name is just the name of your app, e.g., "MyProject"
-   - **Organization Name** - This is the name of your company, e.g. "Acme"
-   - **Company Identifier** - With the above values, this becomes `com.acme`. By convention, iOS uses [reverse domain name notation](http://en.wikipedia.org/wiki/Reverse_domain_name_notation) for identifiers.
-   - **Devices** - This determines if your app is for the iPhone, iPad, or Universal (both). Use Universal.
-   - **Language** - Use Swift.
-   - **Use Core Data** - It will add the boilerplate Core Data setup code for you. Leave it unchecked.</br>
+   - **Team** - This is tied to your Apple ID. To add your Apple ID, go to Xcode -> Preferences -> Accounts, and click on the + sign on the bottom left.
+   - **Organization Identifier** -  By convention, iOS uses [reverse domain name notation](http://en.wikipedia.org/wiki/Reverse_domain_name_notation) for identifiers. Type a Unique name -> *com.myuniquename*
+   - **Interface** - This is how you will be graphically building your user interfaces. Select Storyboard, as it is currently more robust and stable than Swift UI.
+   - **Language** - Use Swift or Objective-C, depending on which course you are enrolled in or on your app requirements.
+   - **Use Core Data** - It will add the boilerplate Core Data setup code for you. Leave it unchecked.
+   - **Include Tests** - This is optional. Read more about Unit Tests from [Apple](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode). </br>
 
-   <img src="https://i.imgur.com/ssbMW5b.png" width="400" />
+   <img src="https://i.imgur.com/cEcwadF.png" width="400" />
 
-1. When you click *Next*, you'll be prompted for a location to save it. Enable "Create a Git respository."</br>
+1. When you click *Next*, you'll be prompted for a location to save it. Enable "Create a Git repository."</br>
 
    <img src="https://i.imgur.com/HM7FDKK.png" width="500" /></br>
 
