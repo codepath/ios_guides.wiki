@@ -17,10 +17,10 @@
    - **Interface** - This is how you will be graphically building your user interfaces. Select Storyboard, as it is currently more robust and stable than Swift UI.
    - **Language** - Use Swift or Objective-C, depending on which course you are enrolled in or on your app requirements.
    - **Use Core Data** - It will add the boilerplate Core Data setup code for you. Leave it unchecked.
-   - **Include Tests** - This is optional. Read more about Unit Tests from [Apple](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode). </br></br>
+   - **Include Tests** - This is optional. Read more about Unit Tests from [Apple](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode).</br>
 
 
-   <img src="https://i.imgur.com/cEcwadF.png" width="400" />
+   </br><img src="https://i.imgur.com/cEcwadF.png" width="400" />
 
 1. When you click *Next*, you'll be prompted for a location to save it. Enable "Create a Git repository."</br>
 
