@@ -4,7 +4,7 @@
 
 1. Launch Xcode and choose "Create a new Xcode project" or from within Xcode, Click on File -> New -> Project</br>
 
-   <img src="https://imgur.com/a/FePbwkT" width="300" /></br>
+   <img src="https://i.imgur.com/kJcVvo4.png" width="300" /></br>
 
 1. Create a "Single View" project, and click *Next*.</br>
 
