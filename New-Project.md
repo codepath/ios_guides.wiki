@@ -6,9 +6,9 @@
 
    <img src="https://i.imgur.com/kJcVvo4.png" width="300" /></br>
 
-1. Create a "Single View" project, and click *Next*.</br>
+1. Create an iOS App, and click *Next*.</br>
 
-   <img src="https://i.imgur.com/Kjr10ht.png" width="400" /></br>
+   <img src="https://i.imgur.com/OrG1gGm.png" width="400" /></br>
 
 1. You'll be presented with a number of options.
    - **Product Name** - The product name is just the name of your app, e.g., "MyProject"
