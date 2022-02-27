@@ -1,8 +1,8 @@
-## Overview
+## Overview:
 
 This page will help you understand the files and boilerplate structure of a basic iOS app. Some of the files you may never need to modify, while others will occupy much of your development time.
 
-## File Types
+## File Types:
 
 <img src="https://i.imgur.com/L4YIFdq.png" width="300"/>
 
@@ -27,28 +27,28 @@ The asset catalogue is the `Assets` folder. If you select this folder in Xcode, 
 
 <img src="https://i.imgur.com/rP1nNxT.gif" />
 
-### Main (Storyboard)
+### Main (Storyboard):
 
 You can lay out your views with a drag and drop GUI, To save time and reduce boilerplate code. These designs are saved to a `.storyboard` or `.xib` file, which is loaded at runtime. The distinction between these file types is covered in a [[later guide||Storyboards]].  If you would rather set up your UI programmatically, for reasons covered in the [[Interface Builder|Interface Builder]] guide, you can configure it in your `Info.plist` in the `Build Settings` Tab, and write the setup code in the `AppDelegate`.
 
-### Info
+### Info:
 The Info file is a Property List or `.plist` file. The
 [plist](http://en.wikipedia.org/wiki/Property_list) is a human-readable format that predates JSON, going all the way back to [NeXTSTEP](http://en.wikipedia.org/wiki/NeXTSTEP). It is the preferred file format of Apple. It is built with key-value pairs, with a type category as well. 
 
-## Core Files
+## Core Files:
 Core files can be modified by top-level of your Project in the left Navigator panel. 
 Your project file contains all the details of your project, such as the source files to compile and build settings. You will use the *General* tab to set the versions of iOS and devices to support as well as orientation. You will need to use the *Build Settings* and *Signing Capabilities* when you are ready to deploy your app to the store, should you get to that point.<br/>
 
 <img src="https://i.imgur.com/Js9lEgU.gif" />
 
 
-### Targets
+### Targets:
 
 A basic project just produces an app, so the default project Xcode generates for you will be fine. An advanced project may produce other targets, such as static libraries, system extensions, alternative apps, test suites, and more.
 
 For example, your shipping apps will commonly have two app targets:  the app you will ship to the App Store, and an internal version of the app for testing.  When you click the "Run" button in the [toolbar](https://developer.apple.com/library/mac/recipes/xcode_help-general/AbouttheWorkspaceWindowToolbar/AbouttheWorkspaceWindowToolbar.html), you want to launch the appropriate build. You can toggle this with the "Scheme Drop Down" to the right of the Run button.
 
-## Organization
+## Organization:
 
 The location of files in the project does not have to correlate with their location on disk. However, it's a good idea to keep things at least rudimentarily organized. It will depend on your team's conventions, but one layout might be:
 
@@ -62,7 +62,7 @@ config/
 If you move a file on disk, the filename will turn red within in the [Navigation Panel](https://developer.apple.com/library/mac/recipes/xcode_help-general/AbouttheNavigatorArea/AbouttheNavigatorArea.html), because Xcode has lost track of it. You'll need to relink the file. Click the filename, and within the [Utility  Panel](https://developer.apple.com/library/mac/recipes/xcode_help-general/AbouttheUtilityArea/AbouttheUtilityArea.html), click the "Location" button, and navigate to the file's new location on disk.
 
 
-# Further Reading
+# Further Reading:
 
 * [Xcode Basics](https://developer.apple.com/documentation/xcode): A quick overview of the Xcode UI
 * [Xcode Official Documentation](https://developer.apple.com/documentation/xcode): An in-depth look at Xcode features. Note: Most of the documentation is geared towards Swift.
