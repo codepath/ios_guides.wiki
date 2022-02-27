@@ -4,11 +4,15 @@ This document is a quick guide to preparing for iOS Development.
 
 ## Sign Up for an Apple Developer Account
 
-Many resources require an Apple Developer Account. [Registering](https://developer.apple.com/register/index.action) for the free account gives you access to the basic resources to start development:
+Many resources require an Apple Developer Account. [Registering](https://developer.apple.com/register/index.action) for the free account gives you access to the basic resources to start development. You can skip this step at first and simply download Xcode with an Apple ID (an existing one, or a new one you create just for development). You can always return to enroll in the Apple Developer Program once you are ready to release your app (see below).
 
-## Download Xcode
+## Enroll in the iOS Developer Program
 
-Once you've registered for a free account, you can download Xcode from the [iOS Dev Center](https://developer.apple.com/devcenter/ios/index.action)
+This [program](https://developer.apple.com/programs/start/standard) costs $99 a year and is only required if you want to distribute your apps in the App Store and have access to beta iOS releases.
+
+## Download Xcode from the Developer Portal
+
+If you have enrolled as in the Developer Program, you can download Xcode from the [iOS Dev Center](https://developer.apple.com/devcenter/ios/index.action)
 
 ### Downloading from the Dev Center vs Mac App Store
 
@@ -24,6 +28,3 @@ If it's June, it can be difficult to learn with an Xcode beta, as you may wrestl
 
 Do not learn iOS Development on an IDE other than Xcode. Xcode is the only IDE Apple has blessed for iOS development. All documentation is written assuming you are using Xcode. It is more difficult to seek help on forums, as your problem may just be your alternative toolchain.
 
-## Enroll in the iOS Developer Program
-
-This [program](https://developer.apple.com/programs/start/standard) costs $99 a year and is only required if you want to distribute your apps in the App Store and have access to beta iOS releases.
