@@ -4,7 +4,7 @@ This page will help you understand the files and boilerplate structure of a basi
 
 ## File Types
 
-<img src="https://i.imgur.com/L4YIFdq.png" />
+<img src="https://i.imgur.com/L4YIFdq.png" width="300"/>
 
 Depending on which language you choose to start your app, you will find different starter files in your Project Navigator panel. 
 In newer versions of Xcode 13, the file extensions are now hidden and replaced with icons. Swift files end in `.swift`. Objective-C uses two files: `.h` for headers, and `.m` for the corresponding implementation.
