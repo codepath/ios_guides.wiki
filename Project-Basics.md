@@ -7,7 +7,16 @@ This page will help you understand the files and boilerplate structure of a basi
 <img src="https://i.imgur.com/L4YIFdq.png" width="300"/>
 
 Depending on which language you choose to start your app, you will find different starter files in your Project Navigator panel. 
-In newer versions of Xcode 13, the file extensions are now hidden and replaced with icons. Swift files end in `.swift`. Objective-C uses two files: `.h` for headers, and `.m` for the corresponding implementation.
+In newer versions of Xcode, the file extensions are now hidden and replaced with icons. Swift files end in `.swift`. Objective-C uses two files: `.h` for headers, and `.m` for the corresponding implementation.
+
+### For Objective-C basic apps the navigator includes: 
+* AppDelegate files: This handles the application lifecycle and is the entry point for critical events in the life of your app. For instance, in `AppDelegate.m` , fill in `application(application, didFinishLaunchingWithOptions:options)` with any code you want run after your application finishes launching.
+* SceneDelegate files: The SceneDelegate is similar to AppDelegate in that it handles lifecycle logic, but focuses on what is displayed in the current screen instead of the whole application.
+* ViewController: Every screen you display will have 2 ViewController files (`.h` and `.m`). You will spend a large portion of your time editing these files and creating new ones. 
+* Main (Storyboard): In more recent versions of Xcode, the Storyboard interface builder is called `Main`.
+* LaunchScreen: Like Storyboard, but used to design the screen that is displayed when the app is first launched, but before your first view is displayed.
+* Assets: This is where you will add and organize image and media assets such as app icons. For icons, Xcode provides a structure for handling different image sizes for different screens and uses.
+* Info: This is a Property list file `.plist`. 
 
 ### Images: .xcassets
 
@@ -17,7 +26,7 @@ This can be daunting to track in code, so instead, it's managed by an **Asset Ca
 
 The asset catalogue is the `Images.xcassets` folder. If you select this folder in Xcode, it will bring up the *Asset Catalogue Editor* for managing assets.
 
-<img src="https://i.imgur.com/gPEbazB.gif" />
+<img src="https://i.imgur.com/rP1nNxT.mp4" />
 
 ### UI  Design: .storyboard, .xib
 
