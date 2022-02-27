@@ -1,12 +1,13 @@
 ## Overview
 
-This page covers the basics of working with an Xcode project. By the end of it, you should know what every file in your project does, and the core files found in every app.
+This page will help you understand the files and boilerplate structure of a basic iOS app. Some of the files you may never need to modify, while others will occupy much of your development time.
 
 ## File Types
 
-### Source: .swift
+<img src="https://i.imgur.com/L4YIFdq.png" />
 
-Each swift file ends in `.swift`. Objective-C uses two files: `.h` for headers, and `.m` for the corresponding implementation.
+Depending on which language you choose to start your app, you will find different starter files in your Project Navigator panel. 
+In newer versions of Xcode 13, the file extensions are now hidden and replaced with icons. Swift files end in `.swift`. Objective-C uses two files: `.h` for headers, and `.m` for the corresponding implementation.
 
 ### Images: .xcassets
 
@@ -68,5 +69,5 @@ For example, your shipping apps will commonly have two app targets:  the app you
 # Further Reading
 
 * [Xcode Basics](https://developer.apple.com/documentation/xcode): A quick overview of the Xcode UI
-* [Xcode Overview](https://developer.apple.com/library/ios/documentation/ToolsLanguages/Conceptual/Xcode_Overview/index.html): An in-depth look at Xcode
-* [iOS App Programming Guide](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Introduction/Introduction.html): A tour of all iOS fundamentals
+* [Xcode Official Documentation](https://developer.apple.com/documentation/xcode): An in-depth look at Xcode features. Note: Most of the documentation is geared towards Swift.
+* [About UIKit](https://developer.apple.com/documentation/uikit): UIKit is the framework that all iOS apps use. It includes many libraries and classes that control building UI, handling events and everything in-between.
