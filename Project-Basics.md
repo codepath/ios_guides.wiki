@@ -10,7 +10,7 @@ Depending on which language you choose to start your app, you will find differen
 In newer versions of Xcode, the file extensions are now hidden and replaced with icons. Swift files end in `.swift`. Objective-C uses two files: `.h` for headers, and `.m` for the corresponding implementation.
 
 ### For Objective-C basic apps the navigator includes: 
-* AppDelegate files: This handles the application lifecycle and is the entry point for critical events in the life of your app. For instance, in `AppDelegate.m` , fill in `application(application, didFinishLaunchingWithOptions:options)` with any code you want run after your application finishes launching.
+* AppDelegate files: This handles the application lifecycle and is the entry point for critical events in the life of your app. For instance, in `AppDelegate.m` , fill in `application(application, didFinishLaunchingWithOptions:options)` with any code you want run after your application finishes launching. For more, read about [[App Architecture|Application-Architecture]]
 * SceneDelegate files: The SceneDelegate is similar to AppDelegate in that it handles lifecycle logic, but focuses on what is displayed in the current screen instead of the whole application.
 * ViewController: Every screen you display will have 2 ViewController files (`.h` and `.m`). You will spend a large portion of your time editing these files and creating new ones. 
 * Main (Storyboard): In more recent versions of Xcode, the Storyboard interface builder is called `Main`.
@@ -18,43 +18,35 @@ In newer versions of Xcode, the file extensions are now hidden and replaced with
 * Assets: This is where you will add and organize image and media assets such as app icons. For icons, Xcode provides a structure for handling different image sizes for different screens and uses.
 * Info: This is a Property list file `.plist`. 
 
-### Images: .xcassets
-
+### Assets:
 Say you have a home button in your app that is 44x44 pixels. On a retina display, you would want one at twice the resolution. If you want to take advantage of the larger iPad screen, you would want one at yet another set of dimensions. In total there are four image assets-- iPhone, iPhone Retina, iPad, and iPad Retina.
 
 This can be daunting to track in code, so instead, it's managed by an **Asset Catalogue.** You add one image, "Home", which would contain four assets. At runtime, you would just ask for the "Home" image, and iOS will supply the appropriate asset for the current device.
 
-The asset catalogue is the `Images.xcassets` folder. If you select this folder in Xcode, it will bring up the *Asset Catalogue Editor* for managing assets.
+The asset catalogue is the `Assets` folder. If you select this folder in Xcode, it will bring up the *Asset Editor* for managing assets. The screen capture below shows how to add App Icons and how to create new *Image Sets*. Xcode is smart enough to detect the image files you add, if the names are formatted as: `appicon@2x.png` and `appicon@3x.png` and so on. The App Icon set shows the size of each icon that is expected for each slot.
 
-<img src="https://media.giphy.com/media/35snFpjxlsct4MFvAX/giphy.gif" />
+<img src="https://i.imgur.com/rP1nNxT.gif" />
 
-### UI  Design: .storyboard, .xib
+### Main (Storyboard)
 
-You can lay out your views with a drag and drop GUI, To save time and reduce boilerplate code. These designs are saved to a `.storyboard` or `.xib` file, which is loaded at runtime. The distinction between these file types is covered in a [[later guide||Storyboards]].
+You can lay out your views with a drag and drop GUI, To save time and reduce boilerplate code. These designs are saved to a `.storyboard` or `.xib` file, which is loaded at runtime. The distinction between these file types is covered in a [[later guide||Storyboards]].  If you would rather set up your UI programmatically, for reasons covered in the [[Interface Builder|Interface Builder]] guide, you can configure it in your `Info.plist` in the `Build Settings` Tab, and write the setup code in the `AppDelegate`.
 
-### Property Lists: .plist
-
-[plist](http://en.wikipedia.org/wiki/Property_list) is a human-readable format that predates JSON, going all the way back to [NeXTSTEP](http://en.wikipedia.org/wiki/NeXTSTEP). It is the preferred file format of Apple.
+### Info
+The Info file is a Property List or `.plist` file. The
+[plist](http://en.wikipedia.org/wiki/Property_list) is a human-readable format that predates JSON, going all the way back to [NeXTSTEP](http://en.wikipedia.org/wiki/NeXTSTEP). It is the preferred file format of Apple. It is built with key-value pairs, with a type category as well. 
 
 ## Core Files
+Core files can be modified by top-level of your Project in the left Navigator panel. 
+Your project file contains all the details of your project, such as the source files to compile and build settings. You will use the *General* tab to set the versions of iOS and devices to support as well as orientation. You will need to use the *Build Settings* and *Signing Capabilities* when you are ready to deploy your app to the store, should you get to that point.<br/>
 
-### YourProjectName.xcodeproj
+<img src="https://i.imgur.com/Js9lEgU.gif" />
 
-Your project file contains all the details of your project, such as the source files to compile and build settings.
 
-### Info.plist
+### Targets
 
-`Info.plist` contains [configuration data](https://developer.apple.com/library/iOs/documentation/General/Reference/InfoPlistKeyReference/Articles/iPhoneOSKeys.html) read by iOS. For instance, you can set `UIInterfaceOrientation` to tell iOS you only support landscape orientation, and it will launch the app in a landscape orientation.
+A basic project just produces an app, so the default project Xcode generates for you will be fine. An advanced project may produce other targets, such as static libraries, system extensions, alternative apps, test suites, and more.
 
-### AppDelegate.swift
-
-This is the entry point for critical events in the life of your app. For instance, fill in `application(application, didFinishLaunchingWithOptions:options)` with any code you want run after your application finishes launching.
-
-For more, read about [[App Architecture|Application-Architecture]]
-
-### Main.storyboard
-
-This determines the UI displayed on launch. If you would rather set up your UI programmatically, for reasons covered in the [[Interface Builder|Interface Builder]] guide, you can configure it in your `Info.plist`, and write the setup code in `AppDelegate.swift`.
+For example, your shipping apps will commonly have two app targets:  the app you will ship to the App Store, and an internal version of the app for testing.  When you click the "Run" button in the [toolbar](https://developer.apple.com/library/mac/recipes/xcode_help-general/AbouttheWorkspaceWindowToolbar/AbouttheWorkspaceWindowToolbar.html), you want to launch the appropriate build. You can toggle this with the "Scheme Drop Down" to the right of the Run button.
 
 ## Organization
 
@@ -69,11 +61,6 @@ config/
 
 If you move a file on disk, the filename will turn red within in the [Navigation Panel](https://developer.apple.com/library/mac/recipes/xcode_help-general/AbouttheNavigatorArea/AbouttheNavigatorArea.html), because Xcode has lost track of it. You'll need to relink the file. Click the filename, and within the [Utility  Panel](https://developer.apple.com/library/mac/recipes/xcode_help-general/AbouttheUtilityArea/AbouttheUtilityArea.html), click the "Location" button, and navigate to the file's new location on disk.
 
-## Targets
-
-A basic project just produces an app, so the default project Xcode generates for you will be fine. An advanced project may produce other targets, such as static libraries, system extensions, alternative apps, test suites, and more.
-
-For example, your shipping apps will commonly have two app targets:  the app you will ship to the App Store, and an internal version of the app for testing.  When you click the "Run" button in the [toolbar](https://developer.apple.com/library/mac/recipes/xcode_help-general/AbouttheWorkspaceWindowToolbar/AbouttheWorkspaceWindowToolbar.html), you want to launch the appropriate build. You can toggle this with the "Scheme Drop Down" to the right of the Run button.
 
 # Further Reading
 
