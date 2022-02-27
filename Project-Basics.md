@@ -26,7 +26,7 @@ This can be daunting to track in code, so instead, it's managed by an **Asset Ca
 
 The asset catalogue is the `Images.xcassets` folder. If you select this folder in Xcode, it will bring up the *Asset Catalogue Editor* for managing assets.
 
-<img src="https://i.imgur.com/rP1nNxT.mp4" />
+<img src="https://media.giphy.com/media/35snFpjxlsct4MFvAX/giphy.gif" />
 
 ### UI  Design: .storyboard, .xib
 
