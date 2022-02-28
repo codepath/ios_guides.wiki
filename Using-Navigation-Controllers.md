@@ -8,11 +8,15 @@ Follow the steps below to set up a navigation controller using both Storyboard a
 
 ### Step 1: Embed a View Controller in a Navigation Controller
 
+
 ![Embed in Navigation|600](https://i.imgur.com/PCYxRP9.gif)
+<br/>
+What changes? Notice there is another View Controller added, including another scene. There is also a gray arrow that indicates that the Nav controller is now the main entry point, or Initial View Controller. A link is also established between the Nav and the original View Controller. 
 
 ### Step 2: Create push segues to any view controller
 
-![Creating a push segue|600](https://i.imgur.com/tbMhxpi.gif)
+![Creating a push segue|600](https://i.imgur.com/tSTAZj4.gif)
+Control-Drag from source View Controller to the Destination View Controller. Choosing `show` will implement a standard segue (Pronounced seg-way). Read more about Showing View Controller from the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/view_controllers/showing_and_hiding_view_controllers)
 
 ### Step 3: Popping a View Controller
 
