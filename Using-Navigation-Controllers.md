@@ -8,7 +8,7 @@ Follow the steps below to set up a navigation controller using both Storyboard a
 
 ### Step 1: Embed a View Controller in a Navigation Controller
 
-![Embed in Navigation|600](https://i.imgur.com/PTRpAFf.gif)
+![Embed in Navigation|600](https://i.imgur.com/PCYxRP9.gif)
 
 ### Step 2: Create push segues to any view controller
 
