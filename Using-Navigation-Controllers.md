@@ -16,12 +16,17 @@ What changes? Notice there is another View Controller added, including another s
 ### Step 2: Create push segues to any view controller
 
 ![Creating a push segue|600](https://i.imgur.com/tSTAZj4.gif)
-Control-Drag from source View Controller to the Destination View Controller. Choosing `show` will implement a standard segue (Pronounced seg-way). Read more about Showing View Controller from the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/view_controllers/showing_and_hiding_view_controllers)
+First make sure you have two View Controllers. Control-Drag from the source View Controller to the Destination View Controller. Choosing `show` will implement a standard segue (Pronounced seg-way). Read more about Showing View Controller from the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/view_controllers/showing_and_hiding_view_controllers).
 
 ### Step 3: Popping a View Controller
 
 By default, navigation controllers provide a navigation bar with a back button. If you want to go back to the previous view controller using code, then you can call the popViewController method, as shown below.
 
 ```
+//In Swift
 navigationController!.popViewController(animated: true)
+```
+```
+//In Objective-C
+[self.navigationController popViewControllerAnimated:YES];
 ```
