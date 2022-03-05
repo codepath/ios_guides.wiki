@@ -46,8 +46,13 @@ UIView.animate(withDuration: 0.3, animations: {
 ```
 ```objc
 
-
-}];  
+[UIView animateWithDuration:0.4
+     animations:^{
+       //your animation here
+      }
+     completion:^(BOOL finished){ 
+       NSLog(@"Animation finished"); 
+ }];
 
 ```
 
