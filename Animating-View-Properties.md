@@ -23,7 +23,6 @@ UIView.animate(withDuration:0.4, animations: {
     self.secondView.alpha = 0
 })      
 ```
-
 ### Animation with Completion Block
 
 If you want to run code after the animation has finished, you can use the animation with completion block method.
@@ -34,6 +33,13 @@ UIView.animate(withDuration: 0.3, animations: {
     }) { (Bool) in
         // Code to run after animation has finished...
 }
+```
+```objc
+[UIView animateWithDuration:0.3 animations:^{
+    // Animate view properties here
+
+}];  
+
 ```
 
 ### Animation Options
@@ -77,11 +83,3 @@ UIView.animate(withDuration:0.4, delay: 0, usingSpringWithDamping: 0.5, initialS
 ``` 
 
 
-```swift
-  This tab shows swift
-
-```
-```objc
- This tab shows objective c
-
-```
