@@ -24,7 +24,7 @@ UIView.animate(withDuration:0.4, animations: {
 })      
 ```
 ```objc
-
+// Optionally initialize the property to a desired starting value
 self.firstView.alpha = 0;
 self.secondView.alpha = 1;
 [UIView animateWithDuration:0.4 animations:^{
