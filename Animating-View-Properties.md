@@ -23,6 +23,16 @@ UIView.animate(withDuration:0.4, animations: {
     self.secondView.alpha = 0
 })      
 ```
+```objc
+
+self.firstView.alpha = 0;
+self.secondView.alpha = 1;
+[UIView animateWithDuration:0.4 animations:^{
+    // This causes first view to fade in and second view to fade out
+    self.firstView.alpha = 1;
+    self.secondView.alpha = 0;
+}];  
+```
 ### Animation with Completion Block
 
 If you want to run code after the animation has finished, you can use the animation with completion block method.
@@ -35,8 +45,7 @@ UIView.animate(withDuration: 0.3, animations: {
 }
 ```
 ```objc
-[UIView animateWithDuration:0.3 animations:^{
-    // Animate view properties here
+
 
 }];  
 
