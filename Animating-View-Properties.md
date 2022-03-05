@@ -75,7 +75,7 @@ UIView.animate(withDuration:0.4, delay: 0, usingSpringWithDamping: 0.5, initialS
        self.trayView.center = self.trayDown
    }, completion: nil)
 ``` 
-some content
+
 
 ```swift
   This tab shows swift
