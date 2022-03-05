@@ -50,6 +50,7 @@ UIView.animate(withDuration:0.8, delay: 0.0,
    }, completion: nil)
 ```
 
+
 If you **DO NOT** want any animation options, you can plug in `[]` for the `options:` value.
 
 ```swift
@@ -74,3 +75,11 @@ UIView.animate(withDuration:0.4, delay: 0, usingSpringWithDamping: 0.5, initialS
        self.trayView.center = self.trayDown
    }, completion: nil)
 ``` 
+
+```swift
+this is swift
+```
+```objc
+ This is objective c
+
+```
