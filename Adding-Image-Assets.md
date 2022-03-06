@@ -16,7 +16,7 @@ To add an image to the project, create a new image set. Drag the png or jpeg ass
 
 Any control that has images like UIImageViews or UIButtons can set images in Interface Builder. Any image set in the Asset Catalog will be listed in the image drop down menus.
 
-<img src="https://i.imgur.com/hPVX8b3.gif" width="301" height="226" />
+<img src="https://i.imgur.com/nu6F6MH.gif"  />
 
 #### Example 1: Using the image set programmatically
 
