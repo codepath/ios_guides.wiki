@@ -30,23 +30,3 @@ navigationController!.popViewController(animated: true)
 //In Objective-C
 [self.navigationController popViewControllerAnimated:YES];
 ```
-
-more
-
-```swift
-UIView.animate(withDuration: 0.3, animations: { 
-    // Animate view properties here...
-    }) { (Bool) in
-        // Code to run after animation has finished...
-}
-```
-```objc
-[UIView animateWithDuration:0.4
-     animations:^{
-       //your animation here
-      }
-     completion:^(BOOL finished){ 
-       NSLog(@"Animation finished"); 
- }];
-
-```
