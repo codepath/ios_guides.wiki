@@ -1,14 +1,14 @@
-Asset Catalogs makes asset management easy. To add assets to a project, follow the steps below.  Note that in **Xcode 10**, the Media Library has moved from the lower right-hand corner - to access the assets from a storyboard with Xcode 10, hit command + shift + m.
+Asset Catalogs makes media asset management easy. To add assets, like images, sounds, etc. to a project, follow the steps below.  
 
-![adding image assets](https://i.imgur.com/N46BHYj.gif)
+![adding image assets](https://i.imgur.com/eulbLUE.gif)
 
 ### Step 1: Select the asset catalog
 
-As in the screenshot above, click Assets.xcassets in the project navigator to bring up the Asset Catalog for the project.
+As in the screenshot above, click Assets in the project navigator to bring up the Asset Catalog for the project.
 
 ### Step 2: Add Image Set
 
-To add an image to the project, create a new image set. Drag the png or jpeg asset from the Finder to the 1X or 2X slot. In a production app, you should include both the standard (1X) as well as retina (2X) asset. During development, you can add only one asset and XCode will automatically create the other one, although it may look blurry.
+To add an image to the project, create a new image set. Drag the png or jpeg asset or assets from the Finder to the 1X or 2X slot. In a production app, you should include both the standard (1X) as well as retina (2X) asset. During development, you can add only one asset and XCode will automatically create the other one, although it may look blurry.
 
 ### Step 3: Using the image set
 
