@@ -39,14 +39,8 @@ UIImageView *chatImageView = [[UIImageView alloc] initWithImage:chat];
 ![](https://i.imgur.com/5U0SFYf.gif)
 
 ### Launch Screen
-For the launch image, you will need to configure the **LaunchScreen.storyboard** file as you would any other ViewController.
-- Add your Launch Screen Asset to the **Assets.xcassets** folder.
-- Drag the Launch Screen image from the media library (Bottom right in utilities pane for Xcode versions less than 10, or pop up window with command + shift + m for Xcode 10), on to the LaunchScreen ViewController. 
-- HINT: If Xcode is having trouble recognizing your Launch Screen image file, try renaming it in the finder before dragging it into your assets folder (see the first example below)
+For the launch image, you will need to configure the **LaunchScreen** Storyboard file as you would any other ViewController.
+- Add your Launch Screen Asset to the **Assets** folder.
+- Drag the Launch Screen image from the media library:
+![Add Launch Image](https://i.imgur.com/KvYVERz.gif)  
 
-#### Example for Xcode versions less than 10
-![Add assets, icon, and Launch](https://i.imgur.com/9dyZBfN.gif)
-
-#### Example for Xcode version 10
-Media Library pop up opened by hitting the keys "command", "shift", and "m" at the same time
-![Add image asset to launch screen Xcode 10](https://i.imgur.com/Adg0niI.gif)
