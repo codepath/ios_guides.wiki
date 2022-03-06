@@ -42,5 +42,6 @@ UIImageView *chatImageView = [[UIImageView alloc] initWithImage:chat];
 For the launch image, you will need to configure the **LaunchScreen** Storyboard file as you would any other ViewController.
 - Add your Launch Screen Asset to the **Assets** folder.
 - Drag the Launch Screen image from the media library:
+
 ![Add Launch Image](https://i.imgur.com/KvYVERz.gif)  
 
