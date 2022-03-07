@@ -26,7 +26,7 @@ controller's root view.  When working with storyboards, this can be done
 in Interface Builder simply by dragging a `UITableView` from the Object
 Library onto your view controller and then creating an `@IBOutlet` so
 that you have a reference to your `UITableView` in your view
-controller's code.
+controller's code. Control-dragging in the Assistant Editor from the Storyboard to the ViewController.m `@interface` is a common way to do this.
 
 <a href="https://imgur.com/lJ6cwBj"><img src="https://i.imgur.com/lJ6cwBj.gif" title="Adding A Table View" /></a>
 
