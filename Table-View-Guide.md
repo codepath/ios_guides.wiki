@@ -28,7 +28,7 @@ Library onto your view controller and then creating an `@IBOutlet` so
 that you have a reference to your `UITableView` in your view
 controller's code.
 
-<a href="https://imgur.com/DSHZu9r"><img src="https://i.imgur.com/DSHZu9r.gif" title="Adding A Table View" /></a>
+<a href="https://imgur.com/lJ6cwBj"><img src="https://i.imgur.com/lJ6cwBj.gif" title="Adding A Table View" /></a>
 
 Of course, you can also programmatically instantiate a `UITableView` and
 add it as a subview to your view controller's root view.  The remainder of
