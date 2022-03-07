@@ -943,9 +943,8 @@ that are significantly faster than computing the exact height.
 [estimatedrowheight]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/estimatedRowHeight
 [estimatedrowheightforindexpath]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:estimatedHeightForRowAtIndexPath:
 
-#### Automatically resizing rows (iOS 8+)
-If you are targeting exclusively iOS 8 and above you can take advantage
-of a new feature that has Auto Layout compute the height of rows for
+#### Automatically resizing rows with Auto Layout
+Using Auto Layout will compute the height of rows for
 you.  You should add Auto Layout constraints to your cell's content view
 so that the total height of the content view is driven by the _intrinsic
 content size_ of your variable height elements (e.g. labels).  You
