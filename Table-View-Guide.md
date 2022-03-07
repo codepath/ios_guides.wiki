@@ -401,14 +401,13 @@ any other view.
 <a href="https://i.imgur.com/Mizr8fl.gif"><img src="https://i.imgur.com/Mizr8fl.gif" title="Creating a Prototype Cell" /></a>
 
 Once you are satisfied with the design of your cell, you must create a custom
-class and associate it with your UI template.  Select `File -> New -> File... ->
-iOS -> Source -> Cocoa Touch Class`.  Create your class as a subclass of
+class and associate it with your UI template.  Select `File -> New -> File... -> Cocoa Touch Class`.  Create your class as a subclass of
 `UITableViewCell`.  You must now associate your class with your prototype cell.
-In the storyboard editor, select your prototype cell and then select the
+In the Storyboard editor, select your prototype cell and then select the
 Identity Inspector.  Set the `Custom Class` property of the prototype cell to
 the name of the class you just created.
 
-<a href="https://imgur.com/2r9tOJo"><img src="https://i.imgur.com/2r9tOJo.png" title="Setting Custom Class"/></a>
+<a href="https://i.imgur.com/FsxXLnn.png"><img src="https://i.imgur.com/FsxXLnn.png" title="Setting Custom Class"/></a>
 
 You will now be able to select your custom cell class in the Assistant Editor
 (tuxedo mode) and connect IBOutlets from your prototype cell into your class as
