@@ -572,7 +572,7 @@ created.
 
 You can now open the `.xib` file in Interface Builder, edit your view
 and connect IBOutlets to your custom class using the Assistant Editor
-(tuxedo) as you would any other view.
+as you would any other view.
 
 You do not need to set the reuse identifier attribute in Interface
 Builder as we did for our prototype cell.  This is because once you are
