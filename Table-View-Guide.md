@@ -374,7 +374,7 @@ via Interface Builder, or programmatically laying out your cell.
 
 All three methods can be broken down into the following steps:
 
-1.  Design your cell's layout and populate it with UI elements that
+1.  Design your cell's layout and populate it with UI elements that are
     configurable.  This creates a template that can then be configured later on a
 per-row basis with different data.
 2.  Create a subclass of `UITableViewCell` and associate it with the
@@ -392,13 +392,13 @@ state initials.
 
 ### Using prototype cells
 <!-- TODO: what about interface builder nib for view controller? -->
-To use prototype cells you must be in the Interface Builder and have already
+To use prototype cells you must be in the Storyboard and have already
 placed a table view in your view controller.  In order to create a prototype
 cell, you simply drag a `Table View Cell` from the Object Library onto your table
 view.  You can now layout and add objects your prototype cell as you would with
 any other view.
 
-<a href="https://imgur.com/nMFup96"><img src="https://i.imgur.com/nMFup96.gif" title="Creating a Prototype Cell" /></a>
+<a href="https://i.imgur.com/Mizr8fl.gif"><img src="https://i.imgur.com/Mizr8fl.gif" title="Creating a Prototype Cell" /></a>
 
 Once you are satisfied with the design of your cell, you must create a custom
 class and associate it with your UI template.  Select `File -> New -> File... ->
