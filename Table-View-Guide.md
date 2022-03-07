@@ -409,13 +409,11 @@ the name of the class you just created.
 
 <a href="https://i.imgur.com/FsxXLnn.png"><img src="https://i.imgur.com/FsxXLnn.png" title="Setting Custom Class"/></a>
 
-You will now be able to select your custom cell class in the Assistant Editor
-(tuxedo mode) and connect IBOutlets from your prototype cell into your class as
-you would with any other view.  Note that you must select the "content
+You will now be able to select your custom cell class in the Assistant Editor and connect Outlets from your prototype cell into your class as you would with any other view.  Note that you must select the "content
 view" of your prototype cell in order for your custom cell class to
 show up under the Assistant Editor's automatic matching.
 
-<a href="https://imgur.com/Tkofhwo"><img src="https://i.imgur.com/Tkofhwo.gif" title="Connecting Outlets in a Prototype Cell" /></a>
+<a href="https://i.imgur.com/tTl1WCK.gif"><img src="https://i.imgur.com/tTl1WCK.gif" title="Connecting Outlets in a Prototype Cell" /></a>
 
 One you are satisfied with the design of your cell and the corresponding code in
 your custom class, you must register your cell for reuse by providing it with a
