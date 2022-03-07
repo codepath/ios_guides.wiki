@@ -407,7 +407,7 @@ In the Storyboard editor, select your prototype cell and then select the
 Identity Inspector.  Set the `Custom Class` property of the prototype cell to
 the name of the class you just created.
 
-<a href="https://i.imgur.com/FsxXLnn.png"><img src="https://i.imgur.com/FsxXLnn.png" title="Setting Custom Class"/></a>
+<a href="https://i.imgur.com/Ov90s1P.png"><img src="https://i.imgur.com/Ov90s1P.png" title="Setting Custom Class"/></a>
 
 You will now be able to select your custom cell class in the Assistant Editor and connect Outlets from your prototype cell into your class as you would with any other view.  Note that you must select the "content
 view" of your prototype cell in order for your custom cell class to
