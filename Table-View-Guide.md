@@ -532,6 +532,8 @@ Putting everything together we get a table that looks like this:
 
 ![Table With Custom Cells](https://i.imgur.com/B2pYrj4l.png)
 
+Make sure to import your `customCell.h` file so your Table View can access it's properties.
+
 ### Creating a separate NIB for your cell
 
 There may be times when you do not want to use prototype cells, but
