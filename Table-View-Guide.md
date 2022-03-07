@@ -176,7 +176,7 @@ is responsible for telling the `UITableView` how many rows are in each section
 of the table.  Since we only have one section, we simply return the length of
 our `data` array which corresponds to the number of total cells we want.  To
 create tables with multiple sections we would implement the
-[`numberOfSections][numberofsections] method and possibly return different
+[`numberOfSections`][numberofsections] method and possibly return different
 values in our [`numberOfRowsInSection`][numberofrowsinsection] method depending
 the `section` that was passed in.
 
