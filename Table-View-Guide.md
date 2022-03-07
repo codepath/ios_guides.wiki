@@ -421,7 +421,7 @@ reuse identifier.  In the storyboard editor, select your prototype cell and then
 select the Attributes Inspector.  Set the Identifier field (Reuse Identifier) to
 a unique string that can be used to identify this type of cell.
 
-<a href="https://imgur.com/nZdbnm5"><img src="https://i.imgur.com/nZdbnm5.png" title="Setting the Reuse Identifier" /></a>
+<a href="https://i.imgur.com/bK2jiMD.png"><img src="https://i.imgur.com/bK2jiMD.png" title="Setting the Reuse Identifier" /></a>
 
 You can now use this identifier when calling `dequeueReusableCell(withIdentifier: for:)`
 in your implementation of `cellForRowAt indexPath:`.
