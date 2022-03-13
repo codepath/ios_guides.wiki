@@ -3,7 +3,7 @@
 - Choose a style and color
 - Select "Hides When Stopped" in order to automatically hide the activity indicator any time it's not animating.</br>
    
-   <img src="https://i.imgur.com/EBJYKdf.gif" width="600" />
+   <img src="https://i.giphy.com/WBc6LPZSc8uPjEb2SG.gif" width="600" />
  
 
 ### Create an Outlet
