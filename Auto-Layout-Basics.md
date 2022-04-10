@@ -86,7 +86,7 @@ had to specify the height and width of the view as well so that Auto
 Layout would have enough information to figure out both the location and
 size of the red view.
 
-<a href="https://imgur.com/TDwD12X"><img src="https://i.imgur.com/TDwD12X.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/L7SNtIx.gif"><img src="https://i.imgur.com/L7SNtIx.gif" title="source: imgur.com" /></a>
 
 The result when we run our app is as follows.
 
