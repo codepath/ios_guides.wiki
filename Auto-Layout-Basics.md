@@ -309,18 +309,14 @@ resistance priority.
 #### Content hugging
 Sometimes you'll want to views to be a fixed distance from each other
 and for one of the views to expand to fill the available
-space&emdash;this is common for example with buttons.  This can be
+space — this is common for example with buttons.  This can be
 accomplished by pinning the views to the surround views and adding a
 fixed constraint for the space between them.  You can specify which view
-should fill the available space by changing the _content hugging
-priority_ of a view.  A lower content hugging priority means the view is
+should fill the available space by changing the **content hugging
+priority** of a view.  A lower content hugging priority means the view is
 more likely to expand to match constraints, whereas a higher content
 hugging priority means a view wants to be as close to its intrinsic
 content size as possible.
-
-Here we specify that the red label should expand to fill the available
-space by lowering its content hugging priority.
-<a href="https://imgur.com/B6txKC3"><img src="https://i.imgur.com/B6txKC3.gif" title="source: imgur.com" /></a>
 
 ## Manipulating constraints programmatically
 ## VFL
