@@ -43,8 +43,8 @@ likes in some situations where this app might run.
 
 Depending on the use case, chances are this is not behavior that we
 want.  For example, if the red view were meant to be a button that is
-always pinned to the upper right corner of the screen, the behavior is
-incorrect for the landscape and iPhone 6 sizes.
+always pinned to the upper right corner of the screen, the behavior would not 
+be consistent for landscape orientations.
 
 ## Basic constraints
 In Auto Layout, you describe your application's layout by adding
@@ -58,16 +58,13 @@ You can add constraints in Interface Builder by selecting one or more
 views and using the the Auto Layout controls (boxed in red below).  The
 buttons are from left to right:
 
-1. Align tool - specify how views should be aligned relative to each
-   other
-2. Pin tool - specify that a view should be a fixed distance from
-   another view
-3. Issues tool - quick fixes for [errors or warnings](#constraint-errors-and-warnings) that may come up as you
-add constraints.
-4. Resizing settings - changes the way Interface Builder updates
-   constraints when you resize views.  You probably won't use this.
+1. Update Frames -  When adding constraints, this will apply the change to the view frames.
+2. Align tool - Use to align view in relation to the main container, or to each other.
+3. Add New Constraints- The main interface for adding new constraints. Note that if you want to edit existing constraints, you must do this from the Size inspector. Adding constraints on views you already worked on will simply add more constraints, leading to conflicts.
+4. Resolve Auto Layout Issues - Use this as a last resort to let Xcode try its best to figure out how to handle constraints.
+5. Embed in - Used to Embed a view in another view or a Navigation  or Tab Controller.
 
-<a href="https://imgur.com/KZsEwNc"><img src="https://i.imgur.com/KZsEwNc.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/ytWOvhC.png"><img src="https://i.imgur.com/ytWOvhC.png" title="source: imgur.com" /></a>
 
 You can also add constraints by control-dragging from one view to the
 relevant area of another view and selecting the appropriate item in the
