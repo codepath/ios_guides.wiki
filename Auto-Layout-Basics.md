@@ -126,7 +126,7 @@ nearest neighbor.  You can change which view a constraint is relative to
 by clicking on the small arrow and selecting the right view in the drop
 down menu.
 
-<a href="https://imgur.com/CufGkhG"><img src="https://i.imgur.com/CufGkhG.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/PHnVVY8.png"><img src="https://i.imgur.com/PHnVVY8.png" title="source: imgur.com" /></a>
 
 ### Editing constraints
 
@@ -136,18 +136,18 @@ entirely new ones.  For example, here we try to set a second height
 constraint which results in a case of [conflicting
 constraints](#conflicting-constraints).
 
-<a href="https://imgur.com/APMxBUm"><img src="https://i.imgur.com/APMxBUm.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/Awq5yF4.gif"><img src="https://i.imgur.com/Awq5yF4.gif" title="source: imgur.com" /></a>
 
 You can edit an constraint by selecting the view associated with that
 constraint and using the Size inspector, or simply selecting the
 constraint directly in the Scene Outline.
 
-<a href="https://imgur.com/cOiWvcd"><img src="https://i.imgur.com/cOiWvcd.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/roHchLy.png"><img src="https://i.imgur.com/roHchLy.png" title="source: imgur.com" /></a>
 
 Here we update our red view to have a different height and different
-inset distance from it's parent view.
+inset distance from its parent view.
 
-<a href="https://imgur.com/bd0Uqmg"><img src="https://i.imgur.com/bd0Uqmg.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/XRiJ01w.gif"><img src="https://i.imgur.com/XRiJ01w.gif" title="source: imgur.com" /></a>
 
 ### Constraint Errors and Warnings
 
