@@ -70,7 +70,7 @@ You can also add constraints by control-dragging from one view to the
 relevant area of another view and selecting the appropriate item in the
 context menu.
 
-<a href="https://i.imgur.com/hgK7tFv.gif"><img src="https://i.imgur.com/hgK7tFv.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/odbPRt2.gif"><img src="https://i.imgur.com/odbPRt2.gif" title="source: imgur.com" /></a>
 
 Here are some of the most basic situations you'll come across.
 
