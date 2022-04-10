@@ -101,22 +101,20 @@ screen with fixed height, but it should resize to span the width of the
 screen.  This might be useful for example in a situation where the red
 view contains an alert message.
 
-<a href="https://imgur.com/YVs4hFP"><img src="https://i.imgur.com/YVs4hFP.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/vHo4p9D.gif"><img src="https://i.imgur.com/vHo4p9D.gif" title="source: imgur.com" /></a>
 
 Here's what the result is when running our app:
 
-<a href="https://imgur.com/UUcCSJH"><img src="https://i.imgur.com/UUcCSJH.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/RnlniuS.png"><img src="https://i.imgur.com/RnlniuS.png" title="source: imgur.com" /></a>
 
 ### Center a view within a parent view
 Sometimes you'll want to center a view (either vertically, horizontally,
 or both) within another view.
 
 Here we center the red view vertically on the screen.  This might be
-useful if we need to show our logo in the Launch Screen.  Notice that we
-had select "Update Frames" after setting our constraints.  More on this
-below:
+useful if we need to show our logo in the Launch Screen.   
 
-<a href="https://imgur.com/VfQLiGI"><img src="https://i.imgur.com/VfQLiGI.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/rdvdfMW.gif"><img src="https://i.imgur.com/rdvdfMW.gif" title="source: imgur.com" /></a>
 
 ## Working with constraints in Interface Builder
 Here are a few common situations that will come up as you add and modify
