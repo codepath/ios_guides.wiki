@@ -176,11 +176,9 @@ if Interface Builder says that you have "Missing Constraints" as this
 will result in confusing placement of your view off screen or having it
 be sized to zero.
 
-Here we edit the red view's constraints for height, but this is not
-properly updated on our canvas.  After selecting "Update Frames" the new
-height is properly reflected.
+Here we edit the red view's position (which could happen if you accidentally move it).  After selecting "Update Frames" the view returns to its defined position.
 
-<a href="https://imgur.com/U4mgd09"><img src="https://i.imgur.com/U4mgd09.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/F1TiDc2.gif"><img src="https://i.imgur.com/F1TiDc2.gif" title="source: imgur.com" /></a>
 
 ##### Update constraints
 
@@ -198,11 +196,11 @@ do not use this option if Interface Builder tells you that you have
 the location of the view on the canvas, and you will end up having
 duplicate or redundant constraints.
 
-Here we've decreased the width of the red view.  Selecting "Update
-Constraints" changes the horizontal space constraints between the red
+Here, we've modified the x position and height of the red view.  Selecting "Update
+Constraints" changes the space constraints between the red
 view and the parent view to match the new layout.
 
-<a href="https://imgur.com/VCus7Pg"><img src="https://i.imgur.com/VCus7Pg.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/UAirlur.gif"><img src="https://i.imgur.com/UAirlur.gif" title="source: imgur.com" /></a>
 
 #### Conflicting Constraints
 If you create constraints such that Auto Layout cannot simultaneously
