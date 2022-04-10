@@ -90,7 +90,7 @@ size of the red view.
 
 The result when we run our app is as follows.
 
-<a href="https://imgur.com/Ewh64iM"><img src="https://i.imgur.com/Ewh64iM.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/BKwjFbi.png"><img src="https://i.imgur.com/BKwjFbi.png" title="source: imgur.com" /></a>
 
 ### Resize with parent view
 Another common situation is for a view to resize its dimensions (either
