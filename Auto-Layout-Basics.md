@@ -304,7 +304,7 @@ In this case we specify that the green label is the one whose content
 should be compressed if there is a conflict by lowering its compression
 resistance priority.
 
-<a href="https://imgur.com/PhgyniJ"><img src="https://i.imgur.com/PhgyniJ.gif" title="source: imgur.com" /></a>
+<a href="https://imgur.com/VVGXUgP"><img src="https://i.imgur.com/VVGXUgP.gif" title="source: imgur.com" /></a>
 
 #### Content hugging
 Sometimes you'll want to views to be a fixed distance from each other
