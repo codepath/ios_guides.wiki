@@ -39,7 +39,7 @@ the view controller's root view.
 Without adding any layout constraints here is what this interface looks
 likes in some situations where this app might run.
 
-<a href="https://imgur.com/0WwqszZ"><img src="https://i.imgur.com/0WwqszZ.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/FSrESJ6.png"><img src="https://i.imgur.com/FSrESJ6.png" title="source: imgur.com" /></a>
 
 Depending on the use case, chances are this is not behavior that we
 want.  For example, if the red view were meant to be a button that is
