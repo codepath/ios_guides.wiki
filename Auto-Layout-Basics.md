@@ -180,7 +180,7 @@ Here we edit the red view's position (which could happen if you accidentally mov
 
 <a href="https://i.imgur.com/F1TiDc2.gif"><img src="https://i.imgur.com/F1TiDc2.gif" title="source: imgur.com" /></a>
 
-##### Update constraints
+##### Update Constraints
 
 Other times you'll be editing a view's location or size independently of
 manipulating constraints, and the view's location on the canvas is the
@@ -211,13 +211,6 @@ it's helpful to remove all constraints for a particular view and start
 over.  You can do this by selecting the view and choosing "Clear
 Constraints" from the issues button.
 
-Here our constraints on the red view to be centered along the y axis and
-to be a specific distance from the top of the parent view conflict with
-each other.  We resolve the issue by removing the vertical centering
-constraint and updating the frame of the view.
-
-<a href="https://imgur.com/x2ZKSyE"><img src="https://i.imgur.com/x2ZKSyE.gif" title="source: imgur.com" /></a>
-
 #### Missing Constraints
 If you do not provide enough information for Auto Layout to determine
 both the x-coordinate and y-coordinate of the top left corner of your
@@ -227,13 +220,10 @@ appropriate constraint.  Be careful when using the automatic issue
 resolver since this may not add the constraint you expected or it may
 add a relatively unintuitive constraint.
 
-Here when we remove the constraint specifying the distance the red view
-has to be away from the right side of the parent view, Auto Layout
-can no longer determine the width of the red view.  Note that when we
-use the automatic issue resolver it adds a width constraint instead of
-the horizontal space constraint we originally had.
-
-<a href="https://imgur.com/GjU98SU"><img src="https://i.imgur.com/GjU98SU.gif" title="source: imgur.com" /></a>
+**It's important to understand what Xcode needs to know about your view in order to place it with Auto Layouts:**
+1. The X and Y position of the top left corner of the view's frame.
+2. Its width, which can be either set as constraint, or dynamic based on the spacing to the left and right.
+3. Its height, which can be set, or also based on top and bottom spacing.
 
 ## Dealing with flexible content size
 So far we have been only dealing with views whose content (and hence
@@ -248,13 +238,11 @@ most prominent examples are [`UILabels`][uilabel],
 
 ### Intrinsic content size of a view
 Views that can determine the size they that "should be" have what is
-known as an _[intrinsic content size][intrinsiccontentsize]_.  This size
+known as an **intrinsic content size**.  This size
 is the size the view has determined would be best to display its current
 content.  For example a `UILabel`'s intrinsic content size will change
 depending the text in the label, and a `UIImageView`'s intrinsic content
 size will depend on the image it has loaded.
-
-[intrinsiccontentsize]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/ImplementingView/ImplementingView.html#//apple_ref/doc/uid/TP40010853-CH16-SW2
 
 When using Auto Layout, you do not necessary have to provide width and
 height constraints for views with an intrinsic content size since the
@@ -269,11 +257,11 @@ the vertical space between the labels, pin the second label to the left
 margin and also give both labels a width.  Notice that we did not have
 to specify the height for either label.
 
-<a href="https://imgur.com/hhHeK7d"><img src="https://i.imgur.com/hhHeK7d.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/Umq0kYX.gif"><img src="https://i.imgur.com/Umq0kYX.gif" title="source: imgur.com" /></a>
 
 Now we make one the labels a multi-line label by setting it's "Lines"
 property to 0 in the attributes inspector&mdash;this means that the
-label can have an arbitray number of lines.  Once we add sufficiently
+label can have an arbitrary number of lines.  Once we add sufficiently
 long text and update frames, the first label changes its height to match
 the content and the second label gets automatically pushed lower down
 the canvas so that the vertical space between the two labels is
@@ -281,11 +269,13 @@ maintained.  We had to update the frames manually here, but this would
 be done automatically for us at runtime when we change the content of
 the label.
 
-<a href="https://imgur.com/FAhPo6v"><img src="https://i.imgur.com/FAhPo6v.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/pO1wiJU.gif"><img src="https://i.imgur.com/pO1wiJU.gif" title="source: imgur.com" /></a>
+
+Auto Layout offers some suggestions as warnings, and you can choose the right one depending on the desired behavior or use case.
 
 ### Left aligned label next to right aligned label
 Consider another example where we have two single-line labels
-horizontally adjancent to each other.  We want to pin one label to the
+horizontally adjacent to each other.  We want to pin one label to the
 left margin and the other to the right margin&mdash;this is common for
 example in the design of many table view cells.
 
@@ -297,7 +287,7 @@ of the labels might change at run time.  One way to accomplish this is
 to define an _inequality constraint_ where we can specify that a certain
 constraint's value be greater than or less than a constant.
 
-<a href="https://imgur.com/by5X5AB"><img src="https://i.imgur.com/by5X5AB.gif" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/ImrFR31.gif"><img src="https://i.imgur.com/ImrFR31.gif" title="source: imgur.com" /></a>
 
 #### Compression resistance
 In this same example, what if the text in our labels becomes long enough
