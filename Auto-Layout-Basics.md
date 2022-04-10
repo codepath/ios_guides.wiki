@@ -34,7 +34,7 @@ and that Auto Layout can solve for us, consider the following example.
 Using Interface Builder we've added a single view (colored red) inside
 the view controller's root view.
 
-<a href="https://imgur.com/ZAuzNug"><img src="https://i.imgur.com/ZAuzNug.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/BPagJvq.png"><img src="https://i.imgur.com/BPagJvq.png" title="source: imgur.com" /></a>
 
 Without adding any layout constraints here is what this interface looks
 likes in some situations where this app might run.
