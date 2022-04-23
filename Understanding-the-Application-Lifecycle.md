@@ -32,4 +32,29 @@ For example:
     }
 ```
 
+# The scene delegate 
+
+The AppDelegate is now only responsible for the application lifecycle and setup, since iOS 13. 
+The SceneDelegate will be responsible for what is shown on the screen (Windows or Scenes) handle and manage the way your app is shown.
+
+So, if you are not using storyboards you will need to set up the window and root view controller of your application in `scene:willConnectTo:options:`
+
+For example:
+
+```swift
+  func scene(_ scene: UIScene, 
+             willConnectTo session: UISceneSession, 
+             options connectionOptions: UIScene.ConnectionOptions) {
+
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+        window = UIWindow(windowScene: windowScene)
+        
+        let rootViewController = ViewController()
+
+        window?.rootViewController = rootViewController
+        window?.makeKeyAndVisible()
+    }
+
+```
+
 If you are using a storyboard you simply specify the "main interface" in your project settings. (Remember to also set the initial view controller on the storyboard)
