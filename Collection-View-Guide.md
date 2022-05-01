@@ -92,28 +92,52 @@ Select the cell in the Storyboard and give it a unique identifier in the Attribu
 
 ### Step 6: Set the collection view's data source
 
-In your view controller's `viewDidLoad` method, set the collection view's data source:
+In your view controller's `viewDidLoad` method, set the collection view's data source and implement the required methods. 
+**Note:** You Xcode will assist you in adding the required methods or functions.  
+
 
 ```swift
-class ViewController: UIViewController {
-    @IBOutlet weak var collectionView: UICollectionView!
+class ViewController: UIViewController, UICollectionViewDataSource {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return 20
+    }
     
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        <#code#>
+    }
+    
+
+    @IBOutlet var collectionView: UICollectionView!
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.dataSource = self
     }
-```
 
+
+}
+```
 ```objc
 //  ViewController.m
 #import "ViewController.h"
 #import "ColorCell.h"
+
+@interface ViewController ()<UICollectionViewDataSource>
+@property (strong, nonatomic) IBOutlet UICollectionView *collectionView;
+@end
 
 @implementation ViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.collectionView.dataSource = self;
+}
+
+- (nonnull __kindof UICollectionViewCell *)collectionView:(nonnull UICollectionView *)collectionView cellForItemAtIndexPath:(nonnull NSIndexPath *)indexPath {
+    <#code#>
+}
+
+- (NSInteger)collectionView:(nonnull UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
+    <#code#>
 }
 ```
 
