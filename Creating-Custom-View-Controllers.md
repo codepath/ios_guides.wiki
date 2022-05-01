@@ -22,6 +22,6 @@ View Controllers are often in their own folder or "group" in the project explore
 
 Finally, you have to connect the view controller in Storyboard with the Swift view controller you just created. Do that by selecting the view controller and setting the Identity Inspector, as shown below.
 
-![Identity|700](https://i.imgur.com/FjGouJ9.gif)
+![Identity|700](https://i.imgur.com/cnoiDku.gif)
 
 Make sure that the Module section gets updated from None to your current project name.  In the example, it got updated to "Current - myApp".
