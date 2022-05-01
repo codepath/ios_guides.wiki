@@ -22,7 +22,7 @@ Decide what kind of data you'd like to show. For simple text, you might use an a
 let totalColors: Int = 100
 func colorForIndexPath(indexPath: NSIndexPath) -> UIColor {
     if indexPath.row >= totalColors {
-        return UIColor.blackColor()	// return black if we get an unexpected row index
+        return UIColor.black	// return black if we get an unexpected row index
     }
     
     var hueValue: CGFloat = CGFloat(indexPath.row) / CGFloat(totalColors)
@@ -99,7 +99,7 @@ In your view controller's `viewDidLoad` method, set the collection view's data s
 ```swift
 class ViewController: UIViewController, UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 20
+        return totalColors
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -154,12 +154,13 @@ extension ViewController: UICollectionViewDataSource {
         let cellColor = colorForIndexPath(indexPath)
         cell.backgroundColor = cellColor
         
-        if CGColorGetNumberOfComponents(cellColor.CGColor) == 4 {
-            let redComponent = CGColorGetComponents(cellColor.CGColor)[0] * 255
-            let greenComponent = CGColorGetComponents(cellColor.CGColor)[1] * 255
-            let blueComponent = CGColorGetComponents(cellColor.CGColor)[2] * 255
-            cell.colorLabel.text = String(format: "%.0f, %.0f, %.0f", redComponent, greenComponent, blueComponent)
-        }
+        let redComponent = cellColor.cgColor.components![0] * 255
+        let blueComponent = cellColor.cgColor.components![1] * 255
+        let greenComponent = cellColor.cgColor.components![2] * 255
+        
+        cell.colorLabel.text = String( format: "%.0f , %.0f , %.0f " , redComponent, blueComponent,greenComponent)
+         
+        
         
         return cell
     }
