@@ -16,7 +16,7 @@ To create a new view controller, select File->New->File and select a Cocoa Touch
 
 View Controllers are often in their own folder or "group" in the project explorer. The figure below shows creating a new view controller and adding it to a new group.
 
-
+![New View Controller|800](https://i.imgur.com/s0cGyjF.gif)
 
 ### Step 3: Associating the View Controller
 
