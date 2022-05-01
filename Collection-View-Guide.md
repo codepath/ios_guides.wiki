@@ -48,22 +48,21 @@ int totalColors = 100;
 ### Step 2: Add collection view to view controller
 In your Storyboard, drag a `Collection View` (not `Collection View Controller`) from the Object Library into your view controller. Use the Assistant Editor to add an outlet for the collection view in your view controller.
 
-![Imgur](https://i.imgur.com/27p0zyU.gif)
+![Imgur](https://i.imgur.com/2azkL4m.gif)
 
 ### Step 3: Create custom class for prototype cell
 
 The `Collection View` comes with a `Collection View Cell` prototype. Create a new class to use as a template for these cells.
 
-Select `File -> New -> File... -> iOS -> Source -> Cocoa Touch Class`
-and create a new subclass of `UICollectionViewCell`. Name it `ColorCell`. Back in your Storyboard, select your prototype cell, and in the Identity Inspector, set its custom class property to the new class you just created.
+Select `File -> New -> File ... Cocoa Touch Class` and create a new subclass of `UICollectionViewCell`. Name it `ColorCell`. Back in your Storyboard, select your prototype cell, and in the Identity Inspector, set its custom class property to the new class you just created.
 
-![Imgur](https://i.imgur.com/4fmsHFi.jpg)
+![Imgur | 800 ](https://i.imgur.com/pPTBELe.png)
 
 ### Step 4: Configure prototype cell
 
 Change the background color of the Collection View to white. Add a `Label` from the Object Library to the prototype cell, and change its placeholder text to `Color`. Use the Assistant Editor to add an outlet for the label in the `ColorCell` class. Name it `colorLabel`.
 
-![Imgur](https://i.imgur.com/mjYstAJ.gif)
+![Imgur](https://i.imgur.com/xf5hl3V.gif)
 
 Your ColorCell class should have the following code:
 
@@ -89,7 +88,7 @@ class ColorCell: UICollectionViewCell {
 
 Select the cell in the Storyboard and give it a unique identifier in the Attributes Inspector. This allows the Collection View to reuse instances of our prototype cell.
 
-![Imgur](https://i.imgur.com/XdSDDEO.jpg)
+![Imgur](https://i.imgur.com/a5Myu4u.png)
 
 ### Step 6: Set the collection view's data source
 
