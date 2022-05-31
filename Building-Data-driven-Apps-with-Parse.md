@@ -32,8 +32,8 @@ Below is a quick overview of the app architecture:
 
 <img src="https://i.imgur.com/Xo47jSc.gif" alt="Parse" width="750" />
 
-1. To fetch the data from the cloud (Parse server) you will be using `PFQuery` ([More details](http://guides.codepath.com/ios/Building-Data-driven-Apps-with-Parse#parse-data-objects-pfobject-parse-files-pffile))
-1. To add data to cloud you will be using `PFObject` and it's methods. ([More details](http://guides.codepath.com/ios/Building-Data-driven-Apps-with-Parse#fetching-data-from-parse-via-pfquery))
+1. To fetch the data from the cloud (Parse server) you will be using `PFQuery` ([More details](https://guides.codepath.com/ios/Building-Data-driven-Apps-with-Parse#fetching-data-from-parse-via-pfquery))
+1. To add data to cloud you will be using `PFObject` and it's methods. ([More details](https://guides.codepath.com/ios/Building-Data-driven-Apps-with-Parse#8-parse-data-objects-pfobject-parse-files-pffileobject))
 
 ### 2.2 Data Schema Design
 
