@@ -303,7 +303,7 @@ shield["rupees"] = 50
 PFObject *post = [[PFObject alloc] initWithClassName:@"Post"];
 post[@"postID"] = @"PostID";
 post[@"userID"] = @"userID";
-PFFile *imageFile = [PFFile fileWithName:@"photo.png" data:UIImagePNGRepresentation(editedImage)]; //editedImage is UIImage *
+PFFileObject *imageFile = [PFFileObject fileObjectWithName:@"photo.png" data:UIImagePNGRepresentation(editedImage)]; //editedImage is UIImage *
 post[@"image"] = imageFile;
 ```
 
@@ -341,7 +341,7 @@ class Armor: PFObject, PFSubclassing {
     @property (nonatomic, strong) NSString *userID;
     @property (nonatomic, strong) NSString *caption;
     
-    @property (nonatomic, strong) UIImage *image;
+    @property (nonatomic, strong) PFFileObject *image;
     
 @end
 
@@ -461,7 +461,7 @@ subscription = client.subscribe(armorQuery)
 ### `PFFileObject`
 `PFFileObject` lets you store application files in the cloud that would otherwise be too large or cumbersome to fit into a regular `PFObject`. The most common use case is storing images but you can also use it for documents, videos, music, and any other binary data (up to 10 megabytes).
 
-[Parse Documentation on handling Images using `PFFile`](http://docs.parseplatform.org/ios/guide/#images)
+[Parse Documentation on handling Images using `PFFileObject`](http://docs.parseplatform.org/ios/guide/#images)
 
 ### (Use Case) Post photos to Instagram (Parse)
 
