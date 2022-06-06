@@ -339,7 +339,7 @@ class Armor: PFObject, PFSubclassing {
 
     @property (nonatomic, strong) NSString *postID;
     @property (nonatomic, strong) NSString *userID;
-    @property (nonatomic, strong) NSString *description;
+    @property (nonatomic, strong) NSString *caption;
     
     @property (nonatomic, strong) UIImage *image;
     
@@ -351,7 +351,7 @@ class Armor: PFObject, PFSubclassing {
     
     @dynamic postID;
     @dynamic userID;
-    @dynamic description;
+    @dynamic caption;
     @dynamic image;
 
     + (nonnull NSString *)parseClassName {
