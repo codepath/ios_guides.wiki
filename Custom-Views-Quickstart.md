@@ -1,6 +1,6 @@
 ## Overview
 The iOS framework comes with many [views][viewcatalog] that cover common
-user interface elements.  You can also create a _custom view_ to to
+user interface elements.  You can also create a _custom view_ to
 encapsulate the visual appearance and behavior of your own reusable
 component.
 
