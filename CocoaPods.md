@@ -50,8 +50,9 @@ brew info cocoapods
 cd path/to/project
 
 # Install pods (REMEMBER to run this in your project folder)
-opt/homebrew/Cellar/cocoapods/{VERSION}/bin/pod init
-opt/homebrew/Cellar/cocoapods/{VERSION}/bin/pod install
+sudo arch -x84_64 gem install ffi
+arch -x86_64 pod init
+arch -x86-64 pod instal
 ```
 **⚠️ NOTE** Get the `{VERSION}` from the `brew info cocoapods` command
 
