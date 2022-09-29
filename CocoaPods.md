@@ -50,7 +50,7 @@ brew info cocoapods
 cd path/to/project
 
 # Install pods (REMEMBER to run this in your project folder)
-sudo arch -x84_64 gem install ffi
+sudo arch -x86_64 gem install ffi
 arch -x86_64 pod init
 arch -x86_64 pod install
 ```
