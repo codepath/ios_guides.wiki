@@ -40,7 +40,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 ![](https://i.imgur.com/sxy8KQH.png)
 
 
-## 4. Add Parse client to an Xcode project
+## 4. Add Parse client to Xcode project
 
 1. Create a Podfile file:
 
@@ -69,7 +69,11 @@ What's also good about Back4app.com is that it provides the dashboard for you so
     pod install
     ```
 
-4. From the <a href="https://dashboard.back4app.com/apps" target=blank> Back4App dashboard </a>, get your **config variables** of your parse server (`App ID`, `Client Key`) located on Core settings:
+   - (As mentioned in terminal after `pod install` completes) Close the existing Xcode project (if open) and open the newly created `.xcworkspace` file; This is the file you'll always open when working on your project from here on out.
+
+## 5. Configure Parse SDK in Xcode Project
+
+1. From the <a href="https://dashboard.back4app.com/apps" target=blank> Back4App dashboard </a>, get your **config variables** of your parse server (`App ID`, `Client Key`) located on Core settings:
 
 	![](https://i.imgur.com/1nZPBBy.gif)
 
@@ -78,7 +82,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 	![](https://i.imgur.com/sE7BNTS.png)
 	![](https://i.imgur.com/7a0gsDS.png)
 		
-5. 👆 Using the `App Id` and `ClientKey` variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
+2. 👆 Using the `App Id` and `ClientKey` variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
 	
 	```swift
 	// AppDelegate.swift
@@ -134,7 +138,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 🎊 **Congrats!** You have successfully finished setting up your own parse server and connected it to your iOS App! The rest of the tutorials are optional.
 
 
-## 5. (Optional) Adding Support for Live Queries
+## 6. (Optional) Adding Support for Live Queries
 
 One of the newer features of Parse is that you can monitor for live changes made to objects in your database (i.e. creation, updates, and deletes)  To get started, make sure you have defined the ParseObjects that you want in your NodeJS server.  Make sure to define a list of all the objects by declaring it in the `liveQuery` and `classNames listing`:
 
@@ -153,7 +157,7 @@ See [this guide](http://parseplatform.org/docs/parse-server/guide/#live-queries)
 
 Websocket URLs are usually prefixed with ws:// or wss:// (secure) URLs.  Heroku instances already provide websocket support, but if you are deploying to a different server (Amazon), you may need to make sure that TCP port 80 or TCP port 443 are available.
 
-## 6. (Optional) Troubleshooting
+## 7. (Optional) Troubleshooting
 
 * If you see `Application Error` or `An error occurred in the application and your page could not be served. Please try again in a few moments.`, double-check that you set a `MASTER_KEY` in the environment settings for that app.
 
@@ -163,7 +167,7 @@ Websocket URLs are usually prefixed with ws:// or wss:// (secure) URLs.  Heroku 
 	![Back4App Help](https://i.imgur.com/ZUZz7AF.png)
 
 
-## 7. (Optional) Enabling Push Notifications
+## 8. (Optional) Enabling Push Notifications
 
 Check out [**Back4App's push notifications guide**](https://www.back4app.com/docs/ios/push-notifications/ios-send-push-notification-from-server) to enable notifications on your App!
 
