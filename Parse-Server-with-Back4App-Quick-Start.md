@@ -41,9 +41,10 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 1. Visit the [Parse iOS Docs - Getting Started Tab](https://docs.parseplatform.org/ios/guide/#getting-started) and scroll down to the section titled "_Initialise Parse SDK_"
 1. In the code snippet, tap the "_Swift_" button to toggle the snippet to show in Swift.
 1. As the description mentions, you'll need to configure the Parse SDK in the `application:didFinishLaunchingWithOptions:` method of your app's `AppDelegate.swift` file. (This is a common place for initializing stuff in your app since this method is called very early in the app's lifecycle, right after your app initializes itself).
-   - ⚠️ NOTE: The snippet shown in the Parse docs also includes the `application:didFinishLaunchingWithOptions:` method, however that method is already provided by default in the app delegate. So you only need to reference the part related to the configuration and initialization of Parse. Add that inside the `application:didFinishLaunchingWithOptions:` that already exists in the `AppDelegate`. 
+   - ⚠️ Make sure you `import Parse` in any file you want to use Parse. In this case, at the top of the `AppDelegate`.
+   - ⚠️ The snippet shown in the Parse docs also includes the `application:didFinishLaunchingWithOptions:` method, however that method is already provided by default in the app delegate. So you only need to reference the part related to the configuration and initialization of Parse. Add that inside the `application:didFinishLaunchingWithOptions:` that already exists in the `AppDelegate`. 
 
-   ```
+   ```swift
    let parseConfig = ParseClientConfiguration {
        $0.applicationId = "parseAppId"
        $0.clientKey = "parseClientKey"
@@ -53,3 +54,30 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
    ```
    - You'll need to replace the `parseAppId`, `parseClientKey` and `parseServerUrlString` strings with the actual values from your Parse server found in the [Dashboard - App Settings](https://guides.codepath.org/ios/Parse-Server-with-Back4App-Quick-Start#app-settings)
 
+## Test and confirm your server and app setup
+
+1. To test if your app is able to communicate with your Parse server, try creating and saving a parse object in your app, and verifying that the object appears in the Dashboard on your Parse server.
+1. Visit the [Parse iOS Docs - Saving Objects](https://docs.parseplatform.org/ios/guide/#saving-objects) tab, and check out the example snippet for saving a Parse Object (aka `PFObject`).
+1. As the docs mention, creating and setting keys and values on a `PFObject` is quite similar to working with a Swift `Dictionary`.
+1. Add the _save object_ snippet right after you initialize the Parse SDK in order to test it.
+   - Feel free to switch up any of the keys and values to help prove to yourself that things are really working as expected. It's also helpful to add print statements in the case of success or errors.
+   ```
+   let gameScore = PFObject(className:"GameScore")
+   gameScore["score"] = 5000
+   gameScore["playerName"] = "Kingsley 🐶"
+   gameScore["cheatMode"] = true
+   gameScore.saveInBackground { success, error in
+       if success {
+           print("👩‍🔬✅ SUCCESS! Parse object saved")
+       } else if let error = error {
+           print("👩‍🔬❌ Error saving Parse object: \(error.localizedDescription)")
+       } else {
+           print("👩‍🔬❌ Unknown error saving Parse object")
+       }
+   }
+   ```
+1. Run your app check the Xcode console to see if the save was a success.
+1. For the final proof, head to your Parse Server Dashboard and verify that your PFObject was successfully saved in the Database section.
+   <img width="1125" alt="test_parse_setup" src="https://user-images.githubusercontent.com/117043423/198955445-34ca847e-41a7-41fc-b708-3ae754014711.png">
+
+## Success! Your server and app are setup and ready to go! 🚀
