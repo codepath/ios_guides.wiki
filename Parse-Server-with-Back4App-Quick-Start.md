@@ -7,9 +7,11 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 1. Go to [Back4App](https://www.back4app.com) and choose a "Sign up" option. The following example shows the "Sign up with GitHub" flow. Make sure you're signed in to GitHub with the account you want to use with Back4App.
    
     <img width="718" alt="1_b4a_sign_up_github" src="https://user-images.githubusercontent.com/117043423/198932649-dce28263-3c41-4c43-8f73-449775044bea.png">
-1. Authorize with GitHub
 
+1. Authorize with GitHub
+   
    <img width="447" alt="2_b4a_authorize_github" src="https://user-images.githubusercontent.com/117043423/198933177-4e03e2eb-12c0-47a3-a26a-cd0dbf7b3874.png">
+
 1. "Skip" or "Continue" through the "Welcome" flow.
 
     <img width="320" alt="3_b4a_welcome_flow" src="https://user-images.githubusercontent.com/117043423/198934809-23f54dff-c72f-4d4f-980c-26da7366c920.png">
