@@ -18,7 +18,7 @@ You can review this [Wiki](https://github.com/ParsePlatform/parse-server/wiki) t
 
 Many of the options need to be configured by tweaking your own configuration.  You may wish to fork the [code](https://github.com/ParsePlatform/parse-server-example/) that helps instantiate a Parse server and change them based on your own needs.   
 
-## 2. Setting up a new Parse Server
+## 2. Setting a new Parse Server
 
 We will be using back4app.com to host our Parse dashboard. Below are the steps for deploying your Parse server on back4app.
 
