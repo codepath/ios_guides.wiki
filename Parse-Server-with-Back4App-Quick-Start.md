@@ -36,3 +36,20 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 - You'll reference the "Application ID" and "Client Key" when configuring the Parse SDK in your Xcode project.
    <img width="1014" alt="9_b4a_app_settings_security_keys" src="https://user-images.githubusercontent.com/117043423/198936476-c39c769b-cd85-4032-8ad4-a784307c51fa.png">
 
+## Configure and initialize the Parse SDK in Xcode
+
+1. Visit the [Parse iOS Docs - Getting Started Tab](https://docs.parseplatform.org/ios/guide/#getting-started) and scroll down to the section titled "_Initialise Parse SDK_"
+1. In the code snippet, tap the "_Swift_" button to toggle the snippet to show in Swift.
+1. As the description mentions, you'll need to configure the Parse SDK in the `application:didFinishLaunchingWithOptions:` method of your app's `AppDelegate.swift` file. (This is a common place for initializing stuff in your app since this method is called very early in the app's lifecycle, right after your app initializes itself).
+   - ⚠️ NOTE: The snippet shown in the Parse docs also includes the `application:didFinishLaunchingWithOptions:` method, however that method is already provided by default in the app delegate. So you only need to reference the part related to the configuration and initialization of Parse. Add that inside the `application:didFinishLaunchingWithOptions:` that already exists in the `AppDelegate`. 
+
+   ```
+   let parseConfig = ParseClientConfiguration {
+       $0.applicationId = "parseAppId"
+       $0.clientKey = "parseClientKey"
+       $0.server = "parseServerUrlString"
+   }
+   Parse.initialize(with: parseConfig)
+   ```
+   - You'll need to replace the `parseAppId`, `parseClientKey` and `parseServerUrlString` strings with the actual values from your Parse server found in the [Dashboard - App Settings](https://guides.codepath.org/ios/Parse-Server-with-Back4App-Quick-Start#app-settings)
+
