@@ -80,5 +80,4 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 1. For the final proof, head to your Parse Server Dashboard and verify that your PFObject was successfully saved in the Database section.
    <img width="1125" alt="test_parse_setup" src="https://user-images.githubusercontent.com/117043423/198956399-f877e842-1b29-49f8-9c52-89e18a6257e8.png">
 
-
 ## Success! Your server and app are setup and ready to go! 🚀
