@@ -68,8 +68,11 @@ What's also good about Back4app.com is that it provides the dashboard for you so
     ```bash
     pod install
     ```
+   - 💡 Remember to open and work from the `.xcworkspace` file (rather than the .xcodeproj file) after installing any frameworks via CocoaPods.
 
-4. From the <a href="https://dashboard.back4app.com/apps" target=blank> Back4App dashboard </a>, get your **config variables** of your parse server (`App ID`, `Client Key`) located on Core settings:
+## 4.1 Configure Parse SDK in Xcode Project
+
+1. From the <a href="https://dashboard.back4app.com/apps" target=blank> Back4App dashboard </a>, get your **config variables** of your parse server (`App ID`, `Client Key`) located on Core settings:
 
 	![](https://i.imgur.com/1nZPBBy.gif)
 
@@ -78,7 +81,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 	![](https://i.imgur.com/sE7BNTS.png)
 	![](https://i.imgur.com/7a0gsDS.png)
 		
-5. 👆 Using the `App Id` and `ClientKey` variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
+2. 👆 Using the `App Id` and `ClientKey` variables, [connect your app](https://dashboard.back4app.com/apidocs?swift#initializing-parse-sdk) by adding the parse configuration in your `AppDelegate.swift` file under the function `didFinishLaunchingWithOptions` like this:
 	
 	```swift
 	// AppDelegate.swift
