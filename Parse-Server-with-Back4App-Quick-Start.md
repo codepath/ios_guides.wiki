@@ -5,28 +5,22 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 ## Sign up
 
 1. Go to [Back4App](https://www.back4app.com) and choose a "Sign up" option. The following example shows the "Sign up with GitHub" flow. Make sure you're signed in to GitHub with the account you want to use with Back4App.
-
    <img width="718" alt="1_b4a_sign_up_github" src="https://user-images.githubusercontent.com/117043423/198932649-dce28263-3c41-4c43-8f73-449775044bea.png">
 1. Authorize with GitHub<br>
- 
    <img width="447" alt="2_b4a_authorize_github" src="https://user-images.githubusercontent.com/117043423/198933177-4e03e2eb-12c0-47a3-a26a-cd0dbf7b3874.png">
 1. "Skip" or "Continue" through the "Welcome" flow.<br>
-
    <img width="320" alt="3_b4a_welcome_flow" src="https://user-images.githubusercontent.com/117043423/198934809-23f54dff-c72f-4d4f-980c-26da7366c920.png">
 1. Name your server app.<br>
-
    <img width="326" alt="4_b4a_app_name" src="https://user-images.githubusercontent.com/117043423/198934468-39f3f6e9-cdf0-4db4-ac5d-bc153abf207b.png">
 
 ## Dashboard
 
-1. "Cancel" or "Next" at "Onboarding" flow for a brief dashboard orientation.
-
+- "Cancel" or "Next" at "Onboarding" flow for a brief dashboard orientation.
    <img width="532" alt="6_b4a_onboard_help" src="https://user-images.githubusercontent.com/117043423/198934995-fbe35add-d196-427f-a8f3-f4503e7fba20.png">
 
 ### Database
 
 - There isn't any data to see yet, but this is where all your Parse user's and objects will be displayed.
-
    <img width="1011" alt="7_b4a_database_initial_empty" src="https://user-images.githubusercontent.com/117043423/198935222-5732c143-f868-4503-8e66-f8f8376c961c.png">
 
 ### App Settings
@@ -35,12 +29,10 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 
 - This is where general info about your app is displayed.
 - You'll reference the "Parse API Address" when configuring the Parse SDK in your Xcode project.
-   
    <img width="1011" alt="8_b4a_app_settings_general_api_address" src="https://user-images.githubusercontent.com/117043423/198935509-08b5085d-237d-4ef3-a559-8161da43655c.png">
 
 #### Security & Keys
 
 - You'll reference the "Application ID" and "Client Key" when configuring the Parse SDK in your Xcode project.
-
    <img width="1014" alt="9_b4a_app_settings_security_keys" src="https://user-images.githubusercontent.com/117043423/198936476-c39c769b-cd85-4032-8ad4-a784307c51fa.png">
 
