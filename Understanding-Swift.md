@@ -1,6 +1,6 @@
 ## Overview
 
-This guide covers the main Swift concepts you'll need as you start building apps. It is meant to introduce each topic in a way that provides enough background to get you started and defers to the [iBook on Swift](https://itunes.apple.com/us/book/swift-programming-language/id881256329) for more in depth.
+This guide covers the main Swift concepts you'll need as you start building apps. It is meant to introduce each topic in a way that provides enough background to get you started and defers to the [iBook on Swift](https://itunes.apple.com/us/book/swift-programming-language/id881256329) for more in depth coverage.
 
 * Apple's <a href="https://docs.swift.org/swift-book/GuidedTour/GuidedTour.html" target=blank> **Official Swift Guide** </a>.
 <a href="" target=blank> </a>
