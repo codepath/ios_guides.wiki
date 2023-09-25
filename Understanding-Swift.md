@@ -201,7 +201,7 @@ In other languages like Java, NullPointerException's (exceptions that are fired 
 
 ### Optionals in string interpolation
 
-When using optionals in string interpolation, the value with either be `Optional(...)` or `nil` without being explicitly unwrapped. When the inner value is needed, the optional must be unwrapped.
+When using optionals in string interpolation, the value will either be `Optional(...)` or `nil` without being explicitly unwrapped. When the inner value is needed, the optional must be unwrapped.
 
 ```swift
 let maybeString: String? = "value"
