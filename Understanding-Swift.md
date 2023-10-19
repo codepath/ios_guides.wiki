@@ -4,7 +4,7 @@ This guide covers the main Swift concepts you'll need as you start building apps
 
 * Apple's <a href="https://docs.swift.org/swift-book/GuidedTour/GuidedTour.html" target=blank> **Official Swift Guide** </a>.
 <a href="" target=blank> </a>
-* Download the <a href="https://docs.swift.org/swift-book/GuidedTour/GuidedTour.playground.zip" target=blank> **Swift 5 Playground** </a> to experiment with the Swift 5 syntax.
+* Download the <a href="https://developer.apple.com/swift-playgrounds/" target=blank> **Swift Playground** </a> to experiment with the Swift 5 syntax.
 * You can also find more resources <a href="https://developer.apple.com/swift/resources/" target=blank> **here** </a>.
 
 ## Hello World
@@ -730,7 +730,7 @@ do {
 
 ## Playgrounds
 
-Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://developer.apple.com/library/ios/recipes/Playground_Help/Chapters/CreateAndEdit.html#//apple_ref/doc/uid/TP40015166-CH36-SW1) through Xcode.
+Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://designcode.io/swiftui-handbook-xcode-playground) through Xcode.
 
 Once inside of a playground, you can write Swift code and see it run immediately (without needing to build and run a project each time). This allows you to try out different syntax and test out your code before including it into your app.
 
@@ -739,4 +739,4 @@ We highly recommend checking out Playgrounds while you are learning Swift.
 ## References
 * [WWDC 2014: Introduction to Swift](https://developer.apple.com/videos/wwdc/2014/#402)
 * [iOS Developer Library: A Swift Tour](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/Swift_Programming_Language/GuidedTour.html)
-* [iBooks: The Swift Programming Language](https://itunes.apple.com/us/book/swift-programming-language/id881256329)
+* [Apple Developer Resources: Swift](https://developer.apple.com/swift/resources/)
