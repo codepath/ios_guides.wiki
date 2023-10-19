@@ -86,12 +86,15 @@ Diving into the networking and model layers for data-driven apps:
 
 ## Great External Resources
 
-- [Apple official guides](https://developer.apple.com/library/ios/navigation/#section=Resource%20Types&topic=Guides). The high level guides are a fantastic resource when starting out:
-  - [iOS App Programming Guide](https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Introduction/Introduction.html)
+- [Apple Developer Documentation](https://developer.apple.com/documentation). The high level guides are a fantastic resource when starting out:
+  - [Apple Documentation Archives - Guides](https://developer.apple.com/library/ios/navigation/#section=Resource%20Types&topic=Guides)
+  - [UIKit Documentation](https://developer.apple.com/documentation/uikit)
+  - [SwiftUI Documentation](https://developer.apple.com/documentation/SwiftUI)
   - [View Programming Guide](https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/Introduction/Introduction.html)
 - [Notate: Annotated YouTube Lectures](http://www.notatevideo.com/)
 - Blogs
-  - [NSHipster](http://nshipster.com/). A journal of the overlooked bits in Objective-C and Cocoa. Updated weekly.
+  - [Hacking with Swift](https://www.hackingwithswift.com). Clear and concise tutorials on iOS app development, from beginner to advanced. Updated regularly.
+  - [NSHipster](http://nshipster.com/). A journal of the overlooked bits in Objective-C and Cocoa.
   - [objc.io](http://www.objc.io/). A periodical about best practices and advanced techniques.
   - [NSScreencast](http://nsscreencast.com/). Screencasts that implement things on iOS.
   - [Mike Ash's blog](https://www.mikeash.com/pyblog/). There is nothing this guy doesn't know.
