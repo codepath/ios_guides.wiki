@@ -62,13 +62,13 @@ appropriately.
 ```swift
 class ViewController: UIViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        let destinationVC = segue.destinationViewController as UIViewController
+        let destinationVC = segue.destination as UIViewController
         if segue.identifier == "redSegue" {
             destinationVC.title = "Red"
-            destinationVC.view.backgroundColor = UIColor.red
+            destinationVC.view.backgroundColor = UIColor.systemRed
         } else if segue.identifier == "blueSegue" {
             destinationVC.title = "Blue"
-            destinationVC.view.backgroundColor = UIColor.blue
+            destinationVC.view.backgroundColor = UIColor.systemBlue
         }
     }
 }
@@ -76,7 +76,7 @@ class ViewController: UIViewController {
 
 Running this example gives us:
 
-<a href="https://imgur.com/msRxYYM"><img src="https://i.imgur.com/msRxYYM.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/f04d5b94-b4e9-4093-9db5-15d82eaebb7d" width=250><br>
 
 ## Programmatic setup
 You can also set up a navigation controller programmatically.  If you
