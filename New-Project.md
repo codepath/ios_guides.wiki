@@ -15,8 +15,8 @@
    - **Team** - This is tied to your Apple ID. To add your Apple ID, go to Xcode -> Preferences -> Accounts, and click on the + sign on the bottom left.
    - **Organization Identifier** -  By convention, iOS uses [reverse domain name notation](http://en.wikipedia.org/wiki/Reverse_domain_name_notation) for identifiers. Type a Unique name -> *com.myuniquename*
    - **Interface** - This is how you will be graphically building your user interfaces. Select Storyboard, as it is currently more robust and stable than SwiftUI.
-   - **Language** - Use Swift or Objective-C, depending on which course you are enrolled in or on your app requirements.
-   - **Use Core Data** - It will add the boilerplate Core Data setup code for you. Leave it unchecked.
+   - **Language** - Use Swift or Objective-C, depending on your preferences, the course you are enrolled in, or your app requirements.
+   - **Storage** - Leave it as None. Selecting Core Date will add the boilerplate setup code for you.
    - **Include Tests** - This is optional. Read more about Unit Tests from [Apple](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode).</br>
 
    </br><img width="400" alt="Xcode_project_details" src="https://github.com/codepath/ios_guides/assets/74223402/5d3bde1b-f2d2-4325-95db-ea61ae2d3d98">
