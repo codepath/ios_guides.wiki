@@ -2,11 +2,7 @@ _Updated with iOS 10.3, Xcode 8.3.3 and Swift 3_
 
 ## Overview
 
-
-In a typical iOS project you will create one view controller for each
-"screen" in your application.  This means you need a way to coordinate
-the interaction of these view controllers and the presentation of their
-associated views.
+In a typical iOS project you will create one view controller for each "screen" in your application.  This means you need a way to coordinate the interaction of these view controllers and the presentation of their associated views.
 
 In this lesson we will show you how to
 - Take the user to another screen (view controllers) within your application
@@ -59,7 +55,7 @@ class.  We hook up our Table View's `dataSource` property to finish the
 initial setup.  If you are unfamiliar with table views please refer to 
 the [[table view guide|Table View Guide]].
 
-<a href="https://imgur.com/WBH4TcV"><img src="https://i.imgur.com/WBH4TcV.png" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/98977446-de46-4189-8fd6-ec1f796c35de">
 
 ```swift
 import UIKit
@@ -92,7 +88,7 @@ class ViewController: UIViewController, UITableViewDataSource {
 
 ```
 
-<a href="https://imgur.com/OuawCqi"><img src="https://i.imgur.com/OuawCqil.png" title="source: imgur.com" /></a>
+<img width=250 src="https://github.com/codepath/ios_guides/assets/74223402/50c0c811-edc9-4d9d-9d4b-8a848d40b3b9">
 
 #### Adding the navigation controller and setting the root view controller
 
@@ -116,15 +112,15 @@ also need to set the _initial view controller_ to the navigation
 controller by dragging the arrow that was pointing to the view
 controller with our table.
 
-<a href="https://imgur.com/83IhGlK"><img src="https://i.imgur.com/83IhGlK.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/7b803dce-44b1-4c75-8a6a-05c1158c14c8">
 
 In most cases if we have a view controller already set up that we want
 to act as our root view controller, we can accomplish all the above
 steps simply by selecting the menu item `Editor -> Embed In ->
 Navigation Controller`.  Running the app, we can see our navigation
-controller's translucent grey navigation bar at the top of the screen.
+controller's translucent grey navigation bar (or a gap of space above the first name in the list) at the top of the screen.
 
-<a href="https://imgur.com/5WtqwmM"><img src="https://i.imgur.com/5WtqwmMl.png" title="source: imgur.com" /></a>
+<img width=250 src="https://github.com/codepath/ios_guides/assets/74223402/b80ce889-ada1-4fde-9717-cee4bcf5d391">
 
 [rootvc]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UINavigationController_Class/index.html#//apple_ref/occ/instm/UINavigationController/initWithRootViewController:
 
