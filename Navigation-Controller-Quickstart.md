@@ -1,6 +1,4 @@
-1. 
-***
-_Updated with iOS 10.3, Xcode 8.3.3 and Swift 3_
+_Updated with iOS 17, Xcode 15.0.1 and Swift 5_
 
 ## Overview
 <a href="https://imgur.com/7STmvxL"><img src="https://i.imgur.com/7STmvxL.gif" title="source: imgur.com" /></a>
@@ -40,14 +38,14 @@ button.  This can be done for a wide variety of events.  One typical
 example is handling the row selection event in a table view by
 control-dragging from a prototype cell.
 
-<a href="https://imgur.com/Tq6grSl"><img src="https://i.imgur.com/Tq6grSl.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/3632374d-7e44-4299-9d70-c8ad56fb2f18">
 
 ### Step 4: Set an identifier for the segue
 We'll need a way figure out which segue is firing when we write the code
 to configure the new view controller.  You can set a unique identifier for each
 segue in the Attributes Inspector after selecting it.
 
-<a href="https://imgur.com/sKRkV9n"><img src="https://i.imgur.com/sKRkV9n.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/b222a5fa-662a-4055-9b05-694afe1be3d9">
 
 ### Step 5: Prepare view controller before navigating to it
 
@@ -159,10 +157,6 @@ class ColorPickerViewController: UIViewController {
 ```
 
 ## Further reading
-* [Our navigation controller guide](Navigation-Controller#) provides a
-  more in depth look at navigation controllers
-* [Apple's navigation controller guide][] covers some of the more
-  technical aspects of navigation controllers
-
-[appleguide]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/NavigationControllers.html
-``
+* [Our Navigation Controller guide](Navigation-Controller#) provides a more in depth look at navigation controllers
+* [Apple Documentation: UINavigationController](https://developer.apple.com/documentation/uikit/uinavigationcontroller)
+* [Apple Documentation Archive: Navigation Controllers](https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/NavigationControllers.html) covers some of the more technical aspects of navigation controllers
