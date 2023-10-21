@@ -250,14 +250,14 @@ segue is a way for a view controller to respond to an event by
 navigating back to the view controller that caused it to be loaded.  In
 the the context of navigation controllers, this means the view
 controller that is one below the current view controller on the
-navigation stack.
+navigation stack. You can read more about on Apple Developer about [Dismissing a view controller with an unwind segue](https://developer.apple.com/documentation/uikit/resource_management/dismissing_a_view_controller_with_an_unwind_segue) and [Using Unwind Segues](https://developer.apple.com/library/archive/technotes/tn2298/_index.html).
 
 First off, we'll need a way for the user to indicate they want to save
 the change.  We can add a button to the right side of the navigation bar
 in our name controller by dragging a `Navigation Item` and then a `Bar
 Button Item` from the Object Library.
 
-<a href="https://imgur.com/ScyeS2O"><img src="https://i.imgur.com/ScyeS2O.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/64762b1d-957a-4e07-86c5-3ac04f39c358">
 
 To implement an unwind segue we create an `@IBAction` method in the view
 controller that will be _unwound to_ taking a single `UIStoryboardSegue`
@@ -286,12 +286,9 @@ class ViewController: UIViewController, UITableViewDataSource {
 }
 ```
 
-Next we'll have to hook up our `Save` button to this segue by
-control-dragging from the button to the `Exit` outlet and selecting the
-`@IBAction` we just created.  The `Exit` outlet is the red exit door
-that appears above of your active view controller in the storyboard.
+Next, we'll add an unwind segue by control-dragging our `Save Name` scene icon to the `Exit` icon, and selecting the @IBAction `saveButton segue` we just created. Afterwards we'll have to hook up our `Save` button to this segue by control-dragging from the button to the `Exit` outlet and selecting the same `@IBAction` we just created. The `Exit` outlet is the red exit door that appears above of your active view controller in the storyboard.
 
-<a href="https://imgur.com/QusMqmi"><img src="https://i.imgur.com/QusMqmi.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/400e1d42-3a9d-412a-a19e-40347eb72923">
 
 Finally we'll need to write the code in our root view controller to
 handle updating the name once the `saveName` method is called.
@@ -346,7 +343,7 @@ to note is that we had to maintain an additional state variable
 editing.  Putting everything together we get the following
 functionality:
 
-<a href="https://imgur.com/t1krDPG"><img src="https://i.imgur.com/t1krDPG.gif" title="source: imgur.com" /></a>
+<img width=250 src="https://github.com/codepath/ios_guides/assets/74223402/516c63f2-1771-43d7-a315-f089d557df9a">
 
 ### Using navigation controllers without storyboards
 
