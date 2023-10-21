@@ -138,7 +138,7 @@ fields. **Note**: we recommend pressing Enter or Tab after entering
 the class value since Xcode may not apply the change if you navigate
 out of the text field otherwise.
 
-<a href="https://imgur.com/UgE77Nm"><img src="https://i.imgur.com/UgE77Nm.png" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/5c53221b-6138-4c8c-8dcd-4da2ec483ca5">
 
 ```swift
 import UIKit
@@ -157,7 +157,7 @@ controller and selecting `show` under `Selection Segue`.  Once this is
 done, notice how our name controller now also shows the grey navigation
 bar to indicate that it will be shown as part of the navigation stack.
 
-<a href="https://imgur.com/WqWi2kL"><img src="https://i.imgur.com/WqWi2kL.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/77912b1f-f87e-4198-a5f2-70f04f642290">
 
 It is important that we select the `show` segue since this corresponds
 to the navigation controller pushing a new view controller onto the
@@ -171,7 +171,7 @@ events could be available depending on the control that initiates the segue.
 For example control-dragging from a button will show possible `Action
 Segues`.  Running our application right now shows the following.
 
-<a href="https://imgur.com/CmFK6Bw"><img src="https://i.imgur.com/CmFK6Bw.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/af1b3ca6-779a-4c36-8a2e-cceffb537c57">
 
 #### Configuring a view controller before it is pushed
 You'll notice at least one problem immediately with the current behavior:
@@ -188,7 +188,7 @@ We give the segue an identifier by selecting the storyboard and using
 the Attributes Inspector.  Notice that our prototype cell is also
 highlighted to indicate that segue will be trigged by selecting a cell.
 
-<a href="https://imgur.com/Q71yKws"><img src="https://i.imgur.com/Q71yKws.png" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/ffa04866-6728-441d-8e7c-fc58d239611b">
 
 In our root view controller's `prepareForSegue` method, we check to see
 if the segue that was triggered matches the identifier we gave our segue
@@ -216,7 +216,7 @@ class ViewController: UIViewController, UITableViewDataSource {
             if let indexPath = tableView.indexPath(for: cell) {
                 let nameController = segue.destination as! NameController
                 nameController.fullName = names[indexPath.row]
-                tableView.deselectRowAtIndexPath(indexPath, animated: true)
+                tableView.deselectRow(at: indexPath, animated: true)
             }
         }
     }
@@ -241,7 +241,7 @@ class NameController: UIViewController {
 
 ```
 
-<a href="https://imgur.com/qWis8Ya"><img src="https://i.imgur.com/qWis8Ya.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/a5fd99af-c341-4f8f-8076-262445bf5d49">
 
 #### Unwind segues and passing information back up the hierarchy
 Next we'll need a way for the user to save any changes to a name back to
