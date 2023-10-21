@@ -1,4 +1,4 @@
-_Updated with iOS 17, Xcode 15.0.1 and Swift 5_
+_Updated with iOS 17, Xcode 15.0.1 and Swift 5.9_
 
 ## Overview
 <a href="https://imgur.com/7STmvxL"><img src="https://i.imgur.com/7STmvxL.gif" title="source: imgur.com" /></a>
