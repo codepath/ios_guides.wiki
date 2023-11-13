@@ -1,8 +1,7 @@
+_Updated with iOS 17, Xcode 15.0.1 and Swift 5.9_
 ## Overview
-_Updated with iOS 10.3, Xcode 8.3.3 and Swift 3_
 
-
-<a href="https://imgur.com/WhoidE5"><img src="https://i.imgur.com/WhoidE5.gif" title="source: imgur.com" /></a>
+![Simulator Screen Recording - iPhone 15 Pro - 2023-11-13 at 13 42 27](https://github.com/codepath/ios_guides/assets/74223402/eb6fc26f-459b-43d2-9353-dbf2098e54c5)
 
 Tab bars controllers provide a simple interface for a users to switch
 between a set of view controllers.  This quickstart covers the basic
@@ -19,7 +18,7 @@ tab bar controller to be the initial view controller.  You can set this
 by selecting the tab bar controller and ticking `Is Initial View
 Controller`.
 
-<a href="https://imgur.com/WgiEuBZ"><img src="https://i.imgur.com/WgiEuBZ.png" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/467fbb3d-7a31-4ac8-af07-0e117a31e142">
 
 ### Step 2: Add a view controller for each tab
 The tab bar controller is configured with two tabs by default.  You can
@@ -36,12 +35,11 @@ You can customize appearance and title of each button on the tab bar by
 selecting the tab bar item **inside the corresponding view controller**.
 In particular, you'll likely want to add an image for each tab bar item.
 
-<a href="https://imgur.com/nZ2g4fp"><img src="https://i.imgur.com/nZ2g4fp.png" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/9a14e2e7-cf3f-45d6-be58-976992f5756d">
 
 ### Step 4: Create view controller classes for tabs
 You'll need to create classes to contain the code for the view
-controllers corresponding to each tab.  Select `File -> New -> iOS ->
-Source -> Cocoa Touch Class` and create a new subclass of
+controllers corresponding to each tab.  Select `File -> New -> File -> 'Choose a template for your new file': iOS -> Source -> Cocoa Touch Class` and create a new subclass of
 `UIViewController` for each kind of tab you will have.
 
 ### Step 5: Set custom class for and finish design of tabs
@@ -50,7 +48,7 @@ and set its custom class to one of the classes you just created.  You
 can now add other components to this tab and connect outlets to your
 view controller class as you would with any other view controller.
 
-<a href="https://imgur.com/5YWL3Vw"><img src="https://i.imgur.com/5YWL3Vw.png" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/b8ad379c-8152-4142-8fab-06bcc175779d">
 
 ## Programmatic setup
 
@@ -136,6 +134,8 @@ didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 <a href="https://imgur.com/GhzQOTw"><img src="https://i.imgur.com/GhzQOTw.gif" title="source: imgur.com" /></a>
 
 ## Further reading
-* [Official Tab Bar Guide from Apple][appleguide]
+* [Apple Documentation: UITabBarController](https://developer.apple.com/documentation/uikit/uitabbarcontroller)
+* [Apple Human Interface Guidelines: Tabs bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
+* [Apple Documentation Archive: Tab Bar Controllers][appleguide]
 
 [appleguide]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/TabBarControllers.html
