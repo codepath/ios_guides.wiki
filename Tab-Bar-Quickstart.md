@@ -28,7 +28,7 @@ object to the storybard.  Next control-drag from the tab bar controller
 to new view controller and select `view controllers` under `Relationship
 Segue`.  Your tab bar controller will update with a new tab.
 
-<a href="https://imgur.com/OOMB573"><img src="https://i.imgur.com/OOMB573.gif" title="source: imgur.com" /></a>
+<img src="https://github.com/codepath/ios_guides/assets/74223402/b6f0758d-ae85-46b1-8161-87f854dff8be">
 
 ### Step 3: Customize the bar item for each tab
 You can customize appearance and title of each button on the tab bar by
