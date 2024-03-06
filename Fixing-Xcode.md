@@ -27,5 +27,5 @@ Close Xcode and delete the `~/Library/Developer/Xcode/DerivedData/ModuleCache` d
 A long-shot next step is to reset Xcode's preferences. In your terminal, run:
 
 ```
-defaults delete com.apple.dt.Xcode.....
+defaults delete com.apple.dt.Xcode.
 ```
