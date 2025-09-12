@@ -3,7 +3,6 @@
 
 
 **init(coder:)**
-cshbcaslb
 
 - When it is called / When it is used : 
     - View controller are usually created from storyboards.When this is the case,init(coder:) is the initializer that gets called and you have to override.
