@@ -234,7 +234,7 @@ func sayHello(personName: String) -> String {
 }
 
 // Calls this function
-let greeting: String = sayHello("Bob")
+let greeting: String = sayHello(personName: "Bob")
 ```
 
 Things get a little more interesting when you start to have multiple parameters as Swift has the concept of **external** and **local** parameter names. An external parameter name is used to label arguments passed to a function call. A local parameter name is the name used in the implementation of the function.
@@ -280,7 +280,7 @@ for var index = 0; index < 3; index++ {
     print("Hello")
 }
 ```
-C-style **for loops** are deprecated and will be removed in future versions of Swift, more info available on the [SE-0007 Proposal](https://github.com/apple/swift-evolution/blob/master/proposals/0007-remove-c-style-for-loops.md).  **For-in loops** are preferred instead. The above example could be re-written as:
+C-style **for loops** were removed in Swift 3, more info available on the [SE-0007 Proposal](https://github.com/apple/swift-evolution/blob/main/proposals/0007-remove-c-style-for-loops.md).  **For-in loops** are preferred instead. The above example could be re-written as:
 
 ```swift
         for _ in 0..<3 {
@@ -323,7 +323,7 @@ class Person {
         self.lastName = lastName
 
         // Increment type property each time a new person is created
-        Person.numberOfPeople++
+        Person.numberOfPeople += 1
     }
 	
     // *** Properties ***
