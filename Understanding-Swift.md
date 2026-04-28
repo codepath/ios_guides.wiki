@@ -275,12 +275,13 @@ The two most common types of loops you'll need in Swift are **for loops** and **
 **For loops** work well when you want to do something until a particular condition is met (in the case below until `index >= 3`):
 
 ```swift
+// Swift 2 only — does not compile in Swift 3+
 // Simple for loop that prints "Hello" 3 times
 for var index = 0; index < 3; index++ {
     print("Hello")
 }
 ```
-C-style **for loops** were removed in Swift 3, more info available on the [SE-0007 Proposal](https://github.com/apple/swift-evolution/blob/main/proposals/0007-remove-c-style-for-loops.md).  **For-in loops** are preferred instead. The above example could be re-written as:
+C-style **for loops** were removed in Swift 3, more info is available in the [SE-0007 Proposal](https://github.com/apple/swift-evolution/blob/main/proposals/0007-remove-c-style-for-loops.md).  **For-in loops** are preferred instead. The above example could be rewritten as:
 
 ```swift
         for _ in 0..<3 {
