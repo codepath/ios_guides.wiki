@@ -44,7 +44,7 @@ brew install cocoapods
 
 # Verify the installation from brew and get the Version number:
 brew info cocoapods
-# ^example output: cocoapods: stable 1.10.1 (bottled)
+# ^example output: cocoapods: stable 1.16.2 (bottled)
 
 # Go to your project directory
 cd path/to/project
