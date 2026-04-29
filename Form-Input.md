@@ -226,11 +226,11 @@ cell somewhere else.
 
 4. You'll also have to update this information immediately if the user
 interacts with the cell because, again, the form input itself cannot be
-used to to store information once the cell is no longer on the screen.
+used to store information once the cell is no longer on the screen.
 
 5. If your form is used for editing data and provides a "Cancel" option,
-   you must maintain an additional copy of the data seperate from the
-initial data and seperate from the current value inside the form inputs.
+   you must maintain an additional copy of the data separate from the
+   initial data and separate from the current value inside the form inputs.
 
 
 ### Example: Basic preferences page revisited

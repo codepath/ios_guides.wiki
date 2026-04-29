@@ -34,10 +34,7 @@ of Apple's Foundation Framework.
 
 [nsurlsessionguide]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/URLLoadingSystem/Articles/UsingNSURLSession.html
 
-**[AFNetworking][afnetworking]** is the most popular library for and is
-the de facto gold standard for networking tasks in the iOS world.
-**Chances are you will want to use this library if accessing an API
-and making network requests is a key part of your application.**
+**[AFNetworking][afnetworking]** was historically the most popular networking library for iOS. **Note: AFNetworking was deprecated in January 2023 with no further releases planned. For new projects, [Alamofire](https://github.com/Alamofire/Alamofire) is the recommended replacement.**
 
 * built on top of NSURLSession
 * built-in support for parsing common content-types

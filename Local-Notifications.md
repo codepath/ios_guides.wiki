@@ -1,3 +1,5 @@
+**Note:** `UILocalNotification` was deprecated in iOS 10. For new projects, use the [UserNotifications framework](https://developer.apple.com/documentation/usernotifications) (`UNUserNotificationCenter` and `UNNotificationRequest`) instead. The code on this page reflects the older API.
+
 To a user, a local notification looks the same as a push notification. However, the notifications are generated from the app, not a server. They are typically used for scheduled events, like an alarm clock or a to do item reminder.
 
 ## Step 1: Request Permissions

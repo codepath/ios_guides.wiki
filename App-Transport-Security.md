@@ -60,7 +60,7 @@ You can test out issues with App Transport Security by using the `nscurl` comman
 nscurl --ats-diagnostics <URL>
 ```
 
-The results will show you whether default connections will fail, and whether using using older versions of Transport Layer Security (TLS) or disabling options such as Perfect Forward Secrecy (PFS) will resolve the issue.  For instance, you may need to modify `Info.plist` to include downgrading TLS versions or disabling PFS options:
+The results will show you whether default connections will fail, and whether using older versions of Transport Layer Security (TLS) or disabling options such as Perfect Forward Secrecy (PFS) will resolve the issue.  For instance, you may need to modify `Info.plist` to include downgrading TLS versions or disabling PFS options:
 
 ```xml
 <key>mywebsite.com</key>

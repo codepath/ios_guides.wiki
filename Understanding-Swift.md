@@ -367,7 +367,7 @@ let bob = Person(firstName: "Bob", lastName: "Smith")
 // Call instance method
 bob.greet()   // Prints "Hello Bob"
 
-// Accessing properies
+// Accessing properties
 print("Bob's first name is: \(bob.firstName)")  // Prints "Bob's first name is: Bob"
 print("Bob's full name is: \(bob.fullName)")    // Prints "Bob's full name is: Bob Smith"
 
@@ -389,7 +389,7 @@ protocol MyFriendlyGreeterProtocol {
 }
 ```
 
-Any classes that implement this protocol (you implement a protocol by adding its name after the class defintion as shown below), must implement both of these methods:
+Any classes that implement this protocol (you implement a protocol by adding its name after the class definition as shown below), must implement both of these methods:
 
 ```swift
 class MyEnglishPerson: MyFriendlyGreeterProtocol {
