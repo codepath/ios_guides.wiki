@@ -12,7 +12,7 @@ The first thing you need to do is logon to [twitter's developer portal](apps.twi
 
 <img src="https://i.imgur.com/iIL9d5W.png" alt="Twitter Oauth Demo" width="600" height="400" />
 
-Now check the permissions tab. The default permissions the Twitter gives are Read and Write, meaning you app can hit twitter's API's to send and recieve tweets. This is exactly what we are looking for our OAuth Twitter demo so leave this as is. 
+Now check the permissions tab. The default permissions the Twitter gives are Read and Write, meaning you app can hit twitter's API's to send and receive tweets. This is exactly what we are looking for our OAuth Twitter demo so leave this as is. 
 
 <img src="https://i.imgur.com/gW7320Q.png" alt="Twitter Oauth Demo" width="600" height="400" />
 
