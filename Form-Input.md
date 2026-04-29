@@ -230,7 +230,7 @@ used to store information once the cell is no longer on the screen.
 
 5. If your form is used for editing data and provides a "Cancel" option,
    you must maintain an additional copy of the data separate from the
-initial data and separate from the current value inside the form inputs.
+   initial data and separate from the current value inside the form inputs.
 
 
 ### Example: Basic preferences page revisited
