@@ -129,9 +129,9 @@ class ViewController: UIViewController {
 Here's what our example looks like when running:
 <a href="https://imgur.com/nLFfOM4"><img src="https://i.imgur.com/nLFfOM4.gif" title="source: imgur.com" /></a>
 
-## Scrolling programatically
+## Scrolling programmatically
 ### Set content offset
-You can programatically scroll the contents a scroll view by setting its
+You can programmatically scroll the contents a scroll view by setting its
 `contentOffset` property.
 
 ```swift
@@ -416,7 +416,7 @@ _both_ of these sizes.
 One approach to accomplishing this is to use auto layout constraints
 _only_ to determine the scroll view's size relative to its parents and
 neighbors.  The content size and size of subviews inside the scroll
-view are still set programatically as we have been doing throughout this
+view are still set programmatically as we have been doing throughout this
 guide.
 
 A second approach uses only Auto Layout constraints.  In particular,

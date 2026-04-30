@@ -108,7 +108,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-<a href="https://imgur.com/fXE9BWw"><img src="https://i.imgur.com/fXE9BWwl.png" title="Setting Root View Controller Programatically" /></a>
+<a href="https://imgur.com/fXE9BWw"><img src="https://i.imgur.com/fXE9BWwl.png" title="Setting Root View Controller Programmatically" /></a>
 
 ### Other hooks in the application lifecycle
 The `UIApplicationDelegate` protocol provides many other hooks into the
@@ -194,7 +194,7 @@ designs.
 You can also create custom views by subclassing any `UIView` class.
 Custom views are generally composed of one or more built-in views.  If
 this is the case, the layout for a custom view can be defined using
-Interface Builder in a [storyboard] or [nib], or done programatically in
+Interface Builder in a [storyboard] or [nib], or done programmatically in
 the view's class.
 
 [nib]: https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/NibFile.html

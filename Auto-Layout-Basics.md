@@ -21,7 +21,7 @@ example when:
 * the user rotates the orientation of the device
 
 In Auto Layout you describe a view's layout by providing one or more
-_constraints_ that describe how it is size and position are related to
+_constraints_ that describe how its size and position are related to
 the size and position of other views.
 
 [appleautolayoutguide]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/Introduction/Introduction.html

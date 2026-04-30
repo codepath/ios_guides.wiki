@@ -4,7 +4,7 @@ In iOS 9, Apple introduced "App Transport Security," or ATS. This defaults apps 
 
 With modern web services, there is no reason to send data in the clear. Thanks to SSL session reuse, performance should no longer be a concern. All data should be sent over SSL.
 
-These new defaults are useful for countering "leaks." While your may have moved all your REST API endpoints to HTTPS, they may reference insecure resources, such as image assets.
+These new defaults are useful for countering "leaks." While you may have moved all your REST API endpoints to HTTPS, they may reference insecure resources, such as image assets.
 
 ## Overriding SSL Requirement
 

@@ -79,7 +79,7 @@ Running this example gives us:
 ## Programmatic setup
 You can also set up a navigation controller programmatically.  If you
 need the navigation controller to be your root view controller the best
-place to do this is in the [app delegate](Application-Architecture#programatically-setting-the-root-view-controller).
+place to do this is in the [app delegate](Application-Architecture#programmatically-setting-the-root-view-controller).
 We'll reimplement the same example as above.
 
 ### Step 1: Instantiate the root view controller for the navigation controller

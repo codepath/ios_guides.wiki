@@ -9,7 +9,7 @@
     - It provides an NSCoder instance as a parameter, which you need only if you are using iOS serialization APIs. This is not used often, so you can ignore the parameter. If you are curious, serialization transforms an object in a byte stream that you can save on disk or send over the network.
 
 - Application : 
-    - During the initalization phase of a view controller, you usually allocate the resources that the view controller will need during its lifetime. These include model objects or other auxiliary controllers, like network controllers.
+    - During the initialization phase of a view controller, you usually allocate the resources that the view controller will need during its lifetime. These include model objects or other auxiliary controllers, like network controllers.
     - Previous view controllers might also pass these objects to the current one, so you do not always need to instantiate them in every view controller.
 
 - Things to take care of :  
@@ -78,7 +78,7 @@
 **viewDidDisappear(_:)**
 
 - After a view controller gets removed from the screen, this method gets called.
-- You usually override this method to stop tasks that are should not run while a view controller is not on screen.
+- You usually override this method to stop tasks that should not run while a view controller is not on screen.
 - For example, you can stop listening to notifications, observing other objects properties, monitoring the device sensors or a network call that is not needed anymore.
 
 **deinit()**
