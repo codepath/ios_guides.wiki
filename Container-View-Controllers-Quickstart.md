@@ -28,8 +28,8 @@ create XIB file`.
 You'll generally want a way for the user to control or navigate between
 the child view controllers.  You'll probably also want add one or more
 blank view elements to serve as placeholders for the views of the child
-view controllers.  Add `@IBOutlets` for any components you'll need
-programmatically manipulate and  `@IBActions` for any events to which you
+view controllers.  Add `@IBOutlets` for any components you'll need to
+programmatically manipulate and `@IBActions` for any events to which you
 want to respond.
 
 <a href="https://imgur.com/vEx95BQ"><img src="https://i.imgur.com/vEx95BQ.gif" title="source: imgur.com" /></a>
