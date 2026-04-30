@@ -20,7 +20,7 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 
 ### Database
 
-- There isn't any data to see yet, but this is where all your Parse user's and objects will be displayed.
+- There isn't any data to see yet, but this is where all your Parse users and objects will be displayed.
    <img width="1011" alt="7_b4a_database_initial_empty" src="https://user-images.githubusercontent.com/117043423/198935222-5732c143-f868-4503-8e66-f8f8376c961c.png">
 
 ### App Settings
@@ -61,7 +61,7 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 1. As the docs mention, creating and setting keys and values on a `PFObject` is quite similar to working with a Swift `Dictionary`.
 1. Add the _save object_ snippet right after you initialize the Parse SDK in order to test it.
    - Feel free to switch up any of the keys and values to help prove to yourself that things are really working as expected. It's also helpful to add print statements in the case of success or errors.
-   ```
+   ```swift
    let gameScore = PFObject(className:"GameScore")
    gameScore["score"] = 5000
    gameScore["playerName"] = "Kingsley 🐶"

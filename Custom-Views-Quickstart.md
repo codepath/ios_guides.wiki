@@ -33,7 +33,7 @@ class you just created.
 
 ### Step 4: Connect outlets
 Open the Assistant Editor and pick your custom class.  Create outlets
-for anything you'll need to manipulate or set programatically.
+for anything you'll need to manipulate or set programmatically.
 
 <a href="https://imgur.com/tgBhRiF"><img src="https://i.imgur.com/tgBhRiF.gif" title="source: imgur.com" /></a>
 
@@ -130,8 +130,8 @@ class ViewController: UIViewController {
 }
 ```
 
-### Using a custom view programatically
-To instantiate your view programatically, you can call `initWithFrame`
+### Using a custom view programmatically
+To instantiate your view programmatically, you can call `initWithFrame`
 on your custom class.  You'll have to manually add it as subview.
 
 ```swift

@@ -6,7 +6,7 @@
 
 Create and show the alertView as below. Title, message, delegate, cancelButtonTitle, otherButtonTitles are all optional.
 
-```
+```swift
 var alertView = UIAlertView(title: "Title", message: "Message", delegate: self, cancelButtonTitle: "OK", otherButtonTitles: "Option 1", "Option 2")
 alertView.show()
 
@@ -14,7 +14,7 @@ alertView.show()
 
 If you don't have any otherButtonTitles, you should omit the parameter, as below.
 
-```
+```swift
 var alertView = UIAlertView(title: "Title", message: "Message", delegate: self, cancelButtonTitle: "OK")
 alertView.show()
 
@@ -24,7 +24,7 @@ alertView.show()
 
 Set your view controller to be a UIAlertViewDelegate
 
-```
+```swift
 class MyViewController: UIViewController, UIAlertViewDelegate {
 	...
 }
@@ -33,7 +33,7 @@ class MyViewController: UIViewController, UIAlertViewDelegate {
 
 Implement the UIAlertView event method, as shown below.
 
-```
+```swift
 func alertView(alertView: UIAlertView!, clickedButtonAtIndex buttonIndex: Int) {
 	// buttonIndex is 0 for Cancel
 	// buttonIndex ranges from 1-n for the other buttons.	
@@ -45,9 +45,9 @@ func alertView(alertView: UIAlertView!, clickedButtonAtIndex buttonIndex: Int) {
 
 ### Dismissing the UIAlertView
 
-Sometimes, you may want to dismiss an alert view programatically before a user dismisses it by tapping a button.
+Sometimes, you may want to dismiss an alert view programmatically before a user dismisses it by tapping a button.
 
-```
+```swift
 alertView.dismissWithClickedButtonIndex(0, animated: true)
 
 ```

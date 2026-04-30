@@ -26,7 +26,7 @@ In order to define our own custom views, we need to understand how views
 are defined and created.  Each view is an instance of some subclass of
 [`UIView`][uiview].  The class is responsible for defining the
 _behavior_ of the view.  It may also be responsible for the layout and
-_visual appareance_ of the view.
+_visual appearance_ of the view.
 
 However, the layout and visual appearance of a view may be described in
 a separate file created with Interface Builder (a `.xib` file).  We'll
@@ -44,9 +44,9 @@ same._
 
 Views are generally created in one of two ways:
 
-1. You can programatically instantiate a view by calling
+1. You can programmatically instantiate a view by calling
    [`initWithFrame`][initwithframe].  This is generally done in a view
-contoller's `viewDidLoad` method or in code that is responding to some
+controller's `viewDidLoad` method or in code that is responding to some
 event.  In this case you will need to manually add the view to the view
 hierarchy.
 
@@ -81,9 +81,9 @@ image.
 
 <a href="https://imgur.com/isne6el"><img src="https://i.imgur.com/isne6ell.png" title="source: imgur.com" /></a>
 
-## Using custom views defined programatically
+## Using custom views defined programmatically
 We can define both the appearance and behavior of our custom view
-programatically in the `CaptionableImageView` class as follows.
+programmatically in the `CaptionableImageView` class as follows.
 
 ```swift
 class CaptionableImageView: UIView {
@@ -132,10 +132,10 @@ class CaptionableImageView: UIView {
 Note that both our `initWithCoder` and `initWithFrame` methods call
 another method `initSubviews` that does the real initialization work.
 This is a common pattern when you need to create a custom view can be
-used both programatically and within a nib.
+used both programmatically and within a nib.
 
 ### Programmatic instantiation
-To use this programatically is fairly straightforward.  We simply
+To use this programmatically is fairly straightforward.  We simply
 instantiate the view and add it as subview.
 
 ```swift
@@ -401,10 +401,10 @@ class CaptionableImageView: UIView {
 }
 ```
 
-### Loading programatically
+### Loading programmatically
 How we use the `CaptionableImageView` actually remains exactly the same
 [as before](#programmatic-instantiation) when we defined it completely
-programatically.  We call `initWithFrame` and the logic inside the
+programmatically.  We call `initWithFrame` and the logic inside the
 `CaptionableImageView` itself handles the loading of the nib and
 management of its internal view hierarchy for us.
 
@@ -428,7 +428,7 @@ class ViewController: UIViewController {
 Again the procedure to use the `CaptionableImageView` inside another nib
 or storyboard remains exactly the same [as
 before](#embedding-in-a-nib-or-storyboard) when we defined the custom
-view programatically.  We add a `View` object to our nib/storyboard in
+view programmatically.  We add a `View` object to our nib/storyboard in
 Interface Builder and set its custom class to `CaptionableImageView`.
 When this nib/storyboard is loaded it will call `initWithCoder` which
 will load `CaptionableImageView.xib` and set up the internal view

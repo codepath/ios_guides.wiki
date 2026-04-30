@@ -79,7 +79,7 @@ Scroll views support zooming in and out using the pinch gesture. In order to ena
 
 #### Step 1: Choose minimum and maximum zoom levels
 
-In Storyboard or programatically, configure the minimum and maximum allowable zoom levels. For example, if you choose a maximum zoom level of 3, that means you're allowing a user to zoom in by a factor of 3.
+In Storyboard or programmatically, configure the minimum and maximum allowable zoom levels. For example, if you choose a maximum zoom level of 3, that means you're allowing a user to zoom in by a factor of 3.
 
 ![Configuring zoom levels in Storyboard|600](https://i.imgur.com/q0pk6b1.png)
 

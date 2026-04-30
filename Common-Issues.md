@@ -31,7 +31,7 @@ The console will be our first source for error printouts. Scroll all the way to 
 - **Translation:** This basically means that sometime while your app was running, it was looking for something and instead got nothing, **nil**.
 - **Common Cause** An outlet was created but got disconnected.
 - **Diagnose:**   
-   - **Step 1:** We find our first clue is in the console. It tells us that something has no (nil) value. s
+   - **Step 1:** We find our first clue is in the console. It tells us that something has no (nil) value.
    - **Step 2:** We check the Variables Window next. When we expand the **self** heading, we see that, **pigImageView** = (UIImageView!) nil, "nil" being the keyword. This means ``pigImageView`` has no value, and Xcode is telling us that it should.
    - **Step 3:** We go to the swift file where that variable is declared. We notice that the little circle to the left where we make connections is empty. AH HA! Our code was trying to do something with the pigImageView, but it was not connected to the actual imageView in the Storyboard.
 - **Solution:** Reconnect by dragging from the empty circle to our pig imageView in Storyboard.  
@@ -68,7 +68,7 @@ The console will be our first source for error printouts. Scroll all the way to 
 ![Adjust Scroll View Insets gif](https://i.imgur.com/lQH6X5r.gif)
 
 #### 2. Image Views don't respond to your gestures.
-- **Solution:** Click on the Image View where the Gesture Recognizer has been adde and navigate to the Attributes Inspector (DJ Slider) inside the Utilities Pane. **Check, "User Interaction Enabled"**.  
+- **Solution:** Click on the Image View where the Gesture Recognizer has been added and navigate to the Attributes Inspector (DJ Slider) inside the Utilities Pane. **Check, "User Interaction Enabled"**.  
 
 ![User Interaction Enabled](https://i.imgur.com/GciPd8b.gif)  
 

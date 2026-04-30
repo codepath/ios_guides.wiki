@@ -9,7 +9,7 @@ Add WebKit to your project's "Linked Frameworks and Libraries"
 
 ### Step 1: Add WebKit View (not UIWebView) to Storyboard
 
-Drag and drop a WebKit View from the Object Library to the main view of your ViewController. Drag the edges of the view to adjust it's size. 
+Drag and drop a WebKit View from the Object Library to the main view of your ViewController. Drag the edges of the view to adjust its size. 
 
 ### Step 2: Create a custom ViewController file
 

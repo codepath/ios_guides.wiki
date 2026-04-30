@@ -79,7 +79,7 @@ Install ffi
 `sudo arch -x86_64 gem install ffi`
 
 Re-installing dependency
-> If "pod install" doen't work, try this
+> If "pod install" doesn't work, try this
 `arch -x86_64 pod install`
 
 If you are having issues installing Ruby, gems, or cocoapods, try these:

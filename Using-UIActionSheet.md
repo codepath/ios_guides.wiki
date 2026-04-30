@@ -5,7 +5,7 @@
 
 Create and show the action sheet as below. The destructive title will appear in red.
 
-```
+```swift
 var actionSheet = UIActionSheet(title: "Log Out", delegate: self, cancelButtonTitle: "Cancel", destructiveButtonTitle: "Log Out")
 actionSheet.showInView(view)
 
@@ -15,7 +15,7 @@ actionSheet.showInView(view)
 
 Set your view controller to be a UIActionSheetDelegate
 
-```
+```swift
 class MyViewController: UIViewController, UIActionSheetDelegate {
 	...
 }
@@ -24,8 +24,8 @@ class MyViewController: UIViewController, UIActionSheetDelegate {
 
 Implement the UIActionSheet event method, as shown below.
 
-```
-func actionSheet(actionSheet: UIActionSheet!, clickedButtonAtIndex buttonIndex: Int)
+```swift
+func actionSheet(actionSheet: UIActionSheet!, clickedButtonAtIndex buttonIndex: Int) {
 	// buttonIndex is 0 for Cancel
 	// buttonIndex ranges from 1-n for the other buttons.	
 }

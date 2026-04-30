@@ -477,7 +477,7 @@ This can be configured programmatically in your view controller's
 **When working directly with a search bar:**
 
 ```swift
-        // create the search bar programatically since you won't be
+        // create the search bar programmatically since you won't be
         // able to drag one onto the navigation bar
         searchBar = UISearchBar()
         searchBar.sizeToFit()
@@ -489,7 +489,7 @@ This can be configured programmatically in your view controller's
         navigationItem.titleView = searchBar
 ```
 ```objc
-    // create the search bar programatically since you won't be
+    // create the search bar programmatically since you won't be
     // able to drag one onto the navigation bar
     self.searchBar = [[UISearchBar alloc] init];
     [self.searchBar sizeToFit];
