@@ -83,5 +83,3 @@ You will need to either expose a url with a different domain (i.e. deeplink.exam
 * <https://developer.apple.com/ios/universal-links/>
 * <https://medium.com/@abhimuralidharan/universal-links-in-ios-79c4ee038272/>
 * <https://developer.apple.com/videos/play/wwdc2015/509/>
-
-суки тупые
