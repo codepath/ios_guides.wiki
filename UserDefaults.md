@@ -46,7 +46,7 @@ NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
 ```
 
-**Note:** The `synchronize()` call shown above is unnecessary and deprecated. UserDefaults automatically persists data — you do not need to call `synchronize()` in modern iOS development. Apple's documentation states the method is "unnecessary and shouldn't be used."
+**Note:** The `synchronize` call shown above is unnecessary. Both `NSUserDefaults` (Objective-C) and `UserDefaults` (Swift) automatically persist data — calling `synchronize` / `synchronize()` is not needed in modern iOS development. Apple's documentation states the method is "unnecessary and shouldn't be used."
 
 ### Step 2: Loading Data
 

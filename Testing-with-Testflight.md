@@ -4,7 +4,7 @@
 
 Open [App Store Connect](https://appstoreconnect.apple.com) and log in with your AppleID. Select the MyApps icon to go to manage your App Records. Click the + icon and select "New iOS App" as shown here.
 
-![Create an App in iTunes Connect|700](https://i.imgur.com/95JJRJU.gif)
+![Create an App in App Store Connect|700](https://i.imgur.com/95JJRJU.gif)
 
 Note that the SKU simply needs to be a number that is greater than 1 digit and is not used by another App.
 

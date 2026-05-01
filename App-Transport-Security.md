@@ -92,7 +92,9 @@ $ ifconfig -l
 lo0 gif0 stf0 en0 en1 p2p0 fw0 ppp0 utun0
 ```
 
-Open Finder on the Mac (macOS Catalina or later) or iTunes on older macOS versions.  Click on the iPhone in the sidebar under Locations.
+**macOS Catalina or later:** Open Finder on the Mac and click on the iPhone under Locations in the sidebar.
+
+**Older macOS (with iTunes):** Open iTunes on the Mac and click on the icon for the iPhone device.
 
 Click the Serial number text to display the UDID.  Record the UDID by using Ctrl-Click to copy the UDID.
 
