@@ -46,7 +46,7 @@ NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
 ```
 
-Note the `synchronize` call. UserDefaults automatically and periodically synchronizes, but to manually flush the keys and values to disk, call `synchronize` to guarantee that your updates are saved.
+**Note:** The `synchronize()` call shown above is unnecessary and deprecated. UserDefaults automatically persists data — you do not need to call `synchronize()` in modern iOS development. Apple's documentation states the method is "unnecessary and shouldn't be used."
 
 ### Step 2: Loading Data
 
