@@ -297,6 +297,8 @@ It might not look like much, but a significant amount of code is saved from the 
 Codable can save you a significant amount of time in writing networking code, and it's growing in popularity, so I highly recommend picking it up!
   
 ### AFNetworking
+> **Note:** The Swift example below was written for AFNetworking 2.x and uses `AFHTTPRequestOperationManager`, which was removed in AFNetworking 3.0. Since AFNetworking is now fully deprecated, prefer URLSession or Alamofire for new projects (see the deprecation note above).
+
 This code starts to look a little cleaner with AFNetworking.
 AFNetworking does some error handling for us and gives us a way to
 provide a failure handler.  Also note that we no longer have to parse

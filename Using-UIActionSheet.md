@@ -1,3 +1,4 @@
+**NOTE** UIActionSheet has been deprecated since iOS 8. Use [[Using UIAlertController]] with `preferredStyle: .actionSheet` instead.
 
 ![Action|250](https://i.imgur.com/8JfoPh3.gif)
 

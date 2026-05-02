@@ -21,45 +21,45 @@ Let's walk through an example where we download an image from a remote URL and t
 ```swift
 // Assume we have an `imageView` property on self
 private func loadWallpaper() {
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0)) { [weak self] in
+    DispatchQueue.global(qos: .background).async { [weak self] in
         guard
-            let wallpaperURL = NSURL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-157301.jpg"),
-            let imageData = NSData(contentsOfURL: wallpaperURL)
+            let wallpaperURL = URL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-157301.jpg"),
+            let imageData = try? Data(contentsOf: wallpaperURL)
         else {
             return
         }
 
-        dispatch_async(dispatch_get_main_queue()) {
+        DispatchQueue.main.async {
             self?.imageView.image = UIImage(data: imageData)
         }
     }
 }
 ```
 
-- Most uses of GCD start with a call to `dispatch_async`, which takes in a queue to use and the block to execute
-- In our example, we'd like to execute the wallpaper download on a background queue, so we make use of the system-defined global queue with a background quality of service (QoS), `DISPATCH_QUEUE_PRIORITY_BACKGROUND`.
-  - The flag passed into `dispatch_get_global_queue` should always be 0
+- Most uses of GCD start with a call to `DispatchQueue.global(qos:).async`, which dispatches a block to a global background queue.
+- In our example, we'd like to execute the wallpaper download on a background queue, so we use `DispatchQueue.global(qos: .background).async`. The `qos` parameter specifies the quality of service; `.background` is the lowest priority, suitable for maintenance tasks that are not user-facing.
 - Now we have the block of work to execute
-  - We construct a `NSURL` via its failable `String` initializer and then fetch the data associated with that resource via `NSData(contentsOfURL:)`.
+  - We construct a `URL` via its failable `String` initializer and then fetch the data associated with that resource via `try? Data(contentsOf:)`.
 - If the above step completes successfully (else we just return from the block), we now have our data at hand!
-- To update `imageView`'s `image` property, we need to make sure we return to the main thread via `dispatch_async(dispatch_get_main_queue()) { /* ... */ }`. _Remember in iOS, all UI updates should be performed on the main thread_. Inside the main thread block, we set the image using the `NSData` initializer on `UIImage`.
+- To update `imageView`'s `image` property, we need to make sure we return to the main thread via `DispatchQueue.main.async { /* ... */ }`. _Remember in iOS, all UI updates should be performed on the main thread_. Inside the main thread block, we set the image using the `Data` initializer on `UIImage`.
 
 Now that we've seen a one-off block example, let's dive into how you can accomplish groups of dependent tasks. Imagine you wanted to download multiple wallpapers and present an alert to the user when all of the images finish loading. Dispatch groups will be your best friends in these scenarios!
 
-First, let's refactor the `loadWallpaper` function from the previous example to accept a `dispatch_group_t` and a target URL.
+First, let's refactor the `loadWallpaper` function from the previous example to accept a `DispatchGroup` and a target URL.
 
 ```swift
-private func loadWallpaper(group: dispatch_group_t, url: String) {
-    dispatch_group_async(group, dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0)) { [weak self] in
+private func loadWallpaper(group: DispatchGroup, url: String) {
+    group.enter()
+    DispatchQueue.global(qos: .background).async {
         defer {
-            dispatch_group_leave(group)
+            group.leave()
         }
 
         guard
-            let wallpaperURL = NSURL(string: url),
-            let imageData = NSData(contentsOfURL: wallpaperURL)
+            let wallpaperURL = URL(string: url),
+            let imageData = try? Data(contentsOf: wallpaperURL)
         else {
-            // In production scenarios, we would want error handing here
+            // In production scenarios, we would want error handling here
             return
         }
 
@@ -69,113 +69,60 @@ private func loadWallpaper(group: dispatch_group_t, url: String) {
 }
 ```
 
-- The function has been modified slightly to accept a parameter `group` of type `dispatch_group_t` (we'll go into how to create these groups in the next snippet) and a target URL. Additionally, our previous call to `dispatch_async` has been replaced with `dispatch_group_async`, signaling that the block should be associated with `group`. Lastly, after completing our work with the resulting `imageData` we must notify `group` that the block is complete via `dispatch_group_leave`.
+- The function has been modified slightly to accept a parameter `group` of type `DispatchGroup` (we'll go into how to create these groups in the next snippet) and a target URL. We call `group.enter()` before dispatching the block to signal the group that work is starting, then `group.leave()` inside a `defer` at the end of the block — these must always be balanced.
 
 To use `loadWallpaper(_:url:)` a call site could look like so:
 
 ```swift
 private func fetchAllWallpapers() {
-        let urls = [
-            "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329991.jpg",
-            "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329805.jpg",
-            "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-330201.jpg"
-        ]
+    let urls = [
+        "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329991.jpg",
+        "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329805.jpg",
+        "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-330201.jpg"
+    ]
 
-        let wallpaperGroup = dispatch_group_create()
+    let wallpaperGroup = DispatchGroup()
 
-        urls.forEach {
-            dispatch_group_enter(wallpaperGroup)
-            loadWallpaper(wallpaperGroup, url: $0)
-        }
-
-        dispatch_group_notify(wallpaperGroup, dispatch_get_main_queue()) { [weak self] in
-            let alertController = UIAlertController(title: "Done!", message: "All images have downloaded", preferredStyle: .Alert)
-            alertController.addAction(UIAlertAction(title: "OK", style: .Default, handler: nil))
-
-            self?.presentViewController(alertController, animated: true, completion: nil)
-        }
+    urls.forEach {
+        loadWallpaper(group: wallpaperGroup, url: $0)
     }
-```
 
-- We start by creating a dispatch group, `wallpaperGroup`, using `dispatch_group_create()`
-- With the group in hand, we loop over all of the wallpaper URLs, first signaling to the group that we are about to start an operation by making a call to `dispatch_group_enter(wallpaperGroup)` (each group entry call must pair with a group leave call). We then proceed to call `loadWallpaper(_:url:)`
-- To run code after completion of the group, we specify a block in a `dispatch_group_notify` call. In our case, we'll simply present a `UIAlertController` letting the user know that all of the downloads have finished.
+    wallpaperGroup.notify(queue: .main) { [weak self] in
+        let alertController = UIAlertController(title: "Done!", message: "All images have downloaded", preferredStyle: .alert)
+        alertController.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
 
-While GCD can be extremely powerful, it can be a bit cumbersome to work with in practice. To help with this, [Luo Jie](https://github.com/beeth0ven) came up with a [Swifty GCD wrapper](http://nshipster.com/new-years-2016/#swiftier-gcd) that I often use in my projects:
-
-```swift
-protocol ExcutableQueue {
-    var queue: dispatch_queue_t { get }
-}
-
-extension ExcutableQueue {
-    func execute(closure: () -> Void) {
-        dispatch_async(queue, closure)
-    }
-}
-
-enum Queue: ExcutableQueue {
-    case Main
-    case UserInteractive
-    case UserInitiated
-    case Utility
-    case Background
-
-    var queue: dispatch_queue_t {
-        switch self {
-        case .Main:
-            return dispatch_get_main_queue()
-        case .UserInteractive:
-            return dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0)
-        case .UserInitiated:
-            return dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0)
-        case .Utility:
-            return dispatch_get_global_queue(QOS_CLASS_UTILITY, 0)
-        case .Background:
-            return dispatch_get_global_queue(QOS_CLASS_BACKGROUND, 0)
-        }
-    }
-}
-
-enum SerialQueue: String, ExcutableQueue {
-    case DownLoadImage = "myApp.SerialQueue.DownLoadImage"
-    case UpLoadFile = "myApp.SerialQueue.UpLoadFile"
-
-    var queue: dispatch_queue_t {
-        return dispatch_queue_create(rawValue, DISPATCH_QUEUE_SERIAL)
+        self?.present(alertController, animated: true, completion: nil)
     }
 }
 ```
 
-Using this wrapper, our example above could be rewritten as:
+- We start by creating a dispatch group, `wallpaperGroup`, using `DispatchGroup()`
+- With the group in hand, we loop over all of the wallpaper URLs and call `loadWallpaper(group:url:)`, which internally calls `group.enter()` before dispatching and `group.leave()` in a defer inside the async block.
+- To run code after all tasks in the group complete, we call `wallpaperGroup.notify(queue:)`. In our case, we'll simply present a `UIAlertController` letting the user know that all of the downloads have finished.
+
+Modern Swift's `DispatchQueue` API is already concise and idiomatic, so no custom wrapper is needed. The pattern from above reads cleanly as-is:
 
 ```swift
-Queue.Background.execute {
-    guard
-        let url = NSURL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-157301.jpg"),
-        let data = NSData(contentsOfURL: url)
-    else {
-        return
-    }
-
-    Queue.Main.execute { [weak self] in
-        self?.imageView.image = UIImage(data: data)
+DispatchQueue.global(qos: .background).async {
+    // background work
+    DispatchQueue.main.async {
+        // update UI on main thread
     }
 }
 ```
 
 ### NSOperation
 
-To start, we'll port the wallpaper downloading example to use an `NSBlockOperation`. `NSBlockOperation` is a simple wrapper on a block of work that can be added to a queue.
+To start, we'll port the wallpaper downloading example to use a `BlockOperation`. `BlockOperation` is a simple wrapper on a block of work that can be added to a queue.
 
 ```swift
-private func loadWallpaper(queue: NSOperationQueue, url: String) {
-    guard let wallpaperURL = NSURL(string: url) else { return }
+private func loadWallpaper(queue: OperationQueue, url: String) {
+    guard let wallpaperURL = URL(string: url) else { return }
 
-    let downloadOperation = NSBlockOperation {
-        guard let imageData = NSData(contentsOfURL: wallpaperURL) else { return }
+    let downloadOperation = BlockOperation {
+        guard let imageData = try? Data(contentsOf: wallpaperURL) else { return }
 
-        NSOperationQueue.mainQueue().addOperationWithBlock { [weak self] in
+        OperationQueue.main.addOperation { [weak self] in
             self?.imageView.image = UIImage(data: imageData)
         }
     }
@@ -184,21 +131,21 @@ private func loadWallpaper(queue: NSOperationQueue, url: String) {
 }
 ```
 
-- The initializer for `NSBlockOperation` simply takes a block to run. In our case, we'll download the data from `wallpaperURL` and return to the main queue to set the `image` property on `imageView`
+- The initializer for `BlockOperation` simply takes a block to run. In our case, we'll download the data from `wallpaperURL` and return to the main queue to set the `image` property on `imageView`
 - After initializing `downloadOperation`, we add it to `queue`
 
-When creating an `NSOperationQueue`, you have a few points of customization
+When creating an `OperationQueue`, you have a few points of customization
 
 ```swift
-let queue = NSOperationQueue()
+let queue = OperationQueue()
 queue.maxConcurrentOperationCount = 1
 
-// If you want to hold the queue, use the `suspended` property
-queue.suspended = true
+// If you want to hold the queue, use the `isSuspended` property
+queue.isSuspended = true
 ```
 
-- The `maxConcurrentOperationCount` property allows you to set a limit on how many operations may run concurrently in a given queue. Setting this to 1, implies your queue will be serial (queing order may not be preserved, as operations only run when their `ready` flag is set to true). If this property isn't set, it defaults to `NSOperationQueueDefaultMaxConcurrentOperationCount`, which is dictated by system conditions.
-- By default, all operations that are ready (`ready` property is true) are run when added to a queue. You can halt all execution on a queue by setting the `suspended` property to true.
+- The `maxConcurrentOperationCount` property allows you to set a limit on how many operations may run concurrently in a given queue. Setting this to 1, implies your queue will be serial (queuing order may not be preserved, as operations only run when their `ready` flag is set to true). If this property isn't set, it defaults to `OperationQueue.defaultMaxConcurrentOperationCount`, which is dictated by system conditions.
+- By default, all operations that are ready (`ready` property is true) are run when added to a queue. You can halt all execution on a queue by setting the `isSuspended` property to true.
 
 `NSOperation`s become really powerful when you separate them out into operation subclasses. To demonstrate this, let's make a wallpaper resizing operation. We'll need to subclass a [custom wrapper](https://gist.github.com/Jasdev/ba9f03747086d4939e55) of `NSOperation` that has the proper KVO notifications in place (see 'Subclassing Notes' in the [docs](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/NSOperation_class/)).
 
@@ -212,10 +159,10 @@ class ResizeImageOperation: Operation {
     }
 
     let targetSize: CGSize
-    let path: NSURL
+    let path: URL
     var error: Error?
 
-    init(size: CGSize, path: NSURL) {
+    init(size: CGSize, path: URL) {
         self.targetSize = size
         self.path = path
     }
@@ -226,7 +173,7 @@ class ResizeImageOperation: Operation {
             finish()
         }
 
-        guard let sourceImage = UIImage(contentsOfFile: path.absoluteString) else {
+        guard let sourceImage = UIImage(contentsOfFile: path.path) else {
             error = Error.FileReadError
             return
         }
@@ -248,7 +195,7 @@ class ResizeImageOperation: Operation {
         defer { UIGraphicsEndImageContext() }
 
         let rect = CGRect(origin: .zero, size: imageSize)
-        sourceImage.drawInRect(rect)
+        sourceImage.draw(in: rect)
 
         guard
             let resizedImage = UIGraphicsGetImageFromCurrentImageContext(),
@@ -258,7 +205,7 @@ class ResizeImageOperation: Operation {
             return
         }
 
-        guard imageData.writeToFile(path.absoluteString, atomically: true) else {
+        guard imageData.write(toFile: path.path, atomically: true) else {
             error = Error.WriteError
             return
         }
@@ -274,19 +221,19 @@ class ResizeImageOperation: Operation {
 Now that we have a resizing operation in hand, let's refactor our download operation a bit to work with it:
 
 ```swift
-private func downloadWallpaper(url: NSURL, path: NSURL) -> NSOperation {
-    return NSBlockOperation {
+private func downloadWallpaper(url: URL, path: URL) -> Operation {
+    return BlockOperation {
         guard
-            let imageData = NSData(contentsOfURL: url),
+            let imageData = try? Data(contentsOf: url),
             let image = UIImage(data: imageData)
         else { return }
 
-        UIImageJPEGRepresentation(image, 1.0)?.writeToFile(path.absoluteString, atomically: true)
+        UIImageJPEGRepresentation(image, 1.0)?.write(toFile: path.path, atomically: true)
     }
 }
 ```
 
-- We now return an `NSOperation` and have the operation write the image data to disk.
+- We now return an `Operation` and have the operation write the image data to disk.
 
 Lastly, to make the download and resize operations dependent, we can use them like so:
 
@@ -294,12 +241,11 @@ Lastly, to make the download and resize operations dependent, we can use them li
 // Assume self has `imageView` and `wallpaperQueue` properties
 
 if
-    let cacheDirectory = NSSearchPathForDirectoriesInDomains(.CachesDirectory, .UserDomainMask, true).first,
-    let cacheDirectoryURL = NSURL(string: cacheDirectory)
+    let cacheDirectory = NSSearchPathForDirectoriesInDomains(.cachesDirectory, .userDomainMask, true).first
 {
-
-    let targetURL = cacheDirectoryURL.URLByAppendingPathComponent("wallpaper.jpg")
-    let downloadOperation = downloadWallpaper(NSURL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329991.jpg")!, path: targetURL)
+    let cacheDirectoryURL = URL(fileURLWithPath: cacheDirectory)
+    let targetURL = cacheDirectoryURL.appendingPathComponent("wallpaper.jpg")
+    let downloadOperation = downloadWallpaper(url: URL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329991.jpg")!, path: targetURL)
 
     let resizeOperation = ResizeImageOperation(size: CGSize(width: imageView.bounds.size.width * 2, height: imageView.bounds.size.height * 2), path: targetURL)
     resizeOperation.addDependency(downloadOperation)
@@ -312,20 +258,20 @@ if
 
         guard
             let path = resizeOperation?.path,
-            let imageData = NSData(contentsOfFile: path.absoluteString)
+            let imageData = try? Data(contentsOf: path)
         else {
             return
         }
 
-        NSOperationQueue.mainQueue().addOperationWithBlock {
+        OperationQueue.main.addOperation {
             self?.imageView.image = UIImage(data: imageData)
         }
     }
 
-    wallpaperQueue.suspended = true
+    wallpaperQueue.isSuspended = true
     wallpaperQueue.addOperation(downloadOperation)
     wallpaperQueue.addOperation(resizeOperation)
-    wallpaperQueue.suspended = false
+    wallpaperQueue.isSuspended = false
 }
 ```
 
@@ -345,13 +291,13 @@ If our target selector had no argument, the selector would simply be `"sleepAndP
 
 ```swift
 func sleepAndPrint(message: String) {
-    NSThread.sleepForTimeInterval(1)
+    Thread.sleep(forTimeInterval: 1)
     print(message)
 }
 ```
 
 ## Key Takeaways
 
-We've used GCD, `NSoperation`s, and `NSObject`'s `performSelectorInBackground` method as means of performing work in a multithreaded fashion. If you have small units of work to perform, you'll want to reach for GCD or `performSelectorInBackground`. On the other hand, if you have larger operations that may have dependencies, `NSOperation` should be your tool of choice. For more info on these topics check out Apple's [Thread Programming Guide](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Multithreading/Introduction/Introduction.html) and the WWDC 2015 session on [Advanced NSOperations](https://developer.apple.com/videos/play/wwdc2015-226/)!
+We've used GCD, `Operation`s, and `NSObject`'s `performSelectorInBackground` method as means of performing work in a multithreaded fashion. If you have small units of work to perform, you'll want to reach for GCD or `performSelectorInBackground`. On the other hand, if you have larger operations that may have dependencies, `Operation` should be your tool of choice. For more info on these topics check out Apple's [Thread Programming Guide](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Multithreading/Introduction/Introduction.html) and the WWDC 2015 session on [Advanced NSOperations](https://developer.apple.com/videos/play/wwdc2015-226/)!
 
 - [@jasdev](https://twitter.com/jasdev)
