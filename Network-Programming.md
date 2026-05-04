@@ -281,7 +281,7 @@ class Movie {
             if let error = error {
                 errorCallBack?(error)
             } else if let data = data,
-                let filmResponse = try! JSONDecoder().decode(MovieResponse.self, from: data) {
+                let filmResponse = try? JSONDecoder().decode(MovieResponse.self, from: data) {
                 //print(filmResponse.films)
                 successCallBack(filmResponse.films)
             }
