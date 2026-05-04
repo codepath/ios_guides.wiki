@@ -170,7 +170,10 @@ pod deintegrate
 **Note:** This will remove all traces of CocoaPods from your project, but will leave 3 files hanging around on disk. If you want to fully remove all traces of CocoaPods, you'll also want to delete the following 3 files: `Podfile`, `Podfile.lock`, and `*.xcworkspace`.
 
 ## Alternatives to CocoaPods
-[Carthage](https://github.com/Carthage/Carthage) is an alternative dependency management system for Cocoa applications that has gained some traction recently. It prides itself on being a simple dependency manager that avoids the complexity of CocoaPods. To keep this simplicity, it doesn't automatically integrate the dependencies into your project (you must do that yourself). It also only supports iOS8 and above. 
+
+**[Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app)** is Apple's first-party dependency manager, built directly into Xcode (supported for iOS projects since Xcode 11). It requires no external installation and is now the recommended approach for new projects. You add packages via Xcode's *File → Add Package Dependencies…* menu.
+
+[Carthage](https://github.com/Carthage/Carthage) is a third-party dependency management system for Cocoa applications. It prides itself on being a simple dependency manager that avoids the complexity of CocoaPods. To keep this simplicity, it doesn't automatically integrate the dependencies into your project (you must do that yourself).
 
 ## References
 * https://cocoapods.org
