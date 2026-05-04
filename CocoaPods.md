@@ -171,7 +171,7 @@ pod deintegrate
 
 ## Alternatives to CocoaPods
 
-**[Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app)** is Apple's first-party dependency manager, built directly into Xcode (supported for iOS projects since Xcode 11). It requires no external installation and is now the recommended approach for new projects. You add packages via Xcode's *File → Add Package Dependencies…* menu or by editing `Package.swift`.
+**[Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app)** is Apple's first-party dependency manager, built directly into Xcode (supported for iOS projects since Xcode 11). It requires no external installation and is now the recommended approach for new projects. You add packages via Xcode's *File → Add Package Dependencies…* menu.
 
 [Carthage](https://github.com/Carthage/Carthage) is a third-party dependency management system for Cocoa applications. It prides itself on being a simple dependency manager that avoids the complexity of CocoaPods. To keep this simplicity, it doesn't automatically integrate the dependencies into your project (you must do that yourself).
 

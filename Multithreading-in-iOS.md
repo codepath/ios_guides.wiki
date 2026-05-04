@@ -199,14 +199,16 @@ class ResizeImageOperation: Operation {
 
         guard
             let resizedImage = UIGraphicsGetImageFromCurrentImageContext(),
-            let imageData = UIImageJPEGRepresentation(resizedImage, 1.0)
+            let imageData = resizedImage.jpegData(compressionQuality: 1.0)
         else {
             error = Error.ResizeError
             return
         }
 
-        guard imageData.write(toFile: path.path, atomically: true) else {
-            error = Error.WriteError
+        do {
+            try imageData.write(to: path, options: .atomic)
+        } catch {
+            self.error = Error.WriteError
             return
         }
     }
@@ -228,7 +230,7 @@ private func downloadWallpaper(url: URL, path: URL) -> Operation {
             let image = UIImage(data: imageData)
         else { return }
 
-        UIImageJPEGRepresentation(image, 1.0)?.write(toFile: path.path, atomically: true)
+        try? image.jpegData(compressionQuality: 1.0)?.write(to: path, options: .atomic)
     }
 }
 ```
