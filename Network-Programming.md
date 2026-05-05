@@ -94,9 +94,9 @@ One simple way to ensure a block of code is run on the main thread using
 Grand Central Dispatch is as follows  
   
 ```objc
-dispatch_async(dispatch_get_main_queue(), {
+dispatch_async(dispatch_get_main_queue(), ^{
   // this code will be executed on the main thread
-})
+});
 ```
 
 ```swift
