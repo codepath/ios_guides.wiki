@@ -80,9 +80,7 @@ If you wish to call `present()` outside a view controller, you would do:
 // UIApplication.shared.keyWindow is deprecated in iOS 13+. Use UIWindowScene.keyWindow (iOS 15+):
 UIApplication.shared.connectedScenes
     .compactMap { $0 as? UIWindowScene }
-    .first?.keyWindow?
-    .rootViewController?
-    .present(alertController, animated: true) {
+    .first?.keyWindow?.rootViewController?.present(alertController, animated: true) {
         // optional code for what happens after the alert controller has finished presenting
     }
 ```
