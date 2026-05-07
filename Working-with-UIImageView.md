@@ -20,6 +20,8 @@ Then open the UIImageView properties pane and select the image asset (assuming y
 
 ## Loading Images from the Network with AFNetworking
 
+> **Note:** AFNetworking was deprecated in January 2023 with no further releases planned. For new projects, [Alamofire](https://github.com/Alamofire/Alamofire) is the recommended replacement. The code below is preserved for reference.
+
 The built-in UIImageView works great when the **image is locally available**, but doesn't have great support when the image needs to be downloaded over the network. This is where AFNetworking comes in handy. The following steps walk through how to pull in and use AFNetworking for **working with images over the network**.
 
 ### Setup AFNetworking

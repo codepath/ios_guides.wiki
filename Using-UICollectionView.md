@@ -81,7 +81,7 @@ func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath:
     // Access
     let cell = yourCollectionView.dequeueReusableCell(withReuseIdentifier: "YourCustomCell", for: indexPath) as! YourCustomCell
     // Do any custom modifications you your cell, referencing the outlets you defined in the Custom cell file.
-    cell.backgroundColor = UIColor.whiteColor()
+    cell.backgroundColor = UIColor.white
     cell.label.text = "item \(indexPath.item)"
 
     return cell
@@ -97,12 +97,12 @@ If you run your App at this point, you will notice that there is a big gap betwe
 Adding the following Flow Layout methods allows you to adjust the space between the cells.
 
 ```swift
-func collectionView(collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAtIndex section: Int) -> CGFloat {
+func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         
     return 4
 }
     
-func collectionView(collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAtIndex section: Int) -> CGFloat {
+func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
         
     return 1
 }

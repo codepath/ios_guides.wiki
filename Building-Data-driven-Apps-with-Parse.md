@@ -245,8 +245,6 @@ Once a user successfully logs into your application, Parse caches the logged in 
             // view controller currently being set in Storyboard as default will be overridden
             window?.rootViewController = storyboard.instantiateViewController(withIdentifier: "AuthenticatedViewController")
         }
-
-        return true
     }
 ```
 ```objc
@@ -260,8 +258,6 @@ Once a user successfully logs into your application, Parse caches the logged in 
         
         self.window.rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"AuthenticatedViewController"];
     }
-
-    return YES;
 }
 ```
 
@@ -517,7 +513,7 @@ In this example, we will create and save an object to Parse for an image that th
             // check if image is not nil
             if let image = image {
                 // get image data and check if that is not nil
-                if let imageData = UIImagePNGRepresentation(image) {
+                if let imageData = image.pngData() {
                       return PFFile(name: "image.png", data: imageData)
                 }
             }
