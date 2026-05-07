@@ -77,16 +77,21 @@ present(alertController, animated: true) {
 If you wish to call `present()` outside a view controller, you would do:
 
 ```swift
-UIApplication.shared.keyWindow?.rootViewController?.present(alertController, animated: true) {
-    // optional code for what happens after the alert controller has finished presenting
-}
+// UIApplication.shared.keyWindow is deprecated in iOS 13+. Use UIWindowScene.keyWindow (iOS 15+):
+UIApplication.shared.connectedScenes
+    .compactMap { $0 as? UIWindowScene }
+    .first?.keyWindow?.rootViewController?.present(alertController, animated: true) {
+        // optional code for what happens after the alert controller has finished presenting
+    }
 ```
 ```objc
-[[UIApplication sharedApplication].keyWindow.rootViewController presentViewController:alert
-                                                                             animated:YES
-                                                                           completion:^{
-                                                                                   // optional code for what happens after the alert controller has finished presenting
-                                                                           }];
+// UIApplication.sharedApplication.keyWindow is deprecated in iOS 13+.
+UIWindowScene *windowScene = (UIWindowScene *)[[[UIApplication sharedApplication] connectedScenes] allObjects].firstObject;
+[windowScene.keyWindow.rootViewController presentViewController:alert
+                                                       animated:YES
+                                                     completion:^{
+                                                         // optional code for what happens after the alert controller has finished presenting
+                                                     }];
 ```
 
 ## Using Action Sheets style

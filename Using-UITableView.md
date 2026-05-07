@@ -119,7 +119,7 @@ Create outlets to the custom cell class for any view you want to configure in co
 #### Step 2: Dequeue the cell
 
 ```swift
-func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
+func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
     let cell = tableView.dequeueReusableCell(withIdentifier: "YourCustomCell") as! YourCustomCell
 
     // Configure YourCustomCell using the outlets that you've defined.
@@ -210,14 +210,14 @@ Segues know where they are coming from, `segue.sourceViewController` and where t
 - Add and configure the `prepare` method to the **CustomTableViewController** file.
 
 ```swift
-override func prepare(for segue: UIStoryboardSegue, sender: AnyObject?) {
+override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
    
     // Get the index path from the cell that was tapped
     let indexPath = tableView.indexPathForSelectedRow
     // Get the Row of the Index Path and set as index 
     let index = indexPath?.row
     // Get in touch with the DetailViewController
-    let detailViewController = segue.destinationViewController as! DetailViewController
+    let detailViewController = segue.destination as! DetailViewController
     // Pass on the data to the Detail ViewController by setting it's indexPathRow value
     detailViewController.index = index          
 }

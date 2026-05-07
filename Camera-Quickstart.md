@@ -164,11 +164,10 @@ imagePickerVC.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
 ### Step 3: Implement the delegate method
 
 ```swift
-func imagePickerController(_ picker: UIImagePickerController, 
-didFinishPickingMediaWithInfo info: [String : Any]) {
+func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
     // Get the image captured by the UIImagePickerController
-    let originalImage = info[UIImagePickerControllerOriginalImage] as! UIImage
-    let editedImage = info[UIImagePickerControllerEditedImage] as! UIImage
+    let originalImage = info[UIImagePickerController.InfoKey.originalImage] as! UIImage
+    let editedImage = info[UIImagePickerController.InfoKey.editedImage] as! UIImage
 
     // Do something with the images (based on your use case)
 

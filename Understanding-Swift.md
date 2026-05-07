@@ -2,7 +2,7 @@
 
 This guide covers the main Swift concepts you'll need as you start building apps. It is meant to introduce each topic in a way that provides enough background to get you started.
 
-* Apple's <a href="https://docs.swift.org/swift-book/GuidedTour/GuidedTour.html" target=blank> **Official Swift Documentation**</a>
+* Apple's <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/" target=blank> **Official Swift Documentation**</a>
 * Download the <a href="https://developer.apple.com/swift-playgrounds/" target=blank> **Swift Playground**</a> to experiment with the latest Swift syntax
 * You can also find more resources <a href="https://developer.apple.com/swift/resources/" target=blank> **here**</a>
 

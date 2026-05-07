@@ -207,11 +207,11 @@ Now when you run your project, you should see a pop-up to request permission for
 
 Now when the user is within the map's visible region, they will appear as a blue dot Annotation.
 
-**NOTE: If you are using custom images for Annotations, add the following to the top of your `mapView:viewForAnnotation:` to keep the default user location Annotation**
+**NOTE: If you are using custom images for Annotations, add the following to the top of your `mapView(_:viewFor:)` to keep the default user location Annotation**
 
 ```swift
-func mapView(mapView: MKMapView!, viewForAnnotation annotation: MKAnnotation!) -> MKAnnotationView! {
-    if annotation.isKindOfClass(MKUserLocation) {
+func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+    if annotation is MKUserLocation {
         return nil
     }
     ...
@@ -225,8 +225,8 @@ func mapView(mapView: MKMapView!, viewForAnnotation annotation: MKAnnotation!) -
 * Then you can add the following function to your app, which gets called every time your `MapView` updates the user's location
 
 ```swift
-func mapView(mapView: MKMapView!, didUpdateUserLocation userLocation: MKUserLocation!) {
-    var annotations = [mapView.userLocation]
+func mapView(_ mapView: MKMapView, didUpdate userLocation: MKUserLocation) {
+    let annotations = [mapView.userLocation]
     mapView.showAnnotations(annotations, animated: true)
 }
 ```
@@ -237,8 +237,9 @@ func mapView(mapView: MKMapView!, didUpdateUserLocation userLocation: MKUserLoca
 * Then you can add the following function to your app, to show both the user's location Annotation and any annotation tapped
 
 ```swift 
-func mapView(mapView: MKMapView!, didSelectAnnotationView view: MKAnnotationView!) {
-    var annotations = [mapView.userLocation, view.annotation]
+func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+    var annotations: [MKAnnotation] = [mapView.userLocation]
+    if let annotation = view.annotation { annotations.append(annotation) }
     mapView.showAnnotations(annotations, animated: true)
 }
 ```
@@ -277,14 +278,14 @@ override func viewDidLoad() {
 * Finally, add these functions to start getting the user's location, and to save the user's location into your `lastLocation` variable when the manager updates. 
 
 ```swift
-func locationManager(manager: CLLocationManager!, didChangeAuthorizationStatus status: CLAuthorizationStatus) {
-    if status == CLAuthorizationStatus.AuthorizedWhenInUse {
+func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+    if status == .authorizedWhenInUse {
         manager.startUpdatingLocation()
     }
 }
 
-func locationManager(manager: CLLocationManager!, didUpdateLocations locations: [AnyObject]!) {
-    var location = locations.first as? CLLocation
+func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+    let location = locations.first
     lastLocation = location?.coordinate
 }
 ```
@@ -304,15 +305,17 @@ You can also use this [coordinate conversion service](http://www.latlong.net/con
 Here's a snippet for resizing a UIImage for MKAnnotationView's image property:
 
 ```swift
-var resizeRenderImageView = UIImageView(frame: CGRectMake(0, 0, 45, 45))
-resizeRenderImageView.layer.borderColor = UIColor.whiteColor().CGColor
+let resizeRenderImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 45, height: 45))
+resizeRenderImageView.layer.borderColor = UIColor.white.cgColor
 resizeRenderImageView.layer.borderWidth = 3.0
-resizeRenderImageView.contentMode = UIViewContentMode.ScaleAspectFill
-resizeRenderImageView.image = fullSizeImage as! UIImage
+resizeRenderImageView.contentMode = .scaleAspectFill
+resizeRenderImageView.image = fullSizeImage
 
-UIGraphicsBeginImageContextWithOptions(resizeRenderImageView.frame.size, false, 0.0) 
-resizeRenderImageView.layer.renderInContext(UIGraphicsGetCurrentContext())
-var thumbnail = UIGraphicsGetImageFromCurrentImageContext()
+UIGraphicsBeginImageContextWithOptions(resizeRenderImageView.frame.size, false, 0.0)
+if let context = UIGraphicsGetCurrentContext() {
+    resizeRenderImageView.layer.render(in: context)
+}
+let thumbnail = UIGraphicsGetImageFromCurrentImageContext()
 UIGraphicsEndImageContext()
 ```
 
@@ -327,21 +330,21 @@ var thumbnailImageByAnnotation = [NSValue : UIImage]()
 
 func addAnnotationWithThumbnailImage(thumbnail: UIImage) {
     let annotation = MKPointAnnotation()
-    var locationCoordinate = CLLocationCoordinate2DMake(37.783333, -122.416667)
+    let locationCoordinate = CLLocationCoordinate2DMake(37.783333, -122.416667)
     annotation.coordinate = locationCoordinate
 
     thumbnailImageByAnnotation[NSValue(nonretainedObject: annotation)] = thumbnail
     mapView.addAnnotation(annotation)
 }
 
-func getOurThumbnailForAnnotation(annotation : MKAnnotation) -> UIImage?{
+func getOurThumbnailForAnnotation(annotation: MKAnnotation) -> UIImage? {
     return thumbnailImageByAnnotation[NSValue(nonretainedObject: annotation)]
 }
 
-func mapView(mapView: MKMapView!, viewForAnnotation annotation: MKAnnotation!) -> MKAnnotationView! {
+func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
     ...   
 
-    annotationView.image = getOurThumbnailForAnnotation(annotation)
+    annotationView.image = getOurThumbnailForAnnotation(annotation: annotation)
     return annotationView
 }
 ```
