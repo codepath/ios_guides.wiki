@@ -4,11 +4,13 @@
 
 ## Building your own Twitter App using OAuth
 
+> **⚠️ Note:** As of early 2026, X (formerly Twitter) no longer offers a free consumer tier for new API registrations. All new developer accounts require a paid subscription. The portal has also moved from `apps.twitter.com` to [developer.x.com](https://developer.x.com). This tutorial may not work without a paid API plan.
+
 In this guide we will try to build our own Twitter App. We will use OAuth to authenticate users and query their twitter accounts to retrieve their home timeline, profile page and other details. 
 
 ### Register your app on Twitter's developer portal
 
-The first thing you need to do is logon to [twitter's developer portal](apps.twitter.com) and create a new app. The callback field is optional, but enter some value in there as the authentication will not work if it is left empty. We will change it programmatically later.
+The first thing you need to do is logon to [X's developer portal](https://developer.x.com) and create a new app. The callback field is optional, but enter some value in there as the authentication will not work if it is left empty. We will change it programmatically later.
 
 <img src="https://i.imgur.com/iIL9d5W.png" alt="Twitter Oauth Demo" width="600" height="400" />
 
