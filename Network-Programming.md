@@ -25,7 +25,7 @@ to make URL requests and is part of Apple's Foundation Framework.
 **[NSURLSession][nsurlsessionguide]** a higher level library that is part
 of Apple's Foundation Framework.
 
-* built on top of NSURLConnection
+* a replacement for the deprecated NSURLConnection (deprecated in iOS 9)
 * better support for authentication and has a session concept
 * concept of "task" enables pausing/resuming requests
 * can perform requests while your app is in the background

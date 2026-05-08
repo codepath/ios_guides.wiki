@@ -15,7 +15,7 @@ Drag and drop a WebKit View from the Object Library to the main view of your Vie
 
 Choose: File -> New -> File...-> iOS -> Cocoa Touch Class
 
-### Step 3: Create an Outlet for the UIWebView
+### Step 3: Create an Outlet for the WKWebView
 
 Create an outlet for the WebView by ctrl + dragging from the WebView in the Storyboard to your custom ViewController swift file.
 

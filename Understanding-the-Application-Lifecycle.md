@@ -20,10 +20,10 @@ Most of the time, your app reacts to state changes through the application deleg
 For example:
 
 ```swift
-    func application(application: UIApplication,
-            didFinishLaunchingWithOptions launchOptions:[NSObject: AnyObject]?) -> Bool {
+    func application(_ application: UIApplication,
+            didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
-        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)
+        self.window = UIWindow(frame: UIScreen.main.bounds)
         self.rootViewController = ViewController()
         self.window?.rootViewController = self.rootViewController
         self.window?.makeKeyAndVisible()
