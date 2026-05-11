@@ -15,8 +15,8 @@ Interface Builder and using it in another part of your application.
 ## Creating a Custom View
 ### Step 1: Design custom view Interface Builder
 Create a `.xib` file by selecting `File -> New -> File... -> iOS -> User
-Interface -> View`.  Name your file something something descriptive like
-`CaptionableImageView`.  Open this file Interface Builder and start
+Interface -> View`.  Name your file something descriptive like
+`CaptionableImageView`.  Open this file in Interface Builder and start
 designing your view by dragging in components from the Object Library.
 
 ### Step 2: Create subclass of UIView
@@ -64,7 +64,7 @@ class CaptionableImageView: UIView {
     func initSubviews() {
         // standard initialization logic
         let nib = UINib(nibName: "CaptionableImageView", bundle: nil)
-        nib.instantiateWithOwner(self, options: nil)
+        nib.instantiate(withOwner: self, options: nil)
         contentView.frame = bounds
         addSubview(contentView)
 
@@ -77,7 +77,7 @@ class CaptionableImageView: UIView {
 ### Step 7: Add code that allows configuration of your custom view
 Finish adding the rest of the code for your custom class.  You'll want
 to give users of this class a simple way to configure the elements of
-the view without exposing them to uncessary details.  For example, in our
+the view without exposing them to unnecessary details.  For example, in our
 `CaptionableImageView` we can provide more convenient ways to set the
 image and caption.
 
@@ -143,7 +143,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
 
         // we'd probably want to set up constraints here in a real app
-        imageView = CaptionableImageView(frame: CGRectMake(0, 20, view.bounds.width, 200))
+        imageView = CaptionableImageView(frame: CGRect(x: 0, y: 20, width: view.bounds.width, height: 200))
         imageView.image = UIImage(named: "codepath_logo")
         imageView.caption = "CodePath starts new class for designers"
         view.addSubview(imageView)
