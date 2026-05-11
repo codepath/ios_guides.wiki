@@ -149,7 +149,7 @@ Once you've added your SSH key, the SSH repository URL will look like `git@gith
 There is no additional setup required for using HTTPS. However, you'll need to enter your username and password each time you run the `git pull` or `git push` commands:
 ```
 git push origin master
-<enter your username at promt>
+<enter your username at prompt>
 <enter your password at prompt>
 ```
 

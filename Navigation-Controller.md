@@ -186,13 +186,13 @@ respond should a segue with this identifier be triggered.
 
 We give the segue an identifier by selecting the storyboard and using
 the Attributes Inspector.  Notice that our prototype cell is also
-highlighted to indicate that segue will be trigged by selecting a cell.
+highlighted to indicate that segue will be triggered by selecting a cell.
 
 <img src="https://github.com/codepath/ios_guides/assets/74223402/ffa04866-6728-441d-8e7c-fc58d239611b">
 
 In our root view controller's `prepareForSegue` method, we check to see
 if the segue that was triggered matches the identifier we gave our segue
-in the storyboard.  If it does we know that the segue was trigged in
+in the storyboard.  If it does we know that the segue was triggered in
 response a user selecting a cell, and thus the `sender` parameter will
 be the cell.  If for example the segue had been triggered by a button
 tap, the `sender` would be the button.

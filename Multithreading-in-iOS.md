@@ -145,7 +145,7 @@ queue.maxConcurrentOperationCount = 1
 queue.isSuspended = true
 ```
 
-- The `maxConcurrentOperationCount` property allows you to set a limit on how many operations may run concurrently in a given queue. Setting this to 1, implies your queue will be serial (queing order may not be preserved, as operations only run when their `isReady` flag is set to true). If this property isn't set, it defaults to `OperationQueue.defaultMaxConcurrentOperationCount`, which is dictated by system conditions.
+- The `maxConcurrentOperationCount` property allows you to set a limit on how many operations may run concurrently in a given queue. Setting this to 1, implies your queue will be serial (queuing order may not be preserved, as operations only run when their `isReady` flag is set to true). If this property isn't set, it defaults to `OperationQueue.defaultMaxConcurrentOperationCount`, which is dictated by system conditions.
 - By default, all operations that are ready (`isReady` property is true) are run when added to a queue. You can halt all execution on a queue by setting the `isSuspended` property to true.
 
 `Operation`s become really powerful when you separate them out into operation subclasses. To demonstrate this, let's make a wallpaper resizing operation. Subclass `Operation` directly and override `main()` — the framework handles KVO notifications for you (see 'Subclassing Notes' in the [docs](https://developer.apple.com/documentation/foundation/operation)).

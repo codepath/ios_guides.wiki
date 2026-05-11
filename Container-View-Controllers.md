@@ -145,7 +145,7 @@ controllers by calling its
 [`removeFromParentViewController`][removefromparent] method.
 
 More information on child view controller management and implementing
-custom view controlers can be found in [guide from Apple][applecustomvcguide].
+custom view controllers can be found in [guide from Apple][applecustomvcguide].
 
 [willmovetoparent]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/willMoveToParentViewController:
 [didmovetoparent]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/didMoveToParentViewController:

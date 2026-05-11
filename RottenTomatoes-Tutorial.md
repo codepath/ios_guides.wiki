@@ -215,7 +215,7 @@ When the user clicks on a cell in the MoviesTableViewController, the "prepareFor
 <br/>
 
 #### 2.Add Segue method to transition
-* In MoviesDetalViewController.h include the Movie.h file and declare a property called "MovieDetail" of type Movie. We will pass the selected movie's info to this property before the transition to displaying the Movie Detail view occurs
+* In MoviesDetailViewController.h include the Movie.h file and declare a property called "MovieDetail" of type Movie. We will pass the selected movie's info to this property before the transition to displaying the Movie Detail view occurs
 * In MoviesTableViewController, add the "prepareForSegue:sender" method
 * Inside "prepareForSegue:sender"
   * Add if condition to check if "sender" identifier is equal to "showDetailView" identifier we had set for the Segue in IB

@@ -21,7 +21,7 @@ Click on the segue in the Storyboard and open the Properties view to choose the 
 ####The Presentation and Transition properties
 The presentation style of a view controller governs its appearance onscreen. Full screen presentation style covers the entire screen. The Page Sheet and Form Sheet styles allow portions of the underlying view controller to show through.
 
-Below is an example of the built-in transition styles Cross Disolve, Partial Curl, Flip Horizontal & Cover Vertical:
+Below is an example of the built-in transition styles Cross Dissolve, Partial Curl, Flip Horizontal & Cover Vertical:
 
 | Cover Vertical  |  Partial Curl | Flip Horizontal  |  Cross Dissolve |  
 |---|---|---|---|

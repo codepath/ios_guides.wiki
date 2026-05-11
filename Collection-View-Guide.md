@@ -430,7 +430,7 @@ Often, you'll want a cell selection to push a new view controller with details a
 
 ![Imgur](https://i.imgur.com/xjuYPVd.gif)
 
-#### Handling cell selection progammatically
+#### Handling cell selection programmatically
 You can also respond programmatically by implementing the `UICollectionViewDelegate` [`collectionView(_:didSelectItemAtIndexPath:)`][didSelectItemAtIndexPath] method.
 
 In your view controller's `viewDidLoad` method, add a line to set the collection view's delegate.

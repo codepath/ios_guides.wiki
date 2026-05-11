@@ -1899,7 +1899,7 @@ class Story {
                         successCallback(stories)
                     }
                 } else {
-                    // unexepected error happened
+                    // unexpected error happened
                     error?(nil)
                 }
             }
