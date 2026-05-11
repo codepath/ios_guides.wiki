@@ -38,7 +38,7 @@ We open up our `Main.storyboard` and go ahead and delete the
 pregenerated view controller.  Dragging a "Tab Bar Controller" from the
 Object Library into the storyboard automatically creates two view
 controllers that are already in the tab bar controller's array of view
-controllers.  We also set the the the tab bar controller to be our
+controllers.  We also set the tab bar controller to be our
 application's root view controller selecting it and by ticking the `Is
 Initial View Controller` checkbox.
 

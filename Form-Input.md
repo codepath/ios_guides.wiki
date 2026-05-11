@@ -6,7 +6,7 @@ Unlike [HTML forms][formaction], in iOS there is no standard [form
 submission action][formaction].  This means that it is up to you to
 define _when_ a form's contents should be processed.  It also means that
 you are responsible for _how_ to translate a form's state into
-meaningful information for the the application's
+meaningful information for the application's
 [models](Application-Architecture#models), and vice versa.
 
 [htmlforms]: http://www.w3.org/TR/html4/interact/forms.html
@@ -43,7 +43,7 @@ Controller` into the scene from the Object Library and set `Content` to
 
 <a href="https://imgur.com/dtxyIoX"><img src="https://i.imgur.com/dtxyIoX.png" title="source: imgur.com" /></a>
 
-You can now control the number of sections in your table and the the
+You can now control the number of sections in your table and the
 number of cells by selecting either the "Table View" or "Section" in the
 Outline view and using the Attributes Inspector.  Using Interface
 Builder you can now design each individual cell as it would appear in

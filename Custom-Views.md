@@ -315,7 +315,7 @@ the same name as your class, so we'll also name it
 
 We can now open the nib and add the image view, label background, and label
 to our top-level view in interface builder.  In this case we'll also add
-auto layout constraints so that our image expands with with the
+auto layout constraints so that our image expands with the
 top-level view and the label and label background are pinned to the
 bottom of the top-level view.
 

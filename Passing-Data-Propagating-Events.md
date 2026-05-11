@@ -292,7 +292,7 @@ _TODO: rewrite example in Objective-C to use target-action pattern_
 
 ## Broadcasting messages with `NSNotificationCenter`
 Finally, iOS provides a mechanism for implementing a basic
-subcribe/publish message queue via [notification
+subscribe/publish message queue via [notification
 centers][notificationcenters].  The basic usage is
 
 1. Define an identifier to name this particular type of notification

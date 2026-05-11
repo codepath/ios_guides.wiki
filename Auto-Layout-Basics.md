@@ -55,7 +55,7 @@ determine its size (width and height) and location (the x and y
 coordinates of the top left corner of the view).__
 
 You can add constraints in Interface Builder by selecting one or more
-views and using the the Auto Layout controls (boxed in red below).  The
+views and using the Auto Layout controls (boxed in red below).  The
 buttons are from left to right:
 
 1. Update Frames -  When adding constraints, this will apply the change to the view frames.
@@ -79,7 +79,7 @@ You'll often find yourself wanting to position a view to be a fixed
 distance from an edge of its parent view or one of its neighboring
 views.
 
-Here we pin the the red view to the top right corner of its parent view.
+Here we pin the red view to the top right corner of its parent view.
 This might be useful for example if the red view is a menu button that
 we want to always be accessible from the same location.  Notice that we
 had to specify the height and width of the view as well so that Auto
@@ -161,7 +161,7 @@ your interface not looking like it appears in interface builder.
 As you edit your constraints you'll run into situations where the
 position and/or size of your views as they appear in Interface Builder
 no longer match what would be the result of the constraints you've
-created.  In this case Auto Layout will will give you a "Misplaced
+created.  In this case Auto Layout will give you a "Misplaced
 Views" warning.
 
 ##### Update frames

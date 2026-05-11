@@ -126,7 +126,7 @@ In order to keep track of which view controller is currently being
 displayed, we'll maintain a `activeViewController` variable.  When this
 variable is set we'll remove the previous view controller's view and
 swap in the new active view controller's view and set the navigation bar
-title to the the new active view controller's title.
+title to the new active view controller's title.
 
 In order for the view controller's life cycle events and other system
 events to propagate properly we have to call

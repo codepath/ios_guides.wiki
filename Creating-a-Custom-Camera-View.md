@@ -75,7 +75,7 @@ self.captureSession.sessionPreset = AVCaptureSessionPresetPhoto;
 - NOTE: If you plan to upload your photo to Parse, you will likely need to change your preset to `AVCaptureSession.Preset.High` or `AVCaptureSession.Preset.medium` to keep the size under the 10mb Parse max.
 
 ### Step 7: Select Input Device
-In this example, we will be using the **rear camera**. The front camera and microphone are additional input devices at your disposal.  Printing debug comment incase the fetching the rear camera fails.
+In this example, we will be using the **rear camera**. The front camera and microphone are additional input devices at your disposal.  Printing debug comment in case the fetching the rear camera fails.
 Still in `viewDidAppear`
 ```swift
 guard let backCamera = AVCaptureDevice.default(for: AVMediaType.video)

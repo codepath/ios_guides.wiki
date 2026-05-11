@@ -211,7 +211,7 @@ UIView *grayView;
 
 ## Using paging mode
 ### Enabling paging
-You can force the scroll view to to snap to "page" boundaries by setting
+You can force the scroll view to snap to "page" boundaries by setting
 the `pagingEnabled` property.  The size of a page is equal to the size
 of the scroll view.  You'll generally want to disable to scroll
 indicators when paging is enabled.  Here we allow the user to

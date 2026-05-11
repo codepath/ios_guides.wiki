@@ -248,7 +248,7 @@ Next we'll need a way for the user to save any changes to a name back to
 our table.  We'll do this by making use of an _unwind segue_.  An unwind
 segue is a way for a view controller to respond to an event by
 navigating back to the view controller that caused it to be loaded.  In
-the the context of navigation controllers, this means the view
+the context of navigation controllers, this means the view
 controller that is one below the current view controller on the
 navigation stack. You can read more about on Apple Developer about [Dismissing a view controller with an unwind segue](https://developer.apple.com/documentation/uikit/resource_management/dismissing_a_view_controller_with_an_unwind_segue) and [Using Unwind Segues](https://developer.apple.com/library/archive/technotes/tn2298/_index.html).
 
@@ -531,7 +531,7 @@ _There are a few ways to work around this behavior discussed
 [here][vcinit1] and [here][vcinit2].  In this example we simply
 renamed our `NameController.xib` file to
 `NavigationNoStoryboard.NameController.xib` where
-`NavigationNoStoryboard` was the the name of our project._
+`NavigationNoStoryboard` was the name of our project._
 
 [vcinit1]: http://stackoverflow.com/a/25152545
 [vcinit2]: http://stackoverflow.com/a/25539016
