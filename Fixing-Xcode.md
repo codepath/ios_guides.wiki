@@ -14,7 +14,7 @@ Launch the iOS Simulator. From the *iOS Simulator* menu, choose *Reset Content a
 
 Choose *Window* -> *Organizer*. Select the *Projects* tab. Select your project on the left. Next to the *Derived Data* line, there click the *Delete* button.
 
-When Xcode creates Derived Data when it index your files, among other things.
+Xcode creates Derived Data when it indexes your files, among other things.
 
 ### Delete the Module Cache
 
@@ -27,5 +27,5 @@ Close Xcode and delete the `~/Library/Developer/Xcode/DerivedData/ModuleCache` d
 A long-shot next step is to reset Xcode's preferences. In your terminal, run:
 
 ```
-defaults delete com.apple.dt.Xcode.
+defaults delete com.apple.dt.Xcode
 ```

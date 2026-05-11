@@ -11,7 +11,7 @@ Labels display text. It defaults to a single line, but if you set the line count
 
 ### UIImageView
 
-Image Vies display images. By default, user-interaction is disabled. If you attach gestures to the view, and nothing happens, remember to re-enable it.
+Image Views display images. By default, user-interaction is disabled. If you attach gestures to the view, and nothing happens, remember to re-enable it.
 
 * [UIKit Catalog: Image Views](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/UIKitUICatalog/UIImageView.html)
 * [UIImageView Class Reference](https://developer.apple.com/library/ios/documentation/uikit/reference/uiimageview_class/Reference/Reference.html)

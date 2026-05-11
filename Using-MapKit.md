@@ -29,9 +29,9 @@ Here are the configuration options for `MKMapView` in the "DJ tab" shown above:
 
 Type lets you choose from Satellite vs Standard vs Hybrid Map types. Allows lets you prevent the Map from moving in different ways.
 
-Shows lets you show buildings and Apple's points of interest on-map, and also lets you toggle displaying the user their location as an Annotation when while on-map (See *Show the user their location on-map*, below).
+Shows lets you show buildings and Apple's points of interest on-map, and also lets you toggle displaying the user their location as an Annotation while on-map (See *Show the user their location on-map*, below).
 
-* Roughly *100% of the time* after creating adding a Map View in interface builder, you'll want to create an outlet for it in your view controller. 
+* Roughly *100% of the time* after adding a Map View in interface builder, you'll want to create an outlet for it in your view controller. 
 
 ```swift 
 import UIKit
@@ -218,7 +218,7 @@ func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnota
 }
 ```
 
-###Center the map at a user's location
+### Center the map at a user's location
 
 * First you'll need to follow the above how-to, *Show the user their location on-map*.
 * Set your `mapView.delegate = self`
@@ -323,7 +323,7 @@ We've also added a 3 pixel white border, in good taste.
 
 ### How can I use a different image for every Annotation?
 
-To suppliment *Use custom images for map Annotation*, here's sample code to remember which image belongs to which Annotation.
+To supplement *Use custom images for map Annotation*, here's sample code to remember which image belongs to which Annotation.
 
 ```swift
 var thumbnailImageByAnnotation = [NSValue : UIImage]()

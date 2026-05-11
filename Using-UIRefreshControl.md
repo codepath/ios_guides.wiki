@@ -28,11 +28,11 @@ In the `viewDidLoad()` method, add the refresh control as a subview of the scrol
 
 ```swift   
 refreshControl = UIRefreshControl()
-refreshControl.addTarget(self, action: #selector(onRefresh), forControlEvents: .valueChanged)
+refreshControl.addTarget(self, action: #selector(onRefresh), for: .valueChanged)
 scrollView.insertSubview(refreshControl, at: 0)
 ```
 
-**Note:** If the above code is not compiling, it may be because you are using an older version of Xcode. In that case try:
+**Note:** If the above code is not compiling, it may be because you are using an older (pre-Swift-3) version of Xcode. In that case try:
 
 ```swift
 refreshControl = UIRefreshControl()
