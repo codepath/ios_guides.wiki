@@ -9,7 +9,7 @@ In build phases, add the location framework.
 So the first thing you need to do is to add one or both of the following keys to your Info.plist file:
 
 - NSLocationWhenInUseUsageDescription
-- NSLocationAlwaysUsageDescription
+- NSLocationAlwaysAndWhenInUseUsageDescription (for iOS 11+; the older `NSLocationAlwaysUsageDescription` is deprecated)
 
 ### Step 3: Create the location manager
 
@@ -40,10 +40,10 @@ locationManager.startUpdatingLocation()
 ### Step 6: Implement Location Delegate
 
 ```swift
-func locationManager(manager: CLLocationManager!, didUpdateLocations locations: [AnyObject]!) {
-    var location = locations[0] as CLLocation
-    
-    println(location)
+func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+    guard let location = locations.first else { return }
+
+    print(location)
 }
 ```
 

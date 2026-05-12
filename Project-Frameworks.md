@@ -8,7 +8,7 @@ This page covers the basics of adding Apple's iOS frameworks to your project. By
 
 * MapKit.framework - add maps to your app
 * CoreLocation.framework - get the user's location 
-* AddressBookUI.framework - let user choose from their contacts
+* ContactsUI.framework - let user choose from their contacts (replaces the deprecated AddressBookUI framework, deprecated in iOS 9)
 * MessageUI.framework - let user send native SMS or emails from inside your app
 
 ## Adding Frameworks to Project
