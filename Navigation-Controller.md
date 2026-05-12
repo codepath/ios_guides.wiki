@@ -186,13 +186,13 @@ respond should a segue with this identifier be triggered.
 
 We give the segue an identifier by selecting the storyboard and using
 the Attributes Inspector.  Notice that our prototype cell is also
-highlighted to indicate that segue will be trigged by selecting a cell.
+highlighted to indicate that segue will be triggered by selecting a cell.
 
 <img src="https://github.com/codepath/ios_guides/assets/74223402/ffa04866-6728-441d-8e7c-fc58d239611b">
 
 In our root view controller's `prepareForSegue` method, we check to see
 if the segue that was triggered matches the identifier we gave our segue
-in the storyboard.  If it does we know that the segue was trigged in
+in the storyboard.  If it does we know that the segue was triggered in
 response a user selecting a cell, and thus the `sender` parameter will
 be the cell.  If for example the segue had been triggered by a button
 tap, the `sender` would be the button.
@@ -248,7 +248,7 @@ Next we'll need a way for the user to save any changes to a name back to
 our table.  We'll do this by making use of an _unwind segue_.  An unwind
 segue is a way for a view controller to respond to an event by
 navigating back to the view controller that caused it to be loaded.  In
-the the context of navigation controllers, this means the view
+the context of navigation controllers, this means the view
 controller that is one below the current view controller on the
 navigation stack. You can read more about on Apple Developer about [Dismissing a view controller with an unwind segue](https://developer.apple.com/documentation/uikit/resource_management/dismissing_a_view_controller_with_an_unwind_segue) and [Using Unwind Segues](https://developer.apple.com/library/archive/technotes/tn2298/_index.html).
 
@@ -531,7 +531,7 @@ _There are a few ways to work around this behavior discussed
 [here][vcinit1] and [here][vcinit2].  In this example we simply
 renamed our `NameController.xib` file to
 `NavigationNoStoryboard.NameController.xib` where
-`NavigationNoStoryboard` was the the name of our project._
+`NavigationNoStoryboard` was the name of our project._
 
 [vcinit1]: http://stackoverflow.com/a/25152545
 [vcinit2]: http://stackoverflow.com/a/25539016

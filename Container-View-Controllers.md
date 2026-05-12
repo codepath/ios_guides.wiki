@@ -126,7 +126,7 @@ In order to keep track of which view controller is currently being
 displayed, we'll maintain a `activeViewController` variable.  When this
 variable is set we'll remove the previous view controller's view and
 swap in the new active view controller's view and set the navigation bar
-title to the the new active view controller's title.
+title to the new active view controller's title.
 
 In order for the view controller's life cycle events and other system
 events to propagate properly we have to call
@@ -145,7 +145,7 @@ controllers by calling its
 [`removeFromParentViewController`][removefromparent] method.
 
 More information on child view controller management and implementing
-custom view controlers can be found in [guide from Apple][applecustomvcguide].
+custom view controllers can be found in [guide from Apple][applecustomvcguide].
 
 [willmovetoparent]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/willMoveToParentViewController:
 [didmovetoparent]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/didMoveToParentViewController:

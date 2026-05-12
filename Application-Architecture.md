@@ -211,7 +211,7 @@ to present a visual representation of the model.
 
 A view may be responsible for managing the instantiation and layout of
 its subviews. However as you traverse up the [view
-hieararchy][viewhierarchy] ultimately you'll find some parent view that
+hierarchy][viewhierarchy] ultimately you'll find some parent view that
 was instantiated by and inserted into the view hierarchy by a view
 controller.  View controllers are responsible for creating views and
 notifying views when they need to refresh themselves with the latest

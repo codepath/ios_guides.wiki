@@ -315,7 +315,7 @@ the same name as your class, so we'll also name it
 
 We can now open the nib and add the image view, label background, and label
 to our top-level view in interface builder.  In this case we'll also add
-auto layout constraints so that our image expands with with the
+auto layout constraints so that our image expands with the
 top-level view and the label and label background are pinned to the
 bottom of the top-level view.
 
@@ -542,7 +542,7 @@ all the outlets to file's owner as we did
 `initWithFrame`/`initWithCoder` will not trigger another `initWithCoder`
 on our custom class when the top-level view is instantiated.
 
-**In other words, do not set the Content View's Custom Class as your UIView subclass in your nib. Leave it blank, i.e., as UIView. Only the File's Owner's Custom Class should be set to your UIVew subclass in your nib.**
+**In other words, do not set the Content View's Custom Class as your UIView subclass in your nib. Leave it blank, i.e., as UIView. Only the File's Owner's Custom Class should be set to your UIView subclass in your nib.**
 
 ## A note about view controllers
 So far we have only discussed using nibs with views.  However, something that is relatively common is to instantiate a nib with the

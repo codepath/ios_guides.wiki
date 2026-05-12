@@ -442,7 +442,7 @@ restricted to using a table view to display the search results.
 
 <a href="https://imgur.com/ZEyaPyz"><img src="https://i.imgur.com/ZEyaPyz.gif" title="source: imgur.com" /></a>
 
-The code for this is almost the same as when searching the the table
+The code for this is almost the same as when searching the table
 view above.  The only notable difference is that we had to introduce a
 placeholder view in interface builder for the search bar since there are
 still some quirks with placing a search controller's search bar inside a

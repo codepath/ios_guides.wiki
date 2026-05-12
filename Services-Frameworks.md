@@ -55,7 +55,7 @@ Other interesting frameworks include:
 * EventKit - Working with the user's calendar
 * Core Graphics - Drawing
 * AVFoundation - Displaying audio and video
-* Core Motion - Accesing accelerometer and gyroscope data
+* Core Motion - Accessing accelerometer and gyroscope data
 
 The higher level frameworks are usually exposed in Objective-C or Swift, higher level languages. Lower level APIs, such as Core Graphics, follow a C API.
 

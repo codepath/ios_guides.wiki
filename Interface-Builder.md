@@ -41,7 +41,7 @@ To setup an outlet, prefix a property with `@IBOutlet`. It will then be availabl
 @IBOutlet weak var avatarView: UIImageView!
 ```
 
-The property is marked as an implicitly unwrapped optional because the value may be `nil` until you've loaded up the the xib/storyboard.
+The property is marked as an implicitly unwrapped optional because the value may be `nil` until you've loaded up the xib/storyboard.
 
 While the "IB" in `IBOutlet` stands for Interface Builder, you will it in Storyboards, since it serves the same purpose.
 

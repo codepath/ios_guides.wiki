@@ -18,7 +18,7 @@ Now check the permissions tab. The default permissions the Twitter gives are Rea
 
 <img src="https://i.imgur.com/gW7320Q.png" alt="Twitter Oauth Demo" width="600" height="400" />
 
-Click on the Keys and Access token Tab. Copy the the API Key and API secret. We will need these later. 
+Click on the Keys and Access token Tab. Copy the API Key and API secret. We will need these later. 
 
 <img src="https://i.imgur.com/HzNZTzq.png" alt="Twitter Oauth Demo" width="600" height="400" />
 

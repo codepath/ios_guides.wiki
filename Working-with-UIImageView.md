@@ -155,7 +155,7 @@ self.myImageView.setImageWithURLRequest(
             
             self.myImageView.alpha = 1.0
             
-            }, completion: { (sucess) -> Void in
+            }, completion: { (success) -> Void in
                 
                 // The AFNetworking ImageView Category only allows one request to be sent at a time
                 // per ImageView. This code must be in the completion block.

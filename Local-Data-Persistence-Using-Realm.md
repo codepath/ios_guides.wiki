@@ -37,7 +37,7 @@ end
 pod install
 ```
 - Close your Xcode Project and open up the `.xcworkspace` file (Once you add Cocoapods, you will always use the `.xcworkspace` file instead of `.xcodeproj`)
-- Clean `cmd + shift + k` and build `cmd + b` your project. This is nessesary to get your project to "see" any pods you have added. 
+- Clean `cmd + shift + k` and build `cmd + b` your project. This is necessary to get your project to "see" any pods you have added. 
 
 ## Create a Class
 - Import the RealmSwift module anywhere you want access to RealmSwift objects and methods

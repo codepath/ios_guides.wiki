@@ -38,7 +38,7 @@ We open up our `Main.storyboard` and go ahead and delete the
 pregenerated view controller.  Dragging a "Tab Bar Controller" from the
 Object Library into the storyboard automatically creates two view
 controllers that are already in the tab bar controller's array of view
-controllers.  We also set the the the tab bar controller to be our
+controllers.  We also set the tab bar controller to be our
 application's root view controller selecting it and by ticking the `Is
 Initial View Controller` checkbox.
 
@@ -51,7 +51,7 @@ the tab bar controller to our the new view controller and then selecting
 `Relationship Segues -> view controllers`.  This will add the new view
 controller to the tab bar controller's array of view controllers. It
 also automatically adds a tab bar item to our new view controller which
-will alow us to configure the appearance of the button that represents
+will allow us to configure the appearance of the button that represents
 this view controller in the tab bar.
 
 <a href="https://imgur.com/OOMB573"><img src="https://i.imgur.com/OOMB573.gif" title="source: imgur.com" /></a>
@@ -266,7 +266,7 @@ NSTimer *timer;
 
 <a href="https://imgur.com/j2tg3ul"><img src="https://i.imgur.com/j2tg3ul.gif" title="source: imgur.com" /></a>
 
-## Programatically setting up a tab bar controller
+## Programmatically setting up a tab bar controller
 If you have 2 view controllers vc1 and vc2 created programmatically, then you can instantiate a `UITabBarController` and initialize it like this:
 
 ```swift
@@ -305,7 +305,7 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
         
         // create view controllers from storyboard
         // Make sure you set Storyboard ID for both the viewcontrollers in 
-        // Interface Builder -> Identitiy Inspector -> Storyboard ID
+        // Interface Builder -> Identity Inspector -> Storyboard ID
         let clockViewController = storyboard.instantiateViewControllerWithIdentifier("ClockViewController")
         let stopWatchViewController = storyboard.instantiateViewControllerWithIdentifier("StopWatchViewController")
         
@@ -332,7 +332,7 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
     
     // create view controllers from storyboard
     // Make sure you set Storyboard ID for both the viewcontrollers in
-    // Interface Builder -> Identitiy Inspector -> Storyboard ID
+    // Interface Builder -> Identity Inspector -> Storyboard ID
     ClockViewController *clockViewController = [storyboard instantiateViewControllerWithIdentifier:@"ClockViewController"];
     StopWatchViewController *stopWatchViewController = [storyboard instantiateViewControllerWithIdentifier:@"StopWatchViewController"];
     

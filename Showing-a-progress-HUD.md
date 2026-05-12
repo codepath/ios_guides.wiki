@@ -17,7 +17,7 @@ We'll start by doing `pod init` to create a template **Podfile**. It should cont
 
 This tells CocoaPods that your project will be using *frameworks* instead of *static libraries* heading toward a more [complex][1] **Podfile** that works with *Swift*.
 
-You could also include the line **below** to supress any warnings from *Pods* we install if you're getting a lot of noise from them:
+You could also include the line **below** to suppress any warnings from *Pods* we install if you're getting a lot of noise from them:
 
     inhibit_all_warnings!
 

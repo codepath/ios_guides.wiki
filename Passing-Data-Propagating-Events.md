@@ -201,7 +201,7 @@ class ColorPickerViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // initalize segmented control and select the starting color if it is one of our segments
+        // initialize segmented control and select the starting color if it is one of our segments
         colorsSegmentedControl.removeAllSegments()
         var selectedIndex = UISegmentedControlNoSegment
 
@@ -292,13 +292,13 @@ _TODO: rewrite example in Objective-C to use target-action pattern_
 
 ## Broadcasting messages with `NSNotificationCenter`
 Finally, iOS provides a mechanism for implementing a basic
-subcribe/publish message queue via [notification
+subscribe/publish message queue via [notification
 centers][notificationcenters].  The basic usage is
 
-1. Define an identifer to name this particular type of notification
+1. Define an identifier to name this particular type of notification
 2. Subscribe to this kind of notification by adding an observer to a
    notification center for notifications with the given name.  You can
-instatiate new notification centers, but it is common to use
+instantiate new notification centers, but it is common to use
 `NSNotificationCenter.defaultCenter`.
 3. Publish notifications to the notification center.  You might include
    additional data in a `userInfo` dictionary.
@@ -368,7 +368,7 @@ class ColorPickerViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // initalize segmented control and select the starting color if it is one of our segments
+        // initialize segmented control and select the starting color if it is one of our segments
         colorsSegmentedControl.removeAllSegments()
         var selectedIndex = UISegmentedControlNoSegment
 

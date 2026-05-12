@@ -81,7 +81,7 @@ Cocoapods is a tool to install libraries into our Xcode project. We will use thi
 
 ####2.Create Custom Cell
 IOS has 4 standard cell types with fixed positions of an image, and two labels. In most cases, this doesn't suffice, so it is recommended to always create your own custom cell, which will show how to do next.
-* In IB, select the Table View, select Attribute Inspector and make sure that the Content box is set to "Dynamic Prototypes" as opposed to "Static Cells". This tells Xcode that the apps is not using a fixed number of cells (static) but rather that cells will be dynamically created with the the pattern of the custom cell we are about to create.
+* In IB, select the Table View, select Attribute Inspector and make sure that the Content box is set to "Dynamic Prototypes" as opposed to "Static Cells". This tells Xcode that the apps is not using a fixed number of cells (static) but rather that cells will be dynamically created with the pattern of the custom cell we are about to create.
 * In IB, select the Cell ( it is easier to select the Cell in the Outline View to the left of the canvas), select theAttribute Inspector and set the "Style" box to "Custom". This tells Xcode that we are creating a custom cell, as opposed to one of the 4 standard ones.
 * In addition, in the Attributes Inspector with the Cell selected, set the Identifier box to "MyMovieCell". We will use this identifier later inside our code to dynamically request IOS to create our custom cell and return a pointer to, so that we can load it with the movie content we want to display.
 * From the IB library, drag a UIImageView and two UILabel controls inside the Cell. Place the UIImageView on the left hand side, one UILabel to the right side of the image to be used for the movie title, and one UILabel below to be used for the movie synopsis.
@@ -110,7 +110,7 @@ IOS has 4 standard cell types with fixed positions of an image, and two labels. 
 <br/>
 
 ####4.Use RottenTomatoes API to request movies data
-We need to retrieve the information about the movies from the RottenTomatoes to load the the MoviesTableView tableView with the cell contents before it is displayed.  
+We need to retrieve the information about the movies from the RottenTomatoes to load the MoviesTableView tableView with the cell contents before it is displayed.  
 * Declare an NSArray called "movies" in the @interface of MoviesTableViewController. We will use this array to store the JSON data we will get from the RottenTomatoes server.
 * In the viewDidLoad method of the MoviesTableViewController add the following code ([cut and paste from here](https://gist.github.com/mmesarina/a7fe2c1fd77de9f42567)) to get data on current movies being played at theaters from the RottenTomatoes server:  
 
@@ -215,7 +215,7 @@ When the user clicks on a cell in the MoviesTableViewController, the "prepareFor
 <br/>
 
 #### 2.Add Segue method to transition
-* In MoviesDetalViewController.h include the Movie.h file and declare a property called "MovieDetail" of type Movie. We will pass the selected movie's info to this property before the transition to displaying the Movie Detail view occurs
+* In MoviesDetailViewController.h include the Movie.h file and declare a property called "MovieDetail" of type Movie. We will pass the selected movie's info to this property before the transition to displaying the Movie Detail view occurs
 * In MoviesTableViewController, add the "prepareForSegue:sender" method
 * Inside "prepareForSegue:sender"
   * Add if condition to check if "sender" identifier is equal to "showDetailView" identifier we had set for the Segue in IB
