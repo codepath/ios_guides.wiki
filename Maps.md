@@ -36,8 +36,8 @@ override func viewDidLoad() {
 }
 
 func goToLocation(location: CLLocation) {
-    let span = MKCoordinateSpanMake(0.1, 0.1)
-    let region = MKCoordinateRegionMake(location.coordinate, span)
+    let span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+    let region = MKCoordinateRegion(center: location.coordinate, span: span)
     mapView.setRegion(region, animated: false)
 }
 ```
@@ -96,8 +96,8 @@ func locationManager(_ manager: CLLocationManager, didChangeAuthorization status
 
 func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     if let location = locations.first {
-        let span = MKCoordinateSpanMake(0.1, 0.1)
-        let region = MKCoordinateRegionMake(location.coordinate, span)
+        let span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+        let region = MKCoordinateRegion(center: location.coordinate, span: span)
         mapView.setRegion(region, animated: false)
     }
 }
@@ -153,11 +153,11 @@ class MapViewController: UIViewController, MKMapViewDelegate {
 ```
 Also implement the following in the view controller:
 ```swift
-func mapView(mapView: MKMapView, viewForAnnotation annotation: MKAnnotation) -> MKAnnotationView? {
+func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
     let identifier = "customAnnotationView"
 
     // custom image annotation
-    var annotationView = mapView.dequeueReusableAnnotationViewWithIdentifier(identifier)
+    var annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: identifier)
     if (annotationView == nil) {
         annotationView = MKAnnotationView(annotation: annotation, reuseIdentifier: identifier)
     }
@@ -174,17 +174,17 @@ func mapView(mapView: MKMapView, viewForAnnotation annotation: MKAnnotation) -> 
 ### MKPinAnnotationView
 MKPinAnnotationView is a subclass of MKAnnotationView. It uses the pin graphic as the annotation image, and you can set the pin color and drop animation.
 ```swift
-func mapView(mapView: MKMapView, viewForAnnotation annotation: MKAnnotation) -> MKAnnotationView? {
+func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
     let identifier = "customAnnotationView"
     // custom pin annotation
-    var annotationView = mapView.dequeueReusableAnnotationViewWithIdentifier(identifier) as? MKPinAnnotationView
+    var annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: identifier) as? MKPinAnnotationView
     if (annotationView == nil) {
         annotationView = MKPinAnnotationView(annotation: annotation, reuseIdentifier: identifier)
     }
     else {
         annotationView!.annotation = annotation
     }
-    annotationView!.pinTintColor = UIColor.greenColor()
+    annotationView!.pinTintColor = UIColor.green
 
     return annotationView
 }
@@ -200,15 +200,15 @@ override func viewDidLoad() {
     mapView.delegate = self
     // draw circular overlay centered in San Francisco
     let coordinate = CLLocationCoordinate2D(latitude: 37.7833, longitude: -122.4167)
-    let circleOverlay: MKCircle = MKCircle(centerCoordinate: coordinate, radius: 1000)
+    let circleOverlay: MKCircle = MKCircle(center: coordinate, radius: 1000)
     mapView.addOverlay(circleOverlay)
 }
 ```
 Implement the following in the view controller:
 ```swift
-func mapView(mapView: MKMapView, rendererForOverlay overlay: MKOverlay) -> MKOverlayRenderer {
+func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
     let circleView = MKCircleRenderer(overlay: overlay)
-    circleView.strokeColor = UIColor.redColor()
+    circleView.strokeColor = UIColor.red
     circleView.lineWidth = 1
     return circleView
 }
@@ -224,8 +224,8 @@ One reason to use alternate maps is for cross platform consistency.
 * The Google Places SDK is also packaged in Google Maps SDK, useful for autocomplete searching.
 
 ### Mapbox
-* [Mapbox iOS SDK](https://www.mapbox.com/mapbox-ios-sdk-legacy/)
-* Mapbox is a set of open source tools used to create custom maps.
+* [Mapbox Maps SDK for iOS](https://docs.mapbox.com/ios/maps/guides/)
+* Mapbox provides a customizable, vector-tile based map SDK for iOS.
 
 ### OpenStreetMap
 * [OpenStreetMap API](http://wiki.openstreetmap.org/wiki/API)
