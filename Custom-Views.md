@@ -271,7 +271,7 @@ might load it as follows
 A few things to note here:
 
 * We need to instantiate a CaptionableImageView separately to serve as
-  our file's owner.  This means that that the `imageView` and `label`
+  our file's owner.  This means that the `imageView` and `label`
 properties on `captionableImageView` will be set to the corresponding
 image view and label described in the nib.
 
