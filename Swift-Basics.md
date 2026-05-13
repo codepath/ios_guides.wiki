@@ -217,7 +217,7 @@ func sayHello(personName: String) -> String {
 }
 
 // Calls this function
-let greeting: String = sayHello("Bob")
+let greeting: String = sayHello(personName: "Bob")
 ```
 
 Things get a little more interesting when you start to have multiple parameters as Swift has the concept of **external** and **local** parameter names. An external parameter name is used to label arguments passed to a function call. A local parameter name is the name used in the implementation of the function.

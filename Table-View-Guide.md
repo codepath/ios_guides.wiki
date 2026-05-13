@@ -1748,15 +1748,15 @@ class ViewController: UIViewController, UITableViewDataSource {
         tableView.dataSource = self
 
         Story.fetchStories({ (stories: [Story]) -> Void in
-            dispatch_async(dispatch_get_main_queue(), {
+            DispatchQueue.main.async {
                 self.stories = stories
                 self.tableView.reloadData()
-            })
+            }
         }, error: nil)
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier("StoryCell") as StoryCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: "StoryCell", for: indexPath) as! StoryCell
         cell.story = stories[indexPath.row]
         return cell
     }
@@ -2139,7 +2139,7 @@ The following are common mistakes:
 
 * After pulling to refresh, nothing changes? Did you forget `tableView.reloadData`?
 
-- Is the UI changing in a strange sequence or the wrong order? Did you update the UI on the main thread (`dispatch_async(dispatch_get_main_queue())`)?
+- Is the UI changing in a strange sequence or the wrong order? Did you update the UI on the main thread (`DispatchQueue.main.async { ... }`)?
 
 ###Further notes
 Apple documentation does specify that [`UIRefreshControl`][uirefreshcontrol] is only meant to be used with a `UITableViewController` where it is included, however, we have not seen any problems in practice before.
