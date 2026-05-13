@@ -1998,7 +1998,7 @@ Pull-to-refresh is a ubiquitous method to update your list with the latest infor
 <a href="https://imgur.com/nVf3hiL"><img src="https://i.imgur.com/nVf3hiL.gif" title="source: imgur.com" /></a>
 
 
-###Using a Basic UIRefreshControl
+### Using a Basic UIRefreshControl
 Using a basic `UIRefreshControl` requires the following steps:
 
 1. Initialize an instance of UIRefreshControl
@@ -2006,7 +2006,7 @@ Using a basic `UIRefreshControl` requires the following steps:
 3. Bind the action to the instance of UIRefreshControl
 4. Insert the UIRefreshControl as a subview of your table view
 
-####Initializing a UIRefreshControl
+#### Initializing a UIRefreshControl
 In order to implement a `UIRefreshControl`, we need an instance of `UIRefreshControl`. Update the `viewDidLoad` function to include the following code:
 
 ```swift
@@ -2102,7 +2102,7 @@ override func viewDidLoad() {
     [refreshControl addTarget:self action:@selector(beginRefresh:) forControlEvents:UIControlEventValueChanged];
 }
 ```
-####Insert the refresh control into the list
+#### Insert the refresh control into the list
 The `UIRefreshControl` now needs to be added to the table view.
 
 ```swift
@@ -2127,21 +2127,21 @@ override func viewDidLoad() {
 }
 ```
 
-###Understanding a UIRefreshControl
+### Understanding a UIRefreshControl
 The `UIRefreshControl` is a subclass of `UIView`, and consequently a view, so it can be added as a subview to another view. It's behavior and interaction is already built in. `UIRefreshControl` is a subclass of `UIControl`, and pulling down on the parent view will initiate a `UIControlEventValueChanged` event. When the event is triggered, a bound action will be fired. In this action, we update the data source and reset the `UIRefreshControl`. 
 
-###Creating a custom pull-to-refresh
+### Creating a custom pull-to-refresh
 For now, see the following [reference][customRefreshControl]
 [customRefreshControl]: http://www.jackrabbitmobile.com/design/ios-custom-pull-to-refresh-control/
 
-###Gotchas
+### Gotchas
 The following are common mistakes:
 
 * After pulling to refresh, nothing changes? Did you forget `tableView.reloadData`?
 
 - Is the UI changing in a strange sequence or the wrong order? Did you update the UI on the main thread (`DispatchQueue.main.async { ... }`)?
 
-###Further notes
+### Further notes
 Apple documentation does specify that [`UIRefreshControl`][uirefreshcontrol] is only meant to be used with a `UITableViewController` where it is included, however, we have not seen any problems in practice before.
 
 >Because the refresh control is specifically designed for use in a table
@@ -2155,7 +2155,7 @@ _to be completed..._
 
 As a user is going through the table view, they will eventually reach the end. When they reach the end, the service may still have more data for them. There's two ways we can accomplish this:
 
-##1. Using the `willDisplayCell` method
+## 1. Using the `willDisplayCell` method
 ###
 Add the following method and its contents to your view controller:
 ```swift
@@ -2181,7 +2181,7 @@ Add the following method and its contents to your view controller:
 Don’t forget to reload your tableview.
   
 
-##2. Using a `UIScrollViewDelegate`
+## 2. Using a `UIScrollViewDelegate`
 Implementing infinite scroll behavior using `UIScrollViewDelegate` involves the following:
 
 1. Detect when to request more data
@@ -2193,7 +2193,7 @@ Here is a sample image of what we're going to make:
 
 <a href="https://imgur.com/KBSolR3"><img src="https://i.imgur.com/KBSolR3.gif" title="Infinite Scroll" /></a>
 
-###Detecting when to request more data
+### Detecting when to request more data
 
 #### How to bind actions to changes in scrolling
 
