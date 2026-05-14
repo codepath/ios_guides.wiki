@@ -21,9 +21,13 @@ It also generates a class that implements `UIApplicationDelegate` called
 `AppDelegate` and sets the application's [delegate
 property][uiapplicationdelegateprop] to an instance of this class.
 
-_NB: In Swift projects this is done via the `@UIApplicationMain`
-[attribute].  In Object-C projects the set up is explicitly done in the
-`main.m` file._
+_NB: In Swift projects this is done via the `@main` attribute on the
+`AppDelegate` class (or `@UIApplicationMain` in older code — Swift
+deprecates `@UIApplicationMain` in favor of `@main` per
+[SE-0383][se0383]).  In Objective-C projects the set up is explicitly
+done in the `main.m` file._
+
+[se0383]: https://github.com/swiftlang/swift-evolution/blob/main/proposals/0383-deprecate-uiapplicationmain-and-nsapplicationmain.md
 
 [delegatepattern]: http://en.wikipedia.org/wiki/Delegation_pattern
 [uiapplicationdelegate]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html
@@ -77,12 +81,12 @@ implementation's `didFinishLaunchingWithOptions` method.
 ```swift
 import UIKit
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let vc = UIViewController()
 
         let label = UILabel()

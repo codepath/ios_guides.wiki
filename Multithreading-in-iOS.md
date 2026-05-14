@@ -280,16 +280,16 @@ if let cacheDirectoryURL = FileManager.default.urls(for: .cachesDirectory, in: .
 
 ### PerformSelectorInBackground
 
-To wrap up, let's show a simple example of `performSelectorInBackground`. Assuming `self` has a method `sleepAndPrint(_:)`, we can make the following call:
+To wrap up, let's show a simple example of `performSelector(inBackground:with:)`. Assuming `self` has an `@objc` method `sleepAndPrint(_:)`, we can make the following call:
 
 ```swift
-performSelectorInBackground("sleepAndPrint:", withObject: "supsup")
+performSelector(inBackground: #selector(sleepAndPrint(_:)), with: "supsup")
 ```
 
-If our target selector had no argument, the selector would simply be `"sleepAndPrint"`).
+The selector is constructed via `#selector(...)` (the bare-string form is pre-Swift-3 and no longer compiles), and the target method must be exposed to the Objective-C runtime with `@objc`.
 
 ```swift
-func sleepAndPrint(message: String) {
+@objc func sleepAndPrint(_ message: String) {
     Thread.sleep(forTimeInterval: 1)
     print(message)
 }

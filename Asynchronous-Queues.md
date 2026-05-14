@@ -5,7 +5,7 @@ For time consuming tasks such as network calls and reading / writing to disk, it
 
 ```swift
 DispatchQueue.global().async { 
-   // Code to be executed in asynchronously in the background
+   // Code to be executed asynchronously in the background
 }
 ```
 

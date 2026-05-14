@@ -9,10 +9,10 @@ In the Storyboard, select the view controller that you want to instantiate in co
 In order to instantiate the view controller, you need a variable for the storyboard. Most storyboards are named "Main" (this is case sensitive!), but if your storyboard has a different filename, make sure you use that name.
 
 ```swift
-// Create a reference to the the appropriate storyboard
+// Create a reference to the appropriate storyboard
 let storyboard = UIStoryboard(name: "Main", bundle: nil)
 
-// Instantiate the desired view controller from the storyboard using the view controllers identifier
-// Cast is as the custom view controller type you created in order to access it's properties and methods
-let customViewController = storyboard.instantiateViewController(withIdentifier: "CustomViewController") as!CustomViewController
+// Instantiate the desired view controller from the storyboard using the view controller's identifier
+// Cast it as the custom view controller type you created in order to access its properties and methods
+let customViewController = storyboard.instantiateViewController(withIdentifier: "CustomViewController") as! CustomViewController
 ```

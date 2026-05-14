@@ -85,7 +85,7 @@ To show the user's location on the map:
 Click on your map view and then check Shows User Location in the Attributes Inspector  
 ![Show User Location](https://i.imgur.com/CAChYxf.png)
 
-Go to the user's location when permission has been given:
+Go to the user's location when permission has been given. Note: `locationManager(_:didChangeAuthorization:)` was deprecated in iOS 14 in favor of [`locationManagerDidChangeAuthorization(_:)`](https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate/locationmanagerdidchangeauthorization(_:)), which reads `manager.authorizationStatus` directly. For new code, prefer the new method.
 
 ```swift
 func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
@@ -172,6 +172,8 @@ func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnota
 ![MKAnnotationView](https://i.imgur.com/J4MJYFm.png)
 
 ### MKPinAnnotationView
+> **Note:** `MKPinAnnotationView` is deprecated. Use [`MKMarkerAnnotationView`](https://developer.apple.com/documentation/mapkit/mkmarkerannotationview) (available since iOS 11) for new code; the marker style is also the current Apple-recommended look.
+
 MKPinAnnotationView is a subclass of MKAnnotationView. It uses the pin graphic as the annotation image, and you can set the pin color and drop animation.
 ```swift
 func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {

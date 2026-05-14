@@ -951,7 +951,7 @@ you.  You should add Auto Layout constraints to your cell's content view
 so that the total height of the content view is driven by the _intrinsic
 content size_ of your variable height elements (e.g. labels).  You
 simply need then to set your `UITableView`'s `rowHeight` property to the
-value `UITableViewAutomaticDimension` and provide an estimated row
+value `UITableView.automaticDimension` (in Swift; `UITableViewAutomaticDimension` in Objective-C) and provide an estimated row
 height.
 
 ```swift
@@ -964,7 +964,7 @@ class ViewController: UIViewController, UITableViewDataSource {
         super.viewDidLoad()
         tableView.dataSource = self
         tableView.estimatedRowHeight = 100
-        tableView.rowHeight = UITableViewAutomaticDimension
+        tableView.rowHeight = UITableView.automaticDimension
     }
     ...
 }
