@@ -16,7 +16,7 @@ UIView.animate(withDuration: 0.35, animations: {
 
 Behind the scenes, it is making calls to a lower layer in the stack, **Core Animation.** You work with Core Animation directly when you need to create complex animation, or do something performance intensive.
 
-There are more complex animation methods available to avoid going lower. If you need to call code with the animation completes:
+There are more complex animation methods available to avoid going lower. If you need to call code when the animation completes:
 
 ```swift
 UIView.animate(withDuration: 0.35, animations: {
@@ -48,11 +48,11 @@ UIKit's view hierarchies are backed by a near-identical layer hierarchy. In fact
 
 Views are so tightly associated to layers that many attributes are shared; for instance, if you change the layer's `opacity` value, then the view's `alpha` will also change.
 
-The big difference between a view and a layer is a view can receive events. If you don't need the overhead, you can managed your layer's sublayers yourself. This might improve performance if you're dealing with hundreds of layers on screen at once, such as if you're building a particle system. Most of the time, this is overkill.
+The big difference between a view and a layer is a view can receive events. If you don't need the overhead, you can manage your layer's sublayers yourself. This might improve performance if you're dealing with hundreds of layers on screen at once, such as if you're building a particle system. Most of the time, this is overkill.
 
 ### Implicit Animation in Layers
 
-When layers exist by themselves, not attached to a view, most property changes are animated by default. However, layers attached to views have this default animation turned off. When you call `UIView`'s `animatedWithDuration`, implicit animation is turned on again.
+When layers exist by themselves, not attached to a view, most property changes are animated by default. However, layers attached to views have this default animation turned off. When you call `UIView`'s `animate(withDuration:)`, implicit animation is turned on again.
 
 ### Transactions
 
@@ -69,7 +69,7 @@ The first change has no effect. There is no momentary "blip" of 0.0 opacity. Ins
 
 ## Explicit Animation
 
-An explicit animation allows you to construct more complex animations, such as animating a view animate along a bezier path.
+An explicit animation allows you to construct more complex animations, such as animating a view along a bezier path.
 
 To construct a basic animation:
 

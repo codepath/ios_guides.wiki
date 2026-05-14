@@ -77,9 +77,9 @@ ensure you that a piece of code does or does not run on the main thread.
 [operationqueues]: https://developer.apple.com/library/mac/documentation/General/Conceptual/ConcurrencyProgrammingGuide/OperationObjects/OperationObjects.html
 
 You should never make a synchronous network request on the main thread
-since this will block thread and UI will appear frozen while our request
-is pending.  You'll rarely run into instances where you'll need
-to make synchronous requests
+since this will block the thread and the UI will appear frozen while our
+request is pending.  You'll rarely run into instances where you'll need
+to make synchronous requests.
 
 When we make an asynchronous request, any of the above libraries will
 execute the request on a background (i.e. not the main) thread.  Some

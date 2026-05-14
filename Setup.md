@@ -12,7 +12,7 @@ This [program](https://developer.apple.com/programs/enroll/) costs $99 a year an
 
 ## Download Xcode from the Developer Portal
 
-If you have enrolled as in the Developer Program, you can download Xcode from the [iOS Dev Center](https://developer.apple.com/devcenter/ios/index.action)
+If you have enrolled in the Developer Program, you can download Xcode from the [iOS Dev Center](https://developer.apple.com/devcenter/ios/index.action)
 
 ### Downloading from the Dev Center vs Mac App Store
 

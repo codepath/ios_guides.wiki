@@ -29,10 +29,10 @@ if userDictionary["bio"] is String {
 }
 ```
 
-Use `as` to downcast:
+Use `as!` to force downcast (a runtime error is triggered if the cast fails):
 
 ```swift
-let bio = userDictionary["bio"] as String
+let bio = userDictionary["bio"] as! String
 ```
 
 It's safer to downcast with `as?`, which returns an optional, in case the downcast fails.
@@ -166,7 +166,7 @@ class Homework {
 ### Concise Closures
 
 ```swift
-array.sort({(a: String, b: String) -> Bool in
+array.sort(by: {(a: String, b: String) -> Bool in
   return a < b
 })
 ```
@@ -174,7 +174,7 @@ array.sort({(a: String, b: String) -> Bool in
 The types can be removed thanks to type inference:
 
 ```swift
-array.sort({ a, b in
+array.sort(by: { a, b in
   return a < b
 })
 ```
@@ -182,13 +182,13 @@ array.sort({ a, b in
 This pattern is so common, one line closures have an implied `return` statement:
 
 ```swift
-array.sort({ a, b in a < b })
+array.sort(by: { a, b in a < b })
 ```
 
 This can be edited further with implicit argument names:
 
 ```swift
-array.sort({ $0 < $1 })
+array.sort(by: { $0 < $1 })
 ```
 
 Finally, If the last parameter to a method is a closure, it can be written outside the parenthesis, as a *trailing closure*.
