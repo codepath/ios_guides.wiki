@@ -32,19 +32,22 @@ The final step requires hosting an `apple-app-site-association` file where the a
 
 The `apple-app-site-association` paths don't support regular expressions, but can support wildcards in place of URL paths.
 
-If your AppDelegate.swift, the `application` method that has the `restorationHandler` parameter will get called when the link is triggered;
+In your `AppDelegate.swift`, the `application` method that has the `restorationHandler` parameter will get called when the link is triggered. Note that the `restorationHandler` closure takes `[UIUserActivityRestoring]?` (the legacy `[Any]?` form was updated in Swift 4.2):
 
 ```swift
-func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([Any]?) -> Void) -> Bool {
+func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
 
- // /videos/wwdc/2015/*/highlights/
- if let url = userActivity.webpageURL {
-   if let regex = try? NSRegularExpression(pattern: "/videos/wwdc/(?<yearId>\\d+)/(.*?)/highlights/?", options: .caseInsensitive) {
-    if let matches = regex.matches(in: url.absoluteString, options: [], range: NSMakeRange(0, url.absoluteString.count)) {
-     return true
+    // /videos/wwdc/2015/*/highlights/
+    if let url = userActivity.webpageURL,
+       let regex = try? NSRegularExpression(pattern: "/videos/wwdc/(?<yearId>\\d+)/(.*?)/highlights/?", options: .caseInsensitive) {
+        let matches = regex.matches(in: url.absoluteString, options: [], range: NSRange(url.absoluteString.startIndex..., in: url.absoluteString))
+        if !matches.isEmpty {
+            return true
+        }
     }
-  }
- }
+
+    return false
+}
 ```
 
 ### Wildcard Links

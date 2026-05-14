@@ -2,7 +2,7 @@
 
 iOS was built from the ground up to support animation. It is absolutely required to maintain the illusion of a touch-based interface.
 
-It's best to start out using Springs-and-Struts layout. Later in the guide we'll cover Auto-Layout, with requires a little more abstract thinking.
+It's best to start out using Springs-and-Struts layout. Later in the guide we'll cover Auto-Layout, which requires a little more abstract thinking.
 
 ## Simple Animation with UIKit
 

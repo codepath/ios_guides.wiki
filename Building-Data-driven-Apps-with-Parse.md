@@ -507,7 +507,7 @@ In this example, we will create and save an object to Parse for an image that th
      
         - parameter image: Image that the user wants to upload to parse
 
-        - returns: PFFile for the the data in the image
+        - returns: PFFile for the data in the image
          */
         class func getPFFileFromImage(image: UIImage?) -> PFFile? {
             // check if image is not nil

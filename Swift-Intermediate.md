@@ -5,7 +5,7 @@ This guide covers the more elegant features of the language. It is recommended f
 This guide is designed to be concise. For in-depth details, check out the official documentation:
 
 * [WWDC 2014: Intermediate Swift](https://developer.apple.com/videos/wwdc/2014/#403)
-* [iBooks: The Swift Programming Language](https://itunes.apple.com/us/book/swift-programming-language/id881256329)
+* [The Swift Programming Language (docs.swift.org)](https://docs.swift.org/swift-book/)
 
 ## Types and Casting
 

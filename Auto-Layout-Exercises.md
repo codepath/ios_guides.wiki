@@ -22,4 +22,4 @@ These are a few basic and more complicated Auto Layout exercises that demonstrat
    - You'll need to configure the Content Hugging Priority to resolve the Auto Layout warning between the title label and the distance label.
    - You'll need to configure the Compression Resistance Priority before the title will start wrapping.
    - You'll need to set maxPreferredContentWidth in any multi-line label to the width of the label in the layoutSubviews and awakeFromNib methods.
-   - Remember to configure the rowHeight of the UITableView to be UITableViewAutomaticDimension
+   - Remember to configure the rowHeight of the UITableView to be `UITableView.automaticDimension` (Swift) / `UITableViewAutomaticDimension` (Objective-C)
