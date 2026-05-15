@@ -59,7 +59,7 @@ controller the best place to do this is in the App Delegate. The example below c
 ```swift
 // AppDelegate.swift
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     
     var window: UIWindow?

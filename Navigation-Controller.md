@@ -373,7 +373,7 @@ the [[basic application architecture guide|Application Architecture]].
 ```swift
 import UIKit
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
@@ -447,7 +447,7 @@ _application window_'s root view controller to be the navigation
 controller.
 
 ```swift
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
