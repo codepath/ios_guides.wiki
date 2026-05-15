@@ -18,7 +18,7 @@ In the app delegate,
 ```swift
 import CoreLocation
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     var locationManager: CLLocationManager! = CLLocationManager()

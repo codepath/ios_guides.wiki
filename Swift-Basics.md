@@ -595,26 +595,25 @@ Below is an example of how'd you extract the movies and ratings out of that resp
 
 ```swift
 // data returned from the network response will typically be of type
-// NSData (which is a buffer of bytes)
-let responseData: NSData = // ... some value retrieved from the network response ...
+// Data (which is a buffer of bytes)
+let responseData: Data = // ... some value retrieved from the network response ...
 
 // Wrap our code in a do catch as our code might throw an exception which we need to handle
 do {
-    // Start by converting the NSData to a dictionary - a dictionary for the entire response
-    if let responseDictionary = try NSJSONSerialization.JSONObjectWithData(responseData,
-        options:NSJSONReadingOptions(rawValue:0)) as? [String:AnyObject] {
+    // Start by converting the Data to a dictionary - a dictionary for the entire response
+    if let responseDictionary = try JSONSerialization.jsonObject(with: responseData,
+        options: []) as? [String: Any] {
 
             // Dip inside the response to find the "movies" key and get the array of movies
-            if let movies = responseDictionary["movies"] as? [AnyObject] {
+            if let movies = responseDictionary["movies"] as? [[String: Any]] {
 
                 // Get each movie dictionary from the array of movies
                 for movie in movies {
-                
+
                     // Use the movie "title" key and "rating" key to get their values
-                    if let title = movie["title"] as? String {
-                        if let rating = movie["rating"] as? Double {
-                            print("Title:\(title), rating:\(rating)")
-                        }
+                    if let title = movie["title"] as? String,
+                       let rating = movie["rating"] as? Double {
+                        print("Title: \(title), rating: \(rating)")
                     }
                 }
             }

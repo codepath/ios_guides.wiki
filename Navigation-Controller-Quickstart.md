@@ -91,7 +91,7 @@ controller here directly or by loading a nib with
 [initwithnibname]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/#//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:
 
 ```swift
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
@@ -111,7 +111,7 @@ root view controller of the window object to be the navigation
 controller.
 
 ```swift
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 

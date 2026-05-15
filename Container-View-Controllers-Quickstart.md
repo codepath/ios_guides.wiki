@@ -137,7 +137,7 @@ the root view controller, a good place to do this is in the
 [app delegate](Application-Architecture#the-entry-point-to-your-application)
 
 ```swift
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?

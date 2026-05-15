@@ -381,7 +381,7 @@ Tapping the More item brings up a standard interface for selecting the remaining
 ```swift
 import UIKit
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
