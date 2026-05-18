@@ -29,7 +29,3 @@ To add a view to the window, simply use the add or insert subview methods.
 ```swift
 window!.addSubview(imageView)
 ```
-
-let window = UIApplication.shared.keyWindow
-        
-        

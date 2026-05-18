@@ -31,7 +31,7 @@ The standard transition styles for presenting the view controller can be supplem
 
 #### Triggering the Transition Manually
 
-Sometimes, you want the transition to happen, but it's not the result of a button tap. In that case, create the segue from the yellow view controller icon, so that it's not associated with a particular even. Then, select the segue and give it an identifier. Later, in code, you can trigger the segue by calling the `performSegue` method. The name of the segue doesn't matter, but it should be unique for that view controller.
+Sometimes, you want the transition to happen, but it's not the result of a button tap. In that case, create the segue from the yellow view controller icon, so that it's not associated with a particular event. Then, select the segue and give it an identifier. Later, in code, you can trigger the segue by calling the `performSegue` method. The name of the segue doesn't matter, but it should be unique for that view controller.
 
 ![Name Segue|700](https://i.imgur.com/FcR9kUH.gif)
 
@@ -64,7 +64,7 @@ To do so, first instantiate the View Controller using it's storyboard Id as belo
 
 ```swift
 let mainStoryboard = UIStoryboard(name: "Main", bundle: nil)
-let userVC = mainStoryboard.instantiateViewControllerWithIdentifier("userVC") as! UserViewController
+let userVC = mainStoryboard.instantiateViewController(withIdentifier: "userVC") as! UserViewController
 
 ```
 ```objc
@@ -75,7 +75,7 @@ WebViewController *webVC = [storyboard instantiateViewControllerWithIdentifier:@
 Then, present the View Controller using the following API
 
 ```swift
-presentViewController(userVC, animated: true, completion: nil)
+present(userVC, animated: true, completion: nil)
 
 ```
 ```objc

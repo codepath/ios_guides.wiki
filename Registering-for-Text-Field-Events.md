@@ -22,7 +22,6 @@ if usernameField.text!.isEmpty || passwordField.text!.isEmpty {
 } else {
   // set the button state to enabled
   loginButton.isEnabled = true
-  }
 }
 ``` 
 
