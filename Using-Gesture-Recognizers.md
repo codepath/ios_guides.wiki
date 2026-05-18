@@ -208,7 +208,7 @@ class MainViewController : UIViewController, UIGestureRecognizerDelegate
 Implement the following UIGestureRecognizerDelegate method in your Swift file.
 
 ```swift
-func gestureRecognizer(gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWithGestureRecognizer otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
 return true
 }
 ```
@@ -352,16 +352,15 @@ Within the `didPinch` method...
    - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
 - Store the previous transform state of the imageView in a constant.
 - Modify the scale component of the imageView's transform property.
-   - NOTE: We use `CGAffineTransformScale` instead of `CGAffineTransformMakeScale`. This is because `CGAffineTransformScale` allows us to add to the previous transform state as an argument, `previousTransform` whereas `CGAffineTransformMakeScale` will overwrite it completely. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
-   - NOTE: CGAffineTransformScale' has been replaced by instance method 'CGAffineTransform.scaledBy(x:y:) (updated: 10/31/17)
+   - NOTE: We use the instance method `scaledBy(x:y:)` instead of the initializer `CGAffineTransform(scaleX:y:)`. This is because `scaledBy(x:y:)` returns a new transform built on top of the existing transform, whereas `CGAffineTransform(scaleX:y:)` would overwrite it completely. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
 - Set the scale of the UIPinchGestureRecognizer back to 1.
-   - Resetting the scale is necessary because we are adding the scale to the `previousTransform` each time the method is called. If we didn't reset the scale, each time around the scale that was added to the `previousTransform` would be doubled and our Image View would scale out of control! But don't take my word for it, run the app without resetting the scale back to 1 and see what happens! 
+   - Resetting the scale is necessary because we are adding the scale to the existing transform each time the method is called. If we didn't reset the scale, each time around the scale that was applied would compound and our Image View would scale out of control! But don't take my word for it, run the app without resetting the scale back to 1 and see what happens! 
 
 ```swift
 @IBAction func didPinch(sender: UIPinchGestureRecognizer) {
 let scale = sender.scale
 let imageView = sender.view as! UIImageView
-imageView.transform = CGAffineTransformScale(imageView.transform, scale, scale)
+imageView.transform = imageView.transform.scaledBy(x: scale, y: scale)
 sender.scale = 1
 }
 ```
@@ -376,14 +375,14 @@ Within the `didRotate` method...
    - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
 - Store the current transform state of the imageView
 - Modify the rotation component of the imageView's transform property.
-   - NOTE: We use `CGAffineTransformRotate` instead of `CGAffineTransformMakeRotate` for the same reasons we chose our scale transform method. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
+   - NOTE: We use the instance method `rotated(by:)` instead of the initializer `CGAffineTransform(rotationAngle:)` for the same reasons we chose our scale transform method. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
 - Set the rotation of the UIRotationGestureRecognizer back to 0.  
   
 ```swift    
 @IBAction func didRotate(sender: UIRotationGestureRecognizer) {
    let rotation = sender.rotation
    let imageView = sender.view as! UIImageView
-   imageView.transform = CGAffineTransformRotate(imageView.transform, rotation)
+   imageView.transform = imageView.transform.rotated(by: rotation)
    sender.rotation = 0
 }
 ```
