@@ -53,7 +53,7 @@ override func viewDidLoad() {
 
 #### Step 3: Implement the desired event
 
-If you Command-click on the UIScrollViewDelegate, it will pull up the list of events for the UIScrollView. Choose the event that you want, and add the function to your view controller file. Be sure to remove the text `optional` and also delete the underscore symbol.
+If you Command-click on the UIScrollViewDelegate, it will pull up the list of events for the UIScrollView. Choose the event that you want, and add the function to your view controller file. Be sure to remove the leading `optional` keyword — but leave the rest of the signature, including the `_` (which indicates no external label for the first parameter), exactly as declared on the protocol.
 
 ```swift
 func scrollViewDidScroll(_ scrollView: UIScrollView) {

@@ -59,7 +59,7 @@ UIView.animate(withDuration: 0.3, animations: {
 
 ![Animation Options gif|250](https://i.imgur.com/KJ8QWAv.gif)
 
-You can add Animation Options to further customize your animation. To add multiple Animation Options, surround your Animation Options with `[ ]`, like `[UIViewAnimationOptions.Autoreverse, UIViewAnimationOptions.Repeat]`.
+You can add Animation Options to further customize your animation. To add multiple Animation Options, surround your Animation Options with `[ ]`, like `[UIView.AnimationOptions.autoreverse, UIView.AnimationOptions.repeat]`.
 
 ```swift
 UIView.animate(withDuration:0.8, delay: 0.0,  

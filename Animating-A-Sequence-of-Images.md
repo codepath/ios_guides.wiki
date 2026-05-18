@@ -1,4 +1,4 @@
-This guide will demonstrate one method for creating a repeating "flip book" or animated gif effect given multiple images. We will use a method, ``animatedImageWithImages()`` that can be called on a ``UIImageView`` in order to cycle through a collection of images at a duration that we will specify.
+This guide will demonstrate one method for creating a repeating "flip book" or animated gif effect given multiple images. We will use a class method, ``UIImage.animatedImage(with:duration:)``, to build a single animated ``UIImage`` from a collection of images at a duration that we will specify, and then display it in a ``UIImageView``.
 
 ### Step 1: Add Your Image Assets  
 Make sure the images for your animation are all the same size.  
@@ -52,7 +52,7 @@ loading_3 = UIImage(named: "loading-3")
 images = [loading_1, loading_2, loading_3]
 ```
 
-- Call the ``animatedImageWithImages`` method and store it in ``animatedImage`` This method takes two arguments
+- Call the ``UIImage.animatedImage(with:duration:)`` method and store it in ``animatedImage``. This method takes two arguments
    - The array of images you want it to cycle through
    - The duration you want it to cycle at in seconds. Meaning it will go through all the frames in that time.
 

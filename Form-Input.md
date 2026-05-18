@@ -122,16 +122,16 @@ class PreferencesTableViewController: UITableViewController {
     }
 
     private func initSwitches() {
-        autoRefreshSwitch?.on = currentPrefs.autoRefresh
-        soundsSwitch?.on = currentPrefs.playSounds
-        showPhotosSwitch?.on = currentPrefs.showPhotos
+        autoRefreshSwitch?.isOn = currentPrefs.autoRefresh
+        soundsSwitch?.isOn = currentPrefs.playSounds
+        showPhotosSwitch?.isOn = currentPrefs.showPhotos
     }
 
     func preferencesFromTableData() -> Preferences {
-        var newPrefs = Preferences()
-        newPrefs.autoRefresh = autoRefreshSwitch.on
-        newPrefs.playSounds = soundsSwitch.on
-        newPrefs.showPhotos = showPhotosSwitch.on
+        let newPrefs = Preferences()
+        newPrefs.autoRefresh = autoRefreshSwitch.isOn
+        newPrefs.playSounds = soundsSwitch.isOn
+        newPrefs.showPhotos = showPhotosSwitch.isOn
         return newPrefs
     }
 }
@@ -170,22 +170,22 @@ class ViewController: UIViewController {
         showPhotosLabel.text = preferences.showPhotos ? "Yes" : "No"
     }
 
-    override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "showPreferencesSegue" {
             // we wrapped our PreferencesTableViewController inside a UINavigationController
-            let navController = segue.destinationViewController as UINavigationController
-            let prefsVC = navController.topViewController as PreferencesTableViewController
+            let navController = segue.destination as! UINavigationController
+            let prefsVC = navController.topViewController as! PreferencesTableViewController
             prefsVC.currentPrefs = self.preferences
         }
     }
 
-    @IBAction func didSavePreferences(segue: UIStoryboardSegue) {
-        if let prefsVC = segue.sourceViewController as? PreferencesTableViewController {
+    @IBAction func didSavePreferences(_ segue: UIStoryboardSegue) {
+        if let prefsVC = segue.source as? PreferencesTableViewController {
             self.preferences = prefsVC.preferencesFromTableData()
         }
     }
 
-    @IBAction func didCancelPreferences(segue: UIStoryboardSegue) {
+    @IBAction func didCancelPreferences(_ segue: UIStoryboardSegue) {
         // do nothing
     }
 }
@@ -218,7 +218,7 @@ event to the view controller.  You cannot simply associate an
 cell.
 
 3. Generally you'll be getting reusable cells to configure by calling
-   `dequeueReusableCellWithIdentifier`.  This means you cannot rely on
+   `dequeueReusableCell(withIdentifier:)`.  This means you cannot rely on
 the information contained in the form inputs in an individual cell to
 persist when it scrolls off screen.  You will have to maintain all the
 information necessary to populate the state of all form inputs in each
@@ -268,32 +268,32 @@ object from the `prefValues`.  This allows the rest of the application
 to obtain an updated `Preferences` once the user hits "Save".
 
 ```swift
-enum PrefRowIdentifier : String {
-    case AutoRefresh = "Auto Refresh"
-    case PlaySounds = "Play Sounds"
-    case ShowPhotos = "Show Photos"
+enum PrefRowIdentifier: String {
+    case autoRefresh = "Auto Refresh"
+    case playSounds = "Play Sounds"
+    case showPhotos = "Show Photos"
 }
 
 class PreferencesViewController: UIViewController, UITableViewDataSource, PreferenceSwitchCellDelegate {
     @IBOutlet weak var tableView: UITableView!
-    let tableStructure: [[PrefRowIdentifier]] = [[.AutoRefresh], [.PlaySounds, .ShowPhotos]]
+    let tableStructure: [[PrefRowIdentifier]] = [[.autoRefresh], [.playSounds, .showPhotos]]
     var prefValues: [PrefRowIdentifier: Bool] = [:]
 
     // should be set by the class that instantiates this view controller
     var currentPrefs: Preferences! {
         didSet {
-            prefValues[.AutoRefresh] = currentPrefs.autoRefresh
-            prefValues[.PlaySounds] = currentPrefs.playSounds
-            prefValues[.ShowPhotos] = currentPrefs.showPhotos
+            prefValues[.autoRefresh] = currentPrefs.autoRefresh
+            prefValues[.playSounds] = currentPrefs.playSounds
+            prefValues[.showPhotos] = currentPrefs.showPhotos
             tableView?.reloadData()
         }
     }
 
     func preferencesFromTableData() -> Preferences {
         let ret = Preferences()
-        ret.autoRefresh = prefValues[.AutoRefresh] ?? ret.autoRefresh
-        ret.playSounds = prefValues[.PlaySounds] ?? ret.playSounds
-        ret.showPhotos = prefValues[.ShowPhotos] ?? ret.showPhotos
+        ret.autoRefresh = prefValues[.autoRefresh] ?? ret.autoRefresh
+        ret.playSounds = prefValues[.playSounds] ?? ret.playSounds
+        ret.showPhotos = prefValues[.showPhotos] ?? ret.showPhotos
         return ret
     }
 
@@ -303,23 +303,23 @@ class PreferencesViewController: UIViewController, UITableViewDataSource, Prefer
         tableView.dataSource = self
     }
 
-    func numberOfSectionsInTableView(tableView: UITableView) -> Int {
+    func numberOfSections(in tableView: UITableView) -> Int {
         return tableStructure.count
     }
 
-    func tableView(tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         return " "
     }
 
-    func tableView(tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return tableStructure[section].count
     }
 
-    func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier("PreferenceSwitchCell") as PreferenceSwitchCell
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "PreferenceSwitchCell") as! PreferenceSwitchCell
         let prefIdentifier = tableStructure[indexPath.section][indexPath.row]
         cell.prefRowIdentifier = prefIdentifier
-        cell.onOffSwitch.on = prefValues[prefIdentifier]!
+        cell.onOffSwitch.isOn = prefValues[prefIdentifier]!
         cell.delegate = self
         return cell
     }
@@ -346,8 +346,8 @@ controller once this event is triggered by propagating the change
 through the delegate.
 
 ```swift
-protocol PreferenceSwitchCellDelegate: class {
-    func preferenceSwitchCellDidToggle(cell: PreferenceSwitchCell, newValue:Bool)
+protocol PreferenceSwitchCellDelegate: AnyObject {
+    func preferenceSwitchCellDidToggle(cell: PreferenceSwitchCell, newValue: Bool)
 }
 
 class PreferenceSwitchCell: UITableViewCell {
@@ -362,8 +362,8 @@ class PreferenceSwitchCell: UITableViewCell {
         }
     }
 
-    @IBAction func didToggleSwitch(sender: AnyObject) {
-        delegate?.preferenceSwitchCellDidToggle(self, newValue: onOffSwitch.on)
+    @IBAction func didToggleSwitch(_ sender: AnyObject) {
+        delegate?.preferenceSwitchCellDidToggle(cell: self, newValue: onOffSwitch.isOn)
     }
 }
 

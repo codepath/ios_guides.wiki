@@ -3,35 +3,35 @@ Adding and removing child view controllers ensures that the parent view controll
 ### Adding a child view controller
 
 ```swift
-addChildViewController(yourViewController)
+addChild(yourViewController)
 view.addSubview(yourViewController.view)
-yourViewController.didMove(toParentViewController: self)
+yourViewController.didMove(toParent: self)
 ```
 
 #### Example function
 
 ```swift
 func displayContentController(content: UIViewController) {
-    addChildViewController(content)
+    addChild(content)
     self.view.addSubview(content.view)
-    content.didMove(toParentViewController: self)
+    content.didMove(toParent: self)
 }
 ```
 
 ### Removing a child view controller
 
 ```swift
-yourViewController.willMove(toParentViewController: nil)
+yourViewController.willMove(toParent: nil)
 yourViewController.view.removeFromSuperview()
-yourViewController.removeFromParentViewController()
+yourViewController.removeFromParent()
 ```
 
 #### Example function
 
 ```swift
 func hideContentController(content: UIViewController) {
-    content.willMove(toParentViewController: nil)
+    content.willMove(toParent: nil)
     content.view.removeFromSuperview()
-    content.removeFromParentViewController()
+    content.removeFromParent()
 }
 ```
