@@ -6,7 +6,7 @@ This is a quickstart guide for using the taking a photo or picking an image from
 As of iOS 10, the following camera and photo library usage descriptions are required in the `Info.plist`. The description you enter will be shown to the user when prompted to allow permissions to the camera or photo library.
 
 ### Step 1: Open `Info.plist`
-Select the `Info.plist`file in the documents outline. There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on whether you view the file as Source Code or as a Property List...
+Select the `Info.plist` file in the documents outline. There are two ways to view permissions set in your `Info.plist` file, and the names of the permissions vary slightly depending on whether you view the file as Source Code or as a Property List...
 
 - You can view it in XML by right-clicking the file name, going to "Open As" and selecting **"Source Code."**
 - Alternatively, you can right-click the file name, go to "Open As" and select **"Property List."**
@@ -32,7 +32,7 @@ To create these two keys in the Property List view:
 
 1. Hover over the top cell that says `Information Property List`
 2. Click the grey plus button that appears.  A new cell will now appear nested under the `Information Property List`
-3. In thew new cell, start typing the key for your new property. E.g. "Privacy - Photo Library Usage Description" (without the quotes).  XCode will search for properties starting with the text you have entered and you can select yours when you see it.
+3. In the new cell, start typing the key for your new property. E.g. "Privacy - Photo Library Usage Description" (without the quotes).  Xcode will search for properties starting with the text you have entered and you can select yours when you see it.
 4. In the `Value` cell, type the description you want shown to the user when prompted to allow the permission.  E.g. "Need library access to upload images"
 
 Note that for the two permissions we are adding for the camera and library access, the `Type` value should be left as `String`.  You can drag permissions to any place inside their parent.  For example you could drag the camera and photo library permissions to be next to each other.
@@ -121,7 +121,7 @@ func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMe
 }
 ```
 
-✅  When the user finishes taking the picture, `UIImagePickerController` returns a dictionary that contains the image and some other meta data. The full set of keys are listed [here](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIImagePickerControllerDelegate_Protocol/index.html#//apple_ref/doc/constant_group/Editing_Information_Keys).
+✅  When the user finishes taking the picture, `UIImagePickerController` returns a dictionary that contains the image and some other meta data. The full set of keys are listed [here](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/infokey).
 
 ## Picking a Picture from the Camera Roll
 
@@ -148,7 +148,7 @@ Add the below code for a button to modally present a UIImagePickerController scr
 let vc = UIImagePickerController()
 vc.delegate = self
 vc.allowsEditing = true
-vc.sourceType = UIImagePickerControllerSourceType.photoLibrary
+vc.sourceType = .photoLibrary
 
 self.present(vc, animated: true, completion: nil)
 ```
@@ -189,4 +189,4 @@ func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMe
 }
 ```
 
-✅  When the user finishes selecting a picture from the gallery, `UIImagePickerController` returns a dictionary that contains the image and some other meta data. The full set of keys are listed [here](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIImagePickerControllerDelegate_Protocol/index.html#//apple_ref/doc/constant_group/Editing_Information_Keys).
+✅  When the user finishes selecting a picture from the gallery, `UIImagePickerController` returns a dictionary that contains the image and some other meta data. The full set of keys are listed [here](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/infokey).

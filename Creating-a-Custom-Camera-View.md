@@ -72,7 +72,7 @@ captureSession.sessionPreset = .medium
 self.captureSession = [AVCaptureSession new];
 self.captureSession.sessionPreset = AVCaptureSessionPresetPhoto;
 ```
-- NOTE: If you plan to upload your photo to Parse, you will likely need to change your preset to `AVCaptureSession.Preset.High` or `AVCaptureSession.Preset.medium` to keep the size under the 10mb Parse max.
+- NOTE: If you plan to upload your photo to Parse, you will likely need to change your preset to `AVCaptureSession.Preset.high` or `AVCaptureSession.Preset.medium` to keep the size under the 10mb Parse max.
 
 ### Step 7: Select Input Device
 In this example, we will be using the **rear camera**. The front camera and microphone are additional input devices at your disposal.  Printing debug comment in case the fetching the rear camera fails.
@@ -144,10 +144,10 @@ if captureSession.canAddInput(input) && captureSession.canAddOutput(stillImageOu
 ```objc
 self.stillImageOutput = [AVCapturePhotoOutput new];
 
-if ([self.capturesSession canAddInput:input] && [self.capturesSession canAddOutput:self.stillImageOutput]) {
+if ([self.captureSession canAddInput:input] && [self.captureSession canAddOutput:self.stillImageOutput]) {
     
-    [self.capturesSession addInput:input];
-    [self.capturesSession addOutput:self.stillImageOutput];
+    [self.captureSession addInput:input];
+    [self.captureSession addOutput:self.stillImageOutput];
     [self setupLivePreview];
 }
 ``` 
@@ -155,7 +155,7 @@ if ([self.capturesSession canAddInput:input] && [self.capturesSession canAddOutp
 ### Step 11: Configure the Live Preview
 Now that the input and output are all hooked up with our session, we just need to get our Live Preview going so we can actually display what the camera sees on the screen in our UIView, `previewView`.
 - Create an **AVCaptureVideoPreviewLayer** and associate it with our session.
-- Configure the Layer to resize while maintaining it's original aspect.
+- Configure the Layer to resize while maintaining its original aspect.
 - Fix the orientation to portrait
 - Add the preview layer as a sublayer of our `previewView`
 - Finally, **start the session!**
@@ -175,7 +175,7 @@ func setupLivePreview() {
 ```objc
 - (void)setupLivePreview {
     
-    self.videoPreviewLayer = [AVCaptureVideoPreviewLayer layerWithSession:self.capturesSession];
+    self.videoPreviewLayer = [AVCaptureVideoPreviewLayer layerWithSession:self.captureSession];
     if (self.videoPreviewLayer) {
         
         self.videoPreviewLayer.videoGravity = AVLayerVideoGravityResizeAspect;
@@ -197,7 +197,7 @@ DispatchQueue.global(qos: .userInitiated).async { //[weak self] in
 ```objc
 dispatch_queue_t globalQueue =  dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0);
 dispatch_async(globalQueue, ^{
-    [self.capturesSession startRunning];
+    [self.captureSession startRunning];
     //Step 13
 });
 ```
@@ -215,7 +215,7 @@ dispatch_async(dispatch_get_main_queue(), ^{
 });
 ```
 ### Step 14: Taking the picture
-Let's create an IBAction of the `Take photo Button` and capture a JPEG by calling our instance of `AVCapturePhotoOutput` or `stillImageOut` the method `func capturePhoto(with:, delegate:)` or `-capturePhotoWithSettings:delegate:`.  This method requires us to provide it with a setting and a deleget to deliver the capturedPhoto to.  This delegate will be this ViewController so we also need to conform to the protocol `AVCapturePhotoCaptureDelegate`
+Let's create an IBAction of the `Take photo Button` and capture a JPEG by calling our instance of `AVCapturePhotoOutput` or `stillImageOut` the method `func capturePhoto(with:, delegate:)` or `-capturePhotoWithSettings:delegate:`.  This method requires us to provide it with a setting and a delegate to deliver the capturedPhoto to.  This delegate will be this ViewController so we also need to conform to the protocol `AVCapturePhotoCaptureDelegate`
 ```swift
 class CameraViewControllerSwift: UIViewController, AVCapturePhotoCaptureDelegate {
     ....
@@ -239,7 +239,7 @@ class CameraViewControllerSwift: UIViewController, AVCapturePhotoCaptureDelegate
 }
 ```
 ### Step 15: Process the captured photo!
-The `AVCapturePhotoOutput` will deliver the captured photo to the assigned delegate which is our current ViewController by a delegate method called `photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?)`.  The photo is delivered to us as an `AVCapturePhoto` which is easy to transform into `Data/NSData` and than into UIImage.
+The `AVCapturePhotoOutput` will deliver the captured photo to the assigned delegate which is our current ViewController by a delegate method called `photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?)`.  The photo is delivered to us as an `AVCapturePhoto` which is easy to transform into `Data/NSData` and then into UIImage.
 ```swift
 func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
     
@@ -276,7 +276,7 @@ override func viewWillDisappear(_ animated: Bool) {
 ```objc
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
-    [self.capturesSession stopRunning];
+    [self.captureSession stopRunning];
 }
 ```
 

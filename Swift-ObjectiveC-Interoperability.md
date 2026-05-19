@@ -1,5 +1,5 @@
 ## The Objective-C Bridging Header
-If you want to consume Objective-C code from Swift, you'll need to use a [bridging header] (https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html).
+If you want to consume Objective-C code from Swift, you'll need to use a [bridging header](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html).
 
 If you didn't create one when you first created the project:
 

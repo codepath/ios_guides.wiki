@@ -7,7 +7,7 @@ In terms of prototyping, the goal of the guides is to first provide the tools ne
 # The Guides
 
 ## Getting Started
-* [[Setting Up Your Environment|Setup|]]
+* [[Setting Up Your Environment|Setup]]
 * [[Starting a New Project|New Project (designers)]]
 * [[Common Issues]]
 * [[Understanding Swift]]

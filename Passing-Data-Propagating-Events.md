@@ -15,7 +15,7 @@ events between objects:
 * Target-Action pattern
 * Publish/Subscribe message bus with `NSNotificationCenter`
 
-This guide gives an high-level overview of each of these mechanisms with
+This guide gives a high-level overview of each of these mechanisms with
 a focus on passing data and propagating events between two different
 view controllers and between view controllers and views.  Generally when
 working with view controllers and views, the following steps are typical
@@ -28,7 +28,7 @@ obtaining a reference to and setting properties on `V2`.
 while it's on the screen.
 3. The user triggers an event in `V2` that needs to be handled in `VC1`.
    This means that `V2` will need to propagate the event and possibly
-send some information about it's current state to `VC1`.
+send some information about its current state to `VC1`.
 
 ## Basic example
 
@@ -282,7 +282,7 @@ Let's take a look at the parameters of `addTarget` method:
 To simplify, in the above example, we let the button know that it has to call the instance
 method `onButtonTap` of the class `CodePathViewController` when it is tapped.
 
-One downside is that its is not easy to use the target-action pattern to invoke methods 
+One downside is that it is not easy to use the target-action pattern to invoke methods 
 that require two or more parameters.
 
 [targetaction]: https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html
