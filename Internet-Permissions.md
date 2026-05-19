@@ -1,14 +1,28 @@
-iOS 9 is more secure about downloading from the internet, and you often have to disable that security to download images.
+Since iOS 9, [App Transport Security (ATS)](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity) requires that your app's network connections use HTTPS by default. Apple's current guidance is to use HTTPS everywhere and to **avoid disabling ATS globally**. If your app needs to load a resource that is only served over HTTP, add a narrow, domain-specific exception rather than turning ATS off for the entire app — see Apple's note ["Fine-tune your App Transport Security settings"](https://developer.apple.com/news/?id=jxky8h89) for the rationale.
 
-In the **info.plist** file, you can use `NSAllowsArbitraryLoads` to completely disable ATS in your app:
+For a deeper walkthrough of the available keys (including `NSExceptionDomains`, `NSAllowsArbitraryLoadsInWebContent`, `NSAllowsArbitraryLoadsForMedia`, and `NSAllowsLocalNetworking`), see the [[App Transport Security]] page.
 
-![Imgur](https://i.imgur.com/Tmy1wYL.png)
+### Preferred: a domain-specific exception
 
-### Step 1
+Right-click **Info.plist** and **Open As -> Source Code**, then add an entry for only the host(s) you need to reach over HTTP:
 
-Right-Click **info.plist** and **Open As -> Source Code**. This will open the file in XML format.
+```xml
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSExceptionDomains</key>
+    <dict>
+        <key>example.com</key>
+        <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+            <key>NSIncludesSubdomains</key><true/>
+        </dict>
+    </dict>
+</dict>
+```
 
-- Add the following to the bottom of the info.plist xml file.
+### Last resort: disabling ATS globally
+
+`NSAllowsArbitraryLoads` turns ATS off for every network connection in your app. Apple discourages this and may require a justification when you submit to the App Store. Only use it during development or when you have no other option:
 
 ```xml
 <key>NSAppTransportSecurity</key>
@@ -17,10 +31,7 @@ Right-Click **info.plist** and **Open As -> Source Code**. This will open the fi
 </dict>
 ```
 
-Note where it is in the context of the rest of the xml file.
-
-![Add NSAllowsArbitraryLoads|600](https://i.imgur.com/qqP7KHp.gif)
-
 ### Read More
 
-[Working with Apple's App Transport Security](http://www.neglectedpotential.com/2015/06/working-with-apples-application-transport-security/)
+* [NSAppTransportSecurity reference](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity)
+* [Fine-tune your App Transport Security settings (Apple Developer news)](https://developer.apple.com/news/?id=jxky8h89)
