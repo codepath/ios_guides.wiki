@@ -32,7 +32,7 @@ To create these two keys in the Property List view:
 
 1. Hover over the top cell that says `Information Property List`
 2. Click the grey plus button that appears.  A new cell will now appear nested under the `Information Property List`
-3. In the new cell, start typing the key for your new property. E.g. "Privacy - Photo Library Usage Description" (without the quotes).  XCode will search for properties starting with the text you have entered and you can select yours when you see it.
+3. In the new cell, start typing the key for your new property. E.g. "Privacy - Photo Library Usage Description" (without the quotes).  Xcode will search for properties starting with the text you have entered and you can select yours when you see it.
 4. In the `Value` cell, type the description you want shown to the user when prompted to allow the permission.  E.g. "Need library access to upload images"
 
 Note that for the two permissions we are adding for the camera and library access, the `Type` value should be left as `String`.  You can drag permissions to any place inside their parent.  For example you could drag the camera and photo library permissions to be next to each other.

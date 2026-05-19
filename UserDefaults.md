@@ -3,7 +3,7 @@ There are several different persistence mechanisms in iOS. The simplest to use i
 
 ### Step 1: Saving Data
 
-There are many data types that can be stored in UserDefaults including: `array`, `bool`, `data`, `dictionary`, `float`, `integer`, `object`, `stringArray`, `string`, `double` and `url`. Checkout the [UserDefaults API Reference](https://developer.apple.com/documentation/foundation/userdefaults) for more info.
+There are many data types that can be stored in UserDefaults including: `array`, `bool`, `data`, `dictionary`, `float`, `integer`, `object`, `stringArray`, `string`, `double` and `url`. Check out the [UserDefaults API Reference](https://developer.apple.com/documentation/foundation/userdefaults) for more info.
 
 To save a key to UserDefaults, do something like this:
 
