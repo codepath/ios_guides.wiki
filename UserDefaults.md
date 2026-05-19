@@ -3,7 +3,7 @@ There are several different persistence mechanisms in iOS. The simplest to use i
 
 ### Step 1: Saving Data
 
-There are many data types that can be stored in UserDefaults including: `array`, `bool`, `data`, `dictionary`, `float`, `integer`, `object`, `stringArray`, `string`, `double` and `url`. Checkout the [UserDefaults API Reference](https://developer.apple.com/reference/foundation/userdefaults) for more info.
+There are many data types that can be stored in UserDefaults including: `array`, `bool`, `data`, `dictionary`, `float`, `integer`, `object`, `stringArray`, `string`, `double` and `url`. Checkout the [UserDefaults API Reference](https://developer.apple.com/documentation/foundation/userdefaults) for more info.
 
 To save a key to UserDefaults, do something like this:
 
@@ -22,9 +22,6 @@ defaults.set(true, forKey: "myBool")
 // Set a Data value for some key.
 defaults.set(data, forKey: "currentUserData")
 
-// Force UserDefaults to save.
-defaults.synchronize()
-
 ```
 ```objc
 //Access UserDefaults
@@ -41,12 +38,9 @@ NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 // Set a Data value for some key.
  [defaults setObject:data forKey:@"currentUserData"];
 
-// Force UserDefaults to save.
-[defaults synchronize];
-
 ```
 
-**Note:** The `synchronize` call shown above is unnecessary. Both `NSUserDefaults` (Objective-C) and `UserDefaults` (Swift) automatically persist data — calling `synchronize` / `synchronize()` is not needed in modern iOS development. Apple's documentation states the method is "unnecessary and shouldn't be used."
+**Note:** You do not need to call `synchronize` / `synchronize()`. Both `NSUserDefaults` (Objective-C) and `UserDefaults` (Swift) automatically persist data — Apple's documentation states the method is "unnecessary and shouldn't be used."
 
 ### Step 2: Loading Data
 

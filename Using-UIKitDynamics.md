@@ -101,7 +101,7 @@ You can add arbitrary boundaries for objects to collide with. Choose an identifi
 collision.addBoundary(withIdentifier: "shelf" as NSCopying, from: CGPoint(x: 0, y: 200), to: CGPoint(x: 150, y: 240))
 ```
 
-You can set the bounds of the view to automatically be boundaries by setting the `translatesReferenceBoundsIntoBoundaries` property.
+You can set the bounds of the view to automatically be boundaries by setting the `translatesReferenceBoundsIntoBoundary` property.
 
 ```
 collision.translatesReferenceBoundsIntoBoundary = true
@@ -191,11 +191,11 @@ You can change the direction and force of the push force by modifying the `pushD
 
 ```
 // Push goes down, but 1/10 the force of gravity
-push.pushDirection = CGVectorMake(0,0.1)
+push.pushDirection = CGVector(dx: 0, dy: 0.1)
 
 // Push goes up
-push.pushDirection = CGVectorMake(0,-1)
+push.pushDirection = CGVector(dx: 0, dy: -1)
 
 // Push goes diagonal
-push.pushDirection = CGVectorMake(1,1)
+push.pushDirection = CGVector(dx: 1, dy: 1)
 ```

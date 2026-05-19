@@ -339,11 +339,11 @@ To use VFL, ensure `translatesAutoresizingMaskIntoConstraints` is set to `false`
 
     //Horizontal constraints
     for buttonName in buttonsDictionary.keys {
-      view.addConstraints(NSLayoutConstraint.constraintsWithVisualFormat("H:|-[\(buttonName)]-|", options: .allZeros, metrics: nil, views: buttonsDictionary))
+      view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "H:|-[\(buttonName)]-|", options: [], metrics: nil, views: buttonsDictionary))
     }
 
     //Vertical constraints
-    view.addConstraints(NSLayoutConstraint.constraintsWithVisualFormat("V:|-(==topSpacing)-[button1(>=buttonHeight@997)]-(==buttonSpacing@999)-[button2(==button1)]-(==buttonSpacing@999)-[button3(==button1)]-(>=bottomSpacing@998)-|", options: .allZeros, metrics: metrics, views: buttonsDictionary))
+    view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:|-(==topSpacing)-[button1(>=buttonHeight@997)]-(==buttonSpacing@999)-[button2(==button1)]-(==buttonSpacing@999)-[button3(==button1)]-(>=bottomSpacing@998)-|", options: [], metrics: metrics, views: buttonsDictionary))
   }
 ```
 
