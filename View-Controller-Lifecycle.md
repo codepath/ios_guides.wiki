@@ -5,7 +5,7 @@
 **init(coder:)**
 
 - When it is called / When it is used : 
-    - View controller are usually created from storyboards.When this is the case,init(coder:) is the initializer that gets called and you have to override.
+    - View controllers are usually created from storyboards. When this is the case, init(coder:) is the initializer that gets called and you have to override.
     - It provides an NSCoder instance as a parameter, which you need only if you are using iOS serialization APIs. This is not used often, so you can ignore the parameter. If you are curious, serialization transforms an object in a byte stream that you can save on disk or send over the network.
 
 - Application : 
@@ -24,7 +24,7 @@
 **loadView()**
 
 - This is the method that creates the view for the view controller. You override this method only in case you want to build the whole interface for the view controller from code. Don’t use this unless there is a valid reason.
-- If you are working with storyboards or nib files you do not have to do anything with this method and you can ignore it. Its implementation in UIVIewController loads the interface from the interface file and connects all the outlets and actions for you.
+- If you are working with storyboards or nib files you do not have to do anything with this method and you can ignore it. Its implementation in UIViewController loads the interface from the interface file and connects all the outlets and actions for you.
 
 **viewDidLoad()**
 
