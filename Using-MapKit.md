@@ -278,8 +278,10 @@ override func viewDidLoad() {
 * Finally, add these functions to start getting the user's location, and to save the user's location into your `lastLocation` variable when the manager updates. 
 
 ```swift
-func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-    if status == .authorizedWhenInUse {
+// iOS 14+ replacement for locationManager(_:didChangeAuthorization:).
+@available(iOS 14.0, *)
+func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    if manager.authorizationStatus == .authorizedWhenInUse {
         manager.startUpdatingLocation()
     }
 }
@@ -287,6 +289,16 @@ func locationManager(_ manager: CLLocationManager, didChangeAuthorization status
 func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     let location = locations.first
     lastLocation = location?.coordinate
+}
+```
+
+If your project's deployment target is iOS 13 or earlier, also implement the older delegate method as a fallback — iOS 14+ devices will call `locationManagerDidChangeAuthorization(_:)` instead when both are present:
+
+```swift
+func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+    if status == .authorizedWhenInUse {
+        manager.startUpdatingLocation()
+    }
 }
 ```
 

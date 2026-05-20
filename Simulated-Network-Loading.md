@@ -33,9 +33,10 @@ Just before the ViewController "appears", hide the "Feed" ImageView, and start a
 
 ```swift
 // Right before the ViewController "appears"...
-override func viewWillAppear(animated: Bool) {
+override func viewWillAppear(_ animated: Bool) {
+   super.viewWillAppear(animated)
    // hide feed ImageView
-   feedImageView.hidden = true    
+   feedImageView.isHidden = true
    // turn on the activity indicator
    loadingIndicator.startAnimating()
 }
@@ -47,17 +48,18 @@ When the ViewController finally does "appear", delay for 2 seconds before stoppi
 
 ```swift
 // The moment the ViewController "appears"...
-override func viewDidAppear(animated: Bool) {
-   // Delay for 2 seconds before...    
+override func viewDidAppear(_ animated: Bool) {
+   super.viewDidAppear(animated)
+   // Delay for 2 seconds before...
    delay(2) { () -> () in
       // show the feed ImageView
-      self.feedImageView.hidden = false   
+      self.feedImageView.isHidden = false
       // Stop the activity indicator
-      self.loadingIndicator.stopAnimating()     
+      self.loadingIndicator.stopAnimating()
    }
 }
 ```
 
 **NOTE** the variables within the delay closure require, `self.`, but don't worry, if you forget Xcode will let you know and offer to fix the issue :)  
 
-###Step 5: Run Your App!
+### Step 5: Run Your App!

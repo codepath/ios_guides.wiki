@@ -4,7 +4,7 @@ Sometimes Xcode can get in an odd state. This guide is a progression of steps to
 
 ### Clean the Build
 
-If the issue is building, the first step is to clean the build, which will force a clean build from scratch. Choose *Product*, and *Clean*.
+If the issue is building, the first step is to clean the build, which will force a clean build from scratch. Choose *Product* -> *Clean Build Folder* (or press Shift-Command-K). The standalone *Clean* command was removed when Xcode 10 made the new build system the default.
 
 ### Reset the Simulator
 
@@ -12,7 +12,13 @@ Launch the iOS Simulator. From the *iOS Simulator* menu, choose *Reset Content a
 
 ### Delete Derived Data
 
-Choose *Window* -> *Organizer*. Select the *Projects* tab. Select your project on the left. Next to the *Derived Data* line, there click the *Delete* button.
+Open *Xcode* -> *Settings* (or *Preferences* on macOS 12 and earlier) and select the *Locations* tab. Click the small arrow next to the *Derived Data* path to reveal the folder in Finder, then delete the folder for your project (or the entire `DerivedData` folder). The Organizer's *Projects* tab — where this lived in older Xcode versions — has been removed.
+
+You can also delete it directly from the terminal:
+
+```bash
+rm -rf ~/Library/Developer/Xcode/DerivedData
+```
 
 Xcode creates Derived Data when it indexes your files, among other things.
 

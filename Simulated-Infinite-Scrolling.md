@@ -6,7 +6,7 @@ In this guide, we will simulate an **Infinite Scrolling** experience. Simulated 
 ![infinite scroll demo|220](https://i.imgur.com/Ue5ZaZe.gif)
   
 ### Step 1: Position the UIActivityIndicatorView
-We will put a UIActivityViewIndicator inside the UIScrollView, directly in the middle. We set it's initial position when the ViewController loads. It will always be animating and will only be revealed when we scroll to the very bottom. After a delay, a new ImageView will be added and the Activity Indicator will be moved down below the new ImageView.
+We will put a UIActivityViewIndicator inside the UIScrollView, directly in the middle. We set its initial position when the ViewController loads. It will always be animating and will only be revealed when we scroll to the very bottom. After a delay, a new ImageView will be added and the Activity Indicator will be moved down below the new ImageView.
 
 - [Add an Activity Indicator to Storyboard](https://guides.codepath.com/ios/Using-UIActivityIndicatorView#step-1-add-activity-indicator-to-storyboard) inside of the ScrollView.
 - **Set Behavior** to **Animating**, in the Attributes Inspector for the Activity Indicator.
@@ -55,11 +55,11 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
 
 ```swift
     // The scrollView has come to a complete stop, so do the following...
-    func scrollViewDidEndDecelerating(feedScrollView: UIScrollView) {       
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
         print("Scrolling Stopped")
-        // If the scrollView offset + the scrollview height is greater than or equal to the height of the scrollView content, 
+        // If the scrollView offset + the scrollview height is greater than or equal to the height of the scrollView content,
         // We have reached the bottom, so...
-        if feedScrollView.contentOffset.y + feedScrollView.frame.size.height >= feedScrollView.contentSize.height {
+        if scrollView.contentOffset.y + scrollView.frame.size.height >= scrollView.contentSize.height {
             print("You reached the bottom")
             // Delay for 1 second then...
             delay(1, closure: { () -> () in
@@ -74,11 +74,11 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
                 // Position the new imageView below the previous image view
                 newImageView.frame.origin.y = self.feedImageView.frame.origin.y + self.numberOfImageViews * self.feedImageView.frame.size.height
                 // Add imageView to scrollView
-                feedScrollView.addSubview(newImageView)
+                scrollView.addSubview(newImageView)
                 // Move Activity Indicator down below new ImageView
                 self.infiniteLoadingIndicator.center.y = self.feedImageView.image!.size.height + 20 + self.numberOfImageViews * newImageView.image!.size.height
-                // Increase the feedScrollView contentSize with each additional imageView added using
-                feedScrollView.contentSize = CGSize(width: self.feedImageView.frame.size.width,
+                // Increase the scrollView contentSize with each additional imageView added using
+                scrollView.contentSize = CGSize(width: self.feedImageView.frame.size.width,
                     height: self.feedImageView.frame.size.height + self.numberOfImageViews * newImageView.frame.size.height)
                 // add 1 to scrollViewCount
                 self.numberOfImageViews += 1

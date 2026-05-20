@@ -28,8 +28,8 @@ If you want to hook into important events in the application lifecycle, you impl
 
 For instance, if you want to execute code after the application launches, you override:
 
-```
-func application(application: UIApplication!, didFinishLaunchingWithOptions launchOptions: NSDictionary!) -> Bool {
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
   // Your code here
 }
 ```

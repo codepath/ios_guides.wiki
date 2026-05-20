@@ -27,13 +27,13 @@ The ``prepare()`` method runs any code that we want right before the segue happe
 - Remove the comment ``/* */`` to activate the ``prepare`` method and add the following code within the ``prepare`` method.  
 
 ```swift
-override func prepare(for segue: UIStoryboardSegue, sender: AnyObject?) {
+override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
 
 // Access the ViewController that you will be transitioning too, a.k.a, the destinationViewController.
-var destinationViewController = segue.destinationViewController
+let destinationViewController = segue.destination
 
 // Set the modal presentation style of your destinationViewController to be custom.
-destinationViewController.modalPresentationStyle = UIModalPresentationStyle.Custom
+destinationViewController.modalPresentationStyle = .custom
 
 // Create a new instance of your fadeTransition.
 fadeTransition = FadeTransition()

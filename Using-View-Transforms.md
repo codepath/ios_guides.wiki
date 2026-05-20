@@ -24,19 +24,13 @@ To apply a rotation transform, create it as below. Since the units are in radian
 #### Initialize a rotation transform
 
 ```swift
-view.transform = CGAffineTransform(rotationAngle: CGFloat(45 * M_PI / 180))
-```
-
-or using Swift 3 syntax:
-```swift
-
-view.transform = view.transform.rotated(by:rotation)
+view.transform = CGAffineTransform(rotationAngle: CGFloat.pi * 45 / 180)
 ```
 
 #### Update the rotation from an existing transform
 
 ```swift
-view.transform = view.transform.rotated(by angle: CGFloat(45 * M_PI / 180))
+view.transform = view.transform.rotated(by: CGFloat.pi * 45 / 180)
 ```
 
 ### Applying a Translation Transform
@@ -62,7 +56,7 @@ For example, to scale and rotate, you can first scale it, then add the rotation 
 
 ```swift
 view.transform = CGAffineTransform(scaleX: 1.5, y: 1.5)
-view.transform = view.transform.rotated(by angle: CGFloat(45 * M_PI / 180))
+view.transform = view.transform.rotated(by: CGFloat.pi * 45 / 180)
 
 ```
 
