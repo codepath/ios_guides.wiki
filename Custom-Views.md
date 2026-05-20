@@ -262,7 +262,9 @@ might load it as follows
         let objects = nib.instantiate(withOwner: captionableImageView, options: nil)
 
         // in this case the only top-level object is the top level view
-        captionableImageView.addSubview(objects.first as! UIView)
+        if let topLevelView = objects.first as? UIView {
+            captionableImageView.addSubview(topLevelView)
+        }
 
         captionableImageView.imageView.image = UIImage(named: "yodawg")
         captionableImageView.label.text = "Yo dawg, I heard you like views"
@@ -486,7 +488,10 @@ class ViewController: UIViewController {
 
         let nib = UINib(nibName: "CaptionableImageView", bundle: nil)
         let objects = nib.instantiate(withOwner: nil, options: nil)
-        imageView = objects.first as! CaptionableImageView
+        guard let loadedView = objects.first as? CaptionableImageView else {
+            fatalError("Could not load CaptionableImageView from nib")
+        }
+        imageView = loadedView
         imageView.image = UIImage(named: "yodawg")
         imageView.caption = "Yo dawg, I heard you like views"
         view.addSubview(imageView)
