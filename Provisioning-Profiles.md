@@ -10,10 +10,16 @@ security cms -D -i <XXXX.mobileprovision>
 
 ### Starting over
 
-Sometimes you may have obsolete provisioning profiles (i.e removed, expired, etc.):
+Sometimes you may have obsolete provisioning profiles (i.e removed, expired, etc.). On Xcode 16 and later:
 
 ```bash
-rm -rf ~/Library/MobileDevice/Provisioning Profiles
+rm -rf ~/Library/Developer/Xcode/UserData/Provisioning\ Profiles
+```
+
+On Xcode 15 and earlier:
+
+```bash
+rm -rf ~/Library/MobileDevice/Provisioning\ Profiles
 ```
 
 You can also go to Xcode and visit `Xcode`->`Settings` (or `Preferences` on macOS 12 and earlier) and remove your attached account, then re-add it.

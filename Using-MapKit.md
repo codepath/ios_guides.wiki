@@ -278,8 +278,8 @@ override func viewDidLoad() {
 * Finally, add these functions to start getting the user's location, and to save the user's location into your `lastLocation` variable when the manager updates. 
 
 ```swift
-func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-    if status == .authorizedWhenInUse {
+func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    if manager.authorizationStatus == .authorizedWhenInUse {
         manager.startUpdatingLocation()
     }
 }

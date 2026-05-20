@@ -12,7 +12,7 @@
 
 1. You'll be presented with a number of options.
    - **Product Name** - The product name is just the name of your app, e.g., "MyProject"
-   - **Team** - This is tied to your Apple ID. To add your Apple ID, go to Xcode -> Preferences -> Accounts, and click on the + sign on the bottom left.
+   - **Team** - This is tied to your Apple ID. To add your Apple ID, go to Xcode -> Settings -> Accounts (Preferences on macOS 12 and earlier), and click on the + sign on the bottom left.
    - **Organization Identifier** -  By convention, iOS uses [reverse domain name notation](http://en.wikipedia.org/wiki/Reverse_domain_name_notation) for identifiers. Type a Unique name -> *com.myuniquename*
    - **Interface** - This is how you will be graphically building your user interfaces. **SwiftUI** is Apple's recommended choice for new projects. Select **Storyboard** if you are following a course or guide that targets UIKit.
    - **Language** - Use Swift or Objective-C, depending on your preferences, the course you are enrolled in, or your app requirements.
