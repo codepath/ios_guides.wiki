@@ -10,7 +10,7 @@ security cms -D -i <XXXX.mobileprovision>
 
 ### Starting over
 
-Sometimes you may have obsolete provisioning profiles (i.e removed, expired, etc.). On Xcode 16 and later:
+Sometimes you may have obsolete provisioning profiles (e.g., removed, expired, etc.). On Xcode 16 and later:
 
 ```bash
 rm -rf ~/Library/Developer/Xcode/UserData/Provisioning\ Profiles

@@ -23,7 +23,7 @@ imageView.isUserInteractionEnabled = true
 
 ### Step 2: Adding the View
 
-Next, you have to add the view into another view. This view can be the main view or any other view in the hierarchy. Its up to you where you want to embed the newly created view.
+Next, you have to add the view into another view. This view can be the main view or any other view in the hierarchy. It's up to you where you want to embed the newly created view.
 
 ```swift
 view.addSubview(blueView)
