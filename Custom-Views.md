@@ -100,7 +100,7 @@ class CaptionableImageView: UIView {
         set { imageView.image = newValue }
     }
 
-    required init(coder aDecoder: NSCoder) {
+    required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
         initSubviews()
     }
@@ -113,16 +113,16 @@ class CaptionableImageView: UIView {
     func initSubviews() {
         // sets the image's frame to fill our view
         imageView = UIImageView(frame: bounds)
-        imageView.contentMode = UIViewContentMode.ScaleAspectFill
+        imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         addSubview(imageView)
 
         // caption has translucent grey background 30 points high and span across bottom of view
-        let captionBackgroundView = UIView(frame: CGRectMake(0, bounds.height - 30, bounds.width, 30))
+        let captionBackgroundView = UIView(frame: CGRect(x: 0, y: bounds.height - 30, width: bounds.width, height: 30))
         captionBackgroundView.backgroundColor = UIColor(white: 0.1, alpha: 0.8)
         addSubview(captionBackgroundView)
 
-        label = UILabel(frame: captionBackgroundView.bounds.rectByInsetting(dx: 10, dy: 5))
+        label = UILabel(frame: captionBackgroundView.bounds.insetBy(dx: 10, dy: 5))
         label.textColor = UIColor(white: 0.9, alpha: 1.0)
         captionBackgroundView.addSubview(label)
     }
@@ -147,7 +147,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
 
         // we'd probably want to set up constraints here in a real app
-        imageView = CaptionableImageView(frame: CGRectMake(0, 20, view.bounds.width, 200))
+        imageView = CaptionableImageView(frame: CGRect(x: 0, y: 20, width: view.bounds.width, height: 200))
         imageView.image = UIImage(named: "yodawg")
         imageView.caption = "Yo dawg, I heard you like views"
         view.addSubview(imageView)
@@ -231,20 +231,20 @@ will not create an instance of the custom class for you.
 
 ### Nib loading process
 A nib can be manually loaded by creating an instance of [`UINib`][uinib] and
-then calling [`instantiateWithOwner`][instantiatewithowner].
+then calling [`instantiate(withOwner:options:)`][instantiatewithowner].
 
-[uinib]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UINib_Ref/index.html
-[instantiatewithowner]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UINib_Ref/index.html#//apple_ref/occ/instm/UINib/instantiateWithOwner:options:
+[uinib]: https://developer.apple.com/documentation/uikit/uinib
+[instantiatewithowner]: https://developer.apple.com/documentation/uikit/uinib/1614137-instantiate
 
 ```swift
         // nil here means use the default main bundle
         let nib = UINib(nibName: "YourNibName", bundle: nil)
 
         // objects is an array of all top-level objects in the nib
-        let objects = nib.instantiateWithOwner(yourOwnerObject, options: nil)
+        let objects = nib.instantiate(withOwner: yourOwnerObject, options: nil)
 ```
 
-Two important things happen when `instantiateWithOwner` is called:
+Two important things happen when `instantiate(withOwner:options:)` is called:
 
 1.  Every object described in the nib is initialized.  In particular,
     any view objects will have an instance of their (possibly custom)
@@ -257,12 +257,12 @@ outlets on the file's owner object as [above](#the-files-owner-object), we
 might load it as follows
 
 ```swift
-        let captionableImageView = CaptionableImageView(frame: CGRectMake(0, 20, view.bounds.width, 200))
+        let captionableImageView = CaptionableImageView(frame: CGRect(x: 0, y: 20, width: view.bounds.width, height: 200))
         let nib = UINib(nibName: "CaptionableImageView", bundle: nil)
-        let objects = nib.instantiateWithOwner(captionableImageView, options: nil)
+        let objects = nib.instantiate(withOwner: captionableImageView, options: nil)
 
         // in this case the only top-level object is the top level view
-        captionableImageView.addSubview(objects.first as UIView)
+        captionableImageView.addSubview(objects.first as! UIView)
 
         captionableImageView.imageView.image = UIImage(named: "yodawg")
         captionableImageView.label.text = "Yo dawg, I heard you like views"
@@ -345,7 +345,7 @@ class CaptionableImageView: UIView {
         set { imageView.image = newValue }
     }
 
-    required init(coder aDecoder: NSCoder) {
+    required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
         initSubviews()
     }
@@ -357,9 +357,9 @@ class CaptionableImageView: UIView {
 
     func initSubviews() {
         let nib = UINib(nibName: "CaptionableImageView", bundle: nil)
-        nib.instantiateWithOwner(self, options: nil)
+        nib.instantiate(withOwner: self, options: nil)
         contentView.frame = bounds
-        imageView.contentMode = UIViewContentMode.ScaleAspectFill
+        imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         addSubview(contentView)
     }
@@ -373,12 +373,12 @@ described in the nib.
 
 It will also set `contentView` to the only top level-view in our nib.
 Note however that the top-level objects returned from
-`instantiateWithOwner` are not added to any view hierarchy.  Therefore
+`instantiate(withOwner:options:)` are not added to any view hierarchy.  Therefore
 we add `contentView` as a subview of our `CaptionableImageView` and tell
 it to take up all the space available to us.
 
 _NB: In this case, `contentView` is actually the same as the first
-object in the array returned by `instantiateWithOwner`. However creating
+object in the array returned by `instantiate(withOwner:options:)`. However creating
 an outlet for it is slightly safer and allows us to define more than one
 top-level view in the nib._
 
@@ -416,7 +416,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
 
         // we'd probably want to set up constraints here in a real app
-        imageView = CaptionableImageView(frame: CGRectMake(0, 20, view.bounds.width, 200))
+        imageView = CaptionableImageView(frame: CGRect(x: 0, y: 20, width: view.bounds.width, height: 200))
         imageView.image = UIImage(named: "yodawg")
         imageView.caption = "Yo dawg, I heard you like views"
         view.addSubview(imageView)
@@ -437,7 +437,7 @@ hierarchy and outlets for us.
 ### Why you shouldn't set top-level view's custom class
 
 Recall from [above](#how-views-are-defined-and-instantiated) that when
-`instantiateWithOwner` is called on a nib, any view in the nib will be
+`instantiate(withOwner:options:)` is called on a nib, any view in the nib will be
 instantiated by calling [`initWithCoder`][initwithcoder] on that view's
 (possibly custom) class.  You might be wondering then why we don't
 simply set the custom class of the top-level view to be our custom class
@@ -485,8 +485,8 @@ class ViewController: UIViewController {
         super.viewDidLoad()
 
         let nib = UINib(nibName: "CaptionableImageView", bundle: nil)
-        let objects = nib.instantiateWithOwner(nil, options: nil)
-        imageView = objects.first as CaptionableImageView
+        let objects = nib.instantiate(withOwner: nil, options: nil)
+        imageView = objects.first as! CaptionableImageView
         imageView.image = UIImage(named: "yodawg")
         imageView.caption = "Yo dawg, I heard you like views"
         view.addSubview(imageView)
@@ -510,7 +510,7 @@ What happens now if we try to add back the logic for loading the nib inside
 class CaptionableImageView: UIView {
     ...
 
-    required init(coder aDecoder: NSCoder) {
+    required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
         initSubviews()
     }
@@ -522,7 +522,7 @@ class CaptionableImageView: UIView {
 
     func initSubviews() {
         let nib = UINib(nibName: "CaptionableImageView", bundle: nil)
-        nib.instantiateWithOwner(self, options: nil)
+        nib.instantiate(withOwner: self, options: nil)
     }
 }
 ```
