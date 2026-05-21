@@ -15,7 +15,7 @@ Often times, we want to create our own Navigation Bars in order to get the right
 
 - Create a new ViewController Swift file. [Creating Custom View Controllers](http://guides.codepath.com/ios/Creating-Custom-View-Controllers)
 - Add an action from your back button. [Configure a Button](https://github.com/codepath/ios_guides/wiki/Configure-a-Button)
-- Add code to go back to the previous ViewController. ``navigationController!.popViewControllerAnimated(true)`` [Using Navigation Controllers](http://guides.codepath.com/ios/Using-Navigation-Controllers)
+- Add code to go back to the previous ViewController. ``navigationController?.popViewController(animated: true)`` [Using Navigation Controllers](http://guides.codepath.com/ios/Using-Navigation-Controllers)
 
 ### Step 4: Run your app! 
 

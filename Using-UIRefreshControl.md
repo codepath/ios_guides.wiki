@@ -17,10 +17,12 @@ var refreshControl: UIRefreshControl!
 We will call this method every time the refresh control is triggered. 
 
 ```swift
-func onRefresh() {
-   
+@objc func onRefresh() {
+
 }
 ```
+
+`@objc` is required so the method is callable from the Objective-C runtime (which is how `#selector` resolves the action). Swift 4 deprecated the implicit Swift-3 `@objc` inference for `NSObject` subclasses, so without it `#selector(onRefresh)` fails to compile.
 
 ### Step 3: Add the UIRefreshControl to the Scroll View
 
@@ -56,8 +58,8 @@ Make sure to call the `run` method in your onRefresh method:
 
 ```swift
 // Call the delay method in your onRefresh() method
-func refresh() {
-    run(after: 2) { 
+@objc func onRefresh() {
+    run(after: 2) {
        self.refreshControl.endRefreshing()
     }
 }

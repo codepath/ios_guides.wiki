@@ -27,7 +27,7 @@ In every swift file you need to access the framework's methods and classes, you'
 import UIKit
 import MapKit
 import CoreLocation
-import AddressBookUI
+import ContactsUI
 import MessageUI
 
 class MapViewController: UIViewController{
