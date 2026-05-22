@@ -12,25 +12,25 @@ Inside your XCode project, add the associated link in the format `applinks:my.ex
 
 <img src="https://cdn-images-1.medium.com/max/2000/1*gpKxDQbEYD9QrPutkpsEgw.png"/>
 
-The final step requires hosting an `apple-app-site-association` file where the appID corresponds to your app’s Team ID (visit https://developer.apple.com/account/#/membership/ to get the teamID) and the Bundle Identifier. In the example above, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
+The final step requires hosting an `apple-app-site-association` file at `https://<your-domain>/.well-known/apple-app-site-association` (served over HTTPS, with `Content-Type: application/json`, and no `.json` extension on the filename). Each entry in `details` lists the apps it applies to and the URL components those apps should handle. Each app identifier is `<Team ID>.<Bundle Identifier>` — visit https://developer.apple.com/account/ → Membership to find your Team ID. In the example below, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
 
-```javascript
+```json
 {
     "applinks": {
-        "apps": [],
-        "details": {
-            "9JA89QQLNQ.com.apple.wwdc": {
-                "paths": [
-                    "/wwdc/news/",
-                    "/videos/wwdc/2015/*/highlights/"
+        "details": [
+            {
+                "appIDs": [ "9JA89QQLNQ.com.apple.wwdc" ],
+                "components": [
+                    { "/": "/wwdc/news/" },
+                    { "/": "/videos/wwdc/2015/*/highlights/" }
                 ]
             }
-        }
+        ]
     }
 }
 ```
 
-The `apple-app-site-association` paths don't support regular expressions, but can support wildcards in place of URL paths.
+The modern syntax shown above — `appIDs` (plural) with a `components` array — was introduced in iOS 13 and is what Apple now recommends. Each `components` entry can match against the path (`/`), query (`?`), or fragment (`#`) and can carry an `exclude: true` flag to subtract patterns. The older syntax with a singular `appID` and a flat `paths` array is still supported if you need to serve devices running iOS 12 or earlier, but new files should prefer `components`. `components` patterns don't support regular expressions, but support `*` and `?` wildcards. See Apple's [Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains) for the full grammar.
 
 In your `AppDelegate.swift`, the `application` method that has the `restorationHandler` parameter will get called when the link is triggered. Note that the `restorationHandler` closure takes `[UIUserActivityRestoring]?` (the legacy `[Any]?` form was updated in Swift 4.2):
 
