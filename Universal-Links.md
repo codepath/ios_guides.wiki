@@ -12,11 +12,12 @@ Inside your XCode project, add the associated link in the format `applinks:my.ex
 
 <img src="https://cdn-images-1.medium.com/max/2000/1*gpKxDQbEYD9QrPutkpsEgw.png"/>
 
-The final step requires hosting an `apple-app-site-association` file at `https://<your-domain>/.well-known/apple-app-site-association` (served over HTTPS, with `Content-Type: application/json`, and no `.json` extension on the filename). Each entry in `details` lists the apps it applies to and the URL components those apps should handle. Each app identifier is `<Team ID>.<Bundle Identifier>` — visit https://developer.apple.com/account/ → Membership to find your Team ID. In the example below, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
+The final step requires hosting an `apple-app-site-association` file over HTTPS (no redirects) at either `https://<your-domain>/.well-known/apple-app-site-association` (preferred — iOS checks this location first) or at the site root `https://<your-domain>/apple-app-site-association`. The file must be served with `Content-Type: application/json` and must not have a `.json` extension. The `apps` key under `applinks` must be present and an empty array — the actual app configuration goes in `details`. Each entry in `details` lists the apps it applies to and the URL components those apps should handle. Each app identifier is `<Team ID>.<Bundle Identifier>` — visit https://developer.apple.com/account/ → Membership to find your Team ID. In the example below, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
 
 ```json
 {
     "applinks": {
+        "apps": [],
         "details": [
             {
                 "appIDs": [ "9JA89QQLNQ.com.apple.wwdc" ],
