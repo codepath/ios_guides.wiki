@@ -74,7 +74,7 @@ func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection s
 }
 ```
 
-Use the `dequeueReusableCellWithReuseIdentifier()` method to access your reusable cell. In order to access properties and methods in your Custom Cell Swift file, you will need to cast your cell to be of type, `YourCustomCell` using `as! YourCustomCell`. 
+Use the `dequeueReusableCell(withReuseIdentifier:for:)` method to access your reusable cell. In order to access properties and methods in your Custom Cell Swift file, you will need to cast your cell to be of type, `YourCustomCell` using `as! YourCustomCell`. 
 
 ```swift
 func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
