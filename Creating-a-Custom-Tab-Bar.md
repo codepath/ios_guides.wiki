@@ -143,7 +143,7 @@ sender.isSelected = true
 let vc = viewControllers[selectedIndex]
 ```
 
-- Add the new ViewController. (Calls the ``viewWillAppear`` method of the ViewController you are adding)
+- Add the new ViewController as a child. This establishes the parent-child relationship and automatically calls ``willMove(toParent: self)`` on the child. (The child's ``viewWillAppear`` is triggered later, when its view is added to the parent's view hierarchy.)
 
 ```swift
 addChild(vc)
@@ -156,7 +156,7 @@ vc.view.frame = contentView.bounds
 contentView.addSubview(vc.view)
 ```
 
-- Call the ``viewDidAppear`` method of the ViewController you are adding using ``didMove(toParent: self)``.
+- Notify the child that it has finished being added to the parent by calling ``didMove(toParent: self)``. This completes the containment sequence; it does not itself invoke ``viewDidAppear`` (the view lifecycle methods fire as part of the standard view hierarchy presentation).
 
 ```swift
 vc.didMove(toParent: self)
