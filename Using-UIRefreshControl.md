@@ -44,13 +44,12 @@ func run(after wait: TimeInterval, closure: @escaping () -> Void) {
 }
 ```
 
-Then call the `run` method inside the `onRefresh()` method you defined in Step 2:
+Fill in the body of the `onRefresh()` method stubbed in Step 2 so it calls `run(after:)`:
 
 ```swift
-func onRefresh() {
-    run(after: 2) {
-       self.refreshControl.endRefreshing()
-    }
+// Replace the empty onRefresh() body from Step 2 with:
+run(after: 2) {
+    self.refreshControl.endRefreshing()
 }
 ```
 
