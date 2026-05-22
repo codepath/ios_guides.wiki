@@ -149,7 +149,7 @@ let vc = viewControllers[selectedIndex]
 addChild(vc)
 ```
 
-- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController and add it as a subview of the ``contentView``. Adding the child's view to the visible hierarchy is what triggers UIKit to run the child's ``viewWillAppear``/``viewDidAppear`` lifecycle.
+- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController and add it as a subview of the ``contentView``.
 
 ```swift
 vc.view.frame = contentView.bounds
