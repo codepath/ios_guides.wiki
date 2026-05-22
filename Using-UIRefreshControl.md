@@ -22,23 +22,17 @@ func onRefresh() {
 }
 ```
 
-### Step 3: Add the UIRefreshControl to the Scroll View
+### Step 3: Attach the UIRefreshControl to the Scroll View
 
-In the `viewDidLoad()` method, add the refresh control as a subview of the scroll view. It's best to insert it at the lowest index so that it appears behind all the views in the scroll view.
-
-```swift   
-refreshControl = UIRefreshControl()
-refreshControl.addTarget(self, action: #selector(onRefresh), for: .valueChanged)
-scrollView.insertSubview(refreshControl, at: 0)
-```
-
-**Note:** If the above code is not compiling, it may be because you are using an older (pre-Swift-3) version of Xcode. In that case try:
+In the `viewDidLoad()` method, create the refresh control and assign it to the scroll view's `refreshControl` property. This property is available on `UIScrollView` and its subclasses (`UITableView`, `UICollectionView`) since iOS 10.
 
 ```swift
 refreshControl = UIRefreshControl()
-refreshControl.addTarget(self, action: "onRefresh", forControlEvents: UIControlEvents.ValueChanged)
-scrollView.insertSubview(refreshControl, atIndex: 0)
+refreshControl.addTarget(self, action: #selector(onRefresh), for: .valueChanged)
+tableView.refreshControl = refreshControl
 ```
+
+If you're working with a plain `UIScrollView` (rather than a table or collection view), assign it the same way: `scrollView.refreshControl = refreshControl`.
 
 ### Step 4: Use Delay to Simulate Network Loading
 
