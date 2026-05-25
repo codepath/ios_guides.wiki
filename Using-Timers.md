@@ -25,3 +25,13 @@ Timer.scheduledTimer(timeInterval: 5, target: self, selector: #selector(self.onT
 ```objc
 [NSTimer scheduledTimerWithTimeInterval:5 target:self selector:@selector(onTimer) userInfo:nil repeats:true];
 ```
+
+Since iOS 10, Swift can also use the closure-based `Timer.scheduledTimer(withTimeInterval:repeats:block:)` variant, which avoids the target/selector boilerplate:
+
+```swift
+Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { timer in
+    // Add code to be run periodically
+}
+```
+
+To stop a repeating timer, keep a reference to the returned `Timer` and call `invalidate()` on it.

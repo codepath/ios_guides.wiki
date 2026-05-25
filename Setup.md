@@ -6,13 +6,13 @@ This document is a quick guide to preparing for iOS Development.
 
 Many resources require an Apple Developer Account. [Enrolling](https://developer.apple.com/programs/enroll/) for the free account gives you access to the basic resources to start development. You can skip this step at first and simply download Xcode with an Apple ID (an existing one, or a new one you create just for development). You can always return to enroll in the Apple Developer Program once you are ready to release your app (see below).
 
-## Enroll in the iOS Developer Program
+## Enroll in the Apple Developer Program
 
-This [program](https://developer.apple.com/programs/enroll/) costs $99 a year and is only required if you want to distribute your apps in the App Store and have access to beta iOS releases.
+This [program](https://developer.apple.com/programs/enroll/) costs $99 a year and is only required if you want to distribute your apps in the App Store and have access to beta iOS releases. (The previously-separate iOS and Mac developer programs were unified into a single Apple Developer Program in 2015.)
 
 ## Download Xcode from the Developer Portal
 
-If you have enrolled in the Developer Program, you can download Xcode from the [iOS Dev Center](https://developer.apple.com/devcenter/ios/index.action)
+If you have enrolled in the Developer Program, you can download Xcode and beta releases from the [Apple Developer Downloads page](https://developer.apple.com/download/).
 
 ### Downloading from the Dev Center vs Mac App Store
 

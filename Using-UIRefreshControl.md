@@ -17,29 +17,19 @@ var refreshControl: UIRefreshControl!
 We will call this method every time the refresh control is triggered. 
 
 ```swift
-@objc func onRefresh() {
-
+func onRefresh() {
+   
 }
 ```
 
-`@objc` is required so the method is callable from the Objective-C runtime (which is how `#selector` resolves the action). Swift 4 deprecated the implicit Swift-3 `@objc` inference for `NSObject` subclasses, so without it `#selector(onRefresh)` fails to compile.
+### Step 3: Attach the UIRefreshControl to the Scroll View
 
-### Step 3: Add the UIRefreshControl to the Scroll View
-
-In the `viewDidLoad()` method, add the refresh control as a subview of the scroll view. It's best to insert it at the lowest index so that it appears behind all the views in the scroll view.
-
-```swift   
-refreshControl = UIRefreshControl()
-refreshControl.addTarget(self, action: #selector(onRefresh), for: .valueChanged)
-scrollView.insertSubview(refreshControl, at: 0)
-```
-
-**Note:** If the above code is not compiling, it may be because you are using an older (pre-Swift-3) version of Xcode. In that case try:
+In the `viewDidLoad()` method, create the refresh control and assign it to the scroll view's `refreshControl` property. This property is available on `UIScrollView` and its subclasses (`UITableView`, `UICollectionView`) since iOS 10, so the same assignment works whether your outlet is named `scrollView`, `tableView`, or `collectionView`.
 
 ```swift
 refreshControl = UIRefreshControl()
-refreshControl.addTarget(self, action: "onRefresh", forControlEvents: UIControlEvents.ValueChanged)
-scrollView.insertSubview(refreshControl, atIndex: 0)
+refreshControl.addTarget(self, action: #selector(onRefresh), for: .valueChanged)
+scrollView.refreshControl = refreshControl
 ```
 
 ### Step 4: Use Delay to Simulate Network Loading
@@ -54,14 +44,12 @@ func run(after wait: TimeInterval, closure: @escaping () -> Void) {
 }
 ```
 
-Make sure to call the `run` method in your onRefresh method:
+Fill in the body of the `onRefresh()` method stubbed in Step 2 so it calls `run(after:)`:
 
 ```swift
-// Call the delay method in your onRefresh() method
-@objc func onRefresh() {
-    run(after: 2) {
-       self.refreshControl.endRefreshing()
-    }
+// Replace the empty onRefresh() body from Step 2 with:
+run(after: 2) {
+    self.refreshControl.endRefreshing()
 }
 ```
 
