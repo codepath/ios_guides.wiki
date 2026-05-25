@@ -44,14 +44,12 @@ func run(after wait: TimeInterval, closure: @escaping () -> Void) {
 }
 ```
 
-Make sure to call the `run` method in your onRefresh method:
+Fill in the body of the `onRefresh()` method you stubbed out in Step 2 so that it calls `run`:
 
 ```swift
-// Call the delay method in your onRefresh() method
-@objc func onRefresh() {
-    run(after: 2) { 
-       self.refreshControl.endRefreshing()
-    }
+// Inside the onRefresh() method from Step 2
+run(after: 2) {
+   self.refreshControl.endRefreshing()
 }
 ```
 
