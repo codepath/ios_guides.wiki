@@ -34,7 +34,7 @@ The asset catalogue is the `Assets` folder. If you select this folder in Xcode, 
 
 ### Main (Storyboard):
 
-You can lay out your views with a drag and drop GUI, To save time and reduce boilerplate code. These designs are saved to a `.storyboard` or `.xib` file, which is loaded at runtime.  If you would rather set up your UI programmatically, for reasons covered in the [[Interface Builder|Interface Builder]] guide, you can configure it in your `Info.plist` in the `Build Settings` Tab, and write the setup code in the `AppDelegate`.
+You can lay out your views with a drag and drop GUI to save time and reduce boilerplate code. These designs are saved to a `.storyboard` or `.xib` file, which is loaded at runtime. If you would rather set up your UI programmatically, for reasons covered in the [[Interface Builder|Interface Builder]] guide, you can configure it in your `Info.plist` in the `Build Settings` Tab, and write the setup code in the `AppDelegate`.
 
 ### Info:
 The Info file is a Property List or `.plist` file. The
