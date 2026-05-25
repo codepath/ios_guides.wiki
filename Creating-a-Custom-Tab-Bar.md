@@ -65,7 +65,7 @@ let storyboard = UIStoryboard(name: "Main", bundle: nil)
 - Next, instantiate **each** ViewController by referencing ``storyboard`` and the particular ViewController's **Storyboard ID**
 
 ```swift
-homeViewController = storyboard.instantiateViewControllerWithIdentifier("HomeViewController")
+homeViewController = storyboard.instantiateViewController(withIdentifier: "HomeViewController")
 ```
 ### Step 5: Add each ViewController to your viewControllers array
 
@@ -124,9 +124,9 @@ let previousVC = viewControllers[previousIndex]
 - Remove the previous ViewController
 
 ```swift
-previousVC.willMove(toParentViewController: nil)
+previousVC.willMove(toParent: nil)
 previousVC.view.removeFromSuperview()
-previousVC.removeFromParentViewController()
+previousVC.removeFromParent()
 ```
 
 ### Step 9: Add the New ViewController and Set Button State.
@@ -143,23 +143,23 @@ sender.isSelected = true
 let vc = viewControllers[selectedIndex]
 ```
 
-- Add the new ViewController. (Calls the ``viewWillAppear`` method of the ViewController you are adding)
+- Establish the parent-child containment relationship and call ``willMove(toParent: self)`` on the child automatically.
 
 ```swift
-addChildViewController(vc)
+addChild(vc)
 ```
 
-- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController and add it as a subView of the ``contentView``.
+- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController and add it as a subview of the ``contentView``.
 
 ```swift
 vc.view.frame = contentView.bounds
 contentView.addSubview(vc.view)
 ```
 
-- Call the ``viewDidAppear`` method of the ViewController you are adding using ``didMove(toParentViewController: self)``.
+- Notify the child that the containment change is complete by calling ``didMove(toParent: self)``. This is a containment callback (it does not itself invoke ``viewDidAppear``) and should always be called after the child's view has been added to the parent's view hierarchy.
 
 ```swift
-vc.didMove(toParentViewController: self)
+vc.didMove(toParent: self)
 ```
 
 ### Step 10: Set the Initial Tab when the App Starts.
