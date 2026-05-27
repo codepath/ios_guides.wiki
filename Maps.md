@@ -35,7 +35,7 @@ override func viewDidLoad() {
     goToLocation(centerLocation)
 }
 
-func goToLocation(location: CLLocation) {
+func goToLocation(_ location: CLLocation) {
     let span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
     let region = MKCoordinateRegion(center: location.coordinate, span: span)
     mapView.setRegion(region, animated: false)

@@ -14,17 +14,17 @@ var refreshControl: UIRefreshControl!
 ```
 
 ### Step 2: Implement onRefresh Method
-We will call this method every time the refresh control is triggered. 
+We will call this method every time the refresh control is triggered. The `@objc` attribute is required so that `#selector(onRefresh)` can resolve the method through the Objective-C runtime.
 
 ```swift
-func onRefresh() {
+@objc func onRefresh() {
    
 }
 ```
 
-### Step 3: Attach the UIRefreshControl to the Scroll View
+### Step 3: Add the UIRefreshControl to the Scroll View
 
-In the `viewDidLoad()` method, create the refresh control and assign it to the scroll view's `refreshControl` property. This property is available on `UIScrollView` and its subclasses (`UITableView`, `UICollectionView`) since iOS 10, so the same assignment works whether your outlet is named `scrollView`, `tableView`, or `collectionView`.
+In the `viewDidLoad()` method, assign the refresh control to the scroll view's `refreshControl` property. This property was added to `UIScrollView` (and therefore inherited by `UITableView` and `UICollectionView`) in iOS 10 and is the preferred way to attach a refresh control — UIKit manages the positioning and layout for you.
 
 ```swift
 refreshControl = UIRefreshControl()
@@ -44,12 +44,12 @@ func run(after wait: TimeInterval, closure: @escaping () -> Void) {
 }
 ```
 
-Fill in the body of the `onRefresh()` method stubbed in Step 2 so it calls `run(after:)`:
+Fill in the body of the `onRefresh()` method you stubbed out in Step 2 so that it calls `run`:
 
 ```swift
-// Replace the empty onRefresh() body from Step 2 with:
+// Inside the onRefresh() method from Step 2
 run(after: 2) {
-    self.refreshControl.endRefreshing()
+   self.refreshControl.endRefreshing()
 }
 ```
 
