@@ -34,7 +34,8 @@ UIImageView *chatImageView = [[UIImageView alloc] initWithImage:chat];
 ```
 
 #### Image Literals
- In Swift, Image Literal offer another way to add images. NOTE: The technique above, initializing a UIImage using its name, still works too.
+
+Older versions of Xcode let you drop an `#imageLiteral(resourceName:)` token into source by double-clicking an inline image-picker chip. Starting in Xcode 13 this autocomplete affordance was removed — typing `imageLiteral` no longer surfaces the picker, and you have to type the full `#imageLiteral(` opening before Xcode will offer one. Prefer the `UIImage(named:)` approach shown above for new code; it is more explicit and friendlier to source control and code review.
 
 ![](https://i.imgur.com/5U0SFYf.gif)
 
