@@ -1,6 +1,6 @@
 # CodePath iOS Guides
 
-Welcome to the open-source [CodePath](http://thecodepath.com) iOS Guides! Our goal is to become the **central crowdsourced resource** for complete and up-to-date iOS content and tutorials. **If you are a designer learning iOS** you may want to start with the [[CodePath iOS Guides for Designers|Designer Guides|]].
+Welcome to the open-source [CodePath](http://thecodepath.com) iOS Guides! Our goal is to become the **central crowdsourced resource** for complete and up-to-date iOS content and tutorials. **If you are a designer learning iOS** you may want to start with the [[CodePath iOS Guides for Designers|Designer Guides]].
 
 ## Motivation
 
@@ -12,7 +12,7 @@ Ever been **frustrated finding information on outdated one-off blog posts and tu
 
 **Totally new to iOS?** Start here.
 
-* [[Setting Up Your Environment|Setup|]]
+* [[Setting Up Your Environment|Setup]]
 * [[Starting a New Project|New Project]]
 * [[Troubleshooting Common Issues]] (**Needs Attention**)
 

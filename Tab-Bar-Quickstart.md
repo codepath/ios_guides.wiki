@@ -1,4 +1,4 @@
-_Updated with iOS 17, Xcode 15.0.1 and Swift 5.9_
+_Updated with iOS 26, Xcode 26 and Swift 6_
 ## Overview
 
 ![Simulator Screen Recording - iPhone 15 Pro - 2023-11-13 at 13 42 27](https://github.com/codepath/ios_guides/assets/74223402/eb6fc26f-459b-43d2-9353-dbf2098e54c5)
@@ -64,8 +64,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     var window: UIWindow?
     
-    func application(application: UIApplication,
-        didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
             window = UIWindow(frame: UIScreen.main.bounds)
             
             // Set up the first View Controller

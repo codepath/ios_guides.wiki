@@ -1,4 +1,4 @@
-_Updated with iOS 17, Xcode 15.0.1 and Swift 5.9_
+_Updated with iOS 26, Xcode 26 and Swift 6_
 
 ## Overview
 <a href="https://imgur.com/7STmvxL"><img src="https://i.imgur.com/7STmvxL.gif" title="source: imgur.com" /></a>
@@ -95,7 +95,7 @@ controller here directly or by loading a nib with
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         let pickColorVC = storyboard.instantiateViewController(withIdentifier: "PickAColor") as UIViewController
         ...
@@ -115,7 +115,7 @@ controller.
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         ...
         let navigationController = UINavigationController(rootViewController: pickColorVC)
 
