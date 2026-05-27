@@ -15,19 +15,17 @@ This guide covers 1) setting-up CocoaPods, and 2) adding and installing Pods int
 ```bash
 gem update --system
 gem install -n /usr/local/bin cocoapods    # Install CocoaPods gem
-pod setup                                  # Clones the CocoaPods specs repo to ~/.cocoapods
 ```
 
    * ☝️ **NOTE** If you are not able to install using `gem install -n /usr/local/bin cocoapods`, then try using `sudo`as shown in the following snippet.
 
    ```bash
    sudo gem install -n /usr/local/bin cocoapods     # Install CocoaPods gem
-   pod setup                                        # Clones the CocoaPods specs repo to ~/.cocoapods
    ```
 
 * Just close your Terminal window and re-open it to complete setup!
 
-**Note: If your Terminal gets stuck on `pod setup`, see FAQ**
+**Note:** Older versions of this guide ran `pod setup` after the gem install to clone the master specs repo. As of CocoaPods 1.8 the [CDN trunk source](https://blog.cocoapods.org/CocoaPods-1.8.0-beta/) is the default, so `pod setup` is no longer required and `pod install` will fetch only the specs it needs on demand.
 
 ## Adding Cocoapods to your project
 
@@ -109,19 +107,18 @@ class ViewController: UIViewController {
 
 ## FAQ
 
-### My terminal froze during `pod setup` or `pod install`! What do I do?
+### My terminal froze during `pod install`! What do I do?
 
-If you experience absurdly long/ several minute waiting on `pod setup`, or `pod install`, you may try the following:
+If `pod install` hangs for several minutes on `Updating spec repo "master"`, the most likely cause is a leftover git-based master specs repo on disk from a CocoaPods < 1.8 install. Drop it and let the CDN trunk source take over:
 
 * Close your Terminal window, and open a new one
-* Type the following commands
- 
+* Type the following command
+
 ```
 pod repo remove master
-pod setup
 ```
 
-* Now you can go back to step one and try again!
+* Now you can go back to step one and try again — `pod install` will fetch specs from the CDN on demand.
 
 ### How do I know what to type in the Bridging Header or in the Podfile?
 
