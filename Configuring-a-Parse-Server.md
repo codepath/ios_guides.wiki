@@ -1,6 +1,6 @@
 ## 1. Overview
 
-Parse provides a cloud-based backend service to build data-driven mobile apps quickly.  Facebook, which [acquired the company](https://en.wikipedia.org/wiki/Parse_(company)) in 2013, shut down service on January 28, 2017. An [open source version](https://github.com/parse-community/parse-server) enables developers to continue using their apps was published, along with a [migration guide](https://github.com/parse-community/parse-server#migrating-an-existing-parse-app).
+Parse provides a cloud-based backend service to build data-driven mobile apps quickly.  Facebook, which [acquired the company](https://en.wikipedia.org/wiki/Parse_(company)) in 2013, shut down service on January 28, 2017. An [open source version](https://github.com/parse-community/parse-server) was published to enable developers to continue using their apps, along with a [migration guide](https://github.com/parse-community/parse-server#migrating-an-existing-parse-app).
 
 While there are many [alternate options to Parse](https://github.com/relatedcode/ParseAlternatives), most of them lack either the functionality, documentation, or sample code to enable quick prototyping.  For this reason, the open source Parse version is a good option to use with minimal deployment/configuration needed.
 
@@ -176,4 +176,4 @@ Some things to keep in mind when enabling push notifications:
 * Make sure your bundle ID matches what you specified in your `index.js`.  If you get `Invalid Token` responses, it means that you may have a mismatch issue.
 * If you are using a development certificate, make sure it is marked as `production: false` in your Parse server configuration.
 * Verify you can connect to Apple's APNS service by following [these instructions](https://github.com/argon/node-apn/wiki/Preparing-Certificates).
-* Enable network logging on your IOS client by reviewing [this Parse guide](https://github.com/parse-community/Parse-SDK-iOS-OSX/wiki/Network-Debug-Tool).
+* Enable network logging on your iOS client by reviewing [this Parse guide](https://github.com/parse-community/Parse-SDK-iOS-OSX/wiki/Network-Debug-Tool).
