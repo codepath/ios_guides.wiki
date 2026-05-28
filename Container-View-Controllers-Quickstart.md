@@ -77,25 +77,25 @@ class TwoTabViewController: UIViewController {
     private func removeInactiveViewController(inactiveViewController: UIViewController?) {
         if let inActiveVC = inactiveViewController {
             // call before removing child view controller's view from hierarchy
-            inActiveVC.willMove(toParentViewController: nil)
+            inActiveVC.willMove(toParent: nil)
 
             inActiveVC.view.removeFromSuperview()
 
             // call after removing child view controller's view from hierarchy
-            inActiveVC.removeFromParentViewController()
+            inActiveVC.removeFromParent()
         }
     }
 
     private func updateActiveViewController() {
         if let activeVC = activeViewController {
             // call before adding child view controller's view as subview
-            addChildViewController(activeVC)
+            addChild(activeVC)
 
             activeVC.view.frame = contentView.bounds
             contentView.addSubview(activeVC.view)
 
-            // call before adding child view controller's view as subview
-            activeVC.didMove(toParentViewController: self)
+            // call after adding child view controller's view as subview
+            activeVC.didMove(toParent: self)
         }
     }
     ...
@@ -142,18 +142,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         let vc1 = UIViewController()
         let vc2 = UIViewController()
 
-        vc1.view.backgroundColor = UIColor.orangeColor()
-        vc2.view.backgroundColor = UIColor.purpleColor()
+        vc1.view.backgroundColor = UIColor.orange
+        vc2.view.backgroundColor = UIColor.purple
 
         let twoTabVC = TwoTabViewController(nibName: "TwoTabViewController", bundle: nil)
         twoTabVC.firstViewController = vc1
         twoTabVC.secondViewController = vc2
 
-        window = UIWindow(frame: UIScreen.mainScreen().bounds)
+        window = UIWindow(frame: UIScreen.main.bounds)
         window?.rootViewController = twoTabVC
         window?.makeKeyAndVisible()
 

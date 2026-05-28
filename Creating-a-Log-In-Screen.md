@@ -65,7 +65,7 @@ Within our `didPressLogin` method, we want to check to see what was entered into
 - Since we want **both** TextFields to match we can say, within our `didPressLogin` method...
 
 ```swift
-@IBAction func didPressLogin(sender: AnyObject) {
+@IBAction func didPressLogin(_ sender: Any) {
         
 if emailField.text == "Text we are looking for" && passwordField.text == "Other text we are looking for" {
    // Code that runs if both email and password match the text we are looking for in each case       
@@ -89,7 +89,7 @@ Now, let's look at some common things you might want to do in the case that the 
 Example `didPressLogin` method might look like this...
 
 ```swift
-@IBAction func didPressLogin(sender: AnyObject) {
+@IBAction func didPressLogin(_ sender: Any) {
         // Start animating the activity indicator
         loginIndicator.startAnimating()
         // Set the Button state to "Selected"
