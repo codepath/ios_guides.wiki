@@ -15,7 +15,7 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Overview
-Traditionally in iOS a [view controller](#Application-Architecture#view-controllers)
+Traditionally in iOS a [view controller](Application-Architecture#view-controllers)
 corresponded to one "screen" in
 the application.  To help developers manage multiple view controllers
 and navigate between them Apple provided a few [container view

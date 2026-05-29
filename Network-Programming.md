@@ -32,7 +32,7 @@ of Apple's Foundation Framework.
 * does not handle parsing of common content types
 * not much built in support for HTTP error codes / request parameters
 
-[nsurlsessionguide]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/URLLoadingSystem/Articles/UsingNSURLSession.html
+[nsurlsessionguide]: https://developer.apple.com/documentation/foundation/urlsession
 
 **[AFNetworking][afnetworking]** was historically the most popular networking library for iOS. **Note: AFNetworking was deprecated in January 2023 with no further releases planned. For new projects, [Alamofire](https://github.com/Alamofire/Alamofire) is the recommended replacement.**
 
@@ -153,7 +153,7 @@ class Story {
 ```
 
 ### URLSession
-[URLSession](https://developer.apple.com/library/ios/documentation/Foundation/Reference/NSURLSession_class) is now the preferred built-in method of performing network requests on iOS.
+[URLSession](https://developer.apple.com/documentation/foundation/urlsession) is now the preferred built-in method of performing network requests on iOS.
 
 #### Swift
 
