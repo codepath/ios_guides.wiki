@@ -87,7 +87,7 @@ class ViewController: UIViewController, UITableViewDataSource {
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -133,7 +133,7 @@ NSArray *data;
              @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
              @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
              @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
     self.tableView.dataSource = self;
 }
 
@@ -232,7 +232,7 @@ class ViewController: UIViewController, UITableViewDataSource {
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -280,7 +280,7 @@ NSString *CellIdentifier = @"com.codepath.MyFirstTableViewCell";
              @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
              @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
              @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
     self.tableView.dataSource = self;
     [self.tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:CellIdentifier];
 }
@@ -460,7 +460,7 @@ class ViewController: UIViewController, UITableViewDataSource {
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -510,7 +510,7 @@ NSArray *data;
              @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
              @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
              @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
     self.tableView.dataSource = self;
 }
 
@@ -591,7 +591,7 @@ class ViewController: UIViewController, UITableViewDataSource {
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -630,7 +630,7 @@ NSArray *data;
              @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
              @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
              @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
     self.tableView.dataSource = self;
     UINib *cellNib = [UINib nibWithNibName:@"DemoNibTableViewCell" bundle: NSBundle.mainBundle];
     [self.tableView registerNib:cellNib forCellReuseIdentifier:@"com.codepath.DemoNibTableViewCell"];
@@ -765,7 +765,7 @@ class ViewController: UIViewController, UITableViewDataSource {
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -803,7 +803,7 @@ NSArray *data;
              @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
              @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
              @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
     self.tableView.dataSource = self;
     [self.tableView registerClass:[DemoProgrammaticTableViewCell class] forCellReuseIdentifier:@"com.codepath.DemoProgrammaticCell"];
 }
@@ -1478,7 +1478,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     var checked: [Bool]!
 
@@ -1542,7 +1542,7 @@ bool checked[];
              @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
              @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
              @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+             @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
 
     checked[data.count] = false;
     self.tableView.dataSource = self;

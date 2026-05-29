@@ -1,4 +1,4 @@
-Many iOS application are clients of a REST API.  This guide gives an
+Many iOS applications are clients of a REST API.  This guide gives an
 overview of common ways to accomplish tasks associated with making
 *HTTP* requests and handling responses.  Low level socket programming,
 although possible to do in iOS is out of the scope of this guide.

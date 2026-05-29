@@ -86,7 +86,7 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchBarDelega
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     var filteredData: [String]!
 
@@ -151,7 +151,7 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchBarDelega
                   @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
                   @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
                   @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-                  @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+                  @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
 
     self.filteredData = self.data;
 }
@@ -291,7 +291,7 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
         "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX",
         "Dallas, TX", "Detroit, MI", "San Jose, CA", "Indianapolis, IN",
         "Jacksonville, FL", "San Francisco, CA", "Columbus, OH", "Austin, TX",
-        "Memphis, TN", "Baltimore, MD", "Charlotte, ND", "Fort Worth, TX"]
+        "Memphis, TN", "Baltimore, MD", "Charlotte, NC", "Fort Worth, TX"]
 
     var filteredData: [String]!
 
@@ -368,7 +368,7 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
                   @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX",
                   @"Dallas, TX", @"Detroit, MI", @"San Jose, CA", @"Indianapolis, IN",
                   @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
-                  @"Memphis, TN", @"Baltimore, MD", @"Charlotte, ND", @"Fort Worth, TX"];
+                  @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
     self.filteredData = self.data;
     
     // Initializing with searchResultsController set to nil means that
