@@ -1,6 +1,8 @@
 ## Overview
 This guide covers 1) setting-up CocoaPods, and 2) adding and installing Pods into your Xcode project. By the end of it you'll be ready for guides on *actually using* the Pods you need. 
 
+> **New project?** Consider [Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) first — it ships with Xcode (supported for iOS since Xcode 11), needs no external install, and is Apple's recommended dependency manager for new projects. The [[CocoaPods]] guide compares it with CocoaPods.
+
 ### Necessary knowledge
 
 * Basic level in Xcode
@@ -52,7 +54,7 @@ CocoaPods uses a text file named `Podfile` to define your project's Pods. To add
 use_frameworks!
 
 pod 'MBProgressHUD'
-pod 'AFNetworking', '~> 2.0'
+pod 'Alamofire', '~> 5.0'
 ```
 
 **Note: Your Pods will be different.** These are two examples.
