@@ -13,15 +13,10 @@ This guide covers 1) setting-up CocoaPods, and 2) adding and installing Pods int
 * Install CocoaPods by typing the following commands into Terminal
 
 ```bash
-gem update --system
-gem install -n /usr/local/bin cocoapods    # Install CocoaPods gem
+sudo gem install cocoapods    # Install CocoaPods gem
 ```
 
-   * ☝️ **NOTE** If you are not able to install using `gem install -n /usr/local/bin cocoapods`, then try using `sudo`as shown in the following snippet.
-
-   ```bash
-   sudo gem install -n /usr/local/bin cocoapods     # Install CocoaPods gem
-   ```
+   * ☝️ **NOTE** This matches the [official CocoaPods install guide](https://guides.cocoapods.org/using/getting-started.html#installation), which uses `sudo` together with the default macOS Ruby. If you would rather avoid `sudo` (recommended), install Ruby via a version manager such as `rbenv` or `rvm`, switch to that Ruby, and run `gem install cocoapods` without `sudo`. On Apple Silicon Macs you can also install via Homebrew with `brew install cocoapods` — Homebrew's prefix is `/opt/homebrew` on arm64, not `/usr/local`, so do not pass `-n /usr/local/bin` (an Intel-Mac path) to `gem install`.
 
 * Just close your Terminal window and re-open it to complete setup!
 
