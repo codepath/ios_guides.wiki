@@ -112,7 +112,7 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
             viewControllerArray = newValue
 
             // set the active view controller to the first one in the new array if the current one is not in there
-            if activeViewController == nil || viewControllerArray.index(of:activeViewController!) == nil {
+            if activeViewController == nil || viewControllerArray.firstIndex(of: activeViewController!) == nil {
                 activeViewController = viewControllerArray.first
             }
         }
@@ -130,27 +130,27 @@ title to the new active view controller's title.
 
 In order for the view controller's life cycle events and other system
 events to propagate properly we have to call
-[`addChildViewController`][addchildviewcontroller] before adding a child
+[`addChild(_:)`][addchildviewcontroller] before adding a child
 view controller's view as a subview of our view.  To notify the child
 view controller that we finished adding its view to the view hierarchy
-we have to call [`didMoveToParentViewController`][didmovetoparent]
+we have to call [`didMove(toParent:)`][didmovetoparent]
 afterwards.
 
 Likewise when removing a child view controller's view from the
 hierarchy, we first have to notify it we will do this by calling
-[`willMoveToParentViewController`][willmovetoparent] with `nil` as the
+[`willMove(toParent:)`][willmovetoparent] with `nil` as the
 new parent view controller.  After we are done removing the child view
 we have to also remove its view controller from our set of child view
 controllers by calling its
-[`removeFromParentViewController`][removefromparent] method.
+[`removeFromParent()`][removefromparent] method.
 
 More information on child view controller management and implementing
 custom view controllers can be found in [guide from Apple][applecustomvcguide].
 
-[willmovetoparent]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/willMoveToParentViewController:
-[didmovetoparent]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/didMoveToParentViewController:
-[addchildviewcontroller]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/addChildViewController:
-[removefromparent]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/removeFromParentViewController
+[willmovetoparent]: https://developer.apple.com/documentation/uikit/uiviewcontroller/willmove(toparent:)
+[didmovetoparent]: https://developer.apple.com/documentation/uikit/uiviewcontroller/didmove(toparent:)
+[addchildviewcontroller]: https://developer.apple.com/documentation/uikit/uiviewcontroller/addchild(_:)
+[removefromparent]: https://developer.apple.com/documentation/uikit/uiviewcontroller/removefromparent()
 [applecustomvcguide]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ImplementingaContainerViewController.html
 
 ```swift
@@ -163,24 +163,24 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
         }
     }
 
-    private func removeInactiveViewController(inactiveViewController: UIViewController?) {
-        if isViewLoaded() {
+    private func removeInactiveViewController(_ inactiveViewController: UIViewController?) {
+        if isViewLoaded {
             if let inActiveVC = inactiveViewController {
-                inActiveVC.willMoveToParentViewController(nil)
+                inActiveVC.willMove(toParent: nil)
                 inActiveVC.view.removeFromSuperview()
-                inActiveVC.removeFromParentViewController()
+                inActiveVC.removeFromParent()
             }
         }
     }
 
     private func updateActiveViewController() {
-        if isViewLoaded() {
+        if isViewLoaded {
             if let activeVC = activeViewController {
-                addChildViewController(activeVC)
+                addChild(activeVC)
                 activeVC.view.frame = activeViewContainer.bounds
                 activeViewContainer.addSubview(activeVC.view)
                 navItem.title = activeVC.title
-                activeVC.didMoveToParentViewController(self)
+                activeVC.didMove(toParent: self)
             }
         }
     }
@@ -201,7 +201,7 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
         super.viewDidLoad()
         tableView.dataSource = self
         tableView.delegate = self
-        tableView.registerClass(UITableViewCell.self, forCellReuseIdentifier: "TableViewCell")
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "TableViewCell")
         tableView.rowHeight =  50
         // menu is hidden to start
         self.tableViewHeightConstraint.constant = 0
@@ -209,7 +209,7 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
     }
 
     // MARK: menu button handler
-    @IBAction func didTapMenuButton(sender: AnyObject) {
+    @IBAction func didTapMenuButton(_ sender: Any) {
         if (tableViewHeightConstraint.constant == 0) {
             showMenu()
         } else {
@@ -218,18 +218,18 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
     }
 
     private func hideMenu() {
-        UIView .animateWithDuration(0.3, animations: { () -> Void in
+        UIView.animate(withDuration: 0.3, animations: { () -> Void in
             self.tableViewHeightConstraint.constant = 0
             self.tableView.layoutIfNeeded()
-        });
+        })
     }
 
     private func showMenu() {
-        UIView .animateWithDuration(0.3, animations: { () -> Void in
+        UIView.animate(withDuration: 0.3, animations: { () -> Void in
             let totalHeight = self.tableView.rowHeight * CGFloat(self.tableView.numberOfRows(inSection: 0))
             self.tableViewHeightConstraint.constant = totalHeight
             self.tableView.layoutIfNeeded()
-        });
+        })
     }
     ...
 }
@@ -247,18 +247,18 @@ swapping in/out of the child view controllers for us.
 class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     ...
     // MARK: view controller delegates
-    func tableView(tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return viewControllerArray.count
     }
 
-    func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier("TableViewCell", forIndexPath: indexPath) as UITableViewCell
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "TableViewCell", for: indexPath)
         cell.textLabel?.text = viewControllerArray[indexPath.row].title
         return cell
     }
 
-    func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
-        tableView.deselectRowAtIndexPath(indexPath, animated: true)
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
         activeViewController = viewControllerArray[indexPath.row]
         hideMenu()
     }
@@ -283,7 +283,7 @@ guide](Custom-Views#) for more information on how nibs are loaded).
 ```swift
 class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     ...
-    required init(coder aDecoder: NSCoder) {
+    required init?(coder aDecoder: NSCoder) {
         super.init(nibName: "MenuViewController", bundle: nil)
     }
 }
@@ -308,7 +308,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 
         let vc1 = UIViewController()
         let vc2 = UIViewController()
@@ -344,7 +344,7 @@ controller from the storyboard we could have done something like this
 
 ```swift
       let storyboard = UIStoryboard(name: "Main", bundle: nil)
-      let viewController = storyboard.instantiateViewControllerWithIdentifier("IdentifierThatWasSetInStoryboard") as MyViewControllerClass
+      let viewController = storyboard.instantiateViewController(withIdentifier: "IdentifierThatWasSetInStoryboard") as! MyViewControllerClass
 ```
 
 [initwithnibname]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ViewLoadingandUnloading/ViewLoadingandUnloading.html#//apple_ref/doc/uid/TP40007457-CH10
