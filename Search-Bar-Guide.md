@@ -14,19 +14,14 @@ There are a few common ways to work with Search Bars:
 you want to design and program your own search interface, however does
 not provide as many built-in features as the other methods.
 
-* **Using a [`UISearchDisplayController`][uisearchdisplaycontroller] to
-  help manage a search interface.**  The `UISearchDisplayController`
-allows you to present a standard search interface with built-in
-animations.  This method forces you to display search results in a table
-view. - **DEPRECATED**
-
 * **Using a [`UISearchController`][uisearchcontroller] to help manage a
-  search interface.**  The `UISearchController`  is a newer controller
-(available only in iOS 8+) that helps you present a search interface
-using any kind of view to display the search results.
+  search interface.**  The `UISearchController` helps you present a
+search interface using any kind of view to display the search results.
+(Note: `UISearchDisplayController` was deprecated in iOS 8 and is
+unavailable to apps built against iOS 13+ — use `UISearchController`
+instead.)
 
 [uisearchbar]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchBar_Class/
-[uisearchdisplaycontroller]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UISearchDisplayController_Class/
 [uisearchcontroller]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchController/
 
 This guide covers the very basics of working with each of these classes.
@@ -499,12 +494,6 @@ This can be configured programmatically in your view controller's
     // view controller is added to a navigation controller's stack
     // you just need to set the titleView to be the search bar
     self.navigationItem.titleView = self.searchBar;
-```
-
-**Using a search display controller:**
-
-```swift
-        searchDisplayController?.displaysSearchBarInNavigationBar = true
 ```
 
 **Using a search controller:**

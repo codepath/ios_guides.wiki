@@ -82,7 +82,7 @@ animation.duration = 1.0
 myView.layer.add(animation, forKey: "MyAnimationKey")
 ```
 
-The `position` key is the name of the property you want animated. The key in the `addAnimation` method is a made-up key you will use to identify the animation in flight.
+The `position` key is the name of the property you want animated. The `forKey:` argument passed to `add(_:forKey:)` is a made-up key you will use to identify the animation in flight.
 
 One caveat from the above example is that we made sure to update the underlying `layer.position` value in addition to applying the animation. Otherwise, the animation would have completed and then the layer would have immediately jumped back to initial position. 
 
