@@ -63,7 +63,7 @@ The console will be our first source for error printouts. Scroll all the way to 
 ## Unintended Run-Time Behaviors
 
 #### 1. Scroll View has weird gap.
-- **Solution:** Click on View Controller that contains the Scroll View, navigate to the Attributes Inspector (DJ Slider) inside the Utilities Pane. **Uncheck, "Adjust Scroll View Insets"**. This is a feature for iOS 6.0 compatibility and who cares about them!
+- **Solution:** Click on View Controller that contains the Scroll View, navigate to the Attributes Inspector (DJ Slider) inside the Utilities Pane. **Uncheck, "Adjust Scroll View Insets"**. Note: the view controller's `automaticallyAdjustsScrollViewInsets` property (which that checkbox toggles) was deprecated in iOS 11. On iOS 11+, control this on the scroll view directly via its [`contentInsetAdjustmentBehavior`](https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior) property (set it to `.never` to opt out of automatic inset adjustment).
 
 ![Adjust Scroll View Insets gif](https://i.imgur.com/lQH6X5r.gif)
 
