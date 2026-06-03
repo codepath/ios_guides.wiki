@@ -77,14 +77,21 @@ DispatchQueue.global(qos: .userInitiated).async {
 
 Because the initializer spins up WebKit (and, internally, JavaScriptCore), the **first** HTML parse you do in the lifetime of the app can take noticeably longer than subsequent calls — far too slow to run inside `tableView(_:cellForRowAt:)` or `collectionView(_:cellForItemAt:)` if you have any kind of scrolling content. Subsequent calls are typically much faster thanks to internal caching, but you should not rely on that for hot paths.
 
-The pragmatic pattern is to parse HTML up front and cache the `NSAttributedString` on your view model:
+The pragmatic pattern is to parse HTML up front (on the main thread) and cache the resulting `NSAttributedString` on your view model. A `lazy` property looks tempting here, but `lazy` initialization runs on whichever thread first reads the property — that can easily be a background prefetcher, which would reintroduce the threading hazard described above. Use a `@MainActor`-isolated method that the caller invokes explicitly on the main thread:
 
 ```swift
-struct Article {
+final class Article {
     let bodyHTML: String
-    private(set) lazy var attributedBody: NSAttributedString? = {
-        guard let data = bodyHTML.data(using: .utf8) else { return nil }
-        return try? NSAttributedString(
+    private(set) var attributedBody: NSAttributedString?
+
+    init(bodyHTML: String) {
+        self.bodyHTML = bodyHTML
+    }
+
+    @MainActor
+    func prepareAttributedBody() {
+        guard attributedBody == nil, let data = bodyHTML.data(using: .utf8) else { return }
+        attributedBody = try? NSAttributedString(
             data: data,
             options: [
                 .documentType: NSAttributedString.DocumentType.html,
@@ -92,7 +99,7 @@ struct Article {
             ],
             documentAttributes: nil
         )
-    }()
+    }
 }
 ```
 
