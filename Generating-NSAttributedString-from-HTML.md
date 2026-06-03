@@ -1,89 +1,114 @@
-# Generating NSAttributedString from HTML
+## Overview
 
-`NSAttributedString` can be initialized directly from an HTML string, which is a quick way to render basic rich text — links, bold/italic, lists, headings — in a `UILabel` or `UITextView` without writing a custom renderer. Foundation ships two API surfaces for this: the long-standing synchronous `init(data:options:documentAttributes:)` and the iOS 13+ asynchronous `loadFromHTML(...)` family declared in WebKit.
+`NSAttributedString` can be initialized directly from an HTML fragment, which is convenient when a server returns rich text (basic tags, links, lists, bold/italic) that you want to render in a `UILabel` or `UITextView` without writing a custom parser. Under the hood this path is implemented by WebKit, so it carries a few important constraints — most notably that it must run on the main thread.
 
-Before reaching for either, consider the alternatives below — Apple's own guidance is that this API is intended for "implementing something like markdown" and not as a general-purpose HTML renderer.
+## Step 1: Convert HTML to NSAttributedString
 
-### Threading: the synchronous initializer must run on the main thread
-
-Apple's documentation for the synchronous initializer is explicit: when `options` contains the HTML document type, **do not call it from a background thread**. The HTML import path tries to synchronize with the main thread, and when invoked off-main it will fail or time out, with crashes that reproduce intermittently in production. Apple Developer Technical Support has acknowledged this as a known issue (radar 23592459) with no reliable workaround other than staying on the main thread, and the same advice still applies on current iOS releases.
-
-If you have HTML you need to convert from a background context — for example, formatting a long string fetched from the network — either hop to the main queue before calling the initializer, or use the asynchronous `loadFromHTML` API described below.
-
-### Synchronous conversion with a String extension
-
-A common pattern is a `String` extension that UTF-8 encodes the input, passes it to `NSAttributedString` with the HTML document type, and returns `nil` on parse failure:
+The synchronous initializer takes `Data`, a dictionary of options, and an optional out-parameter for document-level attributes. The two options you almost always need are `.documentType` (set to `.html`) and `.characterEncoding`.
 
 ```swift
-extension String {
-    func htmlToAttributedString() -> NSAttributedString? {
-        guard let data = data(using: .utf8) else { return nil }
+extension NSAttributedString {
+    convenience init?(html: String) {
+        guard let data = html.data(using: .utf8) else { return nil }
         let options: [NSAttributedString.DocumentReadingOptionKey: Any] = [
             .documentType: NSAttributedString.DocumentType.html,
             .characterEncoding: String.Encoding.utf8.rawValue
         ]
-        return try? NSAttributedString(
-            data: data,
-            options: options,
-            documentAttributes: nil
-        )
+        try? self.init(data: data, options: options, documentAttributes: nil)
     }
 }
 ```
 
-Call it from a main-thread context — a view controller method, an `IBAction`, a SwiftUI `onAppear`, etc. — and assign the result to `attributedText`:
+Usage:
 
 ```swift
-let html = "<p>Hello <b>world</b>! Visit <a href=\"https://example.com\">example</a>.</p>"
-label.attributedText = html.htmlToAttributedString()
+let html = "<p>Hello, <b>world</b>! Visit <a href=\"https://example.com\">example</a>.</p>"
+label.attributedText = NSAttributedString(html: html)
 ```
 
-The initializer is `throws`. The example uses `try?` to keep the call site terse; if you need to surface parse errors, use a `do { try ... } catch { ... }` block instead.
+## Step 2: Run on the main thread
 
-### Asynchronous conversion on iOS 13 and later
+The HTML importer is backed by WebKit (you can see `JavaScriptCore` and `WebThread` show up the first time it runs), and the initializer is not thread-safe. Calling it from a background queue can deadlock or crash. If you receive HTML from a network call on a background queue, hop back to the main queue before parsing:
 
-`NSAttributedString.loadFromHTML(string:options:completionHandler:)` (iOS 13+ / macOS 10.15+) performs the WebKit-backed parse asynchronously. It is declared in WebKit, so the call site must `import WebKit`. The completion handler receives the resulting attributed string, a document-attributes dictionary, and an optional error:
+```swift
+URLSession.shared.dataTask(with: url) { data, _, _ in
+    guard let data = data, let html = String(data: data, encoding: .utf8) else { return }
+    DispatchQueue.main.async {
+        self.label.attributedText = NSAttributedString(html: html)
+    }
+}.resume()
+```
+
+## Step 3: Plan for the performance cost
+
+The first HTML parse in your app can take roughly a second while WebKit and JavaScriptCore spin up. Subsequent parses are much cheaper (tens of milliseconds for short fragments), but parsing dozens of strings inside `tableView(_:cellForRowAt:)` will still cause visible scrolling hitches.
+
+Two patterns help:
+
+- **Parse once, store the result.** Convert the HTML to `NSAttributedString` as soon as the data arrives (e.g. in your view model or after a JSON decode) and hand the cached `NSAttributedString` to the cell.
+- **Avoid parsing inside cell configuration.** Pre-compute or memoize the attributed strings keyed by the source HTML string.
+
+```swift
+struct Article {
+    let bodyHTML: String
+    lazy var bodyAttributed: NSAttributedString? = NSAttributedString(html: bodyHTML)
+}
+```
+
+## Step 4: Control the default font
+
+The HTML importer applies its own default font and font size (typically Times-style serif at 12pt on iOS), so the result will not automatically match your label's font. Two practical approaches:
+
+**Apply a CSS rule in the HTML itself**, which is the only way to influence sizing for elements like `<h1>`/`<b>` proportionally:
+
+```swift
+let styled = """
+<style>
+body { font-family: -apple-system; font-size: 17px; color: #1c1c1e; }
+</style>
+\(html)
+"""
+label.attributedText = NSAttributedString(html: styled)
+```
+
+**Override the font on the result** when you want a single uniform font and only need the structural attributes (bold/italic/links) from the HTML:
+
+```swift
+guard let attributed = NSAttributedString(html: html) else { return }
+let mutable = NSMutableAttributedString(attributedString: attributed)
+let range = NSRange(location: 0, length: mutable.length)
+mutable.addAttribute(.font, value: UIFont.preferredFont(forTextStyle: .body), range: range)
+label.attributedText = mutable
+```
+
+Note that the second form replaces *every* font attribute, so bold/italic emphasis from the HTML will be lost unless you walk the string and merge traits.
+
+## Step 5: Use the async WebKit API when you can
+
+On iOS 13+, WebKit ships an asynchronous family of class methods that runs the conversion off the main thread internally and calls you back on the main queue:
 
 ```swift
 import WebKit
 
-let html = "<p>Hello <b>world</b>!</p>"
-
-NSAttributedString.loadFromHTML(string: html, options: [:]) { attributedString, _, error in
-    guard let attributedString = attributedString, error == nil else { return }
-    label.attributedText = attributedString
+NSAttributedString.loadFromHTML(string: html, options: [:]) { attributed, _, error in
+    if let attributed = attributed {
+        self.label.attributedText = attributed
+    }
 }
 ```
 
-There is also a Swift `async`/`await` form:
+There are also `loadFromHTML(request:)`, `loadFromHTML(fileURL:)`, and `loadFromHTML(data:)` variants for fetching from a URL request, a local HTML file, or raw `Data`. These are the preferred entry points for newer code: they avoid blocking the main thread for the initial WebKit warm-up and give you an `Error` parameter for failures (timeouts, malformed input, file-access issues).
 
-```swift
-Task {
-    let (attributedString, _) = try await NSAttributedString.fromHTML(string: html, options: [:])
-    label.attributedText = attributedString
-}
-```
+## When not to use this
 
-`loadFromHTML` also has overloads that take a `URLRequest`, a file `URL`, or raw `Data` — useful when the HTML lives at a URL or in a downloaded blob rather than an in-memory `String`.
+The HTML importer is convenient but heavy. Consider alternatives when:
 
-### Caveats and limits
+- You only need a handful of inline styles (bold, italic, color) — build the `NSAttributedString` directly with `addAttribute(_:value:range:)`.
+- You control the input format — Markdown is cheaper to parse, and `AttributedString(markdown:)` is built into Foundation on iOS 15+.
+- You need to render arbitrary HTML with images, layout, or scripts — use `WKWebView` instead.
 
-- **Performance.** The HTML importer is significantly slower than rendering the same markup in a `WKWebView`. Reach for it only for short snippets or one-off conversions, not in tight loops or table-cell layout.
-- **Limited HTML subset.** The parser honors a useful subset of inline CSS — wrapping the input in a `<style>` block or a `<span style="...">` is the practical way to set the font family, size, or color before parsing — but it does not implement modern HTML/CSS in full.
-- **Avoid external resources.** Apple's guidance is to keep referenced resources (remote stylesheets, images, fonts) out of the HTML you pass in. The importer may try to fetch them synchronously and time out.
-- **Default font.** There is no API option to set a default font on the resulting attributed string; the parser uses the styles attached to the document's `<body>`. To enforce a specific font, set it via a leading `<style>` block, or post-process the result by walking `enumerateAttribute(.font, ...)` and replacing the attribute on every run.
+## References
 
-### Modern alternatives
-
-Apple's recommendation, surfaced repeatedly in Developer Forums by DTS, is to avoid `NSAttributedString`'s HTML import when you have another option:
-
-- **`AttributedString(markdown:)`** (iOS 15+ / macOS 12+). Foundation's `AttributedString` accepts a Markdown-formatted string via `init(markdown:options:baseURL:)`, which covers the same "bold, italic, link, list" needs as most HTML snippets without the threading and performance constraints of the HTML importer. SwiftUI's `Text` accepts Markdown strings directly. If you control the source content, switching to Markdown is usually the simplest fix.
-- **`WKWebView`**. For arbitrary HTML — anything with embedded stylesheets, images, scripts, or a full document structure — render it in a `WKWebView` rather than trying to flatten it into an attributed string.
-
-### References
-
-- [`init(data:options:documentAttributes:)`](https://developer.apple.com/documentation/foundation/nsattributedstring/init(data:options:documentattributes:)) — Apple Developer Documentation for the synchronous HTML initializer.
-- [`loadFromHTML(string:options:completionHandler:)`](https://developer.apple.com/documentation/foundation/nsattributedstring/3335218-loadfromhtml) — Apple Developer Documentation for the iOS 13+ asynchronous API.
-- [WebKit `NSAttributedString.h`](https://github.com/WebKit/webkit/blob/main/Source/WebKit/UIProcess/API/Cocoa/NSAttributedString.h) — header file showing the `WK_API_AVAILABLE(macos(10.15), ios(13.0))` annotation and the full set of `loadFromHTML` overloads.
-- [Apple Developer Forums thread on NSMutableAttributedString HTML initialization](https://developer.apple.com/forums/thread/115405?page=2) — DTS guidance that the HTML importer must run on the main thread and the recommendation to prefer Markdown or `WKWebView`.
-- [`init(markdown:options:baseURL:)`](https://developer.apple.com/documentation/foundation/attributedstring/3796160-init) — Apple Developer Documentation for the iOS 15+ Markdown initializer on `AttributedString`.
+- [`NSAttributedString.init(data:options:documentAttributes:)`](https://developer.apple.com/documentation/foundation/nsattributedstring/1524613-init) — the synchronous HTML initializer.
+- [`NSAttributedString.DocumentType`](https://developer.apple.com/documentation/foundation/nsattributedstring/documenttype) — supported document types, including `html`.
+- [WebKit `NSAttributedString.h`](https://github.com/WebKit/webkit/blob/main/Source/WebKit/UIProcess/API/Cocoa/NSAttributedString.h) — declarations for the async `loadFromHTML` family (iOS 13+).
