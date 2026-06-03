@@ -6,10 +6,12 @@ In build phases, add the location framework.
 
 ### Step 2: Identifying the desired location permission
 
-So the first thing you need to do is to add one or both of the following keys to your Info.plist file:
+So the first thing you need to do is to add the appropriate keys to your Info.plist file:
 
-- NSLocationWhenInUseUsageDescription
-- NSLocationAlwaysAndWhenInUseUsageDescription (for iOS 11+; the older `NSLocationAlwaysUsageDescription` is deprecated)
+- `NSLocationWhenInUseUsageDescription` — required if you call `requestWhenInUseAuthorization()`.
+- `NSLocationAlwaysAndWhenInUseUsageDescription` — required if you call `requestAlwaysAuthorization()` on iOS 11+ (the older `NSLocationAlwaysUsageDescription` is deprecated).
+
+Note: requesting "Always" authorization on iOS 11 and later requires **both** keys to be present in Info.plist. If `NSLocationWhenInUseUsageDescription` is missing, `requestAlwaysAuthorization()` will silently fail and no permission prompt will be shown. Since Step 4 below calls `requestAlwaysAuthorization()`, add both keys.
 
 ### Step 3: Create the location manager
 

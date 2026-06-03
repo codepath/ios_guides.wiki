@@ -259,7 +259,7 @@ to specify the height for either label.
 
 <a href="https://i.imgur.com/Umq0kYX.gif"><img src="https://i.imgur.com/Umq0kYX.gif" title="source: imgur.com" /></a>
 
-Now we make one the labels a multi-line label by setting it's "Lines"
+Now we make one of the labels a multi-line label by setting its "Lines"
 property to 0 in the attributes inspector&mdash;this means that the
 label can have an arbitrary number of lines.  Once we add sufficiently
 long text and update frames, the first label changes its height to match
