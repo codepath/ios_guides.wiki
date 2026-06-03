@@ -196,7 +196,7 @@ pinchGestureRecognizer.delegate = self
 
 #### Step 2: Implement the Gesture Recognizer protocol
 
-In your view controller's Swift file, add `UIGestureRecognizerDelegate` to the list of protocols the class conforms to, as shown below.
+In the view controller's Swift file, add `UIGestureRecognizerDelegate` to the list of protocols on the class declaration, as shown below.
 
 ```swift
 class MainViewController: UIViewController, UIGestureRecognizerDelegate {

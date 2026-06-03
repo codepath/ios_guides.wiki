@@ -47,4 +47,4 @@ pageControl.numberOfPages = 4
 pageControl.currentPageIndicatorTintColor = UIColor.red
 ```
 
-For more details, see [[Registering for Scroll Events|Using UIScrollView#heading-registering-for-scroll-events]].
+For more details, see [[Registering for Scroll Events|Using-UIScrollView#registering-for-scroll-events]].

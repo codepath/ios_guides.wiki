@@ -1,114 +1,158 @@
-## Overview
+## Generating NSAttributedString from HTML
 
-`NSAttributedString` can be initialized directly from an HTML fragment, which is convenient when a server returns rich text (basic tags, links, lists, bold/italic) that you want to render in a `UILabel` or `UITextView` without writing a custom parser. Under the hood this path is implemented by WebKit, so it carries a few important constraints — most notably that it must run on the main thread.
+When server-rendered or CMS-authored copy arrives as an HTML fragment (`<p>`, `<b>`, `<a>`, `<ul>`, etc.), the cheapest way to render it inside a `UILabel` or `UITextView` is to convert the markup to an `NSAttributedString`. Foundation's `NSAttributedString(data:options:documentAttributes:)` initializer accepts raw bytes and a `documentType` option, and returns an attributed string with inline styling, links, and basic block structure already applied.
 
-## Step 1: Convert HTML to NSAttributedString
+This page covers the modern Swift API, the threading requirement that catches most teams off guard, and the common gotchas you will hit the first time you ship HTML-driven content.
 
-The synchronous initializer takes `Data`, a dictionary of options, and an optional out-parameter for document-level attributes. The two options you almost always need are `.documentType` (set to `.html`) and `.characterEncoding`.
+## Basic Usage
 
 ```swift
-extension NSAttributedString {
-    convenience init?(html: String) {
-        guard let data = html.data(using: .utf8) else { return nil }
-        let options: [NSAttributedString.DocumentReadingOptionKey: Any] = [
+import UIKit
+
+let html = "<p>Hello <b>world</b>. Visit <a href=\"https://example.com\">our site</a>.</p>"
+
+guard let data = html.data(using: .utf8) else { return }
+
+do {
+    let attributed = try NSAttributedString(
+        data: data,
+        options: [
             .documentType: NSAttributedString.DocumentType.html,
             .characterEncoding: String.Encoding.utf8.rawValue
-        ]
-        try? self.init(data: data, options: options, documentAttributes: nil)
-    }
+        ],
+        documentAttributes: nil
+    )
+    label.attributedText = attributed
+} catch {
+    print("Failed to parse HTML: \(error)")
 }
 ```
 
-Usage:
+The initializer is `throws`, so wrap it in `do/try/catch`. In practice, well-formed HTML input rarely throws — but malformed input or an unsupported encoding can, and the call has to be on the main thread anyway (see below), so swallowing the error silently is a bad idea.
+
+## The Options Dictionary
+
+The `options` parameter is a `[NSAttributedString.DocumentReadingOptionKey: Any]` dictionary. The two keys you will reach for almost every time are:
+
+- `.documentType` — the format of the input. Set this to `NSAttributedString.DocumentType.html` for HTML. Other accepted values include `.plain`, `.rtf`, and `.rtfd`.
+- `.characterEncoding` — the encoding used to decode the byte buffer, passed as the `rawValue` of a `String.Encoding`. Use `.utf8` unless you know the source explicitly emits something else.
+
+If `.characterEncoding` is omitted, the parser will try to detect the encoding from a `<meta charset="…">` tag inside the HTML — supplying it explicitly avoids that guesswork.
+
+## Main-Thread Requirement
+
+`NSAttributedString` uses WebKit internally to parse HTML, and WebKit is not thread-safe. Apple's archived documentation states this directly:
+
+> Since OS X v10.4, `NSAttributedString` has used WebKit for all import (but not for export) of HTML documents. Because WebKit document loading is not thread safe, this has not been safe to use on background threads.
+
+In practice, that means **HTML parsing has to happen on the main thread.** Calling the initializer from a background queue will, at best, hop back to the main thread (stalling whatever you were trying to parallelize) and at worst surface as a crash or `NSInternalInconsistencyException` if the main thread is blocked.
+
+Do this:
 
 ```swift
-let html = "<p>Hello, <b>world</b>! Visit <a href=\"https://example.com\">example</a>.</p>"
-label.attributedText = NSAttributedString(html: html)
+DispatchQueue.main.async {
+    let attributed = try? NSAttributedString(
+        data: data,
+        options: [
+            .documentType: NSAttributedString.DocumentType.html,
+            .characterEncoding: String.Encoding.utf8.rawValue
+        ],
+        documentAttributes: nil
+    )
+    self.label.attributedText = attributed
+}
 ```
 
-## Step 2: Run on the main thread
-
-The HTML importer is backed by WebKit (you can see `JavaScriptCore` and `WebThread` show up the first time it runs), and the initializer is not thread-safe. Calling it from a background queue can deadlock or crash. If you receive HTML from a network call on a background queue, hop back to the main queue before parsing:
+Not this:
 
 ```swift
-URLSession.shared.dataTask(with: url) { data, _, _ in
-    guard let data = data, let html = String(data: data, encoding: .utf8) else { return }
-    DispatchQueue.main.async {
-        self.label.attributedText = NSAttributedString(html: html)
-    }
-}.resume()
+// ❌ Don't do this — HTML parsing must run on the main thread.
+DispatchQueue.global(qos: .userInitiated).async {
+    let attributed = try? NSAttributedString(data: data, options: opts, documentAttributes: nil)
+    // ...
+}
 ```
 
-## Step 3: Plan for the performance cost
+## Performance
 
-The first HTML parse in your app can take roughly a second while WebKit and JavaScriptCore spin up. Subsequent parses are much cheaper (tens of milliseconds for short fragments), but parsing dozens of strings inside `tableView(_:cellForRowAt:)` will still cause visible scrolling hitches.
+Because the initializer spins up WebKit (and, internally, JavaScriptCore), the **first** HTML parse you do in the lifetime of the app can take noticeably longer than subsequent calls — far too slow to run inside `tableView(_:cellForRowAt:)` or `collectionView(_:cellForItemAt:)` if you have any kind of scrolling content. Subsequent calls are typically much faster thanks to internal caching, but you should not rely on that for hot paths.
 
-Two patterns help:
-
-- **Parse once, store the result.** Convert the HTML to `NSAttributedString` as soon as the data arrives (e.g. in your view model or after a JSON decode) and hand the cached `NSAttributedString` to the cell.
-- **Avoid parsing inside cell configuration.** Pre-compute or memoize the attributed strings keyed by the source HTML string.
+The pragmatic pattern is to parse HTML up front (on the main thread) and cache the resulting `NSAttributedString` on your view model. A `lazy` property looks tempting here, but `lazy` initialization runs on whichever thread first reads the property — that can easily be a background prefetcher, which would reintroduce the threading hazard described above. Use a `@MainActor`-isolated method that the caller invokes explicitly on the main thread:
 
 ```swift
-struct Article {
+final class Article {
     let bodyHTML: String
-    lazy var bodyAttributed: NSAttributedString? = NSAttributedString(html: bodyHTML)
-}
-```
+    private(set) var attributedBody: NSAttributedString?
 
-## Step 4: Control the default font
+    init(bodyHTML: String) {
+        self.bodyHTML = bodyHTML
+    }
 
-The HTML importer applies its own default font and font size (typically Times-style serif at 12pt on iOS), so the result will not automatically match your label's font. Two practical approaches:
-
-**Apply a CSS rule in the HTML itself**, which is the only way to influence sizing for elements like `<h1>`/`<b>` proportionally:
-
-```swift
-let styled = """
-<style>
-body { font-family: -apple-system; font-size: 17px; color: #1c1c1e; }
-</style>
-\(html)
-"""
-label.attributedText = NSAttributedString(html: styled)
-```
-
-**Override the font on the result** when you want a single uniform font and only need the structural attributes (bold/italic/links) from the HTML:
-
-```swift
-guard let attributed = NSAttributedString(html: html) else { return }
-let mutable = NSMutableAttributedString(attributedString: attributed)
-let range = NSRange(location: 0, length: mutable.length)
-mutable.addAttribute(.font, value: UIFont.preferredFont(forTextStyle: .body), range: range)
-label.attributedText = mutable
-```
-
-Note that the second form replaces *every* font attribute, so bold/italic emphasis from the HTML will be lost unless you walk the string and merge traits.
-
-## Step 5: Use the async WebKit API when you can
-
-On iOS 13+, WebKit ships an asynchronous family of class methods that runs the conversion off the main thread internally and calls you back on the main queue:
-
-```swift
-import WebKit
-
-NSAttributedString.loadFromHTML(string: html, options: [:]) { attributed, _, error in
-    if let attributed = attributed {
-        self.label.attributedText = attributed
+    @MainActor
+    func prepareAttributedBody() {
+        guard attributedBody == nil, let data = bodyHTML.data(using: .utf8) else { return }
+        attributedBody = try? NSAttributedString(
+            data: data,
+            options: [
+                .documentType: NSAttributedString.DocumentType.html,
+                .characterEncoding: String.Encoding.utf8.rawValue
+            ],
+            documentAttributes: nil
+        )
     }
 }
 ```
 
-There are also `loadFromHTML(request:)`, `loadFromHTML(fileURL:)`, and `loadFromHTML(data:)` variants for fetching from a URL request, a local HTML file, or raw `Data`. These are the preferred entry points for newer code: they avoid blocking the main thread for the initial WebKit warm-up and give you an `Error` parameter for failures (timeouts, malformed input, file-access issues).
+If you have a list of items, do the parsing right after the network fetch resolves, on the main thread, and store the `NSAttributedString` for the cell to consume.
 
-## When not to use this
+## Overriding Font and Color
 
-The HTML importer is convenient but heavy. Consider alternatives when:
+HTML parsing applies its own default font, which is usually 12pt Times — not what you want in an app that otherwise uses the system font. The cleanest way to override is to wrap the HTML in a `<style>` block that sets defaults on `body`:
 
-- You only need a handful of inline styles (bold, italic, color) — build the `NSAttributedString` directly with `addAttribute(_:value:range:)`.
-- You control the input format — Markdown is cheaper to parse, and `AttributedString(markdown:)` is built into Foundation on iOS 15+.
-- You need to render arbitrary HTML with images, layout, or scripts — use `WKWebView` instead.
+```swift
+let css = """
+<style>
+  body { font-family: -apple-system; font-size: 16px; color: #222222; }
+  a    { color: #0a84ff; }
+</style>
+"""
+let wrapped = css + html
+```
 
-## References
+Alternately, parse first and then re-apply attributes to an `NSMutableAttributedString` by enumerating ranges:
 
-- [`NSAttributedString.init(data:options:documentAttributes:)`](https://developer.apple.com/documentation/foundation/nsattributedstring/1524613-init) — the synchronous HTML initializer.
-- [`NSAttributedString.DocumentType`](https://developer.apple.com/documentation/foundation/nsattributedstring/documenttype) — supported document types, including `html`.
-- [WebKit `NSAttributedString.h`](https://github.com/WebKit/webkit/blob/main/Source/WebKit/UIProcess/API/Cocoa/NSAttributedString.h) — declarations for the async `loadFromHTML` family (iOS 13+).
+```swift
+let mutable = NSMutableAttributedString(attributedString: attributed)
+mutable.enumerateAttribute(.font, in: NSRange(location: 0, length: mutable.length)) { value, range, _ in
+    if let oldFont = value as? UIFont {
+        // Preserve the bold/italic traits the HTML parser inferred, replace the family/size.
+        let descriptor = UIFont.systemFont(ofSize: 16).fontDescriptor
+            .withSymbolicTraits(oldFont.fontDescriptor.symbolicTraits) ?? UIFont.systemFont(ofSize: 16).fontDescriptor
+        mutable.addAttribute(.font, value: UIFont(descriptor: descriptor, size: 16), range: range)
+    }
+}
+```
+
+The CSS approach is shorter; the post-processing approach gives you finer control if the HTML has nested styling you want to selectively preserve.
+
+## Objective-C
+
+The same API is available from Objective-C:
+
+```objc
+NSData *data = [html dataUsingEncoding:NSUTF8StringEncoding];
+NSDictionary *options = @{
+    NSDocumentTypeDocumentAttribute: NSHTMLTextDocumentType,
+    NSCharacterEncodingDocumentAttribute: @(NSUTF8StringEncoding)
+};
+NSError *error = nil;
+NSAttributedString *attributed = [[NSAttributedString alloc]
+    initWithData:data
+         options:options
+documentAttributes:nil
+           error:&error];
+```
+
+## When Not to Use This
+
+The HTML importer is convenient for short snippets of rich text — article bodies, formatted descriptions, marketing copy. It is **not** a web renderer: it ignores most JavaScript, has uneven CSS support, and is slow enough that you should never invoke it inside a scroll callback. If you need to render arbitrarily complex HTML pages, use `WKWebView` instead. If you only need a couple of bold or italic ranges, build the `NSAttributedString` directly with `addAttribute(_:value:range:)` — it's faster and avoids the WebKit dependency entirely.
