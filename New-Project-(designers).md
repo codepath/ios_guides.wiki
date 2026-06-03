@@ -2,7 +2,7 @@
 
 ### Step 1: Generate Xcode Project
 
-In Xcode, select File->New->Project and choose the Single View Application template, as shown in the figure below. The other templates are just for demo purposes, so you'll always use the Single View Application template.
+In Xcode, select File->New->Project, choose iOS, and then choose the **App** template. (In Xcode 11 and earlier this template was called *Single View Application* / *Single View App*; Apple consolidated several iOS app templates into one **App** template in Xcode 12.) The other templates (Game, Augmented Reality, etc.) are for specialized projects, so for general work you'll choose **App**.
 
 ![New Project|600](https://i.imgur.com/cNAyOcp.gif)
 
