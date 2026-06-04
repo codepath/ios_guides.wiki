@@ -151,10 +151,10 @@ func collisionBehavior(_ behavior: UICollisionBehavior, beganContactFor item: UI
 
 To detect the collision of an object with another object, implement the following method:
 
-```
-func collisionBehavior(behavior: UICollisionBehavior, beganContactForItem item1: UIDynamicItem, withItem item2: UIDynamicItem, atPoint p: CGPoint) {
-    var view1 = item1 as UIView
-    var view2 = item2 as UIView
+```swift
+func collisionBehavior(_ behavior: UICollisionBehavior, beganContactFor item1: UIDynamicItem, with item2: UIDynamicItem, at p: CGPoint) {
+    let view1 = item1 as! UIView
+    let view2 = item2 as! UIView
 }
 ```
 
