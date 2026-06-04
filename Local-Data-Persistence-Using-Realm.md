@@ -8,9 +8,10 @@
 
 ## Requirements
 
-Per the [Realm install docs](https://github.com/realm/realm-swift/blob/community/docs/install.md):
+Realm Swift's supported Xcode range moves with each release — see the [install guide](https://github.com/realm/realm-swift/blob/community/docs/install.md) and the [releases page](https://github.com/realm/realm-swift/releases) for the values that match the version you're integrating. As of writing, the project ships two active release lines: a `10.54.x` line that requires Xcode 16.3+, and a newer `20.x` line that requires Xcode 26+. Pick the line whose Xcode requirement matches your build environment.
 
-- Xcode 15.1 or newer (required since Realm Swift `10.50.0`).
+Other requirements (stable across recent releases):
+
 - Deployment target of at least iOS 12.0, macOS 10.14, tvOS 12.0, watchOS 4.0, or visionOS 1.0.
 - Reflection enabled — do not set `SWIFT_REFLECTION_METADATA_LEVEL = none` in your build settings, or Realm will not see your model properties.
 
@@ -45,14 +46,14 @@ If your project already uses CocoaPods (see the [CocoaPods guide](CocoaPods)), y
    pod init
    ```
 
-3. Open the Podfile and add `RealmSwift` to your app target. A minimal Podfile looks like:
+3. Open the Podfile and add `RealmSwift` to your app target. The [install guide](https://github.com/realm/realm-swift/blob/community/docs/install.md) currently uses a `~>10` pin in its example; if you're on the newer `20.x` line, substitute `~>20` instead. A minimal Podfile looks like:
 
    ```ruby
    platform :ios, '12.0'
 
    target 'MyApp' do
      use_frameworks!
-     pod 'RealmSwift', '~>20.0'
+     pod 'RealmSwift', '~>10'
    end
    ```
 
