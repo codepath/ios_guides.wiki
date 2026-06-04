@@ -153,8 +153,8 @@ To detect the collision of an object with another object, implement the followin
 
 ```swift
 func collisionBehavior(_ behavior: UICollisionBehavior, beganContactFor item1: UIDynamicItem, with item2: UIDynamicItem, at p: CGPoint) {
-    let view1 = item1 as! UIView
-    let view2 = item2 as! UIView
+    guard let view1 = item1 as? UIView, let view2 = item2 as? UIView else { return }
+    // ...
 }
 ```
 
