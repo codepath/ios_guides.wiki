@@ -1,4 +1,4 @@
-By default, modal transitions can only be one of a few stock transitions. As of iOS 7, its easy to create custom, interactive transitions. These transitions can also be used to customize navigation and tab bar controller transitions.
+By default, modal transitions can only be one of a few stock transitions. As of iOS 7, it's easy to create custom, interactive transitions. These transitions can also be used to customize navigation and tab bar controller transitions.
 
 ### Step 1: Setting up the Transition
 
@@ -16,7 +16,7 @@ The example above assumes that you only have one segue originating from the view
 
 ### Step 2: Implementing the Transitioning Delegate methods
 
-Declare the `UIViewControllerTransitioningDelegate` and `UIViewControllerAnimatedTransitioning` protocols in the class definition. Its also convenient to add a property to track whether the view controller is being presented or dismissed.
+Declare the `UIViewControllerTransitioningDelegate` and `UIViewControllerAnimatedTransitioning` protocols in the class definition. It's also convenient to add a property to track whether the view controller is being presented or dismissed.
 
 ```swift
 class MyViewController: UIViewController, UIViewControllerTransitioningDelegate, UIViewControllerAnimatedTransitioning {

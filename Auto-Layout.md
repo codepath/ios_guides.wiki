@@ -16,7 +16,7 @@ Auto Layout is recommended when supporting multiple platforms. Say you want a vi
 
 The biggest hurdle with Auto Layout is complexity. A rule based system can be overkill for really simple things; just ask anyone who has tried to center a DIV in CSS.
 
-In a complex layout with many constraints, [performance should be considered](http://floriankugler.com/blog/2013/4/21/auto-layout-performance-on-ios). It probably a bad idea to use it with a tableview with a large number of cells.
+In a complex layout with many constraints, [performance should be considered](http://floriankugler.com/blog/2013/4/21/auto-layout-performance-on-ios). It is probably a bad idea to use it with a tableview with a large number of cells.
 
 ## Constraints
 
@@ -52,7 +52,7 @@ Often, you'll space between a parent view and its subview. Rather than hard code
 
 ### Interface Builder
 
-The most straightforward way to add constraints it through Interface Builder. In addition to providing a quick glance as to available constraints, and what constraints are installed on each view, it will provide warnings when constraints are ambiguous or contradictory.
+The most straightforward way to add constraints is through Interface Builder. In addition to providing a quick glance as to available constraints, and what constraints are installed on each view, it will provide warnings when constraints are ambiguous or contradictory.
 
 ### Programmatic
 

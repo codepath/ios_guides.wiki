@@ -274,7 +274,7 @@ class ViewController: UIViewController, UITableViewDataSource {
             if let indexPath = tableView.indexPath(for: cell) {
                 let nameController = segue.destination as! NameController
                 nameController.fullName = names[indexPath.row]
-                tableView.deselectRowAtIndexPath(indexPath, animated: true)
+                tableView.deselectRow(at: indexPath, animated: true)
             }
         }
     }
@@ -315,7 +315,7 @@ class ViewController: UIViewController, UITableViewDataSource {
             if let indexPath = tableView.indexPath(for: cell) {
                 let namesController = segue.destination as! NameController
                 namesController.fullName = names[indexPath.row]
-                tableView.deselectRowAtIndexPath(indexPath, animated: true)
+                tableView.deselectRow(at: indexPath, animated: true)
                 selectedIndexPath = indexPath
             }
         }
@@ -656,7 +656,7 @@ class NameController: UIViewController {
     var fullName: String?
 
     override func viewDidLoad() {
-        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Save", style: .plain, target: self, action: #selector(NameController.saveButtonTapped)
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Save", style: .plain, target: self, action: #selector(NameController.saveButtonTapped))
         self.navigationItem.title = "Edit Name"
 
         if let fullName = self.fullName {
@@ -921,7 +921,7 @@ class NameController: UIViewController {
     ...
 
     override func viewDidLoad() {
-        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Save", style: .plain, target: self, action: #selector(NameController.saveButtonTapped)
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Save", style: .plain, target: self, action: #selector(NameController.saveButtonTapped))
 
         let titleLabel = UILabel()
 
@@ -993,7 +993,7 @@ class NameController: UIViewController {
     ...
 
     override func viewDidLoad() {
-        let saveButton = UIBarButtonItem(title: "Save", style: .plain, target: self, action: #selector(NameController.saveButtonTapped)
+        let saveButton = UIBarButtonItem(title: "Save", style: .plain, target: self, action: #selector(NameController.saveButtonTapped))
 
         let segmentedControl = UISegmentedControl(items: ["Foo", "Bar"])
         segmentedControl.sizeToFit()
@@ -1061,7 +1061,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         nameVC.delegate = self
 
         selectedIndexPath = indexPath
-        tableView.deselectRowAtIndexPath(indexPath, animated: true)
+        tableView.deselectRow(at: indexPath, animated: true)
         self.navigationController?.pushViewController(nameVC, animated: true)
 
     }
