@@ -632,7 +632,7 @@ Once inside of a playground, you can write Swift code and see it run immediately
 We highly recommend checking out Playgrounds while you are learning Swift.
 
 ## References
-* [WWDC 2014: Introduction to Swift](https://developer.apple.com/videos/wwdc/2014/#402)
-* [iOS Developer Library: A Swift Tour](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/Swift_Programming_Language/GuidedTour.html)
+* [WWDC 2014: Introduction to Swift](https://developer.apple.com/videos/play/wwdc2014/402/)
+* [A Swift Tour (docs.swift.org)](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/)
 * [The Swift Programming Language (docs.swift.org)](https://docs.swift.org/swift-book/)
 * [Swift Type Casting](https://www.murage.ca/downcasting-in-swift-1-2-with-as-exclamation)
