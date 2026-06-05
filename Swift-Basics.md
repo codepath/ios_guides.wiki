@@ -635,4 +635,4 @@ We highly recommend checking out Playgrounds while you are learning Swift.
 * [WWDC 2014: Introduction to Swift](https://developer.apple.com/videos/play/wwdc2014/402/)
 * [A Swift Tour (docs.swift.org)](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/)
 * [The Swift Programming Language (docs.swift.org)](https://docs.swift.org/swift-book/)
-* [Swift Type Casting](https://www.murage.ca/downcasting-in-swift-1-2-with-as-exclamation)
+* [Type Casting (docs.swift.org)](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/typecasting/)
