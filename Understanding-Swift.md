@@ -23,7 +23,7 @@ print("Hello \(name)!")     // Prints "Hello Turi!"
 
 ## When to use let vs var
 
-You'll notice in the example above we've used `let` to create the new variable for the name "Bob". In Swift, you'll choose from the following 2 options when creating a new variable:
+You'll notice in the example above we've used `let` to create the new variable for the name "Turi". In Swift, you'll choose from the following 2 options when creating a new variable:
 
 * `let` => Use `let` when you are defining a **constant** (a value that will not change)
 

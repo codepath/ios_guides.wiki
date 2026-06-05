@@ -189,8 +189,8 @@ func setupLivePreview() {
 ### Step 12: Start the **Session** on the background thread
 We need to call `-startRunning` on the session to start the live view.  However `-startRunning` is a blocking method which means it will block the UI if it's running on the main thread.  If the session takes a while to start, users would want the UI to be responsive and cancel out of the camera view.
 ```swift
-DispatchQueue.global(qos: .userInitiated).async { //[weak self] in
-    self.captureSession.startRunning()
+DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+    self?.captureSession.startRunning()
     //Step 13
 }
 ```
