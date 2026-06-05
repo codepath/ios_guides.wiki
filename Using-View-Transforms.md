@@ -3,7 +3,7 @@ There are 3 types of 2 dimensional transforms that you can apply to views: trans
 
 ### Applying a Scale Transform
 
-To apply a scale transform, create it as below. In this example, the view will scale up by 2 times.
+To apply a scale transform, create it as below. In this example, the view will scale up by 1.5 times.
 
 #### Initialize a scale transform
 

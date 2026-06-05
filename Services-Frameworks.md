@@ -70,7 +70,7 @@ If you're coming from web or backend development, you'll find yourself using few
 
 The Apple-recommended solution is to use a dynamic framework. Dynamic frameworks behave similar to system frameworks, but you can bundle them alongside your app.
 
-A more extensive solution is the [CocoaPods](http://cocoapods.org) open source project. This tool acts similar to Ruby's *Bundler*, allowing you to specify external dependencies in a `.podspec` file, and run a single command to load them into your project.
+A more extensive solution is the [CocoaPods](http://cocoapods.org) open source project. This tool acts similar to Ruby's *Bundler*, allowing you to specify external dependencies in a `Podfile`, and run a single command to load them into your project.
 
 More: [Framing Your Work](http://subjectiveobserver.wordpress.com/2014/06/) - Bundling your work in a dynamic framework
 
