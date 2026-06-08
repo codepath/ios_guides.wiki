@@ -21,13 +21,21 @@ DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(500)) {
 
 ### Using structured concurrency
 
-If you are already inside an `async` context (iOS 13+), prefer [`Task.sleep`](https://developer.apple.com/documentation/swift/task/sleep(for:tolerance:clock:)). Unlike `Thread.sleep`, it suspends the current task without blocking a thread, and it respects cancellation:
+From a synchronous context, you can wrap the delay in a [`Task`](https://developer.apple.com/documentation/swift/task) and call [`Task.sleep(nanoseconds:)`](https://developer.apple.com/documentation/swift/task/sleep(nanoseconds:)) (iOS 13+). Unlike `Thread.sleep`, it suspends the current task without blocking a thread, and it respects cancellation:
+
+```swift
+Task {
+    try await Task.sleep(nanoseconds: 2_000_000_000) // 2 seconds
+    // This code runs after the delay
+}
+```
+
+On iOS 16+, you can use the `Duration`-based overload [`Task.sleep(for:)`](https://developer.apple.com/documentation/swift/task/sleep(for:tolerance:clock:)) for readability:
 
 ```swift
 Task {
     try await Task.sleep(for: .seconds(2))
-    // This code runs after the delay on the same actor as the surrounding context
 }
 ```
 
-`Task.sleep(for:)` requires iOS 16+; on earlier OSes use `try await Task.sleep(nanoseconds: 2_000_000_000)`.
+`Task { ... }` starts a new top-level task. It inherits the surrounding actor context only when created from an actor-isolated context (for example, inside a `@MainActor`-isolated method); otherwise the task body runs on the cooperative thread pool. If you need to update UI after the delay, hop to the main actor explicitly with `await MainActor.run { ... }` (or annotate the surrounding code with `@MainActor`).
