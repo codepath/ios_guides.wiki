@@ -45,7 +45,7 @@ if let bio = userDictionary["bio"] as? String {
 }
 ```
 
-To write functions that accept multiple types without losing type information, use Generics, which are covered in [[Advanced Swift|Swift Advanced]].
+To write functions that accept multiple types without losing type information, use Generics, which are covered in [The Swift Programming Language: Generics](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics).
 
 ## Handling Nil
 
