@@ -7,7 +7,7 @@ This mechanism is called NSNotifications. It is commonly used for system events 
 
 ### Step 1: Register for the keyboard events
 
-Within the `init` or `viewDidLoad` methods, register for keyboard events and tie them to the methods you defined in Step 1.  
+Within the `init` or `viewDidLoad` methods, register for the keyboard-will-show and keyboard-will-hide notifications. The closure passed to each registration runs when that notification fires.  
 
 ```swift
 NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: OperationQueue.main) { (notification: Notification) in
@@ -17,13 +17,6 @@ NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillShowNoti
 NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: OperationQueue.main) { (notification: Notification) in
    // Any code you put in here will be called when the keyboard is about to hide
 }
-```
-
-**Note:** If you the above code is not compiling, it may be because you are on an earlier version of Xcode. In that case try:
-
-```swift
-NSNotificationCenter.defaultCenter().addObserver(self, selector: "keyboardWillShow:", name:UIKeyboardWillShowNotification, object: nil)
-NSNotificationCenter.defaultCenter().addObserver(self, selector: "keyboardWillHide:", name:UIKeyboardWillHideNotification, object: nil)
 ```
 
 ### Step 2: Add the Views You Want to Move When the Keyboard Appears.
@@ -65,7 +58,7 @@ offset = -50
 
 ![keyboardWillShow demo|150](https://i.imgur.com/MjPaRct.gif)
 
-Within the `keyboardWillShow` method, offset the y position of the fieldSuperview using your `offset` value.
+Inside the keyboard-will-show closure from Step 1, offset the y position of the fieldSuperview using your `offset` value.
 
 ```swift
 fieldSuperview.frame.origin.y = initialY + offset
@@ -82,7 +75,7 @@ Note: If your keyboard does not show when you click within the text field, Go to
 
 ### Step 7: Move View Back When Keyboard is Hidden
 
-Now we will simply move the UITextField back to its original y position when the keyboard is hidden. This will occur within the ```keyboardWillHide``` method.
+Now we will simply move the UITextField back to its original y position when the keyboard is hidden. Do this inside the keyboard-will-hide closure from Step 1.
 
 ```swift
 fieldSuperview.frame.origin.y = initialY 
@@ -101,6 +94,6 @@ If you run the simulator now, you notice that when you click on the text field i
 ```swift
 view.endEditing(true)
 ```
-This will trigger the ```keyboardWillHide``` method on our view controller.  
+This dismisses the keyboard, which posts `UIResponder.keyboardWillHideNotification` and runs the keyboard-will-hide closure from Step 1.  
   
 ![Add tap to hide keyboard gif](https://i.imgur.com/P3JrdNq.gif)  
