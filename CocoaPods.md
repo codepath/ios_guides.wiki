@@ -52,11 +52,11 @@ brew info cocoapods
 cd path/to/project
 
 # Install pods (REMEMBER to run this in your project folder)
-sudo arch -x86_64 gem install ffi
-arch -x86_64 pod init
-arch -x86_64 pod install
+pod init
+pod install
 ```
-**⚠️ NOTE** Get the `{VERSION}` from the `brew info cocoapods` command
+
+> **Note:** Older guides recommended prefixing every command with `arch -x86_64` and force-installing the `ffi` gem under Rosetta. With current Homebrew + CocoaPods 1.16.x, `brew install cocoapods` provides a native arm64 install and these workarounds are no longer needed in the main install path — they are kept under [Common Issues](#-common-issues) below only as troubleshooting fallback for setups that ended up with x86_64 Ruby. See [Moncef Belyamani's native ffi guide](https://www.moncefbelyamani.com/how-to-install-ffi-on-apple-silicon-m1-in-native-mode/) for the modern native-Ruby setup.
 
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
 
