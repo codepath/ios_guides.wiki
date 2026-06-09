@@ -97,7 +97,8 @@ Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/
 
     ```ruby
     # Uncomment the next line to define a global platform for your project.
-    # Set this to the same iOS version as your app target's "Minimum Deployments" setting.
+    # Set this to the same iOS version as your app target's iOS Deployment Target
+    # (Build Settings → Deployment → "iOS Deployment Target", or General → "Minimum Deployments" in Xcode 14+).
     # platform :ios, '9.0'
 
     # NOTE: Change the string below to the name of your project
@@ -142,7 +143,7 @@ Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/
 
 ## Framework vs. Static Library Linkage
 
-Swift support is universal in modern CocoaPods — every actively-maintained pod ships with Swift modules, and you no longer need a special directive to consume them. The decision worth thinking about today is **how** each pod is linked into your app.
+CocoaPods has first-class Swift support: [since CocoaPods 1.5.0](https://blog.cocoapods.org/CocoaPods-1.5.0/) you no longer need `use_frameworks!` just to consume a Swift pod, so the directive is no longer a Swift-vs-Objective-C choice. The decision worth thinking about today is **how** each pod is linked into your app.
 
 By default (when no `use_frameworks!` directive is present), CocoaPods links Pods as static libraries. Adding `use_frameworks!` builds Pods as dynamic frameworks instead. [Since CocoaPods 1.9.0](https://github.com/CocoaPods/CocoaPods/releases/tag/1.9.0), you can also choose the linkage explicitly:
 
@@ -159,10 +160,10 @@ end
 ```
 
 Choosing between them:
-- **Dynamic frameworks** are required to import an Objective-C pod from Swift without a bridging header, and they share code across multiple app targets at runtime.
+- **Dynamic frameworks** share code across multiple app targets at runtime and are sometimes required by pods (e.g., those that include resources, or that themselves embed dynamic dependencies).
 - **Static linking** typically reduces app launch time and is the recommended choice for libraries that are only used by a single target. Mixing static and dynamic linkage of the same pod across targets can produce duplicate-symbol errors at link time, so pick a consistent strategy per dependency. Firebase documents the [trade-offs and pitfalls](https://firebase.google.com/docs/ios/link-firebase-static-dynamic) in more detail.
 
-If a particular Objective-C pod fails to build with `use_frameworks!`, its headers likely aren't modular — file an issue with the pod's maintainers, or drop `use_frameworks!` and use a [[bridging header|Swift-ObjectiveC-Interoperability#the-objective-c-bridging-header]] for the affected target.
+What lets Swift import an Objective-C pod without a bridging header is **modular headers**, not the linkage choice itself. `use_frameworks!` enables modular headers as a side effect, but you can also enable them independently with `use_modular_headers!` (all pods) or `:modular_headers => true` (per pod). If a particular Objective-C pod fails to build with `use_frameworks!`, its headers likely aren't modular — file an issue with the pod's maintainers, or drop `use_frameworks!` and use a [[bridging header|Swift-ObjectiveC-Interoperability#the-objective-c-bridging-header]] for the affected target.
 
 ## Removing CocoaPods
 
