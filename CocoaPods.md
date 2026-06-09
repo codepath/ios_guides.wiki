@@ -4,6 +4,8 @@ Cocoa-based) projects.  It is very similar in function and usage to
 [npm](https://www.npmjs.com/) for JavaScript and
 [Bundler](http://bundler.io/) for Ruby.
 
+> **Status (2026):** The CocoaPods Trunk (the central index that publishes new pod releases) goes [permanently read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/). Existing builds will keep working — the Specs repo and CDN remain available — but no new pods or version updates will be published through Trunk after that date. For new projects, prefer **[Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app)**, Apple's first-party, Xcode-integrated dependency manager. CocoaPods is still appropriate for existing projects and for pods that haven't shipped an SPM package yet.
+
 ## Installing CocoaPods
 
 CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
@@ -50,11 +52,11 @@ brew info cocoapods
 cd path/to/project
 
 # Install pods (REMEMBER to run this in your project folder)
-sudo arch -x86_64 gem install ffi
-arch -x86_64 pod init
-arch -x86_64 pod install
+pod init
+pod install
 ```
-**⚠️ NOTE** Get the `{VERSION}` from the `brew info cocoapods` command
+
+> **Note:** Older guides recommended prefixing every command with `arch -x86_64` and force-installing the `ffi` gem under Rosetta. With current Homebrew + CocoaPods 1.16.x, `brew install cocoapods` provides a native arm64 install and these workarounds are no longer needed in the main install path — they are kept under [Common Issues](#-common-issues) below only as troubleshooting fallback for setups that ended up with x86_64 Ruby. See [Moncef Belyamani's native ffi guide](https://www.moncefbelyamani.com/how-to-install-ffi-on-apple-silicon-m1-in-native-mode/) for the modern native-Ruby setup.
 
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
 
@@ -91,25 +93,29 @@ If you are having issues installing Ruby, gems, or cocoapods, try these:
 Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/running-cocoapods-on-apple-silicon-m1/64901980) in case you encounter even more issues.
 
 ### Add dependencies to the Podfile
-- In the example below, we'll add Alamofire and a few others:
-    
+- `pod init` generates a template Podfile that looks roughly like the example below. Edit it to declare your app's minimum iOS deployment target and the pods you want to install:
+
     ```ruby
-    # Uncomment the next line to define a global platform for your project
+    # Uncomment the next line to define a global platform for your project.
+    # Set this to the same iOS version as your app target's iOS Deployment Target
+    # (Build Settings → Deployment → "iOS Deployment Target", or General → "Minimum Deployments" in Xcode 14+).
     # platform :ios, '9.0'
 
     # NOTE: Change the string below to the name of your project
     target 'YOUR_APP_NAME' do
-      # Comment the next line if you're not using Swift and don't want to use dynamic frameworks
+      # Build pods as dynamic frameworks (see the "Framework vs. Static Library Linkage"
+      # section below for static vs. dynamic trade-offs).
       use_frameworks!
 
-      # Pods for MyApp
-      # This pulls in the latest version of Alamofire. IF you have an older version of Xcode, please use version 4.0 or check their documentation!
+      # Pods for MyApp — pin a specific version when you want reproducible builds;
+      # omit the version to track the latest release.
       pod 'AlamofireImage'
-      
+
     end
     ```
 
-- Refer to the [podfile documentation](https://guides.cocoapods.org/using/the-podfile.html) to see versioning options and more complex use cases.
+- The `platform :ios, '9.0'` line is the placeholder value `pod init` emits; replace `9.0` with your project's actual minimum deployment target before uncommenting it. Many modern pods require iOS 13 or later — check each pod's spec.
+- Refer to the [Podfile documentation](https://guides.cocoapods.org/using/the-podfile.html) to see versioning options and more complex use cases.
 
 ### Download and integrate the dependencies into your project
 - From a terminal in the root directory of your project, run... 
@@ -135,23 +141,29 @@ Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/
      </Workspace>     
      ```
 
-## Swift Support
-CocoaPods version 0.36 was the first version to add [support for Swift](http://blog.cocoapods.org/CocoaPods-0.36) with the `use_frameworks!` directive.
+## Framework vs. Static Library Linkage
 
-As long as your app targets iOS8+, you can enable Swift support by adding the `use_frameworks!` directive to your `Podfile`:
+CocoaPods has first-class Swift support: [since CocoaPods 1.5.0](https://blog.cocoapods.org/CocoaPods-1.5.0/) you no longer need `use_frameworks!` just to consume a Swift pod, so the directive is no longer a Swift-vs-Objective-C choice. The decision worth thinking about today is **how** each pod is linked into your app.
+
+By default (when no `use_frameworks!` directive is present), CocoaPods links Pods as static libraries. Adding `use_frameworks!` builds Pods as dynamic frameworks instead. [Since CocoaPods 1.9.0](https://github.com/CocoaPods/CocoaPods/releases/tag/1.9.0), you can also choose the linkage explicitly:
+
 ```ruby
-platform :ios, '8.0'
-use_frameworks!    # Instruct CocoaPods to use dynamic frameworks instead of static libraries for Pods
-...
+target 'YOUR_APP_NAME' do
+  # Plain `use_frameworks!` defaults to :dynamic
+  use_frameworks!
+
+  # Or build pods as static frameworks (modular headers are enabled automatically)
+  # use_frameworks! :linkage => :static
+
+  pod 'AlamofireImage'
+end
 ```
 
-### Consuming Swift Libraries
-With the `use_frameworks!` directive, you can now consume Swift libraries using CocoaPods! After you've added `use_frameworks!` to your `Podfile`, you can directly import Swift libraries from your Swift code using the framework name (i.e. `import AFNetworking`).
+Choosing between them:
+- **Dynamic frameworks** share code across multiple app targets at runtime and are sometimes required by pods (e.g., those that include resources, or that themselves embed dynamic dependencies).
+- **Static linking** typically reduces app launch time and is the recommended choice for libraries that are only used by a single target. Mixing static and dynamic linkage of the same pod across targets can produce duplicate-symbol errors at link time, so pick a consistent strategy per dependency. Firebase documents the [trade-offs and pitfalls](https://firebase.google.com/docs/ios/link-firebase-static-dynamic) in more detail.
 
-### Consuming Objective-C Libraries from Swift
-With the `use_frameworks!` directive, you can also consume Objective-C libraries from your Swift code without the need of a bridging header anymore. You'll be able to directly import the framework (i.e. `import AFNetworking`).
-
-**Potential Issue:** Unfortunately, all Objective-C Pods haven't been updated to work with the new dynamic frameworks behavior. You might come across certain Objective-C Pods that no longer build after adding the `use_frameworks!` directive. In these cases you can either not use the `use_frameworks!` directive (you'll now need to create a [[bridging header|Swift-ObjectiveC-Interoperability#the-objective-c-bridging-header]]) or manually edit the offending Pod to help it find the headers (as done in the [linked issue](https://github.com/bdbergeron/BDBOAuth1Manager/issues/35)).
+What lets Swift import an Objective-C pod without a bridging header is **modular headers**, not the linkage choice itself. `use_frameworks!` enables modular headers as a side effect, but you can also enable them independently with `use_modular_headers!` (all pods) or `:modular_headers => true` (per pod). If a particular Objective-C pod fails to build with `use_frameworks!`, its headers likely aren't modular — file an issue with the pod's maintainers, or drop `use_frameworks!` and use a [[bridging header|Swift-ObjectiveC-Interoperability#the-objective-c-bridging-header]] for the affected target.
 
 ## Removing CocoaPods
 
@@ -169,11 +181,11 @@ pod deintegrate
 
 **Note:** This will remove all traces of CocoaPods from your project, but will leave 3 files hanging around on disk. If you want to fully remove all traces of CocoaPods, you'll also want to delete the following 3 files: `Podfile`, `Podfile.lock`, and `*.xcworkspace`.
 
-## Alternatives to CocoaPods
+## Other Dependency Managers
 
-**[Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app)** is Apple's first-party dependency manager, built directly into Xcode (supported for iOS projects since Xcode 11). It requires no external installation and is now the recommended approach for new projects. You add packages via Xcode's *File → Add Package Dependencies…* menu.
+**[Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app)** is Apple's first-party dependency manager, built directly into Xcode (supported for iOS projects since [Xcode 11](https://developer.apple.com/videos/play/wwdc2019/408/)). It requires no external installation and is the default choice for new iOS projects — most major libraries (Alamofire, Kingfisher, RxSwift, SnapKit, and others) now publish SPM packages, and [Firebase has announced its CocoaPods deprecation](https://firebase.google.com/docs/ios/cocoapods-deprecation) in favor of SPM. You add packages via Xcode's *File → Add Package Dependencies…* menu. Reach for CocoaPods when a specific dependency hasn't shipped an SPM package, or when an existing project already has a working `Podfile` you don't want to migrate yet.
 
-[Carthage](https://github.com/Carthage/Carthage) is a third-party dependency management system for Cocoa applications. It prides itself on being a simple dependency manager that avoids the complexity of CocoaPods. To keep this simplicity, it doesn't automatically integrate the dependencies into your project (you must do that yourself).
+[Carthage](https://github.com/Carthage/Carthage) is a third-party dependency manager that produces pre-built frameworks you integrate into your Xcode project manually. It avoids mutating your project file but has seen reduced adoption as SPM has matured.
 
 ## References
 * https://cocoapods.org

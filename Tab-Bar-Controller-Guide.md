@@ -79,24 +79,27 @@ class ClockViewController: UIViewController {
 
     @IBOutlet weak var timeLabel: UILabel!
 
-    var timer: NSTimer?
-    let dateFormatter = NSDateFormatter()
+    var timer: Timer?
+    let dateFormatter = DateFormatter()
 
     func updateTime() {
-        timeLabel.text = dateFormatter.stringFromDate(NSDate())
+        timeLabel.text = dateFormatter.string(from: Date())
     }
 
     override func viewDidLoad() {
+        super.viewDidLoad()
         dateFormatter.dateFormat = "hh:mm:ss"
         updateTime()
     }
 
-    override func viewDidAppear(animated: Bool) {
+    override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        timer = NSTimer.scheduledTimerWithTimeInterval(1.0, target: self, selector: "updateTime", userInfo: nil, repeats: true)
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+            self?.updateTime()
+        }
     }
 
-    override func viewWillDisappear(animated: Bool) {
+    override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         timer?.invalidate()
     }
@@ -153,41 +156,44 @@ class StopwatchViewController: UIViewController {
 
     @IBOutlet weak var elapsedTimeLabel: UILabel!
 
-    let dateFormatter = NSDateFormatter()
+    let dateFormatter = DateFormatter()
 
-    var elapsedTimeAtStop: NSTimeInterval = 0
-    var dateAtStart: NSDate?
-    var timer: NSTimer?
+    var elapsedTimeAtStop: TimeInterval = 0
+    var dateAtStart: Date?
+    var timer: Timer?
 
     override func viewDidLoad() {
+        super.viewDidLoad()
         dateFormatter.dateFormat = "mm:ss.S"
-        dateFormatter.timeZone = NSTimeZone(abbreviation: "UTC")
+        dateFormatter.timeZone = TimeZone(abbreviation: "UTC")
         updateElapsedTime()
     }
 
     func updateElapsedTime() {
-        elapsedTimeLabel.text = dateFormatter.stringFromDate(dateForFormatter())
+        elapsedTimeLabel.text = dateFormatter.string(from: dateForFormatter())
     }
 
-    private func dateForFormatter() -> NSDate {
-        if let startDate = self.dateAtStart? {
-            let intervalSinceStart = NSDate().timeIntervalSinceDate(startDate)
+    private func dateForFormatter() -> Date {
+        if let startDate = self.dateAtStart {
+            let intervalSinceStart = Date().timeIntervalSince(startDate)
             let totalElapsedTime = elapsedTimeAtStop + intervalSinceStart
-            return NSDate(timeIntervalSince1970: totalElapsedTime)
+            return Date(timeIntervalSince1970: totalElapsedTime)
         }
-        return NSDate(timeIntervalSince1970: elapsedTimeAtStop)
+        return Date(timeIntervalSince1970: elapsedTimeAtStop)
     }
 
-    @IBAction func startButtonTapped(sender: AnyObject) {
+    @IBAction func startButtonTapped(_ sender: Any) {
         if dateAtStart == nil {
-            dateAtStart = NSDate()
-            timer = NSTimer.scheduledTimerWithTimeInterval(1.0/10.0, target: self, selector: "updateElapsedTime", userInfo: nil, repeats: true)
+            dateAtStart = Date()
+            timer = Timer.scheduledTimer(withTimeInterval: 1.0/10.0, repeats: true) { [weak self] _ in
+                self?.updateElapsedTime()
+            }
         }
     }
 
-    @IBAction func stopButtonTapped(sender: AnyObject) {
-        if let startDate = dateAtStart? { // stop
-            elapsedTimeAtStop += NSDate().timeIntervalSinceDate(startDate)
+    @IBAction func stopButtonTapped(_ sender: Any) {
+        if let startDate = dateAtStart { // stop
+            elapsedTimeAtStop += Date().timeIntervalSince(startDate)
         } else { // reset
             elapsedTimeAtStop = 0
         }
@@ -296,9 +302,9 @@ gets called. This is where we can do any custom view controller set up.
 This is sample code from AppDelegate.swift:
 
 ```swift
-func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // create UIWindow with the same size as main screen
-        window = UIWindow(frame: UIScreen.mainScreen().bounds)
+        window = UIWindow(frame: UIScreen.main.bounds)
         
         // create story board. Default story board will be named as Main.storyboard in your project.
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
@@ -306,8 +312,8 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
         // create view controllers from storyboard
         // Make sure you set Storyboard ID for both the viewcontrollers in 
         // Interface Builder -> Identity Inspector -> Storyboard ID
-        let clockViewController = storyboard.instantiateViewControllerWithIdentifier("ClockViewController")
-        let stopWatchViewController = storyboard.instantiateViewControllerWithIdentifier("StopWatchViewController")
+        let clockViewController = storyboard.instantiateViewController(withIdentifier: "ClockViewController")
+        let stopWatchViewController = storyboard.instantiateViewController(withIdentifier: "StopWatchViewController")
         
         // Set up the Tab Bar Controller to have two tabs
         let tabBarController = UITabBarController()
@@ -386,15 +392,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-        window = UIWindow(frame: UIScreen.mainScreen().bounds)
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        window = UIWindow(frame: UIScreen.main.bounds)
         
-        let vc1 = setUpViewController("First", backgroundColor: UIColor.orangeColor())
-        let vc2 = setUpViewController("Second", backgroundColor: UIColor.purpleColor())
-        let vc3 = setUpViewController("Third", backgroundColor: UIColor.redColor())
-        let vc4 = setUpViewController("Fourth", backgroundColor: UIColor.greenColor())
-        let vc5 = setUpViewController("Fifth", backgroundColor: UIColor.blueColor())
-        let vc6 = setUpViewController("Sixth", backgroundColor: UIColor.yellowColor())
+        let vc1 = setUpViewController(title: "First", backgroundColor: UIColor.orange)
+        let vc2 = setUpViewController(title: "Second", backgroundColor: UIColor.purple)
+        let vc3 = setUpViewController(title: "Third", backgroundColor: UIColor.red)
+        let vc4 = setUpViewController(title: "Fourth", backgroundColor: UIColor.green)
+        let vc5 = setUpViewController(title: "Fifth", backgroundColor: UIColor.blue)
+        let vc6 = setUpViewController(title: "Sixth", backgroundColor: UIColor.yellow)
         
         // Set up the Tab Bar Controller
         let tabBarController = UITabBarController()
