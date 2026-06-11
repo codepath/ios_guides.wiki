@@ -1,5 +1,5 @@
 
-![View Controller Life Cycle Image](http://i.stack.imgur.com/g19fw.png)
+![View Controller Life Cycle Image](https://i.sstatic.net/g19fw.png)
 
 
 **init(coder:)**
