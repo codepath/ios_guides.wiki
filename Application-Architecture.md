@@ -165,10 +165,12 @@ The model layer is responsible for knowing how to perform [CRUD][crud]
 operations on models.  This can include having Swift (or Objective-C)
 bindings to right API endpoints and implementing logic to
 serialize/deserialize models from/into the different data formats.
-[Mantle](https://github.com/Mantle/Mantle) and
-[RestKit](https://github.com/RestKit/RestKit) are two popular libraries
-that help to define the model layer&mdash;specially the
-serialization/deserialization logic when working with REST APIs.
+In modern Swift this serialization/deserialization logic is handled by
+the built-in [`Codable`](https://developer.apple.com/documentation/swift/codable)
+protocol with `JSONDecoder`/`JSONEncoder` when working with REST APIs.
+(Older Objective-C codebases used libraries like
+[Mantle](https://github.com/Mantle/Mantle) or the long-retired
+[RestKit](https://github.com/RestKit/RestKit) for the same purpose.)
 
 [crud]: http://en.wikipedia.org/wiki/Create,_read,_update_and_delete
 
