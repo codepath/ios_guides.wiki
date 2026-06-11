@@ -10,7 +10,7 @@ As in the screenshot above, click Assets in the project navigator to bring up th
 
 ### Step 2: Add Image Set
 
-To add an image to the project, create a new image set. Drag the png or jpeg asset or assets from the Finder to the 1X or 2X slot. In a production app, you should include both the standard (1X) as well as retina (2X) asset. During development, you can add only one asset and Xcode will automatically create the other one, although it may look blurry.
+To add an image to the project, create a new image set. Drag the png or jpeg asset or assets from the Finder to the 1x, 2x, or 3x slot. In a production app, you should include the standard (1x) as well as both retina (2x and 3x) assets — devices with @3x displays have shipped since the iPhone 6 Plus. During development, you can add only one asset and Xcode will automatically scale the others, although they may look blurry.
 
 ### Step 3: Using the image set
 
