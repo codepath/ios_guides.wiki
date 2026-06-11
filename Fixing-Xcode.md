@@ -8,7 +8,7 @@ If the issue is building, the first step is to clean the build, which will force
 
 ### Reset the Simulator
 
-Launch the Simulator. From the *Device* menu, choose *Erase All Content and Settings...*, and click *Erase* to confirm. (You can also run `xcrun simctl erase all` in Terminal to reset every simulator at once.)
+Launch the iOS Simulator. From the *Device* menu, choose *Erase All Content and Settings...*, and click *Erase* to confirm. (In older Xcode this lived on the *iOS Simulator* menu as *Reset Content and Settings*.) To wipe every simulator at once from the terminal, run `xcrun simctl erase all`.
 
 ### Delete Derived Data
 
@@ -26,7 +26,7 @@ Xcode creates Derived Data when it indexes your files, among other things.
 
 Within the same folder as your project's Derived Data is a Module Cache. When Code Completion stopped working, deleting this fixed it.
 
-Close Xcode and delete the `~/Library/Developer/Xcode/DerivedData/ModuleCache` directory.
+Close Xcode and delete the `~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex` directory (modern Xcode appends `.noindex` to keep Spotlight from indexing the precompiled modules).
 
 ### Delete Xcode Preferences
 

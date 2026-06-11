@@ -1,5 +1,5 @@
 
-![View Controller Life Cycle Image](http://i.stack.imgur.com/g19fw.png)
+![View Controller Life Cycle Image](https://i.sstatic.net/g19fw.png)
 
 
 **init(coder:)**
@@ -18,7 +18,7 @@
 **init(nibName:bundle:)**
 
 - When it is called / When it is used :
-    - Sometimes you might decide to put your view controller’s interface in a separate nib file instead of a storyboard. This might happen, for example, to work in a larger team where different members need to be change view controller interfaces without affecting the work of others. You also might have a project that was created when storyboards did not exist yet, so every view controller had its own nib file.Keep in mind that if your main storyboard starts getting too big, you can split it into more storyboards. You do not need to move every view controller in a separate nib file.
+    - Sometimes you might decide to put your view controller’s interface in a separate nib file instead of a storyboard. This might happen, for example, to work in a larger team where different members need to change view controller interfaces without affecting the work of others. You also might have a project that was created when storyboards did not exist yet, so every view controller had its own nib file. Keep in mind that if your main storyboard starts getting too big, you can split it into more storyboards. You do not need to move every view controller in a separate nib file.
     - If you create a view controller from a nib file, this initializer is called instead of init(coder:).
 
 **loadView()**
@@ -55,12 +55,12 @@
 
 
 
-**viewWillLayoutSubViews:**
+**viewWillLayoutSubviews()**
 - Called to notify the view controller that its view is about to layout its subviews.
 - This method is called every time the frame changes like for example when rotate or it’s marked as needing layout. It’s the first step where the view bounds are final.
 - If you are not using autoresizing masks or constraints and the view size changes you probably want to update the subviews here.
 
-**viewDidLayoutSubviews:** 
+**viewDidLayoutSubviews()** 
 
 - Called to notify the view controller that its view has just laid out its subviews.
 - Make additional changes here after the view lays out its subviews.

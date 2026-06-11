@@ -119,7 +119,7 @@ Whenever your app crashes, the [Debug Area][debugarea] is where you will get inf
 
 We've gone over how to set breakpoints to essentially freeze the state of the app, but this doesn't give us much visibility into the code. The [Debug Area][debugarea] is how we poke around and get direct information about what the exact state of the app is.
 
-<a href="https://developer.apple.com/library/mac/recipes/xcode_help-debugger/articles/about_debug_area.html"><img width="600" src="https://developer.apple.com/library/mac/recipes/xcode_help-debugger/Art/debug_area-c_debugging_2x.png" title="Debug area explanation" /></a>
+<a href="https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app"><img width="600" src="https://developer.apple.com/library/mac/recipes/xcode_help-debugger/Art/debug_area-c_debugging_2x.png" title="Debug area explanation" /></a>
 
 ### Using the Variable View
 
@@ -153,7 +153,7 @@ The print-object command (**po**) takes an Objective-C object as its argument, a
 
 As we are dealing with UI in an app, not just inputs and outputs, we also find the [Debug View Hierarchy][debugviewhierarchy] to be a useful tool. As you're running your app in Xcode, it's possible to tap on the following button to see how your app is laid out.
 
-<a href="https://developer.apple.com/library/tvos/documentation/DeveloperTools/Conceptual/debugging_with_xcode/chapters/special_debugging_workflows.html#//apple_ref/doc/uid/TP40015022-CH9-SW2"><img width="300" src="https://developer.apple.com/library/tvos/documentation/DeveloperTools/Conceptual/debugging_with_xcode/Art/dbgah-debug_button_bar-vdbgr_2x.png" title="Debug area explanation" /></a>
+<a href="https://developer.apple.com/documentation/xcode/diagnosing-issues-in-the-appearance-of-your-running-app"><img width="300" src="https://developer.apple.com/library/tvos/documentation/DeveloperTools/Conceptual/debugging_with_xcode/Art/dbgah-debug_button_bar-vdbgr_2x.png" title="Debug area explanation" /></a>
 
 The [Debug View Hierarchy][debugviewhierarchy] provides you with a 3D view of the app. You can visually troubleshoot whether the view you're unable to see is:
 
@@ -179,7 +179,7 @@ Common Gotchas:
 
 If nothing seems to work, and you're flat out of ideas, try [resetting Xcode](https://github.com/codepath/ios_guides/wiki/Fixing-Xcode).
 
-[issuesnavigator]: https://developer.apple.com/documentation/xcode/resolving-common-configuration-and-build-issues
+[issuesnavigator]: https://developer.apple.com/documentation/xcode/fixing-issues-in-your-code-as-you-type
 
 [usingbreakpoints]: https://developer.apple.com/documentation/xcode/setting-breakpoints-to-pause-your-running-app
 
@@ -187,10 +187,10 @@ If nothing seems to work, and you're flat out of ideas, try [resetting Xcode](ht
 
 [debugarea]: https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app
 
-[usingconsole]: https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app
+[usingconsole]: https://developer.apple.com/documentation/xcode/stepping-through-code-and-inspecting-variables-to-isolate-bugs
 
 [variableview]: https://developer.apple.com/documentation/xcode/stepping-through-code-and-inspecting-variables-to-isolate-bugs
 
 [debugviewhierarchy]: https://developer.apple.com/documentation/xcode/diagnosing-issues-in-the-appearance-of-your-running-app
 
-[lldbxcode]: https://lldb.llvm.org/use/tutorial.html
+[lldbxcode]: https://lldb.llvm.org/use/map.html
