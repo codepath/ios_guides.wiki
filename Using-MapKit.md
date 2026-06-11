@@ -8,7 +8,7 @@ This page covers some of the most common tasks requiring MapKit, by the end of i
 
 ### Necessary knowledge
 
-* Basic level in XCode
+* Basic level in Xcode
 * Basic level in Storyboards/ Interface Builder
 
 ## Setup
@@ -312,7 +312,7 @@ As with many things, Google is the answer– [Coordinates of San Francisco](http
 
 You can also use this [coordinate conversion service](http://www.latlong.net/convert-address-to-lat-long.html).
 
-### I've got a big image, how do a make a small one for my Annotation's image?
+### I've got a big image, how do I make a small one for my Annotation's image?
 
 Here's a snippet for resizing a UIImage for MKAnnotationView's image property:
 

@@ -5,7 +5,7 @@ Often, you will want to change or update elements in your app as the user types 
 
 ### Step 1: Create action for textField event
 
-*Right-Click* on the textField to access the **Editing Changed** event under, **Sent Events**. *ctrl + drag* from the little circle to the right of the event the Swift file associated with your ViewController. Name the action something that makes sense, like "editingChanged". 
+*Right-Click* on the textField to access the **Editing Changed** event under, **Sent Events**. *ctrl + drag* from the little circle to the right of the event to the Swift file associated with your ViewController. Name the action something that makes sense, like "editingChanged". 
 ![Add textField Action GIF|800](https://i.imgur.com/lm48mx1.gif)  
 You have now created an action that will call your method, "editingChanged", each time the user edits text inside the textField.
 
