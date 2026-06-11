@@ -20,12 +20,12 @@ Decide what kind of data you'd like to show. For simple text, you might use an a
 
 ```swift
 let totalColors: Int = 100
-func colorForIndexPath(indexPath: NSIndexPath) -> UIColor {
+func colorForIndexPath(_ indexPath: IndexPath) -> UIColor {
     if indexPath.row >= totalColors {
         return UIColor.black	// return black if we get an unexpected row index
     }
     
-    var hueValue: CGFloat = CGFloat(indexPath.row) / CGFloat(totalColors)
+    let hueValue: CGFloat = CGFloat(indexPath.row) / CGFloat(totalColors)
     return UIColor(hue: hueValue, saturation: 1.0, brightness: 1.0, alpha: 1.0)
 }
 ```
@@ -141,16 +141,16 @@ class ViewController: UIViewController, UICollectionViewDataSource {
 }
 ```
 
-Add an extension that implements the `UICollectionViewDataSource` protocol. Implement the `collectionView(_:numberOfItemsInSection:)` and `collectionView(_:cellForItemAtIndexPath:)` methods.
+Add an extension that implements the `UICollectionViewDataSource` protocol. Implement the `collectionView(_:numberOfItemsInSection:)` and `collectionView(_:cellForItemAt:)` methods.
 
 ```swift
 extension ViewController: UICollectionViewDataSource {
-    func collectionView(collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return totalColors
     }
     
-    func collectionView(collectionView: UICollectionView, cellForItemAtIndexPath indexPath: NSIndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCellWithReuseIdentifier("com.codepath.ColorCell", forIndexPath: indexPath) as! ColorCell
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "com.codepath.ColorCell", for: indexPath) as! ColorCell
         let cellColor = colorForIndexPath(indexPath)
         cell.backgroundColor = cellColor
         
@@ -249,7 +249,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
 
-        flowLayout.scrollDirection = .Horizontal
+        flowLayout.scrollDirection = .horizontal
         flowLayout.minimumLineSpacing = 0
         flowLayout.minimumInteritemSpacing = 0
         flowLayout.sectionInset = UIEdgeInsetsMake(0, 0, 0, 10)
@@ -342,22 +342,22 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
 
-        flowLayout.scrollDirection = .Horizontal
+        flowLayout.scrollDirection = .horizontal
         flowLayout.minimumLineSpacing = 0
         flowLayout.minimumInteritemSpacing = 0
         flowLayout.sectionInset = UIEdgeInsetsMake(0, 0, 0, 10)
    }
 
     // MARK: UICollectionViewDelegateFlowLayout methods 
-    func collectionView(collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAtIndexPath indexPath: NSIndexPath) -> CGSize {
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let totalwidth = collectionView.bounds.size.width;
         let numberOfCellsPerRow = 3
         let oddEven = indexPath.row / numberOfCellsPerRow % 2
         let dimensions = CGFloat(Int(totalwidth) / numberOfCellsPerRow)
         if (oddEven == 0) {
-            return CGSizeMake(dimensions, dimensions)
+            return CGSize(width: dimensions, height: dimensions)
         } else {
-            return CGSizeMake(dimensions, dimensions / 2)
+            return CGSize(width: dimensions, height: dimensions / 2)
         }
     }
 ```
@@ -431,7 +431,7 @@ Often, you'll want a cell selection to push a new view controller with details a
 ![Imgur](https://i.imgur.com/xjuYPVd.gif)
 
 #### Handling cell selection programmatically
-You can also respond programmatically by implementing the `UICollectionViewDelegate` [`collectionView(_:didSelectItemAtIndexPath:)`][didSelectItemAtIndexPath] method.
+You can also respond programmatically by implementing the `UICollectionViewDelegate` [`collectionView(_:didSelectItemAt:)`][didSelectItemAtIndexPath] method.
 
 In your view controller's `viewDidLoad` method, add a line to set the collection view's delegate.
 
@@ -447,8 +447,8 @@ Then, add an extension to your view controller that adopts the UICollectionViewD
 
 ```swift
 extension ViewController: UICollectionViewDelegate {
-    func collectionView(collectionView: UICollectionView, didSelectItemAtIndexPath indexPath: NSIndexPath) {
-        println("Selected cell number: \(indexPath.row)")
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        print("Selected cell number: \(indexPath.row)")
     }
 }
 ```
@@ -459,7 +459,7 @@ extension ViewController: UICollectionViewDelegate {
 }
 ```
 
-[didSelectItemAtIndexPath]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UICollectionViewDelegate_protocol/index.html#//apple_ref/occ/intfm/UICollectionViewDelegate/collectionView:didSelectItemAtIndexPath:
+[didSelectItemAtIndexPath]: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:didselectitemat:)
 
 
 ## References
