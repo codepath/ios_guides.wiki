@@ -385,9 +385,11 @@ an outlet for it is slightly safer and allows us to define more than one
 top-level view in the nib._
 
 ### Rendering custom view in Interface Builder
-Custom views added inside another nib or storyboard will not render in the InterFace Builder canvas by default. If we want our custom views to appear like any other UIKit view while we design in Interface Builder we just need to set the custom view class to be `@IBDesignable` and then initialize or nib with bundle, `Bundle(for: type(of: self))`
+Custom views added inside another nib or storyboard will not render in the Interface Builder canvas by default. The historical way to opt in was to mark the class with `@IBDesignable` and initialize the nib using its own bundle, `Bundle(for: type(of: self))`.
 
-Modify the above snippet like this to get your custom view rendering in Interface Builder canvass:
+> **Note:** `@IBDesignable` was deprecated in Xcode 16 and `@IBInspectable` followed in Xcode 16.1. For new code, prefer [Xcode Previews](https://developer.apple.com/documentation/swiftui/preview) (the `#Preview` macro on Xcode 15+) to iterate on a view's appearance — they cover the same workflow without the Interface Builder render pass. The `@IBDesignable`-based snippet below still compiles, but expect a deprecation warning.
+
+Modify the above snippet like this to get your custom view rendering in Interface Builder canvas:
 
 ```swift
 // Tell Interface Builder to render in storyboard canvas

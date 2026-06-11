@@ -1,4 +1,4 @@
-You may have noticed that The native color picker in Xcode seems a little off sometimes. One work around is to use the Digital Color Meter in OS X and then manually type the RGB into Xcode.
+You may have noticed that the native color picker in Xcode seems a little off sometimes. One workaround is to use the Digital Color Meter in macOS and then manually type the RGB into Xcode.
 
 ![Color Pic example gif](https://i.imgur.com/FvXCUR9.gif)
 ### Step 1: Configure Digital Color Meter
