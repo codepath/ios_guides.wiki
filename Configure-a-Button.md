@@ -16,6 +16,8 @@ In the Utilities Panel, you can change the state of the button that you are conf
 ### Step 4: Configure title/image insets
 You can control the amount the title or image edges are inset within the button. In the Utilities Panel on the far right, scroll down to the adjacent Edge, Inset labels. Select either title or image in the edge drop down. Then you can control the left, right, top, and bottom inset amounts of the corresponding title or image edges.  
 
+> **Note:** These Edge/Inset controls set `titleEdgeInsets` / `imageEdgeInsets`, which Apple deprecated in iOS 15. Buttons that use the modern [`UIButton.Configuration`](https://developer.apple.com/documentation/uikit/uibutton/configuration-swift.struct) ignore these properties — set `configuration.contentInsets`, `imagePadding`, and `titlePadding` instead.
+
 ![Button Insets|700](https://i.imgur.com/72kMTmW.gif)
 
 ### Step 5: Call a function when the button is tapped

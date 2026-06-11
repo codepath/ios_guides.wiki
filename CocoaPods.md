@@ -190,4 +190,3 @@ pod deintegrate
 ## References
 * https://cocoapods.org
 * https://github.com/Carthage/Carthage
-* http://www.raywenderlich.com/97014/use-cocoapods-with-swift

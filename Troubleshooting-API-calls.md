@@ -26,7 +26,7 @@ You can then add logging in your `AppDelegate.swift` code:
 ```swift
 import AFNetworkActivityLogger
 
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 
   AFNetworkActivityLogger.shared().startLogging()
 

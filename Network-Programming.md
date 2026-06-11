@@ -107,50 +107,10 @@ DispatchQueue.main.async {
 
 ## Making a GET and parsing a JSON response
 In order to provide you with the flavor of each of the major ways of
-making network requests we discussed above, we'll go through an example of each one.
+making network requests we discussed above, we'll go through an example of each one that still compiles today.
 
 ### NSURLConnection (deprecated in iOS 9)
-Notice that we are forced to specify a operation queue on which the
-completion handler will run.
-
-```swift
-import UIKit
-
-private let apiKey = "53eb9541b4374660d6f3c0001d6249ca:19:70900879"
-private let resourceUrl = NSURL(string: "http://api.nytimes.com/svc/topstories/v1/home.json?api-key=\(apiKey)")!
-
-class Story {
-    var headline: String?
-    var thumbnailUrl: String?
-
-    init(jsonResult: NSDictionary) {
-        ...
-    }
-
-    class func fetchStories(successCallback: ([Story]) -> Void, error: ((NSError?) -> Void)?) {
-        let request = NSURLRequest(URL: resourceUrl)
-        NSURLConnection.sendAsynchronousRequest(request, queue: NSOperationQueue.mainQueue()) { (response, data, requestError) -> Void in
-            if let requestError = requestError? {
-                error?(requestError)
-            } else {
-                if let data = data? {
-                    let json = NSJSONSerialization.JSONObjectWithData(data, options: nil, error: nil) as NSDictionary
-                    if let results = json["results"] as? NSArray {
-                        var stories: [Story] = []
-                        for result in results as [NSDictionary] {
-                            stories.append(Story(jsonResult: result))
-                        }
-                        successCallback(stories)
-                    }
-                } else {
-                    // unexpected error happened
-                    error?(nil)
-                }
-            }
-        }
-    }
-}
-```
+`NSURLConnection` was the completion-handler API that predated `URLSession`. It was deprecated in iOS 9, and the pre-Swift-3 example that used to live here no longer compiles in current Swift toolchains, so it has been removed — use `URLSession` (next section) for all new code.
 
 ### URLSession
 [URLSession](https://developer.apple.com/documentation/foundation/urlsession) is now the preferred built-in method of performing network requests on iOS.
@@ -297,47 +257,14 @@ It might not look like much, but a significant amount of code is saved from the 
 Codable can save you a significant amount of time in writing networking code, and it's growing in popularity, so I highly recommend picking it up!
   
 ### AFNetworking
-> **Note:** The Swift example below was written for AFNetworking 2.x and uses `AFHTTPRequestOperationManager`, which was removed in AFNetworking 3.0. Since AFNetworking is now fully deprecated, prefer URLSession or Alamofire for new projects (see the deprecation note above).
+> **Note:** AFNetworking was fully deprecated in January 2023 — prefer URLSession or Alamofire for new projects (see the deprecation note above). The Swift example that used to live here was written for AFNetworking 2.x's `AFHTTPRequestOperationManager` (removed in AFNetworking 3.0) and no longer compiles, so only the Objective-C example remains.
 
-This code starts to look a little cleaner with AFNetworking.
+The code below starts to look a little cleaner with AFNetworking.
 AFNetworking does some error handling for us and gives us a way to
 provide a failure handler.  Also note that we no longer have to parse
 the JSON result ourselves since AFNetworking does this automatically
-based on the content type.  Finally note that we were able to supply our
-GET parameters as a Swift dictionary.  This is not particularly useful
-here, but becomes very nice to have if there is a large number of
-parameters.
+based on the content type.
 
-```swift
-private let params = ["api-key": "53eb9541b4374660d6f3c0001d6249ca:19:70900879"]
-private let resourceUrl = "http://api.nytimes.com/svc/topstories/v1/home.json"
-
-class Story {
-    var headline: String?
-    var thumbnailUrl: String?
-
-    init(jsonResult: NSDictionary) {
-       ...
-    }
-
-    class func fetchStories(successCallback: ([Story]) -> Void, error: ((NSError?) -> Void)?) {
-        let manager = AFHTTPRequestOperationManager()
-        manager.GET(resourceUrl, parameters: params, success: { (operation ,responseObject) -> Void in
-            if let results = responseObject["results"] as? NSArray {
-                var stories: [Story] = []
-                for result in results as [NSDictionary] {
-                    stories.append(Story(jsonResult: result))
-                }
-                successCallback(stories)
-            }
-        }, failure: { (operation, requestError) -> Void in
-            if let errorCallback = error? {
-                errorCallback(requestError)
-            }
-        })
-    }
-}
-```
 #### Objective-C
 ```objc
 - (void)getNowPlaying:(void(^)(NSDictionary *))completion {

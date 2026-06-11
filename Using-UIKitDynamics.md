@@ -133,13 +133,10 @@ Implement one of the appropriate collision events, e.g., collision between two o
 
 For example, to detect the collision of an object with a boundary, implement the following method:
 
-```
+```swift
 func collisionBehavior(_ behavior: UICollisionBehavior, beganContactFor item: UIDynamicItem, withBoundaryIdentifier identifier: NSCopying?, at p: CGPoint) {
-    // You have to convert the identifier to a string
-    let boundary = identifier as! String
-    
-    // The view that collided with the boundary has to be converted to a view
-    let view = item as! UIView
+    // Convert the identifier to a string, and the colliding item to a view
+    guard let boundary = identifier as? String, let view = item as? UIView else { return }
     
     if boundary == "shelf" {
         // Detected collision with a boundary called "shelf"

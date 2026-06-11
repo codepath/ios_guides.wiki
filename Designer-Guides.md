@@ -21,7 +21,7 @@ In terms of prototyping, the goal of the guides is to first provide the tools ne
 ## Navigation and Scrolling
 * [[Using Modal Transitions]]
 * [[Using Navigation Controllers]]
-* [[Using Tab Bar Controllers]]
+* [[Using Tab Bar Controllers|Tab-Bar-Quickstart]]
 * [[Creating a Custom Tab Bar]]
 * [[Creating a Custom Navigation Bar]]
 * [[Creating a Custom Modal Transition]]
@@ -71,7 +71,6 @@ In terms of prototyping, the goal of the guides is to first provide the tools ne
 
 ## Notifications
 * [[Local Notifications]]
-* [[Remote Notifications]]
 
 ## Schema
 * [[Local Data Persistence Using Realm]]

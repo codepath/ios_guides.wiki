@@ -9,7 +9,7 @@ Make sure the images for your animation are all the same size.
 ### Step 2: Add an ImageView
 We will hold our image animation in a UIImageView. It will need to be the same size as our image "frames".  
 - Add a UIImageView to your ViewController. You can do this in Storyboard or programmatically. View the [Using UIImageView](http://courses.codepath.com/courses/ios_for_designers/pages/using_uiimageview) article to learn how to use the `UIImageView` class. **HINT:** A simple way is to just drag the first image "frame" on to the Storyboard from the *Media Library* at the bottom of the *Utilities* pane and it will automatically create an ImageView the correct size of your image frame. 
-- If you created your ImageView in Storyboard, create an outlet to your ViewController code file by <kbd>ctrl + drag</kbd> from the ImageView.
+- If you created your ImageView in Storyboard, create an outlet named `imageView` to your ViewController code file by <kbd>ctrl + drag</kbd> from the ImageView.
   
 ### Step 3: Declare Your Instance Variables  
 Instance Variables are declared below the ``class ViewController: UIViewController { `` and above the ``override func viewDidLoad() {``
@@ -63,7 +63,7 @@ animatedImage = UIImage.animatedImage(with: images, duration: 1.0)
 - Set the image inside your ImageView to be, ``animatedImage``.
 
 ```swift
-ImageView.image = animatedImage
+imageView.image = animatedImage
 ```
 
 ### Step 5: Run Your App!  

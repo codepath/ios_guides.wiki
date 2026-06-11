@@ -16,7 +16,7 @@ If you have enrolled in the Developer Program, you can download Xcode and beta r
 
 ### Downloading from the Dev Center vs Mac App Store
 
-While you can download Xcode from the [Mac App Store](https://itunes.apple.com/us/app/xcode/id497799835), it is limited to the current public release. Developer Accounts can access beta releases of Xcode and iOS, which are available months before the public release. They may also access previous releases, which are valuable for testing very old builds that may no longer compile in the latest Xcode.
+While you can download Xcode from the [Mac App Store](https://apps.apple.com/us/app/xcode/id497799835), it is limited to the current public release. Developer Accounts can access beta releases of Xcode and iOS, which are available months before the public release. They may also access previous releases, which are valuable for testing very old builds that may no longer compile in the latest Xcode.
 
 ### Which Version?
 

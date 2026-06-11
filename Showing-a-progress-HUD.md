@@ -11,7 +11,7 @@ In mobile apps, it's helpful to give the user an indication that content is bein
 We'll start by doing `pod init` to create a template **Podfile**. It should contain some lines at the top similar to the below:
     
     # Uncomment the next line to define a global platform for your project
-    # platform :ios, "9.0"
+    # platform :ios, "15.0"
     ...
     use_frameworks!
 
