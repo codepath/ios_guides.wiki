@@ -3,9 +3,7 @@ Loading a URL into your app is as easy! Just add and configure a WebKit View, wh
 ![WebView Demo|250](https://i.imgur.com/v4PlBQX.gif)
 
 ### Step 0: Add WebKit to your project
-Add WebKit to your project's "Linked Frameworks and Libraries"
-
-![WebView Demo|250](https://i.imgur.com/6WVFIJZ.gif)
+Add `import WebKit` at the top of your view controller's Swift file — Xcode links the framework automatically. (If you need to manage the framework manually, the General tab section formerly called "Linked Frameworks and Libraries" is named "Frameworks, Libraries, and Embedded Content" in current Xcode versions.)
 
 ### Step 1: Add WebKit View (not UIWebView) to Storyboard
 
@@ -17,7 +15,7 @@ Choose: File -> New -> File...-> iOS -> Cocoa Touch Class
 
 ### Step 3: Create an Outlet for the WKWebView
 
-Create an outlet for the WebView by ctrl + dragging from the WebView in the Storyboard to your custom ViewController swift file.
+Create an outlet named `webkitView` for the WebView by ctrl + dragging from the WebView in the Storyboard to your custom ViewController swift file.
 
 ### Step 4: Create Constant for URL
 ```swift
