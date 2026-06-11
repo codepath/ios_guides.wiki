@@ -107,7 +107,7 @@ DispatchQueue.main.async {
 
 ## Making a GET and parsing a JSON response
 In order to provide you with the flavor of each of the major ways of
-making network requests we discussed above, we'll go through an example of each one.
+making network requests we discussed above, we'll go through an example of each one that still compiles today.
 
 ### NSURLConnection (deprecated in iOS 9)
 `NSURLConnection` was the completion-handler API that predated `URLSession`. It was deprecated in iOS 9, and the pre-Swift-3 example that used to live here no longer compiles in current Swift toolchains, so it has been removed — use `URLSession` (next section) for all new code.
