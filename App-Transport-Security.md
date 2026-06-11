@@ -34,21 +34,21 @@ Or in XML:
 
 ### Adding Other Exceptions
 
-Starting in iOS 10, Apple provided a few `.plist` keys that can be used to narrow down the exceptions you include to ATS's strict security. Instead of using `NSAllowsArbitraryLoads` by itself, you can also now use a few keys that override this key's behavior. Quoting the [Apple doc](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW60) on the topic: 
-> In iOS 10 and later, and macOS 10.12 and later, the value of [`NSAllowsArbitraryLoads`] is ignored—resulting in an effective value for this key of its default value of NO—if any of the following keys are [also] present in your app’s Info.plist file:
+Starting in iOS 10, Apple provided a few `.plist` keys that can be used to narrow down the exceptions you include to ATS's strict security. Instead of using `NSAllowsArbitraryLoads` by itself, you can also now use a few keys that override this key's behavior. Quoting the [Apple doc](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity/nsallowsarbitraryloads) on the topic: 
+> In iOS 10 and later and macOS 10.12 and later, the value of the `NSAllowsArbitraryLoads` key is ignored—and the default value of `NO` used instead—if any of the following keys are present in your app’s Information Property List file:
 > * NSAllowsArbitraryLoadsForMedia
 > * NSAllowsArbitraryLoadsInWebContent
 > * NSAllowsLocalNetworking
 
-Here's a quick table of what each key is used for. The [Apple doc](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW60) has more complete information on each key, if you need more information.
+Here's a quick table of what each key is used for. The [Apple doc](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity) has more complete information on each key, if you need more information.
 
 | Key | Usage | Requires Justification |
 |------|-------|-|
 | `NSAllowsArbitraryLoadsForMedia` | An optional Boolean value that, when set to `YES`, disables all App Transport Security restrictions for media loaded using APIs from the AV Foundation framework. | Yes |
-| `NSAllowsArbitraryLoadsInWebContent` | Set this key’s value to `YES` to obtain exemption from ATS policies in your app’s web views (`WKWebView`s and `UIWebView`s), without affecting the ATS-mandated security of your NSURLSession connections. | Yes |
+| `NSAllowsArbitraryLoadsInWebContent` | Set this key’s value to `YES` to obtain exemption from ATS policies in your app’s web views (`WKWebView`s), without affecting the ATS-mandated security of your NSURLSession connections. | Yes |
 | `NSAllowsLocalNetworking` | An optional Boolean value that, when set to `YES`, removes App Transport Security protections for connections to unqualified domains and to `.local` domains, without disabling ATS for the rest of your app. | No |
 
-> The keys that require justification will trigger an App Store review. The [Apple doc](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW60) lists some valid reasons you can submit, just search for `justification` on the doc - if you're using third party SDKs, one valid reason is that your app "must connect to a server managed by another entity that does not support secure connections".
+> The keys that require justification will trigger an App Store review. The [Apple doc](https://developer.apple.com/documentation/security/preventing-insecure-network-connections#Provide-Justification-for-Exceptions) lists some valid reasons you can submit, just search for `justification` on the doc - if you're using third party SDKs, one valid reason is that your app "must connect to a server managed by another entity that does not support secure connections".
 
 Using any of these keys will effectively cancel out the blanket effects of the `NSAllowsArbitraryLoads` key on iOS 10+ devices. This seems great, since many users of these special keys may *only* want exceptions for downloaded videos, user-controlled web browsing, advertisement browser redirects, or other use cases. However, users of multiple third-party SDKs should be careful: If any third-party SDK requests that you use the `NSAllowsArbitraryLoads` key **by itself**, then you can't include any of these more specific keys in your `.plist`. Otherwise, you may break some functionality in the SDK that required the `NSAllowsArbitraryLoads` key by itself, since it may be relying on the effects of that key outside of web views, media playback, and/or local networking.
 
@@ -84,7 +84,7 @@ The different CFError codes such as -9800 are defined in Apple's [open source co
 
 #### Network Traffic
 
-If you need to analyze the network traffic, you can follow Apple's guides to run [packet traces](https://developer.apple.com/library/content/qa/qa1176/_index.html#//apple_ref/doc/uid/DTS10001707-CH1-SECIOSPACKETTRACING) using a tool such as [Wireshark](https://www.wireshark.org/).  You can use these tools to understand the TLS handshake.
+If you need to analyze the network traffic, you can follow Apple's guides to run [packet traces](https://developer.apple.com/documentation/network/recording-a-packet-trace) using a tool such as [Wireshark](https://www.wireshark.org/).  You can use these tools to understand the TLS handshake.
 
 First, connect an iPhone to the USB port of a Mac.  Next, get the current list of interfaces:
 ```bash
@@ -206,4 +206,4 @@ In addition, there are public sites such as [https://apptransport.info](https://
 
 [Working with Apple's App Transport Security](http://www.neglectedpotential.com/2015/06/working-with-apples-application-transport-security/)
 
-If you need to troubleshoot, read [Apple's docs](https://developer.apple.com/library/content/qa/qa1887/_index.html) for more information how to debug any SSL-related issues.  Here are the [technical docs](https://developer.apple.com/library/content/technotes/tn2232/_index.html) for any specific error codes you may see in logs.
+If you need to troubleshoot, read [Apple's docs](https://developer.apple.com/documentation/network/debugging-https-problems-with-cfnetwork-diagnostic-logging) for more information how to debug any SSL-related issues.  Here are the [technical docs](https://developer.apple.com/library/archive/technotes/tn2232/_index.html) for any specific error codes you may see in logs.
