@@ -1,3 +1,5 @@
+> **⚠️ This tutorial no longer works as written.** The public Rotten Tomatoes API it depends on was retired years ago (the `developer.rottentomatoes.com` portal no longer exists), and the [AFNetworking](https://github.com/AFNetworking/AFNetworking) library it installs was deprecated in January 2023 with no further releases. Keep this page only as a historical reference for the overall app-building flow — for a current networked-list approach, see [[Network Programming|Network-Programming]] (`URLSession` + `Codable`).
+
 This is a tutorial that shows how to implement an app that display movies that are currently being played at theaters using the RottenTomatoes API
 
 # The App
