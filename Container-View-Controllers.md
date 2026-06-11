@@ -23,7 +23,7 @@ controllers][containercatalog].  The most prominent examples of these
 were the [navigation controller](Navigation-Controller#) and [tab bar
 controller](Tab-Bar-Controller-Guide#).
 
-[containercatalog]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Introduction.html
+[containercatalog]: https://developer.apple.com/documentation/uikit/view-controllers
 
 However (since iOS 5) you can also define your own custom container view
 controllers.  This allows great flexibility in the design of your user
@@ -44,7 +44,7 @@ the device) such as
 implementing a custom container view controller we must be careful to
 forward these events to any child view controllers.
 
-[viewwilltransitiontosize]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIContentContainer_Ref/index.html#//apple_ref/occ/intfm/UIContentContainer/viewWillTransitionToSize:withTransitionCoordinator:
+[viewwilltransitiontosize]: https://developer.apple.com/documentation/uikit/uicontentcontainer/viewwilltransition(to:with:)
 
 ## Example: implementing a custom drop down menu
 To demonstrate how to implement a custom container view controller,
@@ -151,7 +151,7 @@ custom view controllers can be found in [guide from Apple][applecustomvcguide].
 [didmovetoparent]: https://developer.apple.com/documentation/uikit/uiviewcontroller/didmove(toparent:)
 [addchildviewcontroller]: https://developer.apple.com/documentation/uikit/uiviewcontroller/addchild(_:)
 [removefromparent]: https://developer.apple.com/documentation/uikit/uiviewcontroller/removefromparent()
-[applecustomvcguide]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ImplementingaContainerViewController.html
+[applecustomvcguide]: https://developer.apple.com/documentation/uikit/creating-a-custom-container-view-controller
 
 ```swift
 class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
@@ -347,7 +347,7 @@ controller from the storyboard we could have done something like this
       let viewController = storyboard.instantiateViewController(withIdentifier: "IdentifierThatWasSetInStoryboard") as! MyViewControllerClass
 ```
 
-[initwithnibname]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ViewLoadingandUnloading/ViewLoadingandUnloading.html#//apple_ref/doc/uid/TP40007457-CH10
+[initwithnibname]: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
 
 
 [Download sample code](https://github.com/jayliew/ContainerViewController/tree/master)
