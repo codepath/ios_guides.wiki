@@ -10,9 +10,9 @@ IB can create two types of files: `.xib` and `.storyboard`.
 
 Xibs store sets of views and objects. To load the content of a xib:
 
-```
-let cameraControlViews = UINib(nibName: "CameraControls", bundle: nil).instantiateWithOwner(self, options:nil)
-let myFirstView = cameraControlViews[0] as UIView
+```swift
+let cameraControlViews = UINib(nibName: "CameraControls", bundle: nil).instantiate(withOwner: self, options: nil)
+guard let myFirstView = cameraControlViews.first as? UIView else { return }
 ```
 
 "nib" is not a typo. IB files used to end in `.nib`.
@@ -25,8 +25,8 @@ For instance, creating a settings screen programmatically results in a lot of bo
 
 To load the view controller in your storyboard:
 
-```
-let settings = UIStoryboard(name: "Settings", bundle: nil).instantiateInitialViewController() as UITableViewController
+```swift
+guard let settings = UIStoryboard(name: "Settings", bundle: nil).instantiateInitialViewController() as? UITableViewController else { return }
 ```
 
 ## Concepts
@@ -37,7 +37,7 @@ In your objects, you mark certain properties as *outlets*. They're placeholders.
 
 To setup an outlet, prefix a property with `@IBOutlet`. It will then be available in the editor.
 
-```
+```swift
 @IBOutlet weak var avatarView: UIImageView!
 ```
 
@@ -53,8 +53,8 @@ Read more: [Creating an Outlet Connection](https://developer.apple.com/library/i
 
 You can mark methods in your code as *actions*. You can then wire controls in your xib/storyboard to trigger them.
 
-```
-@IBAction func tappedNext(sender: AnyObject) {
+```swift
+@IBAction func tappedNext(_ sender: Any) {
   NSLog("Tapped next")
 }
 ```
@@ -65,7 +65,7 @@ More: [Creating an Action Connection](https://developer.apple.com/library/ios/re
 
 ### File's Owner
 
-xibs contain a placeholder object called the *File's Owner.* When your xib is loaded, it will be filled with the owner you specified in `instantiateWithOwner`. This object is the "hook" for connecting objects in the xib to the rest of your application.
+xibs contain a placeholder object called the *File's Owner.* When your xib is loaded, it will be filled with the owner you specified in `instantiate(withOwner:options:)`. This object is the "hook" for connecting objects in the xib to the rest of your application.
 
 ### awakeFromNib
 
@@ -75,13 +75,12 @@ If you need to perform additional setup after your view is loaded from a file, d
 
 Each screen in a storyboard is known as a *scene*. A storyboard will often contain multiple scenes, covering a user flow. For instance, you may have a `Signup.storyboard`, which covers four screens that make up your signup flow.
 
-You move from one screen to another through a *segue*. You can wire them in your storyboard, or you can call `performSegueWithIdentifier`
+You move from one screen to another through a *segue*. You can wire them in your storyboard, or you can call `performSegue(withIdentifier:sender:)`.
 
-```
-func userDidTapOnNextButton(sender: AnyObject) {
-  self.performSegueWithIdentifier("NameOfSegue", sender:self)
+```swift
+func userDidTapOnNextButton(_ sender: Any) {
+  performSegue(withIdentifier: "NameOfSegue", sender: self)
 }
-
 ```
 
 More: [Adding a Segue to a Storyboard](https://developer.apple.com/library/ios/recipes/xcode_help-interface_builder/articles-storyboard/StoryboardSegue.html)
