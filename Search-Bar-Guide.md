@@ -305,8 +305,10 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
 
         // If we are using this same view controller to present the results
         // dimming it out wouldn't make sense. Should probably only set
-        // this to yes if using another controller to display the search results.
-        searchController.dimsBackgroundDuringPresentation = false
+        // this to true if using another controller to display the search results.
+        // `dimsBackgroundDuringPresentation` was deprecated in iOS 12 — use
+        // `obscuresBackgroundDuringPresentation` instead.
+        searchController.obscuresBackgroundDuringPresentation = false
 
         searchController.searchBar.sizeToFit()
         tableView.tableHeaderView = searchController.searchBar
@@ -373,8 +375,10 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
     
     // If we are using this same view controller to present the results
     // dimming it out wouldn't make sense. Should probably only set
-    // this to yes if using another controller to display the search results.
-    self.searchController.dimsBackgroundDuringPresentation = NO;
+    // this to YES if using another controller to display the search results.
+    // `dimsBackgroundDuringPresentation` was deprecated in iOS 12 — use
+    // `obscuresBackgroundDuringPresentation` instead.
+    self.searchController.obscuresBackgroundDuringPresentation = NO;
     
     [self.searchController.searchBar sizeToFit];
     self.tableView.tableHeaderView = self.searchController.searchBar;
