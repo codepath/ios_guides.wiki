@@ -12,7 +12,9 @@ Xibs store sets of views and objects. To load the content of a xib:
 
 ```swift
 let cameraControlViews = UINib(nibName: "CameraControls", bundle: nil).instantiate(withOwner: self, options: nil)
-guard let myFirstView = cameraControlViews.first as? UIView else { return }
+guard let myFirstView = cameraControlViews.first as? UIView else {
+  fatalError("CameraControls.xib did not contain a UIView at the top level")
+}
 ```
 
 "nib" is not a typo. IB files used to end in `.nib`.
@@ -26,7 +28,9 @@ For instance, creating a settings screen programmatically results in a lot of bo
 To load the view controller in your storyboard:
 
 ```swift
-guard let settings = UIStoryboard(name: "Settings", bundle: nil).instantiateInitialViewController() as? UITableViewController else { return }
+guard let settings = UIStoryboard(name: "Settings", bundle: nil).instantiateInitialViewController() as? UITableViewController else {
+  fatalError("Settings.storyboard's initial view controller is not a UITableViewController")
+}
 ```
 
 ## Concepts

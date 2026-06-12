@@ -6,7 +6,7 @@ When creating mocks using Xcode, we can add an extra degree of fidelity by simul
 
 In the life cycle of a ViewController, the `viewWillAppear` method is called after the `viewDidLoad` method, but right before the view actually "appears". The moment the ViewController actually "appears", the `viewDidAppear` method is called. 
 
-By default, the `viewWillAppear` and `viewDidAppear` methods are not explicitly added to the Swift ViewController file; unless otherwise specified, they just get called in the background with no special instructions.
+By default, the `viewWillAppear` and `viewDidAppear` methods are not explicitly added to the Swift ViewController file; unless overridden, UIKit calls them automatically on the main thread with no special instructions.
 
 Unlike the `viewDidLoad` method, the `viewWillAppear` and `viewDidAppear` are called every time the ViewController is transitioned to. This makes the `viewWillAppear` a great place to setup the initial starting positions of animations and the `viewDidAppear` the perfect place to execute the animation.  
 
