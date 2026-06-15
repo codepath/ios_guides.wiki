@@ -23,57 +23,57 @@ var trayOriginalCenter: CGPoint!
 ![Make the Tray Draggable gif](https://i.imgur.com/sI6gV8c.gif)  
 
 The code to make the Tray draggable will go inside our `didPanTray` method.
-NOTE: If you created your Gesture Recognizer and added an Action in Storyboard, the method will be proceeded by `@IBAction`.
+NOTE: If you created your Gesture Recognizer and added an Action in Storyboard, the method will be preceded by `@IBAction`.
 
 ```swift
-@IBAction func didPanTray(sender: UIPanGestureRecognizer) {
+@IBAction func didPanTray(_ sender: UIPanGestureRecognizer) {
     
 }
 ``` 
 
-- Within the `didPanTray` method, we want to access the **translation** property of the UIPanGestureRecognizer and store it in a variable. This will tell us how far our finger has moved from the original "touch-down" point as we drag. We will also print the translation value to the console to get a feel for what it means. You should see that the translation is a **CGPoint** with values for the x and y components. 
+- Within the `didPanTray` method, we want to access the **translation** property of the UIPanGestureRecognizer and store it in a constant. This will tell us how far our finger has moved from the original "touch-down" point as we drag. We will also print the translation value to the console to get a feel for what it means. You should see that the translation is a **CGPoint** with values for the x and y components. 
 
 ```swift
-var translation = sender.translationInView(view)
+let translation = sender.translation(in: view)
 print("translation \(translation)")
 ```
 
-- Create a conditional statement to check for the current gesture state during the pan: .Began, .Changed or .Ended
-   - `.Began` is called once at the very beginning of each gesture recognition.
-   - `.Changed` is called continuously as the user is in the process of "gesturing".
-   - `.Ended` is called once at the end of the gesture.
-   - HINT: You will use this conditional statement to check gesture states SO often, that is extremely helpful to [create a Code Snippet]() for quick access in the future!  
+- Create a conditional statement to check for the current gesture state during the pan: `.began`, `.changed`, or `.ended`.
+   - `.began` is called once at the very beginning of each gesture recognition.
+   - `.changed` is called continuously as the user is in the process of "gesturing".
+   - `.ended` is called once at the end of the gesture.
+   - HINT: You will use this conditional statement to check gesture states SO often, that it is extremely helpful to create a Code Snippet for quick access in the future!  
 
-```
-if sender.state == UIGestureRecognizerState.Began {
+```swift
+if sender.state == .began {
             
-} else if sender.state == UIGestureRecognizerState.Changed {
+} else if sender.state == .changed {
             
-} else if sender.state == UIGestureRecognizerState.Ended {
+} else if sender.state == .ended {
             
 }
 ```
 
-- When the gesture begans (`.Began`), store the tray's center into the trayOriginalCenter variable: 
+- When the gesture begins (`.began`), store the tray's center into the `trayOriginalCenter` variable: 
 ```swift
 trayOriginalCenter = trayView.center
 ```
 
-- As the user pans (`.Changed`), change the `trayView.center` by the translation. Note: we ignore the x translation because we only want the tray to move up and down: 
+- As the user pans (`.changed`), change the `trayView.center` by the translation. Note: we ignore the x translation because we only want the tray to move up and down: 
 ```swift
 trayView.center = CGPoint(x: trayOriginalCenter.x, y: trayOriginalCenter.y + translation.y)
 ```
 
-### 5: Animate Tray to Open or Closed Positions
+### Step 5: Animate Tray to Open or Closed Positions
 ![Slide Out Tray Example gif](https://i.imgur.com/P4v6iHa.gif)  
 
-When a user stops panning the Tray, we want the tray to animate to an up or down position. We will infer that if the users last gesture movement was downward, they intend to close the tray to it's down position. Conversely, if they are NOT panning down, they must be panning up, and intend to open the tray to it's up position.  
+When a user stops panning the Tray, we want the tray to animate to an up or down position. We will infer that if the user's last gesture movement was downward, they intend to close the tray to its down position. Conversely, if they are NOT panning down, they must be panning up, and intend to open the tray to its up position.  
   
 We can tell which way a user is panning by looking at the gesture property, **velocity**. Like translation, velocity has a value for both x and y components. If the **y component** of the velocity is a **positive** value, the user is **panning down**. If the **y component** is **negative**, the user is **panning** up.
 
-Since we are focusing on the user's **last** gesture movement, we will check for the velocity in the `.Ended` condition of our gesture state conditional statement.
+Since we are focusing on the user's **last** gesture movement, we will check for the velocity in the `.ended` condition of our gesture state conditional statement.
 
-- Get the velocity: `var velocity = sender.velocityInView(view)`. [Pan Gesture Recognizer](https://guides.codepath.com/ios/Using-Gesture-Recognizers#example-2-pan-gesture-recognizer-1)
+- Get the velocity: `let velocity = sender.velocity(in: view)`. [Pan Gesture Recognizer](https://guides.codepath.com/ios/Using-Gesture-Recognizers#example-2-pan-gesture-recognizer-1)
 - Define Instance variables to store the tray's position when it's "up" and "down" as well as the offset amount that the tray will move down when it is in it's down position.
      
 ```swift
@@ -89,16 +89,16 @@ trayDownOffset = 160
 trayUp = trayView.center
 trayDown = CGPoint(x: trayView.center.x ,y: trayView.center.y + trayDownOffset)
 ```
-- Back in your `didPanTray` method, within the gesture state, `.Ended`, create a conditional statement to check the y component of the velocity. In the case that the tray is moving down, animate the tray position to the `trayDown` point, otherwise, animate it towards the `trayUp` point. [Animating View Properties](https://guides.codepath.com/ios/Animating-View-Properties)
+- Back in your `didPanTray` method, within the gesture state, `.ended`, create a conditional statement to check the y component of the velocity. In the case that the tray is moving down, animate the tray position to the `trayDown` point, otherwise, animate it towards the `trayUp` point. [Animating View Properties](https://guides.codepath.com/ios/Animating-View-Properties)
 
 ```swift
 if velocity.y > 0 {
-   UIView.animateWithDuration(0.3, animations: { () -> Void in
-   trayView.center = trayDown                 
+   UIView.animate(withDuration: 0.3, animations: {
+      self.trayView.center = self.trayDown
    })
 } else {
-   UIView.animateWithDuration(0.3, animations: { () -> Void in
-   trayView.center = trayUp                 
+   UIView.animate(withDuration: 0.3, animations: {
+      self.trayView.center = self.trayUp
    })
 }
 ```  
@@ -130,20 +130,20 @@ Since we will be using multiple gesture recognizers at the same time, we will ne
 Within the `didPinch` method... 
 - Access the **scale** parameter of the Pinch Gesture Recognizer and store it in a constant.
 - Access the view that was pinched and store it in a constant.
-   - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
+   - `sender.view` returns a generic UIView, so we use a conditional cast (`as? UIImageView`) to specify that we are working with a UIImageView and bail out if the cast fails.
 - Store the previous transform state of the imageView in a constant.
 - Modify the scale component of the imageView's transform property.
-   - NOTE: We use `CGAffineTransformScale` instead of `CGAffineTransformMakeScale`. This is because `CGAffineTransformScale` allows us to add to the previous transform state as an argument, `previousTransform` whereas `CGAffineTransformMakeScale` will overwrite it completely. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
+   - NOTE: We use `scaledBy(x:y:)` instead of `CGAffineTransform(scaleX:y:)`. This is because `scaledBy(x:y:)` is called on the previous transform — it adds the new scale onto `previousTransform`, whereas `CGAffineTransform(scaleX:y:)` builds a brand-new transform that overwrites the existing one. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
 - Set the scale of the UIPinchGestureRecognizer back to 1.
    - Resetting the scale is necessary because we are adding the scale to the `previousTransform` each time the method is called. If we didn't reset the scale, each time around the scale that was added to the `previousTransform` would be doubled and our Image View would scale out of control! But don't take my word for it, run the app without resetting the scale back to 1 and see what happens! 
 
 ```swift
-@IBAction func didPinch(sender: UIPinchGestureRecognizer) {
-let scale = sender.scale
-let imageView = sender.view as! UIImageView
-let currentTransform = imageView.transform
-imageView.transform = CGAffineTransformScale(imageView.transform, scale, scale)
-sender.scale = 1
+@IBAction func didPinch(_ sender: UIPinchGestureRecognizer) {
+   let scale = sender.scale
+   guard let imageView = sender.view as? UIImageView else { return }
+   let previousTransform = imageView.transform
+   imageView.transform = previousTransform.scaledBy(x: scale, y: scale)
+   sender.scale = 1
 }
 ```
 
@@ -154,18 +154,18 @@ sender.scale = 1
 Within the `didRotate` method... 
 - Access the **rotation** parameter of the Rotation Gesture Recognizer and store it in a constant.
 - Access the view that was rotated and store it in a constant.
-   - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
-- Store the current transform state of the imageView
+   - `sender.view` returns a generic UIView, so we use a conditional cast (`as? UIImageView`) to specify that we are working with a UIImageView and bail out if the cast fails.
+- Store the previous transform state of the imageView in a constant.
 - Modify the rotation component of the imageView's transform property.
-   - NOTE: We use `CGAffineTransformRotate` instead of `CGAffineTransformMakeRotate` for the same reasons we chose our scale transform method. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
+   - NOTE: We use `rotated(by:)` instead of `CGAffineTransform(rotationAngle:)` for the same reasons we chose our scale transform method. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
 - Set the rotation of the UIRotationGestureRecognizer back to 0.  
   
-```swift    
-@IBAction func didRotate(sender: UIRotationGestureRecognizer) {
+```swift
+@IBAction func didRotate(_ sender: UIRotationGestureRecognizer) {
    let rotation = sender.rotation
-   let imageView = sender.view as! UIImageView
+   guard let imageView = sender.view as? UIImageView else { return }
    let previousTransform = imageView.transform
-   imageView.transform = CGAffineTransformRotate(previousTransform, rotation)
+   imageView.transform = previousTransform.rotated(by: rotation)
    sender.rotation = 0
 }
 ```
