@@ -2445,7 +2445,7 @@ We make use of Apple's [`UIActivityIndicatorView`][activityindicatorlink] to sho
 
 [activityindicatorlink]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIActivityIndicatorView_Class/
 
-<img src="http://i.stack.imgur.com/9fmTG.png" title="Spinner" /></a>
+<img src="https://i.sstatic.net/9fmTG.png" title="Spinner" /></a>
 
 
 ```swift

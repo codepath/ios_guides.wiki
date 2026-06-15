@@ -84,6 +84,6 @@ You will need to either expose a url with a different domain (i.e. deeplink.exam
 ### References
 
 * <https://objectivetidbits.com/working-with-universal-links-on-ios-simulator-adffb7767801>
-* <https://developer.apple.com/ios/universal-links/>
+* <https://developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content/>
 * <https://medium.com/@abhimuralidharan/universal-links-in-ios-79c4ee038272/>
 * <https://developer.apple.com/videos/play/wwdc2015/509/>
