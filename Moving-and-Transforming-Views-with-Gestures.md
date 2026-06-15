@@ -23,7 +23,7 @@ var trayOriginalCenter: CGPoint!
 ![Make the Tray Draggable gif](https://i.imgur.com/sI6gV8c.gif)  
 
 The code to make the Tray draggable will go inside our `didPanTray` method.
-NOTE: If you created your Gesture Recognizer and added an Action in Storyboard, the method will be proceeded by `@IBAction`.
+NOTE: If you created your Gesture Recognizer and added an Action in Storyboard, the method will be preceded by `@IBAction`.
 
 ```swift
 @IBAction func didPanTray(_ sender: UIPanGestureRecognizer) {
@@ -42,7 +42,7 @@ print("translation \(translation)")
    - `.began` is called once at the very beginning of each gesture recognition.
    - `.changed` is called continuously as the user is in the process of "gesturing".
    - `.ended` is called once at the end of the gesture.
-   - HINT: You will use this conditional statement to check gesture states SO often, that is extremely helpful to [create a Code Snippet]() for quick access in the future!  
+   - HINT: You will use this conditional statement to check gesture states SO often, that it is extremely helpful to create a Code Snippet for quick access in the future!  
 
 ```swift
 if sender.state == .began {
