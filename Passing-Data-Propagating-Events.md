@@ -13,7 +13,7 @@ events between objects:
 * Delegate pattern
 * Passing blocks (closures) around
 * Target-Action pattern
-* Publish/Subscribe message bus with `NSNotificationCenter`
+* Publish/Subscribe message bus with `NotificationCenter`
 
 This guide gives a high-level overview of each of these mechanisms with
 a focus on passing data and propagating events between two different
@@ -49,8 +49,8 @@ It can be really useful to create your own delegate. To do so, requires the foll
 1. Create a [protocol](http://guides.codepath.com/ios/Understanding-Swift#protocols) that has methods for each event:
 
     ```swift
-    protocol ColorPickerDelegate: class {
-        func colorPicker(picker: ColorPickerViewController, didPickColor color: UIColor?)
+    protocol ColorPickerDelegate: AnyObject {
+        func colorPicker(_ picker: ColorPickerViewController, didPickColor color: UIColor?)
     }
     ```
 2. In the source class, create a property to hold a reference to the listener.
@@ -71,33 +71,34 @@ It can be really useful to create your own delegate. To do so, requires the foll
 
         @IBOutlet weak var colorsSegmentedControl: UISegmentedControl!
 
-        let colors = [("Cyan", UIColor.cyanColor()),  ("Magenta", UIColor.magentaColor()), ("Yellow", UIColor.yellowColor())]
+        let colors: [(String, UIColor)] = [("Cyan", .cyan), ("Magenta", .magenta), ("Yellow", .yellow)]
+        var initialColor: UIColor?
 
         override func viewDidLoad() {
             super.viewDidLoad()
 
             // initialize segmented control and select the starting color if it is one of our segments
             colorsSegmentedControl.removeAllSegments()
-            var selectedIndex = UISegmentedControlNoSegment
+            var selectedIndex = UISegmentedControl.noSegment
 
-            for (index, color) in colors.enumerate() {
+            for (index, color) in colors.enumerated() {
                 if color.1.isEqual(initialColor) {
                     selectedIndex = index
                 }
-                colorsSegmentedControl.insertSegmentWithTitle(color.0, atIndex: index, animated: false)
+                colorsSegmentedControl.insertSegment(withTitle: color.0, at: index, animated: false)
             }
             colorsSegmentedControl.selectedSegmentIndex = selectedIndex
         }
 
         func colorFromSelection() -> UIColor? {
             let selectedIndex = colorsSegmentedControl.selectedSegmentIndex
-            if selectedIndex != UISegmentedControlNoSegment {
+            if selectedIndex != UISegmentedControl.noSegment {
                 return colors[selectedIndex].1
             }
             return nil
         }
 
-        @IBAction func doneButtonTapped(sender: AnyObject) {
+        @IBAction func doneButtonTapped(_ sender: Any) {
             delegate?.colorPicker(self, didPickColor: colorFromSelection())
         }
     }
@@ -106,14 +107,14 @@ It can be really useful to create your own delegate. To do so, requires the foll
 
     ```swift
     class ViewController: UIViewController, ColorPickerDelegate {
-        @IBAction func openColorPickerTapped(sender: AnyObject) {
-            let storyboard = UIStoryboard(name: "Main", bundle: NSBundle.mainBundle())
-            let colorPickerVC = storyboard.instantiateViewControllerWithIdentifier("ColorPicker") as ColorPickerViewController
+        @IBAction func openColorPickerTapped(_ sender: Any) {
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            guard let colorPickerVC = storyboard.instantiateViewController(withIdentifier: "ColorPicker") as? ColorPickerViewController else { return }
             colorPickerVC.delegate = self
-            present(viewControllerToPresent: colorPickerVC, animated: true, completion: nil)
+            present(colorPickerVC, animated: true, completion: nil)
         }
 
-        func colorPicker(picker: ColorPickerViewController, didPickColor color: UIColor?) {
+        func colorPicker(_ picker: ColorPickerViewController, didPickColor color: UIColor?) {
             if let selectedColor = color {
                 view.backgroundColor = selectedColor
             }
@@ -142,14 +143,14 @@ current environment and hence you will have access to any variables that
 are currently in scope.
 
 An example of an iOS library that uses blocks is
-[`NSURLConnection`](Network-Programming#nsurlconnection).  It allows you
-to specify a block that will be executed asynchronously when a network
-request returns.  Another example is the
-[`NSNotificationCenter.addObserverForName:object:queue:usingBlock:`][notificationaddobserverforname]
-method called [below](#broadcasting-messages-with-nsnotificationcenter).
+[`URLSession`](https://developer.apple.com/documentation/foundation/urlsession).  Its
+data-task convenience methods take a completion handler that is invoked
+asynchronously when the network request finishes.  Another example is the
+[`NotificationCenter.addObserver(forName:object:queue:using:)`][notificationaddobserverforname]
+method called [below](#broadcasting-messages-with-notificationcenter).
 
-[closurewikipedia]: http://en.wikipedia.org/wiki/Closure_%28computer_programming%29
-[notificationaddobserverforname]: https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSNotificationCenter_Class/#//apple_ref/occ/instm/NSNotificationCenter/addObserverForName:object:queue:usingBlock:
+[closurewikipedia]: https://en.wikipedia.org/wiki/Closure_%28computer_programming%29
+[notificationaddobserverforname]: https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(forname:object:queue:using:)
 
 One downside to using blocks is that it may be difficult to get
 the type definitions correct for complicated closures having optionals,
@@ -168,17 +169,17 @@ dismisses the `ColorPickerViewController`.
 
 ```swift
 class ViewController: UIViewController {
-    @IBAction func openColorPickerTapped(sender: AnyObject) {
-        let storyboard = UIStoryboard(name: "Main", bundle: NSBundle.mainBundle())
-        let colorPickerVC = storyboard.instantiateViewControllerWithIdentifier("ColorPicker") as ColorPickerViewController
-        colorPickerVC.doneHandler = {(color: UIColor?) -> Void in
-            self.didPickColor(color)
+    @IBAction func openColorPickerTapped(_ sender: Any) {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        guard let colorPickerVC = storyboard.instantiateViewController(withIdentifier: "ColorPicker") as? ColorPickerViewController else { return }
+        colorPickerVC.doneHandler = { [weak self] color in
+            self?.didPickColor(color)
         }
 
-        present(viewControllerToPresent: colorPickerVC, animated: true, completion: nil)
+        present(colorPickerVC, animated: true, completion: nil)
     }
 
-    func didPickColor(color: UIColor?) {
+    func didPickColor(_ color: UIColor?) {
         if let selectedColor = color {
             view.backgroundColor = selectedColor
         }
@@ -195,7 +196,8 @@ clicking on the "Done" button to `ViewController` by executing the
 class ColorPickerViewController: UIViewController {
     @IBOutlet weak var colorsSegmentedControl: UISegmentedControl!
 
-    let colors = [("Cyan", UIColor.cyanColor()),  ("Magenta", UIColor.magentaColor()), ("Yellow", UIColor.yellowColor())]
+    let colors: [(String, UIColor)] = [("Cyan", .cyan), ("Magenta", .magenta), ("Yellow", .yellow)]
+    var initialColor: UIColor?
     var doneHandler: ((UIColor?) -> Void)?
 
     override func viewDidLoad() {
@@ -203,26 +205,26 @@ class ColorPickerViewController: UIViewController {
 
         // initialize segmented control and select the starting color if it is one of our segments
         colorsSegmentedControl.removeAllSegments()
-        var selectedIndex = UISegmentedControlNoSegment
+        var selectedIndex = UISegmentedControl.noSegment
 
-        for (index, color) in enumerate(colors) {
+        for (index, color) in colors.enumerated() {
             if color.1.isEqual(initialColor) {
                 selectedIndex = index
             }
-            colorsSegmentedControl.insertSegmentWithTitle(color.0, atIndex: index, animated: false)
+            colorsSegmentedControl.insertSegment(withTitle: color.0, at: index, animated: false)
         }
         colorsSegmentedControl.selectedSegmentIndex = selectedIndex
     }
 
     func colorFromSelection() -> UIColor? {
         let selectedIndex = colorsSegmentedControl.selectedSegmentIndex
-        if selectedIndex != UISegmentedControlNoSegment {
+        if selectedIndex != UISegmentedControl.noSegment {
             return colors[selectedIndex].1
         }
         return nil
     }
 
-    @IBAction func doneButtonTapped(sender: AnyObject) {
+    @IBAction func doneButtonTapped(_ sender: Any) {
         doneHandler?(colorFromSelection())
     }
 }
@@ -253,14 +255,14 @@ class CodePathViewController: UIViewController {
         super.viewDidLoad()
 
         let button = UIButton()
-        button.addTarget(self, action: #selector(onButtonTap), forControlEvents: .TouchUpInside)
-        button.frame = CGRectMake(0, 0, 300, 500)
+        button.addTarget(self, action: #selector(onButtonTap), for: .touchUpInside)
+        button.frame = CGRect(x: 0, y: 0, width: 300, height: 500)
 
         //Add button to the view
         self.view.addSubview(button)
     }
 
-    func onButtonTap() {
+    @objc func onButtonTap() {
         print("Button Tapped!")
     }
 }
@@ -268,7 +270,7 @@ class CodePathViewController: UIViewController {
 
 Let's take a look at the parameters of `addTarget` method:
 * target - (**Who to tell**) The target parameter is the object that is going to respond to the control event.
-           In this case, the event is `.TouchUpInside` (Tap). Usually, the target is the
+           In this case, the event is `.touchUpInside` (Tap). Usually, the target is the
            object of the ViewController class in which the button was created.
            In the example, we reference the object of the ViewController class with the
            keyword `self`. 
@@ -276,8 +278,8 @@ Let's take a look at the parameters of `addTarget` method:
 * action - (**What to tell them**) The action parameter is simply the name of the method that needs to be invoked in
            the target object.
 
-* forControlEvents - (**When to tell them**) This is where you pass the type of event for your button.
-                     Here's a list of [events][events] you can use for UIButton.
+* for - (**When to tell them**) This is where you pass the type of event for your button.
+        Here's a list of [events][events] you can use for UIButton.
 
 To simplify, in the above example, we let the button know that it has to call the instance
 method `onButtonTap` of the class `CodePathViewController` when it is tapped.
@@ -290,22 +292,24 @@ that require two or more parameters.
 
 _TODO: rewrite example in Objective-C to use target-action pattern_
 
-## Broadcasting messages with `NSNotificationCenter`
+## Broadcasting messages with `NotificationCenter`
 Finally, iOS provides a mechanism for implementing a basic
 subscribe/publish message queue via [notification
 centers][notificationcenters].  The basic usage is
 
-1. Define an identifier to name this particular type of notification
+1. Define an identifier to name this particular type of notification.
+   The modern Swift convention is to declare it as a static property on
+   an extension of `Notification.Name`.
 2. Subscribe to this kind of notification by adding an observer to a
    notification center for notifications with the given name.  You can
 instantiate new notification centers, but it is common to use
-`NSNotificationCenter.defaultCenter`.
+`NotificationCenter.default`.
 3. Publish notifications to the notification center.  You might include
    additional data in a `userInfo` dictionary.
 
-[notificationcenters]: https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/Notifications/Articles/NotificationCenters.html
+[notificationcenters]: https://developer.apple.com/documentation/foundation/notificationcenter
 
-The `NSNotificationCenter` API is normally used to handle app-wide
+The `NotificationCenter` API is normally used to handle app-wide
 events that may be relevant to multiple interested&mdash;possibly
 unrelated&mdash;view controllers (e.g. the logged in state of a user).
 It is not normally used to pass information between two specific view
@@ -325,22 +329,20 @@ color from the `userInfo` dictionary and call `didPickColor`.  The
 ```swift
 class ViewController: UIViewController {
 
-    @IBAction func openColorPickerTapped(sender: AnyObject) {
-        let storyboard = UIStoryboard(name: "Main", bundle: NSBundle.mainBundle())
-        let colorPickerVC = storyboard.instantiateViewControllerWithIdentifier("ColorPicker") as ColorPickerViewController
+    @IBAction func openColorPickerTapped(_ sender: Any) {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        guard let colorPickerVC = storyboard.instantiateViewController(withIdentifier: "ColorPicker") as? ColorPickerViewController else { return }
         colorPickerVC.initialColor = view.backgroundColor
 
-        NSNotificationCenter.defaultCenter().addObserverForName(ColorPickerNotification, object: nil, queue: NSOperationQueue.mainQueue()) { (notification: NSNotification!) -> Void in
-            let userInfo = notification?.userInfo
-            let selectedColor: UIColor? = userInfo?[ColorPickerSelectedColorKey] as? UIColor
-            self.didPickColor(selectedColor)
-
+        NotificationCenter.default.addObserver(forName: .colorPickerDidPickColor, object: nil, queue: .main) { [weak self] notification in
+            let selectedColor = notification.userInfo?[ColorPickerSelectedColorKey] as? UIColor
+            self?.didPickColor(selectedColor)
         }
 
-        present(viewControllerToPresent: colorPickerVC, animated: true, completion: nil)
+        present(colorPickerVC, animated: true, completion: nil)
     }
 
-    func didPickColor(color: UIColor?) {
+    func didPickColor(_ color: UIColor?) {
         if let selectedColor = color {
             view.backgroundColor = selectedColor
         }
@@ -351,18 +353,21 @@ class ViewController: UIViewController {
 
 In `ColorPickerViewController`, when the "Done" button is tapped we
 construct a `userInfo` dictionary containing the currently selected
-color.  Then we fire a notification with the key
-`ColorPickerNotification` let all subscribers know that the a color has
+color.  Then we fire a notification with the name
+`.colorPickerDidPickColor` to let all subscribers know that a color has
 been picked by the user.
 
 ```swift
-let ColorPickerNotification = "com.codepath.ColorPickerViewController.didPickColor"
+extension Notification.Name {
+    static let colorPickerDidPickColor = Notification.Name("com.codepath.ColorPickerViewController.didPickColor")
+}
+
 let ColorPickerSelectedColorKey = "com.codepath.ColorPickerViewController.selectedColor"
 
 class ColorPickerViewController: UIViewController {
     @IBOutlet weak var colorsSegmentedControl: UISegmentedControl!
 
-    let colors = [("Cyan", UIColor.cyanColor()),  ("Magenta", UIColor.magentaColor()), ("Yellow", UIColor.yellowColor())]
+    let colors: [(String, UIColor)] = [("Cyan", .cyan), ("Magenta", .magenta), ("Yellow", .yellow)]
     var initialColor: UIColor?
 
     override func viewDidLoad() {
@@ -370,31 +375,31 @@ class ColorPickerViewController: UIViewController {
 
         // initialize segmented control and select the starting color if it is one of our segments
         colorsSegmentedControl.removeAllSegments()
-        var selectedIndex = UISegmentedControlNoSegment
+        var selectedIndex = UISegmentedControl.noSegment
 
-        for (index, color) in enumerate(colors) {
+        for (index, color) in colors.enumerated() {
             if color.1.isEqual(initialColor) {
                 selectedIndex = index
             }
-            colorsSegmentedControl.insertSegmentWithTitle(color.0, atIndex: index, animated: false)
+            colorsSegmentedControl.insertSegment(withTitle: color.0, at: index, animated: false)
         }
         colorsSegmentedControl.selectedSegmentIndex = selectedIndex
     }
 
     func colorFromSelection() -> UIColor? {
         let selectedIndex = colorsSegmentedControl.selectedSegmentIndex
-        if selectedIndex != UISegmentedControlNoSegment {
+        if selectedIndex != UISegmentedControl.noSegment {
             return colors[selectedIndex].1
         }
         return nil
     }
 
-    @IBAction func doneButtonTapped(sender: AnyObject) {
-        var selectionInfo: [NSObject : AnyObject] = [:]
+    @IBAction func doneButtonTapped(_ sender: Any) {
+        var selectionInfo: [String: Any] = [:]
         if let selectedColor = colorFromSelection() {
             selectionInfo[ColorPickerSelectedColorKey] = selectedColor
         }
-        NSNotificationCenter.defaultCenter().postNotificationName(ColorPickerNotification, object: self, userInfo: selectionInfo)
+        NotificationCenter.default.post(name: .colorPickerDidPickColor, object: self, userInfo: selectionInfo)
     }
 }
 ```
