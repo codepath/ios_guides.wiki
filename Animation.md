@@ -2,7 +2,7 @@
 
 iOS was built from the ground up to support animation. It is absolutely required to maintain the illusion of a touch-based interface.
 
-It's best to start out using Springs-and-Struts layout. Later in the guide we'll cover Auto-Layout, which requires a little more abstract thinking.
+This guide covers UIKit's `UIView.animate` and Core Animation's `CABasicAnimation`. If you are building a new screen in SwiftUI, animations are driven by state changes via [`withAnimation`](https://developer.apple.com/documentation/swiftui/withanimation(_:_:)) and the [value-based `.animation(_:value:)` view modifier](https://developer.apple.com/documentation/swiftui/view/animation(_:value:)) — see Apple's [SwiftUI animations documentation](https://developer.apple.com/documentation/swiftui/animations) for the modern API. The UIKit APIs below remain the right choice for animating views inside a UIKit hierarchy.
 
 ## Simple Animation with UIKit
 
@@ -88,4 +88,5 @@ One caveat from the above example is that we made sure to update the underlying 
 
 ## References
 
-* [Cocoa Application Competencies for iOS: Animation](https://developer.apple.com/library/ios/documentation/general/conceptual/devpedia-cocoaapp/Animation.html)
+* [Core Animation framework reference](https://developer.apple.com/documentation/quartzcore)
+* [`UIView.animate(withDuration:animations:)` reference](https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:))
