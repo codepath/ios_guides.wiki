@@ -2,8 +2,6 @@
 
 iOS was built from the ground up to support animation. It is absolutely required to maintain the illusion of a touch-based interface.
 
-It's best to start out using Springs-and-Struts layout. Later in the guide we'll cover Auto-Layout, which requires a little more abstract thinking.
-
 ## Simple Animation with UIKit
 
 Most of the time, you will perform animation by working directly with UIKit. Say you have a view, `myView`, and you want to animate its movement from its current position to a new position, the `myNewFrame` rect. You simply call:
@@ -88,4 +86,5 @@ One caveat from the above example is that we made sure to update the underlying 
 
 ## References
 
-* [Cocoa Application Competencies for iOS: Animation](https://developer.apple.com/library/ios/documentation/general/conceptual/devpedia-cocoaapp/Animation.html)
+* [Core Animation framework reference](https://developer.apple.com/documentation/quartzcore)
+* [`UIView.animate(withDuration:animations:)` reference](https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:))
