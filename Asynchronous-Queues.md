@@ -1,6 +1,6 @@
 # Asynchronous Queues
 
-For time consuming tasks such as network calls and reading / writing to disk, it is often a good idea to move those tasks off the main thread. This keeps the main thread free to handle UI updates so the app stays responsive.
+For time-consuming tasks such as network calls and reading/writing to disk, it is often a good idea to move those tasks off the main thread. This keeps the main thread free to handle UI updates so the app stays responsive.
 
 For new code, the recommended approach is Swift's structured concurrency — `async` / `await` and `Task`. The language features back-deploy to iOS 13 via Xcode 13.2+, and the `URLSession.shared.data(from:)` async API used below requires iOS 15+. The Grand Central Dispatch (GCD) APIs further down are still supported and useful when you need to interoperate with completion-handler code or target older iOS versions.
 

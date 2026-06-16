@@ -319,25 +319,44 @@ example](#basic-example) as follows.
 We define `ColorPickerNotification` as an identifier that will be used
 as the name for notifications from our `ColorPickerViewController`.
 
-In `ViewController`, before presenting the `ColorPickerViewController`,
-we register an observer for notifications with this name.  In the block
-that is triggered when the notification fires, we extract the selected
-color from the `userInfo` dictionary and call `didPickColor`.  The
-`didPickColor` method sets the background color and dismisses the
+In `ViewController`, we register an observer for notifications with
+this name in `viewDidLoad` (so we only subscribe once, not on every
+button tap), retain the opaque observer token returned by
+`addObserver(forName:object:queue:using:)`, and remove it in `deinit`
+to avoid leaking the registration.  In the block that is triggered when
+the notification fires, we extract the selected color from the
+`userInfo` dictionary and call `didPickColor`.  The `didPickColor`
+method sets the background color and dismisses the
 `ColorPickerViewController`.
 
 ```swift
 class ViewController: UIViewController {
 
+    private var colorPickerObserver: NSObjectProtocol?
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        colorPickerObserver = NotificationCenter.default.addObserver(
+            forName: .colorPickerDidPickColor,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            let selectedColor = notification.userInfo?[ColorPickerSelectedColorKey] as? UIColor
+            self?.didPickColor(selectedColor)
+        }
+    }
+
+    deinit {
+        if let token = colorPickerObserver {
+            NotificationCenter.default.removeObserver(token)
+        }
+    }
+
     @IBAction func openColorPickerTapped(_ sender: Any) {
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         guard let colorPickerVC = storyboard.instantiateViewController(withIdentifier: "ColorPicker") as? ColorPickerViewController else { return }
         colorPickerVC.initialColor = view.backgroundColor
-
-        NotificationCenter.default.addObserver(forName: .colorPickerDidPickColor, object: nil, queue: .main) { [weak self] notification in
-            let selectedColor = notification.userInfo?[ColorPickerSelectedColorKey] as? UIColor
-            self?.didPickColor(selectedColor)
-        }
 
         present(colorPickerVC, animated: true, completion: nil)
     }

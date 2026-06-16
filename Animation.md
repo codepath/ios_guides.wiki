@@ -2,6 +2,8 @@
 
 iOS was built from the ground up to support animation. It is absolutely required to maintain the illusion of a touch-based interface.
 
+This guide covers UIKit's `UIView.animate` and Core Animation's `CABasicAnimation`. If you are building a new screen in SwiftUI, animations are driven by state changes via [`withAnimation`](https://developer.apple.com/documentation/swiftui/withanimation(_:_:)) and the [value-based `.animation(_:value:)` view modifier](https://developer.apple.com/documentation/swiftui/view/animation(_:value:)) — see Apple's [SwiftUI animations documentation](https://developer.apple.com/documentation/swiftui/animations) for the modern API. The UIKit APIs below remain the right choice for animating views inside a UIKit hierarchy.
+
 ## Simple Animation with UIKit
 
 Most of the time, you will perform animation by working directly with UIKit. Say you have a view, `myView`, and you want to animate its movement from its current position to a new position, the `myNewFrame` rect. You simply call:
