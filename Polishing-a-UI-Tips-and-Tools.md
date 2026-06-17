@@ -1,13 +1,6 @@
 ## Overview
 
-Building beautiful iOS apps starts with understanding how to approach building a delightful UI and each of the components that contributes:
-
-
-<a href="https://pttrns.com/applications">
-  <img src="https://pttrns.com/applications/2#2913" alt="design" width="250" />&nbsp;
-  <img src="https://pttrns.com/applications/576#7142" alt="design" width="250" />&nbsp;
-  <img src="https://pttrns.com/applications/494?did=1#5279" alt="design" width="250" />
-</a>
+Building beautiful iOS apps starts with understanding how to approach building a delightful UI and each of the components that contributes. For screen-by-screen inspiration, browse curated iOS app screens on [Pttrns](https://www.pttrns.com/) and [Mobbin](https://mobbin.com/).
 
 ## Critical Guidelines
 
@@ -15,9 +8,9 @@ Building beautiful iOS apps starts with understanding how to approach building a
 Be sure to pay attention to the following elements of beautiful visual design. The devil is in the details. Trust that small improvements can make a big difference on the overall experience. Prefer minimalism over too much noise:
 
  - **Colors.** Having three colors (One primary, one secondary, and one accent) used consistently through your app.
- - **Typography.** Using the correct sizes for different information to create a consistent visual hierarchy. Be cautious not to have too many different typo on a same page and UI guidelines!
+ - **Typography.** Using the correct sizes for different information to create a consistent visual hierarchy. Be cautious not to have too many different typefaces on the same page.
  - **Iconography.** Icons should generally be a muted single-color (gray, faded colors) and not be too eye-catching unless they are actions or meant to draw attention.
- - **Spacing.** Make sure you to tighten up spacing of elements. Spacing on the top and bottom should be consistent. Pay attention to proper spacing between elements as well.
+ - **Spacing.** Make sure to tighten up spacing of elements. Spacing on the top and bottom should be consistent. Pay attention to proper spacing between elements as well.
  - **Alignment.** Make sure elements are aligned to a grid. In other words, each view should be aligned to surrounding elements (i.e text to middle of image).
  - **Information.** Having multiple pieces of text that are all near each other in an item that are exactly the same size, color and style is usually not a good practice.
  - **Tabs.** Tabs should be consistent with the background color of the Toolbar above them.
