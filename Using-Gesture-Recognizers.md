@@ -82,7 +82,7 @@ Gesture recognizers call the same selector as it transitions through various sta
 ```swift
 @objc func didPinch(sender: UIPinchGestureRecognizer) {
    // get the scale value from the pinch gesture recognizer
-   let scale = sender.scale 
+   let scale = sender.scale
 }
 ```
 

@@ -1,6 +1,6 @@
 ## Overview
 
-Building beautiful iOS apps starts with understanding how to approach building a delightful UI and each of the components that contributes. For screen-by-screen inspiration, browse curated iOS app screens on [Pttrns](https://www.pttrns.com/) and [Mobbin](https://mobbin.com/).
+Building beautiful iOS apps starts with understanding how to approach building a delightful UI and each of the components that contribute to it. For screen-by-screen inspiration, browse curated iOS app screens on [Pttrns](https://www.pttrns.com/) and [Mobbin](https://mobbin.com/).
 
 ## Critical Guidelines
 
