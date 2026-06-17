@@ -47,7 +47,7 @@ Gesture recognizers call the same selector as it transitions through various sta
 #### Example: Tap gesture recognizer
 
 ```swift
-func didTap(sender: UITapGestureRecognizer) {
+@objc func didTap(sender: UITapGestureRecognizer) {
    let location = sender.location(in: view)
    // User tapped at the point above. Do something with that if you want.
 }
@@ -62,7 +62,7 @@ func didTap(sender: UITapGestureRecognizer) {
 #### Example: Pan gesture recognizer
 
 ```swift
-func didPan(sender: UIPanGestureRecognizer) {
+@objc func didPan(sender: UIPanGestureRecognizer) {
    let location = sender.location(in: view)
    let velocity = sender.velocity(in: view)
    let translation = sender.translation(in: view)
@@ -80,7 +80,7 @@ func didPan(sender: UIPanGestureRecognizer) {
 #### Example: Pinch gesture recognizer
 
 ```swift
-func didPinch(sender: UIPinchGestureRecognizer) {
+@objc func didPinch(sender: UIPinchGestureRecognizer) {
    // get the scale value from the pinch gesture recognizer
    let scale = sender.scale 
 }
@@ -89,7 +89,7 @@ func didPinch(sender: UIPinchGestureRecognizer) {
 #### Example: Screen edge pan gesture recognizer
 
 ```swift
-func didScreenEdgePan(sender: UIScreenEdgePanGestureRecognizer) {
+@objc func didScreenEdgePan(sender: UIScreenEdgePanGestureRecognizer) {
    // Do something when the user does a screen edge pan.
 }
 ```
