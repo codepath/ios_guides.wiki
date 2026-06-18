@@ -28,7 +28,7 @@ The `xcode-select` tool stores the path to one "active" developer directory that
 xcode-select -p
 
 # Point command-line tools at a specific Xcode
-sudo xcode-select -s /Applications/Xcode-16.0.app
+sudo xcode-select -s /Applications/Xcode-16.0.app/Contents/Developer
 
 # Verify
 xcodebuild -version
