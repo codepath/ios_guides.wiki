@@ -68,6 +68,6 @@ If you frequently swap between Xcode versions, the community-maintained [`xcodes
 ## References
 
 * [Installing the command-line tools — Apple Developer Documentation](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/)
-* [Downloading and installing additional Xcode components — Apple Developer Documentation](https://developer.apple.com/documentation/xcode/installing-additional-simulator-runtimes)
+* [Installing additional simulator runtimes — Apple Developer Documentation](https://developer.apple.com/documentation/xcode/installing-additional-simulator-runtimes)
 * [xcode-select(1) man page](https://manpagez.com/man/1/xcode-select/)
 * [xcodereleases.com — community-maintained catalog of Xcode releases](https://xcodereleases.com/)
