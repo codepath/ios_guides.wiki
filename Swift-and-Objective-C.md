@@ -18,4 +18,5 @@ In the bridging header, import any Objective-C header file that you would like t
 
 ## References
 
-- [Using Swift with Cocoa and Objective-C](https://developer.apple.com/library/ios/documentation/swift/conceptual/buildingcocoaapps/MixandMatch.html) (apple.com)
+- [Importing Objective-C into Swift](https://developer.apple.com/documentation/swift/importing-objective-c-into-swift) (apple.com)
+- [Importing Swift into Objective-C](https://developer.apple.com/documentation/swift/importing-swift-into-objective-c) (apple.com)

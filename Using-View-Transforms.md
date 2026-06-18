@@ -35,7 +35,7 @@ view.transform = view.transform.rotated(by: CGFloat.pi * 45 / 180)
 
 ### Applying a Translation Transform
 
-To apply a translation transform, create it as below. In this example, the view will offset by 50 pixels in both the X and Y axis.
+To apply a translation transform, create it as below. In this example, the view will offset by 50 points in both the X and Y axis.
 
 #### Initialize a translation transform
 
