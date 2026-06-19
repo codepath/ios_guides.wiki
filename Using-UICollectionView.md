@@ -2,8 +2,6 @@ Collection views share similarities with table views, however collection views h
 
 <img src="https://i.imgur.com/9ZTVJFt.gif" width="250" />
 
-Download the sample code [here]().
-
 ### Basic Collection View
 
 #### Step 1: Add the Collection View to the View Controller
