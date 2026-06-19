@@ -25,9 +25,12 @@ Register for the UIScrollView scroll event, for example, you can update the UIPa
 
 ```swift
 func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-    // Get the current page based on the scroll offset
-    var page : Int = Int(round(scrollView.contentOffset.x / 320))
-    
+    // Get the current page based on the scroll offset, using the scroll view's
+    // own width as the page width so this works on every device size.
+    let pageWidth = scrollView.bounds.width
+    guard pageWidth > 0 else { return }
+    let page = Int(round(scrollView.contentOffset.x / pageWidth))
+
     // Set the current page, so the dots will update
     pageControl.currentPage = page
 }

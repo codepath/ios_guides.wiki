@@ -10,7 +10,7 @@ Auto Layout is useful when dealing with varying input. Say you're showing a list
 
 Auto Layout can simplify localization. For instance, it's a common pain to size buttons to fit text in languages like German, where words are significantly larger. With Auto Layout, the button can automatically size itself for its content.
 
-Auto Layout is recommended when supporting multiple platforms. Say you want a view flush the tab bar in your universal app. Previously, you might have hardcoded the tab bar height at "49" on iPhone and "56" on iPad; alternately, you could have inspected the current platform's tab bar height at runtime, but that adds complexity. With Auto Layout, you just add a constraint between the view at the "bottom layout guide."
+Auto Layout is recommended when supporting multiple platforms. Say you want a view flush against the tab bar in your universal app. Previously, you might have hardcoded the tab bar height at "49" on iPhone and "56" on iPad; alternately, you could have inspected the current platform's tab bar height at runtime, but that adds complexity. With Auto Layout, you just add a constraint to the view's [`safeAreaLayoutGuide`](https://developer.apple.com/documentation/uikit/uiview/safearealayoutguide), which Apple introduced in iOS 11 as a single replacement for the now-deprecated `topLayoutGuide` and `bottomLayoutGuide` properties on `UIViewController`.
 
 ### Drawbacks
 

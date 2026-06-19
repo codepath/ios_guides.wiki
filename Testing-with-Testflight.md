@@ -27,7 +27,7 @@ We need to archive the app, validate it, and then submit it so that a build of i
 
 ### Step 5: Add User Roles
 
-If you need to add new users to your project go to the Users and Roles section of [App Store Connect](https://appstoreconnect.apple.com). And follow the wizard. Note that the email needs to be the user's AppleID.
+If you need to add new users to your project go to the **Users and Access** section of [App Store Connect](https://appstoreconnect.apple.com) (this section was previously named "Users and Roles"). And follow the wizard. Note that the email needs to be the user's AppleID.
 
 ![Users and Roles|700](https://i.imgur.com/37E2TfW.gif)
 

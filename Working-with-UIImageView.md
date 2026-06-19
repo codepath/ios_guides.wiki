@@ -1,6 +1,6 @@
 ## Overview
 
-Typically images are displayed using the built-in [UIImageView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIImageView_Class). UIImageView supports both displaying a single image as well as animating a series of images.
+Typically images are displayed using the built-in [UIImageView](https://developer.apple.com/documentation/uikit/uiimageview). UIImageView supports both displaying a single image as well as animating a series of images.
 
 ## Usage
 
@@ -18,208 +18,146 @@ Then open the UIImageView properties pane and select the image asset (assuming y
 
 ### Working with UIImages
 
-## Loading Images from the Network with AFNetworking
+## Loading Images from the Network
 
-> **Note:** AFNetworking was deprecated in January 2023 with no further releases planned. For new projects, [Alamofire](https://github.com/Alamofire/Alamofire) is the recommended replacement. The code below is preserved for reference.
+The built-in UIImageView works great when the **image is locally available**, but does not have a built-in API for downloading an image over the network and assigning it to the view. The standard approach today is to use `URLSession` with `async`/`await`; for SwiftUI projects, `AsyncImage` does this in one line; for projects that want the convenience of a UIImageView extension (the role AFNetworking used to fill), [AlamofireImage](https://github.com/Alamofire/AlamofireImage) is the actively-maintained successor.
 
-The built-in UIImageView works great when the **image is locally available**, but doesn't have great support when the image needs to be downloaded over the network. This is where AFNetworking comes in handy. The following steps walk through how to pull in and use AFNetworking for **working with images over the network**.
+### Using URLSession with async/await
 
-### Setup AFNetworking
-
-First, we need to use [[CocoaPods]] to pull in AFNetworking (`pod 'AFNetworking'`).
-
-After a `pod install`, we can now `import AFNetworking` and use the additional methods that are available for UIImageView:
+`URLSession.shared.data(from:)` returns the downloaded `Data` and a `URLResponse`. Decoding the data into a `UIImage` and assigning it to the view is done on the main actor:
 
 ```swift
-import AFNetworking
+class MyViewController: UIViewController {
 
-class myViewController {
-    
-    // Outlet for ImageView
     @IBOutlet weak var myImageView: UIImageView!
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        let myImageUrlString = "https://i.imgur.com/tGbaZCY.jpg"
-
-        // AFNetworking extension to UIImageView that allows
-        // specifying a URL for the image
-        // Swift 3 should use URL instead of NSURL
-        myImageView.setImageWithURL(URL(string: myImageUrlString)!)
+        let imageURL = URL(string: "https://i.imgur.com/tGbaZCY.jpg")!
+        Task { @MainActor in
+            do {
+                let (data, _) = try await URLSession.shared.data(from: imageURL)
+                if let image = UIImage(data: data) {
+                    self.myImageView.image = image
+                }
+            } catch {
+                print("Failed to load image: \(error)")
+            }
+        }
     }
 }
 ```
-```objc
-// DetailViewController.m
-#import "UIKit+AFNetworking.h"
 
-@interface DetailViewController ()
-@end
+The `Task { @MainActor in ... }` block keeps the image assignment on the main thread, which UIKit requires for any view update. `URLSession.shared.data(from:)` requires iOS 15+; for older deployment targets, fall back to the closure-based `URLSession.shared.dataTask(with:)` and hop back to the main queue inside the completion handler.
 
-@implementation DetailViewController
+### Using AsyncImage (SwiftUI)
 
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    
-    NSURL *url = [NSURL URLWithString:@"https://image.tmdb.org/t/p/w500/j0BtDE8M4Q2sJANrQjCosU8N7ji.jpg"];
-    
-    // AFNetworking extension to UIImageView that allows
-    // specifying a URL for the image
-    [self.imageView setImageWithURL:url];
+If you're in SwiftUI, `AsyncImage` (iOS 15+) loads and displays an image from a URL in one line, with placeholder and error states handled for you:
+
+```swift
+AsyncImage(url: URL(string: "https://i.imgur.com/tGbaZCY.jpg")) { image in
+    image.resizable().scaledToFit()
+} placeholder: {
+    ProgressView()
 }
 ```
+
+`AsyncImage` only renders in SwiftUI — for UIKit views you still need the `URLSession` approach above or a third-party library.
+
+### Using AlamofireImage
+
+[AlamofireImage](https://github.com/Alamofire/AlamofireImage) is the image-loading companion to [Alamofire](https://github.com/Alamofire/Alamofire) and is the direct equivalent of AFNetworking's old UIImageView category. It is actively maintained — current release is 4.4, requires Xcode 16+ and iOS 10+, and ships built-in caching, image transitions, and image filters.
+
+Add it via Swift Package Manager (`https://github.com/Alamofire/AlamofireImage`) or [[CocoaPods]] (`pod 'AlamofireImage'`), then:
+
+```swift
+import AlamofireImage
+
+class MyViewController: UIViewController {
+
+    @IBOutlet weak var myImageView: UIImageView!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        let url = URL(string: "https://i.imgur.com/tGbaZCY.jpg")!
+        myImageView.af.setImage(withURL: url)
+    }
+}
+```
+
+The library asynchronously downloads the image, caches it, and assigns it to the view once the request finishes.
+
 ### Improving the User Experience
 
-There are a couple of enhancements that can be done when working with images being pulled from the network to improve the user experience.
+A few enhancements help when working with images pulled from the network.
 
 #### Fading in an Image Loaded from the Network
 
-It can be a little jarring for the user to have images pop into place once they are downloaded from the network. To prevent this, it's a good idea to fade images in as they are downloaded. 
+It can be jarring for the user to have an image pop into place once it has finished downloading. Fading it in smooths the transition:
 
 ```swift
-let imageUrl = "https://i.imgur.com/tGbaZCY.jpg"
-let imageRequest = URLRequest(url: URL(string: imageUrl)!)
+let imageURL = URL(string: "https://i.imgur.com/tGbaZCY.jpg")!
 
-self.myImageView.setImageWithURLRequest(
-    imageRequest,
-    placeholderImage: nil,
-    success: { (imageRequest, imageResponse, image) -> Void in
-        
-        // imageResponse will be nil if the image is cached
-        if imageResponse != nil {
-            print("Image was NOT cached, fade in image")
-            self.myImageView.alpha = 0.0
-            self.myImageView.image = image
-            UIView.animateWithDuration(0.3, animations: { () -> Void in
-                self.myImageView.alpha = 1.0
-            })
-        } else {
-            print("Image was cached so just update the image")
-            self.myImageView.image = image
+Task { @MainActor in
+    do {
+        let (data, _) = try await URLSession.shared.data(from: imageURL)
+        guard let image = UIImage(data: data) else { return }
+        self.myImageView.alpha = 0.0
+        self.myImageView.image = image
+        UIView.animate(withDuration: 0.3) {
+            self.myImageView.alpha = 1.0
         }
-    },
-    failure: { (imageRequest, imageResponse, error) -> Void in
-        // do something for the failure condition
-})
+    } catch {
+        // handle failure
+    }
+}
 ```
-```objc
-NSString *urlString = [NSString stringWithFormat:@"https://image.tmdb.org/t/p/w500/%@", self.movie[@"poster_path"]];
-NSURL *url = [NSURL URLWithString:urlString];
-NSURLRequest *request = [NSURLRequest requestWithURL:url];
 
-__weak MovieCell *weakSelf = self;
-[self.movieImage setImageWithURLRequest:request placeholderImage:nil
-                                success:^(NSURLRequest *imageRequest, NSHTTPURLResponse *imageResponse, UIImage *image) {
-                                    
-                                    // imageResponse will be nil if the image is cached
-                                    if (imageResponse) {
-                                        NSLog(@"Image was NOT cached, fade in image");
-                                        weakSelf.movieImage.alpha = 0.0;
-                                        weakSelf.movieImage.image = image;
-                                        
-                                        //Animate UIImageView back to alpha 1 over 0.3sec
-                                        [UIView animateWithDuration:0.3 animations:^{
-                                            weakSelf.movieImage.alpha = 1.0;
-                                        }];
-                                    }
-                                    else {
-                                        NSLog(@"Image was cached so just update the image");
-                                        weakSelf.movieImage.image = image;
-                                    }
-                                }
-                                failure:^(NSURLRequest *request, NSHTTPURLResponse * response, NSError *error) {
-                                    // do something for the failure condition
-                                }];
+With AlamofireImage, the equivalent is a one-liner via the `imageTransition` parameter:
+
+```swift
+myImageView.af.setImage(
+    withURL: imageURL,
+    placeholderImage: nil,
+    imageTransition: .crossDissolve(0.3)
+)
 ```
 
 #### Loading a Low Resolution Image followed by a High Resolution Image
 
-Since pulling down high resolution images over the network takes time, it's common to first show a low resolution image so the user sees something in the UIImageView and then load the higher resolution image immediately afterwards.
+Since high-resolution images take longer to download, it is common to first show a low-resolution placeholder so the user sees something immediately, then upgrade to the full image as it becomes available. With `async`/`await` this is just two sequential downloads:
 
 ```swift
-let smallImageRequest = URLRequest(url: URL(string: smallImageUrl)!)
-let largeImageRequest = URLRequest(url: URL(string: largeImageUrl)!)
+let smallURL = URL(string: smallImageUrl)!
+let largeURL = URL(string: largeImageUrl)!
 
-self.myImageView.setImageWithURLRequest(
-    smallImageRequest,
-    placeholderImage: nil,
-    success: { (smallImageRequest, smallImageResponse, smallImage) -> Void in
-        
-        // smallImageResponse will be nil if the smallImage is already available
-        // in cache (might want to do something smarter in that case).
-        self.myImageView.alpha = 0.0
-        self.myImageView.image = smallImage;
-        
-        UIView.animateWithDuration(0.3, animations: { () -> Void in
-            
-            self.myImageView.alpha = 1.0
-            
-            }, completion: { (success) -> Void in
-                
-                // The AFNetworking ImageView Category only allows one request to be sent at a time
-                // per ImageView. This code must be in the completion block.
-                self.myImageView.setImageWithURLRequest(
-                    largeImageRequest,
-                    placeholderImage: smallImage,
-                    success: { (largeImageRequest, largeImageResponse, largeImage) -> Void in
-                        
-                        self.myImageView.image = largeImage;
-                        
-                    },
-                    failure: { (request, response, error) -> Void in
-                        // do something for the failure condition of the large image request
-                        // possibly setting the ImageView's image to a default image
-                })
-        })
-    },
-    failure: { (request, response, error) -> Void in
-        // do something for the failure condition
-        // possibly try to get the large image
-})
-```
-```objc
-NSURL *urlSmall = [NSURL URLWithString:@"https://image.tmdb.org/t/p/w200/j0BtDE8M4Q2sJANrQjCosU8N7ji.jpg"];
-NSURL *urlLarge = [NSURL URLWithString:@"https://image.tmdb.org/t/p/w500/j0BtDE8M4Q2sJANrQjCosU8N7ji.jpg"];
+Task { @MainActor in
+    do {
+        // Show the small image first
+        let (smallData, _) = try await URLSession.shared.data(from: smallURL)
+        if let smallImage = UIImage(data: smallData) {
+            self.myImageView.alpha = 0.0
+            self.myImageView.image = smallImage
+            UIView.animate(withDuration: 0.3) {
+                self.myImageView.alpha = 1.0
+            }
+        }
 
-NSURLRequest *requestSmall = [NSURLRequest requestWithURL:urlSmall];
-NSURLRequest *requestLarge = [NSURLRequest requestWithURL:urlLarge];
-
-__weak DetailViewController *weakSelf = self;
-
-[self.imageView setImageWithURLRequest:requestSmall
-                      placeholderImage:nil
-                               success:^(NSURLRequest *request, NSHTTPURLResponse *response, UIImage *smallImage) {
-                                   
-                                   // smallImageResponse will be nil if the smallImage is already available
-                                   // in cache (might want to do something smarter in that case).
-                                   weakSelf.imageView.alpha = 0.0;
-                                   weakSelf.imageView.image = smallImage;
-                                   
-                                   [UIView animateWithDuration:0.3
-                                                    animations:^{
-                                                        
-                                                        weakSelf.imageView.alpha = 1.0;
-                                                        
-                                                    } completion:^(BOOL finished) {
-                                                        // The AFNetworking ImageView Category only allows one request to be sent at a time
-                                                        // per ImageView. This code must be in the completion block.
-                                                        [weakSelf.imageView setImageWithURLRequest:requestLarge
-                                                                              placeholderImage:smallImage
-                                                                                       success:^(NSURLRequest *request, NSHTTPURLResponse *response, UIImage * largeImage) {
-                                                                                            weakSelf.imageView.image = largeImage;
-                                                                              }
-                                                                                       failure:^(NSURLRequest *request, NSHTTPURLResponse *response, NSError *error) {
-                                                                                           // do something for the failure condition of the large image request
-                                                                                           // possibly setting the ImageView's image to a default image
-                                                                                       }];
-                                                    }];
-                               }
-                               failure:^(NSURLRequest *request, NSHTTPURLResponse *response, NSError *error) {
-                                   // do something for the failure condition
-                                   // possibly try to get the large image
-                               }];
+        // Then upgrade to the larger image when it finishes downloading
+        let (largeData, _) = try await URLSession.shared.data(from: largeURL)
+        if let largeImage = UIImage(data: largeData) {
+            self.myImageView.image = largeImage
+        }
+    } catch {
+        // Handle failure (e.g., show a default image)
+    }
+}
 ```
 
 ## References
-* https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIImageView_Class
+* https://developer.apple.com/documentation/uikit/uiimageview
+* https://developer.apple.com/documentation/foundation/urlsession
+* https://developer.apple.com/documentation/swiftui/asyncimage
+* https://github.com/Alamofire/AlamofireImage
