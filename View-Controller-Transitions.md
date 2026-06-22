@@ -164,7 +164,7 @@ If the user completed more than 50% of the gesture, we call `finish()` to finish
 Notice that the value is clamped so that it never reaches 1. If the transition ends on 1, the framework has been shown to show an animation glitch.
 
 ### Further Reading
-* [View Controller Transitions](http://www.objc.io/issue-5/view-controller-transitions.html)
+* [View Controller Transitions](https://www.objc.io/issues/5-ios7/view-controller-transitions)
 * [Custom Transitions on iOS](http://objectivetoast.com/2014/03/17/custom-transitions-on-ios/)
 * [Custom UIViewController Transitions](http://www.teehanlax.com/blog/custom-uiviewcontroller-transitions/)
-* [Custom transitions on iOS 7](https://coderwall.com/p/njtb0q)
+* [Custom transitions on iOS 7](https://coderwall.com/p/njtb0q/custom-transitions-on-ios-7-a-little-bit-about-ux)
