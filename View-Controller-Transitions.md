@@ -28,38 +28,40 @@ You will fill out a delegate method that returns an "Animation Controller" objec
 
 Different types of view controllers ask for the animation controller using different delegate methods:
 
-* Navigation Controller: UINavigationControllerDelegate's `navigationController(_: ​animationControllerForOperation:fromViewController:​toViewController:)`
-* Tab Bar Controller: UITabBarControllerDelegate's `tabBarController(​_:animationControllerForTransitionFromViewController:toViewController:​)`
+* Navigation Controller: `UINavigationControllerDelegate`'s `navigationController(_:animationControllerFor:from:to:)`
+* Tab Bar Controller: `UITabBarControllerDelegate`'s `tabBarController(_:animationControllerForTransitionFrom:to:)`
 * Modals: `UIViewControllerTransitioningDelegate`
-  * Presentation: `animationControllerForPresentedController(_:presentingController:​sourceController:​)`
-  * Dismissal: `animationControllerForDismissedController(_:)`
+  * Presentation: `animationController(forPresented:presenting:source:)`
+  * Dismissal: `animationController(forDismissed:)`
 
 ### The Animation Controller
 
-The animation controller is responsible for simple, non-interactive animations. The name "controller" may be confusing, as it is *not* a subclass of `UIViewcontroller`. It is a protocol with two required methods.
+The animation controller is responsible for simple, non-interactive animations. The name "controller" may be confusing, as it is *not* a subclass of `UIViewController`. It is a protocol with two required methods.
 
-* `transitionDuration(context)`: The duration of your animation
-* `animateTransition(context)`: Your animation logic
+* `transitionDuration(using:)`: The duration of your animation
+* `animateTransition(using:)`: Your animation logic
 
-Your `animateTransition` method must do two things: add the new view controller to the container view, and call `completeTransition(didComplete)` on your transition context object when the transition is complete.
+Your `animateTransition(using:)` method must do two things: add the new view controller to the container view, and call `completeTransition(_:)` on your transition context object when the transition is complete.
 
-Here is a very simple implementation that just fades between view controller:
+Here is a very simple implementation that just fades between view controllers:
 
 ```swift
 class SimpleAnimationController: NSObject, UIViewControllerAnimatedTransitioning {
-    func transitionDuration(transitionContext: UIViewControllerContextTransitioning) -> NSTimeInterval {
+    func transitionDuration(using transitionContext: UIViewControllerContextTransitioning?) -> TimeInterval {
         return 0.35
     }
 
-    func animateTransition(transitionContext: UIViewControllerContextTransitioning) {
-        let fromViewController = transitionContext.viewControllerForKey(UITransitionContextFromViewControllerKey)
-        let toViewController = transitionContext.viewControllerForKey(UITransitionContextToViewControllerKey)!
-        transitionContext.containerView().addSubview(toViewController.view)
+    func animateTransition(using transitionContext: UIViewControllerContextTransitioning) {
+        guard let toViewController = transitionContext.viewController(forKey: .to) else {
+            transitionContext.completeTransition(false)
+            return
+        }
+        transitionContext.containerView.addSubview(toViewController.view)
         toViewController.view.alpha = 0.0
-        UIView.animateWithDuration(0.35, animations: {
+        UIView.animate(withDuration: 0.35, animations: {
             toViewController.view.alpha = 1.0
-            }, completion: { (finished) in
-                transitionContext.completeTransition(!transitionContext.transitionWasCancelled())
+        }, completion: { _ in
+            transitionContext.completeTransition(!transitionContext.transitionWasCancelled)
         })
     }
 }
@@ -68,14 +70,14 @@ class SimpleAnimationController: NSObject, UIViewControllerAnimatedTransitioning
 To wire this up to your view controller:
 
 ```swift
-class MyViewController: UIViewController, UINavigationControllerDelegate  {
+class MyViewController: UIViewController, UINavigationControllerDelegate {
 
     override func awakeFromNib() {
         super.awakeFromNib()
         self.navigationController?.delegate = self
     }
 
-    func navigationController(navigationController: UINavigationController, animationControllerForOperation operation: UINavigationControllerOperation, fromViewController fromVC: UIViewController, toViewController toVC: UIViewController) -> UIViewControllerAnimatedTransitioning? {
+    func navigationController(_ navigationController: UINavigationController, animationControllerFor operation: UINavigationController.Operation, from fromVC: UIViewController, to toVC: UIViewController) -> UIViewControllerAnimatedTransitioning? {
         return SimpleAnimationController()
     }
 }
@@ -87,22 +89,25 @@ Before you can write an interactive transition, make sure you have implemented t
 
 In this example, we'll use a pan gesture to trigger a custom animation for popping off a UINavigationController. To keep everything in one place, we're going to put all the logic in the previous animation controller we've been using. This is a common pattern.
 
-We attach the gesture recognizer, and have it call `didPan` on our transition controller. When we want the interactive animation to kick off, we call `popViewController` as normal.
+We attach the gesture recognizer, and have it call `didPan(_:)` on our transition controller. When we want the interactive animation to kick off, we call `popViewController(animated:)` as normal.
 
 ```swift
 class MyFadeTransition: NSObject, UIViewControllerAnimatedTransitioning {
     unowned var transitioningController: UIViewController
+    var usingGesture: Bool = false
 
-    init(transitioningController: UIViewController){
+    init(transitioningController: UIViewController) {
         self.transitioningController = transitioningController
     }
 
-    func didPan(gesture: UIPanGestureRecognizer){
-        switch (gesture.state){
-        case .Began:
+    @objc func didPan(_ gesture: UIPanGestureRecognizer) {
+        switch gesture.state {
+        case .began:
             self.usingGesture = true
-            self.transitioningController.navigationController?.popViewControllerAnimated(true)
-        // Other gestures states follow...
+            self.transitioningController.navigationController?.popViewController(animated: true)
+        // Other gesture states follow...
+        default:
+            break
         }
     }
 }
@@ -111,18 +116,18 @@ class MyFadeTransition: NSObject, UIViewControllerAnimatedTransitioning {
 Now the view controller will ask the transition delegate for an interactive transition controller. If you return nil, it will just run the previous, non-interactive transition.
 
 ```swift
-func navigationController(navigationController: UINavigationController, interactionControllerForAnimationController animationController: UIViewControllerAnimatedTransitioning) -> UIViewControllerInteractiveTransitioning? {
+func navigationController(_ navigationController: UINavigationController, interactionControllerFor animationController: UIViewControllerAnimatedTransitioning) -> UIViewControllerInteractiveTransitioning? {
     if myInteractiveTransitionAnimation.usingGesture {
-      return myInteractiveTransitionAnimation
+        return myInteractiveTransitionAnimation
     } else {
-      return nil
+        return nil
     }
 }
 ```
 
-We used the flag "usingGestures" so the interactive transition only kicks off if the user is performing a gesture.
+We used the flag `usingGesture` so the interactive transition only kicks off if the user is performing a gesture.
 
-Next, we would implement the `UIViewControllerInteractiveTransitioning` methods. However, Apple has provided a helpful class you can subclass, which makes things easier, and most people use: `UIPercentDrivenInteractiveTransition`. This object runs our simple animation, records the animation, and lets us scrub between points by calling `updateInteractiveTransition(percent)`.
+Next, we would implement the `UIViewControllerInteractiveTransitioning` methods. However, Apple has provided a helpful class you can subclass, which makes things easier, and most people use: `UIPercentDrivenInteractiveTransition`. This object runs our simple animation, records the animation, and lets us scrub between points by calling `update(_:)`.
 
 Here is an abridged version of our code, now subclassing this "Percent Driven" transition.
 
@@ -131,20 +136,20 @@ class MyFadeTransition: UIPercentDrivenInteractiveTransition, UIViewControllerAn
 
     // Previous code omitted
 
-    func didPan(gesture: UIPanGestureRecognizer){
-        let point = gesture.locationInView(transitioningController.view)
-        let percent = fmaxf(fminf(Float(point.x / 300.0), 0.99), 0.0)
-        switch (gesture.state){
-        case .Began:
+    @objc func didPan(_ gesture: UIPanGestureRecognizer) {
+        let point = gesture.location(in: transitioningController.view)
+        let percent = max(min(Float(point.x / 300.0), 0.99), 0.0)
+        switch gesture.state {
+        case .began:
             self.usingGesture = true
-            self.transitioningController.navigationController?.popViewControllerAnimated(true)
-        case .Changed:
-            self.updateInteractiveTransition(CGFloat(percent))
-        case .Ended, .Cancelled:
+            self.transitioningController.navigationController?.popViewController(animated: true)
+        case .changed:
+            self.update(CGFloat(percent))
+        case .ended, .cancelled:
             if percent > 0.5 {
-                self.finishInteractiveTransition()
+                self.finish()
             } else {
-                self.cancelInteractiveTransition()
+                self.cancel()
             }
             self.usingGesture = false
         default:
@@ -154,12 +159,12 @@ class MyFadeTransition: UIPercentDrivenInteractiveTransition, UIViewControllerAn
 }
 ```
 
-If the user completed more than 50% of the gesture, we call `finishInteractiveTransition()` to finish the transition. If the user swiped less, we decide they've abandoned the transition, and call `cancelInteractiveTransition()`.
+If the user completed more than 50% of the gesture, we call `finish()` to finish the transition. If the user swiped less, we decide they've abandoned the transition, and call `cancel()`.
 
 Notice that the value is clamped so that it never reaches 1. If the transition ends on 1, the framework has been shown to show an animation glitch.
 
 ### Further Reading
-* [View Controller Transitions](http://www.objc.io/issue-5/view-controller-transitions.html)
+* [View Controller Transitions](https://www.objc.io/issues/5-ios7/view-controller-transitions)
 * [Custom Transitions on iOS](http://objectivetoast.com/2014/03/17/custom-transitions-on-ios/)
 * [Custom UIViewController Transitions](http://www.teehanlax.com/blog/custom-uiviewcontroller-transitions/)
-* [Custom transitions on iOS 7](https://coderwall.com/p/njtb0q)
+* [Custom transitions on iOS 7](https://coderwall.com/p/njtb0q/custom-transitions-on-ios-7-a-little-bit-about-ux)

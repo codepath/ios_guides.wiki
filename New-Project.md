@@ -29,5 +29,5 @@
 
 The .gitignore file will tell git which files to ignore. Here are a few useful .gitignore templates to start with, depending on if you're using Objective-C or Swift.
 
-- [Objective-C .gitignore](https://raw.githubusercontent.com/github/gitignore/master/Objective-C.gitignore)
-- [Swift .gitignore](https://raw.githubusercontent.com/github/gitignore/master/Swift.gitignore)
+- [Objective-C .gitignore](https://raw.githubusercontent.com/github/gitignore/main/Objective-C.gitignore)
+- [Swift .gitignore](https://raw.githubusercontent.com/github/gitignore/main/Swift.gitignore)

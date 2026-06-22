@@ -43,7 +43,7 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
 
 - When the ScrollView stops, we need to check if the ScrollView has indeed reached the bottom. We will use a conditional statement and the **contentOffset** of the ScrollView to help us tell if the ScrollView has scrolled all the way to the bottom.   
 
-- We will add a [delay method](https://guides.codepath.com/ios/Calling-a-Method-After-Delay) to give the Activity Indicator a moment to animate before we add on the next ImageView to the ScrollView Content.
+- We will [run a block after a delay](https://guides.codepath.com/ios/Calling-a-Method-After-Delay) using `DispatchQueue.main.asyncAfter` so that the Activity Indicator gets a moment to animate before we add the next ImageView to the ScrollView Content.
 
 - When the delay is finished, we will [programmatically create a new Image View](https://guides.codepath.com/ios/Programmatically-Creating-Views), put another copy of our Feed Image in it, and position it directly below the previous ImageView. We will reference the variable we created to keep track of how many ImageViews have been created and multiply it by the height of our ImageView to figure out how far down to place it each time.
 
@@ -62,7 +62,7 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
         if scrollView.contentOffset.y + scrollView.frame.size.height >= scrollView.contentSize.height {
             print("You reached the bottom")
             // Delay for 1 second then...
-            delay(1, closure: { () -> () in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 // Create frame for new imageView, same as feed ImageView
                 let newFrame = self.feedImageView.frame
                 // Create new ImageView with newFrame
@@ -82,7 +82,7 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
                     height: self.feedImageView.frame.size.height + self.numberOfImageViews * newImageView.frame.size.height)
                 // add 1 to scrollViewCount
                 self.numberOfImageViews += 1
-            })
+            }
         }
     }
 ```

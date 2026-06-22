@@ -42,7 +42,7 @@ Note that for the two permissions we are adding for the camera and library acces
 ## Taking a Picture
 
 ### Step 1: Declare that your class implements the required protocols
-- Add `UIImagePickerControllerDelegate` and `UINavigationControllerDelegate` when defining your class or as an [extension](https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/Extensions.html) of your view controller class.
+- Add `UIImagePickerControllerDelegate` and `UINavigationControllerDelegate` when defining your class or as an [extension](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions/) of your view controller class.
 
 ```swift
 class PhotoMapViewController: UIViewController, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
@@ -126,7 +126,7 @@ func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMe
 ## Picking a Picture from the Camera Roll
 
 ### Step 1: Declare that your class implements the required protocols
-- Add `UIImagePickerControllerDelegate` and `UINavigationControllerDelegate` when defining your class or as an [extension](https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/Extensions.html) of your view controller class.
+- Add `UIImagePickerControllerDelegate` and `UINavigationControllerDelegate` when defining your class or as an [extension](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions/) of your view controller class.
 
 ```swift
 class PhotoMapViewController: UIViewController, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
