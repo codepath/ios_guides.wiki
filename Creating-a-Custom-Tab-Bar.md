@@ -121,7 +121,7 @@ buttons[previousIndex].isSelected = false
 let previousVC = viewControllers[previousIndex]
 ```
 
-- Remove the previous ViewController. Because the container is already on screen during a tab swap, UIKit does **not** forward `viewWillDisappear` / `viewDidDisappear` to the outgoing child on its own — automatic forwarding only fires when the *container itself* appears or disappears. To make the child's appearance methods fire correctly, bracket the view removal with `beginAppearanceTransition(false, animated:)` and `endAppearanceTransition()` on the child.
+- Remove the previous ViewController. Because the container is already on screen during a tab swap, UIKit does **not** forward `viewWillDisappear` / `viewDidDisappear` to the outgoing child on its own — automatic forwarding only fires when the *container itself* appears or disappears. To make the child's appearance methods fire correctly, bracket the view removal with `beginAppearanceTransition(_:animated:)` and `endAppearanceTransition()` on the child, passing `false` for the first argument to signal that the child is becoming non-visible.
 
 ```swift
 previousVC.willMove(toParent: nil)
@@ -151,7 +151,7 @@ let vc = viewControllers[selectedIndex]
 addChild(vc)
 ```
 
-- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController, then bracket the `addSubview` call with the same appearance-transition pair used in Step 8 — `beginAppearanceTransition(true, animated:)` fires `viewWillAppear` on the incoming child, and `endAppearanceTransition()` fires `viewDidAppear` once the view is in the hierarchy.
+- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController, then bracket the `addSubview` call with the same appearance-transition pair used in Step 8 — calling `beginAppearanceTransition(_:animated:)` with `true` for the first argument fires `viewWillAppear` on the incoming child, and `endAppearanceTransition()` fires `viewDidAppear` once the view is in the hierarchy.
 
 ```swift
 vc.view.frame = contentView.bounds
