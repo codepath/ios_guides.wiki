@@ -134,7 +134,7 @@ func onPinch(sender: UIPinchGestureRecognizer) {
         //blueSegue is the name we gave our modal segue, this also starts our interactive transition
         performSegue(withIdentifier: "blueSegue", sender: self)
     } else if (sender.state == .changed) {
-        //We are dividing by 7 here since updateInteractiveTransition expects a number between 0 and 1
+        //We are dividing by 7 here since update(_:) expects a number between 0 and 1
         interactiveTransition.update(scale / 7)
     } else if sender.state == .ended {
         if velocity > 0 {
