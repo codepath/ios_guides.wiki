@@ -66,7 +66,7 @@ Still in `viewDidAppear`
 
 ```swift
 captureSession = AVCaptureSession()
-captureSession.sessionPreset = .medium
+captureSession.sessionPreset = .photo
 ```
 ```objc
 self.captureSession = [AVCaptureSession new];

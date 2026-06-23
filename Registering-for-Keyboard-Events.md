@@ -71,7 +71,7 @@ let frame = (notification.userInfo![UIResponder.keyboardFrameEndUserInfoKey] as!
     // do stuff based on the keyboard frame
 ```
  
-Note: If your keyboard does not show when you click within the text field, Go to the Simulator menu and choose: Hardware -> Keyboard -> Toggle Software Keyboard, or use **cmd + k**.
+Note: If your keyboard does not show when you click within the text field, go to the Simulator menu and choose: I/O -> Keyboard -> Toggle Software Keyboard, or use **cmd + k**.
 
 ### Step 7: Move View Back When Keyboard is Hidden
 

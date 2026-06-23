@@ -121,11 +121,13 @@ buttons[previousIndex].isSelected = false
 let previousVC = viewControllers[previousIndex]
 ```
 
-- Remove the previous ViewController
+- Remove the previous ViewController. Because the container is already on screen during a tab swap, UIKit does **not** forward `viewWillDisappear` / `viewDidDisappear` to the outgoing child on its own — automatic forwarding only fires when the *container itself* appears or disappears. To make the child's appearance methods fire correctly, bracket the view removal with `beginAppearanceTransition(_:animated:)` and `endAppearanceTransition()` on the child, passing `false` for the first argument to signal that the child is becoming non-visible.
 
 ```swift
 previousVC.willMove(toParent: nil)
+previousVC.beginAppearanceTransition(false, animated: false)
 previousVC.view.removeFromSuperview()
+previousVC.endAppearanceTransition()
 previousVC.removeFromParent()
 ```
 
@@ -149,14 +151,16 @@ let vc = viewControllers[selectedIndex]
 addChild(vc)
 ```
 
-- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController and add it as a subview of the ``contentView``.
+- Adjust the size of the ViewController view you are adding to match the ``contentView`` of your tabBarViewController, then bracket the `addSubview` call with the same appearance-transition pair used in Step 8 — calling `beginAppearanceTransition(_:animated:)` with `true` for the first argument fires `viewWillAppear` on the incoming child, and `endAppearanceTransition()` fires `viewDidAppear` once the view is in the hierarchy.
 
 ```swift
 vc.view.frame = contentView.bounds
+vc.beginAppearanceTransition(true, animated: false)
 contentView.addSubview(vc.view)
+vc.endAppearanceTransition()
 ```
 
-- Notify the child that the containment change is complete by calling ``didMove(toParent: self)``. This is a containment callback (it does not itself invoke ``viewDidAppear``) and should always be called after the child's view has been added to the parent's view hierarchy.
+- Notify the child that the containment change is complete by calling ``didMove(toParent: self)``. This is a containment callback (it does not itself invoke ``viewDidAppear``, which is why we drove the appearance transition explicitly above) and should always be called after the child's view has been added to the parent's view hierarchy.
 
 ```swift
 vc.didMove(toParent: self)
@@ -166,11 +170,17 @@ vc.didMove(toParent: self)
 
 We will probably want to set a default tab to be initiated when we start our app for the first time. You can specify what tab you want to start with by setting the initial value of, ``selectedIndex``. Since we set the initial value of ``selectedIndex`` to ``0``, our app will load with the **1st** tab initiated.
 
-- Within the ``viewDidLoad`` method, near the bottom, set the button state and call the ``didPressTab`` method. We will plug in ``buttons[selectedIndex]`` as arguments in the ``didPressTab`` method to specify the initial button, since we haven't actually "tapped" a button yet and there is no ``sender`` to access.
+On the very first load there is no previously-attached child to remove, so we do *not* route through ``didPressTab`` (that would drive a spurious `viewWillDisappear` / `viewDidDisappear` pair on the initial ViewController before its first appearance). Instead, attach the initial child directly with ``addChild`` / ``addSubview`` / ``didMove`` — and **without** the manual `beginAppearanceTransition` / `endAppearanceTransition` pair used in Steps 8 and 9. The container itself is not yet on screen during ``viewDidLoad``, so by default UIKit will forward the first ``viewWillAppear`` / ``viewDidAppear`` to any child already in the hierarchy when the container appears (see ``shouldAutomaticallyForwardAppearanceMethods``, which defaults to `true`). Calling the manual transition pair here would fire those appearance callbacks on the child before the container itself has appeared.
+
+- Within the ``viewDidLoad`` method, near the bottom, set the button state and add the initial child:
 
 ```swift
 buttons[selectedIndex].isSelected = true
-didPressTab(buttons[selectedIndex])
+let initialVC = viewControllers[selectedIndex]
+addChild(initialVC)
+initialVC.view.frame = contentView.bounds
+contentView.addSubview(initialVC.view)
+initialVC.didMove(toParent: self)
 ``` 
 
 ### Step 11: Run Your App!!!  
