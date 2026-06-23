@@ -170,7 +170,7 @@ vc.didMove(toParent: self)
 
 We will probably want to set a default tab to be initiated when we start our app for the first time. You can specify what tab you want to start with by setting the initial value of, ``selectedIndex``. Since we set the initial value of ``selectedIndex`` to ``0``, our app will load with the **1st** tab initiated.
 
-On the very first load there is no previously-attached child to remove, so we do *not* route through ``didPressTab`` (that would drive a spurious `viewWillDisappear` / `viewDidDisappear` pair on the initial ViewController before its first appearance). Instead, run the "add new child" code path from Step 9 directly against ``viewControllers[selectedIndex]``.
+On the very first load there is no previously-attached child to remove, so we do *not* route through ``didPressTab`` (that would drive a spurious `viewWillDisappear` / `viewDidDisappear` pair on the initial ViewController before its first appearance). Instead, attach the initial child directly with ``addChild`` / ``addSubview`` / ``didMove`` — and **without** the manual `beginAppearanceTransition` / `endAppearanceTransition` pair used in Steps 8 and 9. The container itself is not yet on screen during ``viewDidLoad``, so by default UIKit will forward the first ``viewWillAppear`` / ``viewDidAppear`` to any child already in the hierarchy when the container appears (see ``shouldAutomaticallyForwardAppearanceMethods``, which defaults to `true`). Calling the manual transition pair here would fire those appearance callbacks on the child before the container itself has appeared.
 
 - Within the ``viewDidLoad`` method, near the bottom, set the button state and add the initial child:
 
@@ -179,9 +179,7 @@ buttons[selectedIndex].isSelected = true
 let initialVC = viewControllers[selectedIndex]
 addChild(initialVC)
 initialVC.view.frame = contentView.bounds
-initialVC.beginAppearanceTransition(true, animated: false)
 contentView.addSubview(initialVC.view)
-initialVC.endAppearanceTransition()
 initialVC.didMove(toParent: self)
 ``` 
 
