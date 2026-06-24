@@ -90,6 +90,7 @@ Click on your map view and then check Shows User Location in the Attributes Insp
 Once permission has been granted, ask Core Location for the user's location. For "center the map on the user once" the simplest API is [`requestLocation()`](https://developer.apple.com/documentation/corelocation/cllocationmanager/requestlocation()) (iOS 9+), which delivers a single fix via `locationManager(_:didUpdateLocations:)` and then stops. Reach for `startUpdatingLocation()` only when you genuinely need a continuous stream (e.g., real-time tracking) and remember to pair it with `stopUpdatingLocation()`. Either way, the iOS 14+ delegate method [`locationManagerDidChangeAuthorization(_:)`](https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate/locationmanagerdidchangeauthorization(_:)) is the modern callback for authorization changes — it replaces the deprecated `locationManager(_:didChangeAuthorization:)` and fires on the initial decision as well as any later status or accuracy change.
 
 ```swift
+@available(iOS 14.0, *)
 func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
     switch manager.authorizationStatus {
     case .authorizedWhenInUse, .authorizedAlways:
