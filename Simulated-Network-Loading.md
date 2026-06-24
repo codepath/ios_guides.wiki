@@ -12,11 +12,9 @@ Unlike the `viewDidLoad` method, the `viewWillAppear` and `viewDidAppear` are ca
 
 ## Use Case 1: Simulate Screen Loading 
 
-### Step 1: Add Delay Method
+### Step 1: How We'll Delay
 
-We have created a delay method for you to use, download this [Common.swift](https://www.dropbox.com/s/mzfmjlvv863x95e/Common.swift?dl=0) file and add it to your project. 
-
-Alternatively, you can copy and paste the delay function directly in your Swift ViewController file [Add the Delay Method](https://github.com/codepath/ios_guides/wiki/Calling-a-Method-After-Delay#step-1-add-the-delay-method)
+To simulate the loading delay we'll call [`DispatchQueue.main.asyncAfter(deadline:execute:)`](https://developer.apple.com/documentation/dispatch/dispatchqueue/asyncafter(deadline:execute:)) directly from the view controller — no helper file required. See [[Calling a Method After Delay|Calling-a-Method-After-Delay]] for more background.
  
 ### Step 2: Add/Configure Activity Indicator
 It's super easy to take any ViewController you already have setup and incorporate simulated loading.
@@ -51,7 +49,7 @@ When the ViewController finally does "appear", delay for 2 seconds before stoppi
 override func viewDidAppear(_ animated: Bool) {
    super.viewDidAppear(animated)
    // Delay for 2 seconds before...
-   delay(2) { () -> () in
+   DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
       // show the feed ImageView
       self.feedImageView.isHidden = false
       // Stop the activity indicator
@@ -60,6 +58,6 @@ override func viewDidAppear(_ animated: Bool) {
 }
 ```
 
-**NOTE** the variables within the delay closure require, `self.`, but don't worry, if you forget Xcode will let you know and offer to fix the issue :)  
+**NOTE** the variables within the `asyncAfter` closure require `self.`, but don't worry — if you forget, Xcode will let you know and offer to fix the issue :)  
 
 ### Step 5: Run Your App!

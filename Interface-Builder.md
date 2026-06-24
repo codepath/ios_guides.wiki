@@ -21,7 +21,7 @@ guard let myFirstView = cameraControlViews.first as? UIView else {
 
 ### Storyboard
 
-*Storyboards* are a newer technology than xibs. Storyboards focus on entire screens and user flows. You may be able to do similar things with a `xib` (with some heavy lifting), but since storyboards understanding how view controllers and navigation fit together, they have more features.
+*Storyboards* are a newer technology than xibs. Storyboards focus on entire screens and user flows. You may be able to do similar things with a `xib` (with some heavy lifting), but since storyboards understand how view controllers and navigation fit together, they have more features.
 
 For instance, creating a settings screen programmatically results in a lot of boilerplate. You write a long `switch` statement to track each row in your list, and coordinate with cell dequeuing to show the right row. Storyboards have a "Static Cells" feature, cutting this work down to minutes.
 
@@ -105,7 +105,7 @@ Interface Builder and Storyboards are analogous to an agile web framework like R
 
 ## Troubleshooting
 
-If you rename an outlet in your source code, you must update your xib/storyboard. It is pointing the old name, and it will fail to load if it isn't available. Delete the connection, and reconnect it.
+If you rename an outlet in your source code, you must update your xib/storyboard. It is pointing at the old name, and it will fail to load if it isn't available. Delete the connection, and reconnect it.
 
 ## References
 
