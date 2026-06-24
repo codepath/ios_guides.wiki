@@ -81,16 +81,29 @@ Edit the Info.plist to tell users why we're requesting their location:
 Click on Info.plist and add a new row with key: NSLocationWhenInUseUsageDescription and value: To show your location on the map
 ![Info.plist](https://i.imgur.com/2hz5Mok.png)
 
+Starting in iOS 14, the system permission prompt also exposes a **Precise Location** toggle the user can turn off, granting your app reduced-accuracy results (recomputed roughly a few times per hour) instead of the device's full GPS fix. After authorization, check both `manager.authorizationStatus` and `manager.accuracyAuthorization` — the latter is a [`CLAccuracyAuthorization`](https://developer.apple.com/documentation/corelocation/claccuracyauthorization) value of either `.fullAccuracy` or `.reducedAccuracy`. If a particular workflow needs full accuracy (e.g., turn-by-turn directions), add an `NSLocationTemporaryUsageDescriptionDictionary` entry to Info.plist with a purpose key and call [`requestTemporaryFullAccuracyAuthorization(withPurposeKey:)`](https://developer.apple.com/documentation/corelocation/cllocationmanager/requesttemporaryfullaccuracyauthorization(withpurposekey:)) (iOS 14+) to ask the user to upgrade just that workflow. To default a new app to reduced accuracy on the first prompt (so the user never sees the toggle initially), set the `NSLocationDefaultAccuracyReduced` Boolean to `true` in Info.plist.
+
 To show the user's location on the map:
 Click on your map view and then check Shows User Location in the Attributes Inspector  
 ![Show User Location](https://i.imgur.com/CAChYxf.png)
 
-Go to the user's location when permission has been given. Note: `locationManager(_:didChangeAuthorization:)` was deprecated in iOS 14 in favor of [`locationManagerDidChangeAuthorization(_:)`](https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate/locationmanagerdidchangeauthorization(_:)), which reads `manager.authorizationStatus` directly. For new code, prefer the new method.
+Once permission has been granted, ask Core Location for the user's location. For "center the map on the user once" the simplest API is [`requestLocation()`](https://developer.apple.com/documentation/corelocation/cllocationmanager/requestlocation()) (iOS 9+), which delivers a single fix via `locationManager(_:didUpdateLocations:)` and then stops. Reach for `startUpdatingLocation()` only when you genuinely need a continuous stream (e.g., real-time tracking) and remember to pair it with `stopUpdatingLocation()`. Either way, the iOS 14+ delegate method [`locationManagerDidChangeAuthorization(_:)`](https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate/locationmanagerdidchangeauthorization(_:)) is the modern callback for authorization changes — it replaces the deprecated `locationManager(_:didChangeAuthorization:)` and fires on the initial decision as well as any later status or accuracy change.
 
 ```swift
-func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-    if status == CLAuthorizationStatus.authorizedWhenInUse {
-        locationManager.startUpdatingLocation()
+func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    switch manager.authorizationStatus {
+    case .authorizedWhenInUse, .authorizedAlways:
+        // manager.accuracyAuthorization is .fullAccuracy or .reducedAccuracy.
+        // Branch here if your feature requires full accuracy.
+        manager.requestLocation()
+    case .denied, .restricted:
+        // Surface UI explaining the user needs to enable location in Settings.
+        break
+    case .notDetermined:
+        // Waiting for the user to respond to the prompt.
+        break
+    @unknown default:
+        break
     }
 }
 
@@ -101,7 +114,15 @@ func locationManager(_ manager: CLLocationManager, didUpdateLocations locations:
         mapView.setRegion(region, animated: false)
     }
 }
+
+func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+    // requestLocation() requires this delegate method — it surfaces failures
+    // such as the request timing out before a fix is available.
+    print("Location request failed: \(error)")
+}
 ```
+
+If your deployment target still includes iOS 13 or earlier, also implement the deprecated `locationManager(_:didChangeAuthorization:)` for those older releases and read the status from its parameter; the iOS 14+ delegate above is the one the system prefers on current SDKs.
 
 ### Set current location in iPhone simulator
 In the simulator, select Debug > Location
