@@ -60,7 +60,7 @@ dismiss(animated: true, completion: nil)
 
 Sometimes, you may want to present different View Controllers dynamically based on certain conditions in code or you may want to show a View Controller directly, without using the storyboard Segue.
 
-To do so, first instantiate the View Controller using its storyboard Id as below:
+To do so, first instantiate the View Controller using its storyboard ID as below:
 
 ```swift
 let mainStoryboard = UIStoryboard(name: "Main", bundle: nil)

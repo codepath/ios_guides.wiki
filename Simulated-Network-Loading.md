@@ -58,6 +58,6 @@ override func viewDidAppear(_ animated: Bool) {
 }
 ```
 
-**NOTE** the variables within the `asyncAfter` closure require, `self.`, but don't worry, if you forget Xcode will let you know and offer to fix the issue :)  
+**NOTE** the variables within the `asyncAfter` closure require `self.`, but don't worry — if you forget, Xcode will let you know and offer to fix the issue :)  
 
 ### Step 5: Run Your App!
