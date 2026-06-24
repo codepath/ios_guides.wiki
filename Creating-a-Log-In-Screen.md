@@ -84,7 +84,7 @@ Now, let's look at some common things you might want to do in the case that the 
 - Within the conditional statement, if the Email and Password have been entered correctly, you can tell your UIActivityIndicatorView to stop animating `loginIndicator.stopAnimating()` and take the user to the next screen using `performSegue(withIdentifier: "yourSegue", sender: nil)` 
    - **NOTE:** You will need to create a modal Segue and give it an ID. [Create the Segue](https://github.com/codepath/ios_guides/wiki/Using-Modal-Transitions#step-1-create-the-segue), [Triggering the Transition Manually](https://github.com/codepath/ios_guides/wiki/Using-Modal-Transitions#triggering-the-transition-manually)
 - Within the conditional statement, if the Email or Password are incorrect, stop the UIActivityIndicatorView from animating, `loginIndicator.stopAnimating()` and create/show an alert telling the user that "email or password is incorrect". [Using UIAlertController](https://guides.codepath.com/ios/Using-UIAlertController)
-- You will need to put the above code within a delay method to give the UIActivityIndicatorView time to animate. Add this [Common.swift](https://www.dropbox.com/s/mzfmjlvv863x95e/Common.swift?dl=0) file to your project. [Use the Delay Method](https://github.com/codepath/ios_guides/wiki/Calling-a-Method-After-Delay#step-2-use-the-delay-method)   
+- You will need to wrap the above code in a short delay so the user can see the activity indicator animate. Use [`DispatchQueue.main.asyncAfter(deadline:execute:)`](https://developer.apple.com/documentation/dispatch/dispatchqueue/asyncafter(deadline:execute:)) — see [[Calling a Method After Delay|Calling-a-Method-After-Delay]] for details.
 
 Example `didPressLogin` method might look like this...
 
@@ -96,25 +96,25 @@ Example `didPressLogin` method might look like this...
         loginButton.isSelected = true
         // If both the email and password fields match what we are looking for...
         if emailField.text == "Text we are looking for" && passwordField.text == "Other text we are looking for" {
-            // Delay for 2 second.
-            delay(2, closure: { () -> () in
+            // Delay for 2 seconds.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                 // Stop animating the activity indicator.
                 self.loginIndicator.stopAnimating()
                 // Set the button state back to default, "Not Selected".
                 self.loginButton.isSelected = false
                 // perform the Segue to the next screen.
                 self.performSegue(withIdentifier: "yourSegue", sender: nil)
-            })
+            }
         // Otherwise, email or password are incorrect so...
         } else {
-            // Delay for 2 second
-            delay(2, closure: { () -> () in
+            // Delay for 2 seconds.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                 // Stop animating the activity indicator.
                 self.loginIndicator.stopAnimating()
                 // Set the button state back to default, "Not Selected".
                 self.loginButton.isSelected = false
                 // Create and Show UIAlertController...see guide, Using UIAlertController
-            })
+            }
         }
     }
 ```
