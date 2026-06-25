@@ -156,7 +156,7 @@ The following example will take a tapped Annotation's coordinate, and use it to 
 ```swift
 func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {
     guard let coordinate = view.annotation?.coordinate else { return }
-    guard let appleMapsURL = URL(string: "http://maps.apple.com/?q=\(coordinate.latitude),\(coordinate.longitude)") else { return }
+    guard let appleMapsURL = URL(string: "https://maps.apple.com/?q=\(coordinate.latitude),\(coordinate.longitude)") else { return }
     UIApplication.shared.open(appleMapsURL, options: [:], completionHandler: nil)
 }
 

@@ -31,7 +31,7 @@ The result is an `Optional<UIWindow>`. It will be `nil` early in launch (before 
 
 ### Step 2: Adding a View
 
-The coordinate (0,0) of the window is at the top left of the phone. Its sometimes useful to get the coordinate of an existing view in the coordinate system of the window. That will account for things like the status bar and the navigation bar.
+The coordinate (0,0) of the window is at the top left of the phone. It's sometimes useful to get the coordinate of an existing view in the coordinate system of the window. That will account for things like the status bar and the navigation bar.
 
 For example, if there is an image view embedded in some other view, you can get its frame in the coordinate system of the window by doing the following:
 
