@@ -40,7 +40,7 @@ Your app may provide services to the OS, and other apps. For instance, you can r
 
 With iOS 8, there are a number of new extensions available. You can add content to Notification Center, provide custom keyboards, or add a new sharing option. These extensions are run independent of your main app, but they are bundled within your main app.
 
-More: [Understand How an App Extension Works](https://developer.apple.com/library/prerelease/ios/documentation/General/Conceptual/ExtensibilityPG/ExtensionOverview.html)
+More: [App and system extensions](https://developer.apple.com/documentation/technologyoverviews/app-extensions) (Apple's current overview, which supersedes the archived [App Extension Programming Guide](https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/ExtensionOverview.html))
 
 # System Frameworks
 
