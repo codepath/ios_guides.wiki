@@ -175,7 +175,7 @@ NSURLSessionDataTask *task = [session dataTaskWithRequest:request
 ```  
 
 ### Codable  
-[Codable](https://developer.apple.com/documentation/swift/codable) is Apple's latest powerful contribution to efforts to better improve the built-in networking libraries available to iOS and Mac OS engineers. Codable is actually a typealias for [Encodable and Decodable](https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types) protocols that allows you to quickly decode and encode external representations (such as JSON strings) as native Structs in Swift.  
+[Codable](https://developer.apple.com/documentation/swift/codable) is Apple's latest powerful contribution to efforts to better improve the built-in networking libraries available to iOS and Mac OS engineers. Codable is actually a typealias for [Encodable and Decodable](https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types) protocols that allows you to quickly decode and encode external representations (such as JSON strings) as native Structs in Swift.  
 Before Codable was introduced to the Swift language in Swift 4, many developers had to rely on third party frameworks or building their own JSON decoding code which required a lot of boilerplate code. However, with the introduction of Codable, it's actually really easy to write 100% Swift networking code! Let's give it a try!  
   
 Let's assume you are implementing a movie list viewing application that retrieves a list of movies from a server to show the user, with the following JSON response.  
