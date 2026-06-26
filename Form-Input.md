@@ -64,7 +64,7 @@ our `PreferencesTableViewController`.
 _NB: In practice, you might instead opt to use the [iOS Settings
 Bundle][settingsbundle] feature when creating a preferences page._
 
-[settingsbundle]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/UserDefaults/Preferences/Preferences.html#//apple_ref/doc/uid/10000059i-CH6-SW5
+[settingsbundle]: https://developer.apple.com/documentation/foundation/building-a-settings-bundle-for-your-app
 
 <a href="https://imgur.com/jt3Pmf6"><img src="https://i.imgur.com/jt3Pmf6.gif" title="source: imgur.com" /></a>
 
@@ -74,7 +74,7 @@ are connected to `@IBOutlets` in our `PreferencesTableViewController`.
 The preferences table view controller also has "Save" and "Cancel"
 buttons connected to unwind segues in our main `ViewController`.
 
-[uiswitch]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISwitch_Class/index.html
+[uiswitch]: https://developer.apple.com/documentation/uikit/uiswitch
 
 <a href="https://imgur.com/rF4Ww3W"><img src="https://i.imgur.com/rF4Ww3W.png" title="source: imgur.com" /></a>
 

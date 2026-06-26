@@ -250,7 +250,7 @@ segue is a way for a view controller to respond to an event by
 navigating back to the view controller that caused it to be loaded.  In
 the context of navigation controllers, this means the view
 controller that is one below the current view controller on the
-navigation stack. You can read more about on Apple Developer about [Dismissing a view controller with an unwind segue](https://developer.apple.com/documentation/uikit/resource_management/dismissing_a_view_controller_with_an_unwind_segue) and [Using Unwind Segues](https://developer.apple.com/library/archive/technotes/tn2298/_index.html).
+navigation stack. You can read more on Apple Developer about [Dismissing a view controller with an unwind segue](https://developer.apple.com/documentation/uikit/dismissing-a-view-controller-with-an-unwind-segue) and [Using Unwind Segues](https://developer.apple.com/library/archive/technotes/tn2298/_index.html).
 
 First off, we'll need a way for the user to indicate they want to save
 the change.  We can add a button to the right side of the navigation bar
