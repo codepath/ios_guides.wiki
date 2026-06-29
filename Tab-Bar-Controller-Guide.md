@@ -13,15 +13,14 @@ different views of the same backing data.  Tab bar controllers also have
 the built-in ability to display a "More..." interface when more than 5
 tabs are added.  They can also let the user customize which tabs are
 shown by on the main tab bar when there are more than 5 tabs.  An
-example of this behavior is found in the standard iOS "Music" app
-(previously "iTunes").
+example of this behavior is found in the standard iOS "Music" app.
 
 This guide covers common use cases for tab bar controllers.  A more in
 depth guide by Apple can be found [here][tabbarcontrollers]
 
-[tabbarcontrollers]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/TabBarControllers.html#//apple_ref/doc/uid/TP40011313-CH3-SW8
-[viewcontrollersprop]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITabBarController_Class/#//apple_ref/occ/instp/UITabBarController/viewControllers
-[uitabbarcontroller]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITabBarController_Class/
+[tabbarcontrollers]: https://developer.apple.com/documentation/uikit/uitabbarcontroller
+[viewcontrollersprop]: https://developer.apple.com/documentation/uikit/uitabbarcontroller/viewcontrollers
+[uitabbarcontroller]: https://developer.apple.com/documentation/uikit/uitabbarcontroller
 
 In order to demonstrate basic functionality of the `UITabBarController`
 we will build a very basic clone of the standard iOS "Clock" app.  Our

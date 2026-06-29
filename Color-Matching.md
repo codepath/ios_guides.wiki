@@ -5,7 +5,7 @@ You may have noticed that the native color picker in Xcode seems a little off so
 - Set Digital Color Meter to sRGB 
 
 ### Step 2: Pick a Color
-- Hover over the color you want and use, **cmd + L** to lock in color.
+- Hover over the color you want, and use **cmd + L** to lock in color.
 
 ### Step 3: Configure Xcode Color
 - Choose "Other" from the dropdown color menu.  
