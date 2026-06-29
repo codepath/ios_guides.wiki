@@ -223,7 +223,7 @@ Slide out trays, Hamburger menus, and any other view you want to move by sliding
 The following steps describe the process of creating a **vertically** sliding Tray. If you would like to make a Hamburger style **horizontally** sliding View, use the same concepts described below, but use the x-components of the translation in place the y-components. If you want a view that can be panned in all directions, use both x and y-components of the translation.
 
 ### Step 1: Add a UIView to Serve as Your Tray
-- You can [add a View in Storyboard](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-parent-view) or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
+- You can [add a View in Storyboard](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-superview) or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
 - If you added a view in Storyboard, create an outlet for your view. We will name the outlet `trayView`.
  
 ### Step 2: Add and Configure your Pan Gesture Recognizer.
@@ -330,7 +330,7 @@ This Use-Case will explore using multiple gesture recognizers simultaneously to 
 
 ### Step 1: Add an ImageView
 
-- You can [add an ImageView from The Media Library](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-parent-view) to the Storyboard or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
+- You can [add an ImageView from The Media Library](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-superview) to the Storyboard or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
 - Make sure that the Image View has **user interaction enabled**.
 
 ### Step 2: Add and Configure the Gesture Recognizers
@@ -349,7 +349,6 @@ Within the `didPinch` method...
 - Access the **scale** parameter of the Pinch Gesture Recognizer and store it in a constant.
 - Access the view that was pinched and store it in a constant.
    - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
-- Store the previous transform state of the imageView in a constant.
 - Modify the scale component of the imageView's transform property.
    - NOTE: We use the instance method `scaledBy(x:y:)` instead of the initializer `CGAffineTransform(scaleX:y:)`. This is because `scaledBy(x:y:)` returns a new transform built on top of the existing transform, whereas `CGAffineTransform(scaleX:y:)` would overwrite it completely. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
 - Set the scale of the UIPinchGestureRecognizer back to 1.
@@ -372,7 +371,6 @@ Within the `didRotate` method...
 - Access the **rotation** parameter of the Rotation Gesture Recognizer and store it in a constant.
 - Access the view that was rotated and store it in a constant.
    - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
-- Store the current transform state of the imageView
 - Modify the rotation component of the imageView's transform property.
    - NOTE: We use the instance method `rotated(by:)` instead of the initializer `CGAffineTransform(rotationAngle:)` for the same reasons we chose our scale transform method. [Combining Transforms](https://guides.codepath.com/ios/Using-View-Transforms#combining-transforms)
 - Set the rotation of the UIRotationGestureRecognizer back to 0.  

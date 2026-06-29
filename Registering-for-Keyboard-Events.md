@@ -23,8 +23,8 @@ NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillHideNoti
 
 In this use case, we want to move several views the same offset amount when the keyboard is shown. To avoid having to animate each view individually, we can contain all the views inside another view.
 
-- [Add the superview](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-parent-view).
-- [Add the subviews](https://guides.codepath.com/ios/Creating-Nested-Views#step-2-nest-the-child-views).
+- [Add the superview](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-superview).
+- [Add the subviews](https://guides.codepath.com/ios/Creating-Nested-Views#step-2-add-the-subviews).
 
 ### Step 3: Create Outlets For the Views You Want to Offset.
 

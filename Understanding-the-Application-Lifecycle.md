@@ -24,8 +24,8 @@ For example:
             didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
         self.window = UIWindow(frame: UIScreen.main.bounds)
-        self.rootViewController = ViewController()
-        self.window?.rootViewController = self.rootViewController
+        let rootViewController = ViewController()
+        self.window?.rootViewController = rootViewController
         self.window?.makeKeyAndVisible()
         
         return true

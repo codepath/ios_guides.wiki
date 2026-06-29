@@ -6,7 +6,7 @@ Interactive Gestures can really bring your UI to life! In this guide we will exp
 Slide out trays, Hamburger menus, and any other view you want to move by sliding your finger can be configured using a UIPanGesture Recognizer.
 
 ### Step 1: Add a UIView to Serve as Your Tray
-- You can [add a View in Storyboard](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-parent-view) or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
+- You can [add a View in Storyboard](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-superview) or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
 - If you added a view in Storyboard, create an outlet for your view. We will name the outlet `trayView`.
  
 ### Step 2: Add and Configure your Pan Gesture Recognizer.
@@ -112,7 +112,7 @@ This Use-Case will explore using multiple gesture recognizers simultaneously to 
 
 ### Step 1: Add an ImageView
 
-- You can [add an ImageView from The Media Library](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-parent-view) to the Storyboard or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
+- You can [add an ImageView from The Media Library](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-superview) to the Storyboard or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
 - Make sure that the Image View has **user interaction enabled**.
 
 ### Step 2: Add and Configure the Gesture Recognizers
