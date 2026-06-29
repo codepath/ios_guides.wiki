@@ -19,7 +19,7 @@ To simulate the loading delay we'll call [`DispatchQueue.main.asyncAfter(deadlin
 ### Step 2: Add/Configure Activity Indicator
 It's super easy to take any ViewController you already have setup and incorporate simulated loading.
 
-- In the case that you have a ScrollView with an "Feed" ImageView, nest the Activity Indicator inside the ScrollView alongside the "Feed" ImageView. [UIActivityIndicatorView](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView), [Nest the Child View](https://github.com/codepath/ios_guides/wiki/Creating-Nested-Views#step-2-add-the-subviews)  
+- In the case that you have a ScrollView with a "Feed" ImageView, nest the Activity Indicator inside the ScrollView alongside the "Feed" ImageView. [UIActivityIndicatorView](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView), [Add the Subviews](https://github.com/codepath/ios_guides/wiki/Creating-Nested-Views#step-2-add-the-subviews)  
 ![Activity Doc Outline](https://i.imgur.com/TVB7y4G.png) 
 
 - Make sure you select, **Hides When Stopped** in The Activity Indicator Attributes Inspector.  
