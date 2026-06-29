@@ -40,7 +40,7 @@ If you want to run code after the animation has finished, you can use the animat
 ```swift
 UIView.animate(withDuration: 0.3, animations: { 
     // Animate view properties here...
-    }) { (Bool) in
+    }) { (finished) in
         // Code to run after animation has finished...
 }
 ```

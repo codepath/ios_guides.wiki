@@ -5,8 +5,8 @@ It is sometimes necessary to programmatically create views. Follow the steps bel
 First, decide where you want the view to be and how large you want it to be. Create a frame with the desired dimensions and use that frame to create the view. After you create the view, configure any properties that you want.
 
 ```swift
-var frame = CGRect(x: 0, y: 0, width: 100, height: 100)
-var blueView = UIView(frame: frame)
+let frame = CGRect(x: 0, y: 0, width: 100, height: 100)
+let blueView = UIView(frame: frame)
 blueView.backgroundColor = UIColor.blue
 
 ```
@@ -14,8 +14,8 @@ blueView.backgroundColor = UIColor.blue
 For example, to create an image view, do the following:
 
 ```swift
-var frame = CGRect(x: 0, y: 0, width: 100, height: 100)
-var imageView = UIImageView(frame: frame)
+let frame = CGRect(x: 0, y: 0, width: 100, height: 100)
+let imageView = UIImageView(frame: frame)
 imageView.image = UIImage(named: "smiley_face")
 imageView.isUserInteractionEnabled = true
 
