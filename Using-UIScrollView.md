@@ -96,7 +96,7 @@ func viewForZooming(in scrollView: UIScrollView) -> UIView? {
 ```
 
 ```objc
-(UIView *)viewForZoomingInScrollView:(UIScrollView* )scrollView {
+- (UIView *)viewForZoomingInScrollView:(UIScrollView *)scrollView {
   return self.imageView;
 }
 ```

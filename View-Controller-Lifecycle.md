@@ -81,12 +81,12 @@
 - You usually override this method to stop tasks that should not run while a view controller is not on screen.
 - For example, you can stop listening to notifications, observing other objects properties, monitoring the device sensors or a network call that is not needed anymore.
 
-**deinit()**
+**deinit**
 
 - Like every other object, before a view controller is removed from memory, it gets deinitialized.
 - Application :
 
-    - You usually override deinit() to clean resources that the view controller has allocated that are not freed by ARC.
+    - You usually override `deinit` to clean resources that the view controller has allocated that are not freed by ARC.
     -  You can also stop tasks you did not stop in the previous method because you wanted to keep them in the background.
 - Beware :
 
