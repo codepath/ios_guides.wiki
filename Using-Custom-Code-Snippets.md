@@ -2,18 +2,19 @@ When you find yourself using the same pieces of code over and over again, it is 
 
 ### Step 1: Create a Custom Code Snippet
 
-- Select the Code Snippet Library on the bottom of the Utilities Pane.
-- Highlight the code you want to save as a snippet.
-- Drag the highlighted code into the Code Snippet Library.
-- Give your Custom Snippet a Name.
-- Give Your Custom Snippet an easy to remember shortcut. 
-  
-![Create a Custom Code Snippet gif](https://i.imgur.com/OFqxmrU.gif)  
+In current Xcode the Code Snippet Library is no longer a panel docked in the Utilities pane — it lives in the Library window that you summon over the editor.
+
+- Highlight the code you want to save in the editor.
+- Right-click the selection and choose **Create Code Snippet…** (equivalently, **Editor → Create Code Snippet**).
+- In the snippet editor that appears, give the snippet a Title, optional Summary, and a Completion Shortcut. The shortcut is the prefix you'll type to expand the snippet later — pick something short and memorable.
+- Click **Done** to save.
+
+![Create a Custom Code Snippet gif](https://i.imgur.com/OFqxmrU.gif)
 
 ### Step 2: Access a Custom Code Snippet
 
 There are 2 easy ways to access your custom code snippet.
-- Type in the shortcut and let Xcode Auto-Complete the rest.
-- Drag the snippet into your file directly from the Code Snippet Library.  
-  
+- Type in the completion shortcut and let Xcode autocomplete the rest.
+- Open the Library window (**View → Show Library** or **⇧⌘L**, or the `+` button at the top-right of the editor toolbar), switch to the Code Snippets tab, then drag the snippet into your file.
+
 ![Access a Custom Code Snippet gif](https://i.imgur.com/IKrdiw5.gif)
