@@ -273,10 +273,14 @@ Putting it all together the code looks like this.  Notice that we have
 to read the search text from the search bar in
 `updateSearchResults`. Another thing to note is
 that we set this view controller's `definesPresentationContext` property
-to true. This means the search controller should use this view
-controller's frame (as opposed to the root view controller) when
-presenting the search interface. In this case, the search
-interface will expand above the carrier bar.
+to true. Per Apple's documentation, this tells UIKit that when a
+context-based presentation (such as the one performed by
+`UISearchController`) walks up the view controller hierarchy, this view
+controller is the one that should present the search interface — rather
+than falling all the way through to the window's root view controller.
+The practical effect is that the search interface stays within this
+view controller's bounds (for example, remaining below the navigation
+bar rather than covering it).
 
 ```swift
 class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUpdating {

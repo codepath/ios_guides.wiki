@@ -9,7 +9,7 @@ The guides philosophy is all about cutting down the content keeping the guides *
  * **Don't** include long preambles, blocks of text or extensive vocabulary lessons
  * **Don't** use elaborate examples that take way too much time to understand.
  * **Do** focus on the **practical** and be to-the-point
- * **Do** include screen captures and images that supplements the content 
+ * **Do** include screen captures and images that supplement the content 
  * **Do** discuss third-party open-source libraries that save you tons of time
  * **Do** put the code blocks first. **Always include practical code samples**
  * **Do** mention the implications and practical conclusions you've made
@@ -37,7 +37,7 @@ Check the [issues](https://github.com/codepath/ios_guides/issues) for this repos
     * **Images** => Include a couple screen captures of the topic (if applicable)
     * **Basic Use Case** => Walk through the steps to get a simple use case working
     * **Additional Use Cases** => Build on top of the basic use case to add additional helpful use cases (i.e. How to handle cell selection in a TableView)
-       * Use plain english instead of technical terms when creating additional use cases (i.e. "Excluding certain files from source control" instead of "Create a .gitignore")
+       * Use plain English instead of technical terms when creating additional use cases (i.e. "Excluding certain files from source control" instead of "Create a .gitignore")
     * **References** => Add links to any references used while building the guide 
 
  * **Don't** include a [doctoc](https://github.com/thlorenz/doctoc) table of contents. The section links are automatically generated when the guide is published.

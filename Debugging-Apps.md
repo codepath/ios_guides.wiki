@@ -125,7 +125,7 @@ We've gone over how to set breakpoints to essentially freeze the state of the ap
 
 When the app hits a breakpoint, the [Variable View][variableview] shows you all the variables immediately available in the context where the app is paused. 
 
-This list lets you know what you can use to console to print out.
+This list lets you know what you can use in the console to print out.
 
 From the Variable View, you can do a number of things:
 
@@ -174,7 +174,7 @@ Common Gotchas:
 * I added a UIButton, but I can't tap it.
 	* Make sure it's *actually* there. For some reason, sometimes the xib/nib/storyboard will not properly instantiate a view. Moving it around may resolve this.
 * I'm using MapKit and memory usage is skyrocketing
-	* If you using the simulator, try it on an actual device instead. You may find that you don't actually have a memory leak.
+	* If you are using the simulator, try it on an actual device instead. You may find that you don't actually have a memory leak.
  
 
 If nothing seems to work, and you're flat out of ideas, try [resetting Xcode](https://github.com/codepath/ios_guides/wiki/Fixing-Xcode).

@@ -232,7 +232,7 @@ class ColorPickerViewController: UIViewController {
 
 ## The target-action pattern
 
-An another construct used to propagate events in iOS is the
+Another construct used to propagate events in iOS is the
 [target-action][targetaction] pattern.  This is an older Objective-C
 pattern that allows a class to register a method (_action_ or
 _selector_) to be executed on some object (_target_) at some point
@@ -313,7 +313,7 @@ The `NotificationCenter` API is normally used to handle app-wide
 events that may be relevant to multiple interested&mdash;possibly
 unrelated&mdash;view controllers (e.g. the logged in state of a user).
 It is not normally used to pass information between two specific view
-controllers.  Nevertheless, we can adapt it our [running
+controllers.  Nevertheless, we can adapt it to our [running
 example](#basic-example) as follows.
 
 We define `ColorPickerNotification` as an identifier that will be used

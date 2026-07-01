@@ -23,7 +23,7 @@ We will put a UIActivityViewIndicator inside the UIScrollView, directly in the m
 ```
 
 ### Step 2: Register for Scroll Events 
-We will need to interface with our ScrollView more programmatically in order to get **contentOffset** data as well as call a special ScrollView method when our ScrollView has come to a stop. To get his information from our ScrollView, we will first need to [register for Scroll Events](https://guides.codepath.com/ios/Using-UIScrollView#registering-for-scroll-events).
+We will need to interface with our ScrollView more programmatically in order to get **contentOffset** data as well as call a special ScrollView method when our ScrollView has come to a stop. To get this information from our ScrollView, we will first need to [register for Scroll Events](https://guides.codepath.com/ios/Using-UIScrollView#registering-for-scroll-events).
 - [Set the ScrollView Delegate](https://guides.codepath.com/ios/Using-UIScrollView#step-1-set-the-scroll-view-delegate)
 - [Declare the UIScrollViewDelegate](https://guides.codepath.com/ios/Using-UIScrollView#step-2-declaring-the-uiscrollviewdelegate)
 
@@ -49,7 +49,7 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
 
 - Move the Activity Indicator down below the new ImageView that was created.
 
-- Since a new ImageViews have been added to our ScrollView, we need to increase the **contentSize** of our ScrollView to accommodate the new ImageView. Again, we will reference our `numberOfImageViews` variable, multiply it by the height of our new ImageView, and add that to the original contentSize.
+- Since new ImageViews have been added to our ScrollView, we need to increase the **contentSize** of our ScrollView to accommodate the new ImageView. Again, we will reference our `numberOfImageViews` variable, multiply it by the height of our new ImageView, and add that to the original contentSize.
 
 - Finally, we will increase the value of our `numberOfImageViews` variable by 1
 
