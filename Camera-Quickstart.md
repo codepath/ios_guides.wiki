@@ -125,6 +125,8 @@ func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMe
 
 ## Picking a Picture from the Camera Roll
 
+> ⚠️ **Deprecation notice**: `UIImagePickerController.SourceType.photoLibrary` and `.savedPhotosAlbum` are marked deprecated as of iOS 27 with the message "Will be removed in a future release, use PHPicker." For new code, prefer [`PHPickerViewController`](https://developer.apple.com/documentation/photosui/phpickerviewcontroller) from the `PhotosUI` framework (available since iOS 14). PHPicker runs out-of-process, does not require the `NSPhotoLibraryUsageDescription` Info.plist key for read-only picking, and supports multi-image selection and search. The camera source type (`.camera`) is *not* deprecated, so the "Taking a Picture" section above remains valid for capturing via the device camera.
+
 ### Step 1: Declare that your class implements the required protocols
 - Add `UIImagePickerControllerDelegate` and `UINavigationControllerDelegate` when defining your class or as an [extension](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions/) of your view controller class.
 
