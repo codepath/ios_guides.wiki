@@ -2,7 +2,7 @@
 [Table views][uitableview] are used to display grouped lists of
 *cells*.  Here are some example of table views:
 
-[uitableview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html
+[uitableview]: https://developer.apple.com/documentation/uikit/uitableview
 
 <a href="https://imgur.com/sI6L9Bx"><img src="https://i.imgur.com/sI6L9Bx.jpg" title="Table Views" /></a>
 
@@ -285,7 +285,7 @@ under the `Selection Segue` section.
 You can also respond programmatically by implementing the
 `UITableViewDelegate` method [`didSelectRowAtIndexPath:`][didselectrow].
 
-[didselectrow]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:
+[didselectrow]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:didselectrowat:)
 
 ```swift
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -303,4 +303,4 @@ You can also respond programmatically by implementing the
 
 ## Further reading
 * [Our table view guide](Table-View-Guide#) offers more in-depth coverage of this topic
-* [Apple's table view programming guide](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/TableView_iPhone/AboutTableViewsiPhone/AboutTableViewsiPhone.html)
+* [Apple's table views API collection](https://developer.apple.com/documentation/uikit/table-views)

@@ -3,7 +3,7 @@
 
 ![Imgur](https://i.imgur.com/3A0KT3F.jpg)
 
-[uicollectionview]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UICollectionView_class/
+[uicollectionview]:https://developer.apple.com/documentation/uikit/uicollectionview
 *Left to right: Marvin, Flickr, Storehouse*
 
 This guide is a quick intro to setting up and using a simple collection view with Interface Builder.
@@ -202,7 +202,7 @@ In the `UICollectionView` setup demo, we're left with gaps between each cell. In
 
 [`UICollectionViewLayout`][layoutlink] is where the `UICollectionView` defines how it will layout its data. `UICollectionView` are not constrained to a strict, single column, vertical format, unlike `UITableView`. `UICollectionView` can display items in any fashion, provided they are specified by a `UICollectionViewLayout`. In order to do this, a developer needs to subclass `UICollectionViewLayout` and specify the layout rules inside.
 
-[layoutlink]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UICollectionViewLayout_class/index.html
+[layoutlink]:https://developer.apple.com/documentation/uikit/uicollectionviewlayout
 
 ### Flow Layout
 
@@ -300,7 +300,7 @@ If you need to customize cells and spacing, changing the direct properties of th
 
 To define dynamic rules to layout a UICollectionView, we add the [`UICollectionViewDelegateFlowLayout`][flowlayoutprotocollink] protocol.
 
-[flowlayoutprotocollink]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UICollectionViewDelegateFlowLayout_protocol/index.html
+[flowlayoutprotocollink]:https://developer.apple.com/documentation/uikit/uicollectionviewdelegateflowlayout
 
 ```swift
 class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
