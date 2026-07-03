@@ -232,9 +232,9 @@ up working with will have dynamic size depending on their content.  The
 most prominent examples are [`UILabels`][uilabel],
 [`UIButtons`][uibutton], and [`UIImageViews`][uiimageview].
 
-[uilabel]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UILabel_Class/
-[uibutton]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIButton_Class/index.html
-[uiimageview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIImageView_Class/index.html
+[uilabel]: https://developer.apple.com/documentation/uikit/uilabel
+[uibutton]: https://developer.apple.com/documentation/uikit/uibutton
+[uiimageview]: https://developer.apple.com/documentation/uikit/uiimageview
 
 ### Intrinsic content size of a view
 Views that can determine the size they that "should be" have what is
