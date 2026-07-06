@@ -97,7 +97,7 @@ Interactive transitions are a great way to add control to the transition. For ex
 
 ### Step 1: Setup
 
-You should have followed the steps above, now you just need to a variable `interactiveTransition` as a class variable. You can see it below:
+You should have followed the steps above, now you just need to add a variable `interactiveTransition` as a class variable. You can see it below:
 
 ```swift
 class MyViewController: UIViewController, UIViewControllerTransitioningDelegate, UIViewControllerAnimatedTransitioning {
