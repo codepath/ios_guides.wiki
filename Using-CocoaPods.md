@@ -28,7 +28,7 @@ sudo gem install cocoapods    # Install CocoaPods gem
 
 ### Step 1 - Set your Terminal's directory 
 
-First you need set your Terminal's Present Working Directory to the folder containing your XCode Project.
+First you need to set your Terminal's Present Working Directory to the folder containing your Xcode Project.
 
 * Type the characters "`cd`" + *space*
 * Drag the folder containing your `.xcodeproject` file to your terminal, then hit your return key
@@ -71,7 +71,7 @@ pod install
 
 ### Step 4 - Open your new Workspace file
 
-After your first `pod install`, CocoaPods will create a new `.xcworkspace` file for you, which includes has your CocoaPods as well. **Only use your `.xcworkspace` from now on.**
+After your first `pod install`, CocoaPods will create a new `.xcworkspace` file for you, which includes your CocoaPods as well. **Only use your `.xcworkspace` from now on.**
 
 * Close your `.xcproject` file
 * Open your new `.xcworkspace` file, which you can find in your project's folder

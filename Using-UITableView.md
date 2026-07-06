@@ -198,7 +198,7 @@ Since we have embedded in a navigation controller, we will want to create a **Pu
   
 <img src="https://i.imgur.com/RWaTyXT.gif" width="500"/>  
   
-At this Point, taping a cell in the tableView should take you to the detail ViewController, however you will notice that the detail ViewController's label displays an index of **nil**. This is because we haven't passed any data to the DetailViewController yet. We will handle that in the next steps.  
+At this point, tapping a cell in the tableView should take you to the detail ViewController, however you will notice that the detail ViewController's label displays an index of **nil**. This is because we haven't passed any data to the DetailViewController yet. We will handle that in the next steps.  
   
 <img src="https://i.imgur.com/q5bxlrb.gif" width="200"/>  
  
