@@ -1,6 +1,6 @@
 ## Overview
 
-Interface Builder (IB) is a WYSIWYG editor for building user interfaces. You add GUI components-- such as button, labels, and images-- through a drag-and-drop interface. You then "wire" these controls to your view controller's source code. The editor creates a file you can load at runtime to recreate the GUI you've designed.
+Interface Builder (IB) is a WYSIWYG editor for building user interfaces. You add GUI components-- such as buttons, labels, and images-- through a drag-and-drop interface. You then "wire" these controls to your view controller's source code. The editor creates a file you can load at runtime to recreate the GUI you've designed.
 
 IB is immensely useful when working with [[Auto Layout|Auto Layout]]. It can immediately validate layouts, and warn you if a view has ambiguous constraints. This avoids some trial-and-error when working programmatically.
 
@@ -97,7 +97,7 @@ As they emit a large XML file, it can be difficult for a large team to work on a
 
 Localization can be difficult. You'll probably have to write import/export glue code to work with your existing localization system.
 
-One criticism of Storyboards is that a single `.storyboard` file can sprawl out to include dozens of screen, making editing unwieldy. As with code, you expect to refactor your storyboards, splitting them into smaller files that cover specific user stories, such as a single "Login" flow.
+One criticism of Storyboards is that a single `.storyboard` file can sprawl out to include dozens of screens, making editing unwieldy. As with code, you expect to refactor your storyboards, splitting them into smaller files that cover specific user stories, such as a single "Login" flow.
 
 Even if you reduce a Storyboard down to a single screen, complex screens may push you to a point where you spend too much time wrestling with tools. Sometimes it's clearer to express intention through code.
 
