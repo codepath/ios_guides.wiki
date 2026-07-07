@@ -59,9 +59,8 @@ Other interesting frameworks include:
 
 The higher level frameworks are usually exposed in Objective-C or Swift, higher level languages. Lower level APIs, such as Core Graphics, follow a C API.
 
-* [iOS Technologies Overview](https://developer.apple.com/library/ios/documentation/Miscellaneous/Conceptual/iPhoneOSTechOverview/Introduction/Introduction.html)
-* [iOS Frameworks](https://developer.apple.com/library/ios/documentation/miscellaneous/conceptual/iphoneostechoverview/iPhoneOSFrameworks/iPhoneOSFrameworks.html)
-* [What are Frameworks?](https://developer.apple.com/library/ios/documentation/MacOSX/Conceptual/BPFrameworks/Concepts/WhatAreFrameworks.html)
+* [Technology Overviews](https://developer.apple.com/documentation/technologyoverviews/) (Apple's current successor to the archived "iOS Technologies Overview" and "iOS Frameworks" reference)
+* [What are Frameworks? (archived)](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPFrameworks/Concepts/WhatAreFrameworks.html)
 
 # External Frameworks
 
@@ -72,8 +71,8 @@ The Apple-recommended solution is to use a dynamic framework. Dynamic frameworks
 
 A more extensive solution is the [CocoaPods](http://cocoapods.org) open source project. This tool acts similar to Ruby's *Bundler*, allowing you to specify external dependencies in a `Podfile`, and run a single command to load them into your project.
 
-More: [Framing Your Work](http://subjectiveobserver.wordpress.com/2014/06/) - Bundling your work in a dynamic framework
+More: [Framing Your Work](https://apontious.com/2014/06/21/framing-your-work/) - Bundling your work in a dynamic framework
 
 # References
 
-* [Start Developing iOS Apps Today](https://developer.apple.com/library/ios/referencelibrary/GettingStarted/RoadMapiOS/index.html#//apple_ref/doc/uid/TP40011343)
+* [SwiftUI tutorials](https://developer.apple.com/tutorials/swiftui) (Apple's current getting-started path, which superseded the archived "Start Developing iOS Apps Today" Swift tutorial)
