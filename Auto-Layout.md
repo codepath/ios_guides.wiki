@@ -71,6 +71,6 @@ To create these constraints, call `NSLayoutConstraint`'s `constraints(withVisual
 ## Resources
 
 * [Achieving Zen with Auto Layout](http://vimeopro.com/360conferences/360idev-2013/video/75232527)
-* [Apple's Auto Layout Guide](https://developer.apple.com/library/ios/documentation/userexperience/conceptual/AutolayoutPG/Introduction/Introduction.html)
-* [UIScrollView and Auto Layout](https://developer.apple.com/library/ios/technotes/tn2154/_index.html)
+* [Apple's Auto Layout Guide (archived)](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/index.html)
+* [UIScrollView and Auto Layout (Technical Note TN2154, archived)](https://developer.apple.com/library/archive/technotes/tn2154/_index.html)
 
