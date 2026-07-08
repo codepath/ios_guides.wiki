@@ -240,7 +240,7 @@ var trayOriginalCenter: CGPoint!
 ![Make the Tray Draggable gif](https://i.imgur.com/sI6gV8c.gif)  
 
 The code to make the Tray draggable will go inside our `didPanTray` method.
-NOTE: If you created your Gesture Recognizer and added an Action in Storyboard, the method will be proceeded by `@IBAction`.
+NOTE: If you created your Gesture Recognizer and added an Action in Storyboard, the method will be preceded by `@IBAction`.
 
 ```swift
 @IBAction func didPanTray(sender: UIPanGestureRecognizer) {
@@ -259,7 +259,7 @@ print("translation \(translation)")
    - `.began` is called once at the very beginning of each gesture recognition.
    - `.changed` is called continuously as the user is in the process of "gesturing".
    - `.ended` is called once at the end of the gesture.
-   - HINT: You will use this conditional statement to check gesture states SO often, that is extremely helpful to [create a Code Snippet](https://guides.codepath.com/ios/Using-Custom-Code-Snippets) for quick access in the future!  
+   - HINT: You will use this conditional statement to check gesture states SO often, that it is extremely helpful to [create a Code Snippet](https://guides.codepath.com/ios/Using-Custom-Code-Snippets) for quick access in the future!  
 
 ```
 if sender.state == .began {
@@ -282,7 +282,7 @@ trayOriginalCenter = trayView.center
 trayView.center = CGPoint(x: trayOriginalCenter.x, y: trayOriginalCenter.y + translation.y)
 ```
 
-### 5: Animate Tray to Open or Closed Positions
+### Step 5: Animate Tray to Open or Closed Positions
 ![Slide Out Tray Example gif](https://i.imgur.com/P4v6iHa.gif)  
 
 When a user stops panning the Tray, we want the tray to animate to an up or down position. We will infer that if the users last gesture movement was downward, they intend to close the tray to it's down position. Conversely, if they are NOT panning down, they must be panning up, and intend to open the tray to it's up position.  
