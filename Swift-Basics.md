@@ -192,7 +192,7 @@ if let convertedInput = optionalConvertedInput {
 }
 ```
 
-In other languages like Java, NullPointerException's (exceptions that are fired when a null reference is accessed) are a common source of crashes. Swift's Optionals goes a long way to reduce this type of programming error.
+In other languages like Java, NullPointerException's (exceptions that are fired when a null reference is accessed) are a common source of crashes. Swift's Optionals go a long way to reduce this type of programming error.
 
 ## Functions
 
