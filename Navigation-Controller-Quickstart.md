@@ -55,7 +55,7 @@ view controller.  In this case, we check which segue was triggered and
 change the background color of the destination view controller
 appropriately.
 
-[prepareforsegue]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/prepareForSegue:sender:
+[prepareforsegue]: https://developer.apple.com/documentation/uikit/uiviewcontroller/prepare(for:sender:)
 
 ```swift
 class ViewController: UIViewController {
@@ -88,7 +88,7 @@ above.  In a non-storyboard application we would instantiate a view
 controller here directly or by loading a nib with
 [`initWithNibName`][initwithnibname].
 
-[initwithnibname]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/#//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:
+[initwithnibname]: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
 
 ```swift
 @main
@@ -134,7 +134,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 Here we respond to button taps by configuring a new view controller and
 pushing it onto the navigation stack with [`pushViewController`][pushvc].
 
-[pushvc]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationController_Class/index.html#//apple_ref/occ/instm/UINavigationController/pushViewController:animated:
+[pushvc]: https://developer.apple.com/documentation/uikit/uinavigationcontroller/pushviewcontroller(_:animated:)
 
 ```swift
 class ColorPickerViewController: UIViewController {
