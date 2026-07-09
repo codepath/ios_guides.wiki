@@ -1,7 +1,7 @@
 ## Overview
 
 Traditionally in iOS apps a
-[view controller](#Application-Architecture#view-controllers)
+[view controller](Application-Architecture#view-controllers)
 corresponds to one "screen" in the application.
 Apple provides a few [container view controllers][containercatalog]&mdash;such
 as the [navigation controller](Navigation-Controller#) and [tab bar
