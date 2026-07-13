@@ -39,7 +39,10 @@ locationManager.requestWhenInUseAuthorization()
 
 ### Step 5: Start Updating Location
 
+Only call `startUpdatingLocation()` after the user has authorized location access — otherwise the call is a no-op until the authorization prompt is answered, and you have no way to react to a denial. The `.authorizedAlways` / `.authorizedWhenInUse` branch of the `locationManagerDidChangeAuthorization(_:)` delegate method in Step 6 is where updates should be started:
+
 ```swift
+// Called from CLLocationManagerDelegate once authorization is granted:
 locationManager.startUpdatingLocation()
 ```
 
