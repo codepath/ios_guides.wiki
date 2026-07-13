@@ -13,9 +13,7 @@ This page covers some of the most common tasks requiring MapKit, by the end of i
 
 ## Setup
 
-You will need to add `MapKit.framework` to your project first. You can find out how by reading our guide on [[Project Frameworks]].
-
-Be sure you `import MapKit` into whatever view controllers will need to use maps. 
+Modern Xcode auto-links `MapKit` when the module is referenced, so no manual Build Phases entry is required — just add `import MapKit` to the top of any view controller that uses map types. If you are working in a project that opts out of module auto-linking, see [[Project Frameworks]] for how to add the framework explicitly.
 
 ## Using MapKit
 
@@ -166,7 +164,7 @@ func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {
 
 In order to show the user their location, first we will need to request permission to use their location. 
 
-* `import CoreLocation` after adding `CoreLocation.framework` to your project. [Guide: How do I add a framework?](https://github.com/codepath/ios_guides/wiki/Project-Frameworks)
+* Add `import CoreLocation` to the top of the file. Modern Xcode auto-links Core Location; see [[Project Frameworks]] only if your project has opted out of module auto-linking.
 * Add a `var locationManager : CLLocationManager!`, then `locationManager.requestWhenInUseAuthorization()`. It's best to do this in `viewDidLoad`. 
 
 Your updated view controller will look something like this:
