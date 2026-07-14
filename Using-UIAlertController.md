@@ -77,16 +77,27 @@ present(alertController, animated: true) {
 If you wish to call `present()` outside a view controller, you would do:
 
 ```swift
-// UIApplication.shared.keyWindow is deprecated in iOS 13+. Use UIWindowScene.keyWindow (iOS 15+):
+// UIApplication.shared.keyWindow is deprecated in iOS 13+. Since iOS 13, windows belong to a
+// UIWindowScene, so find the foreground-active scene and use its key window (UIWindowScene.keyWindow
+// requires iOS 15+; for iOS 13/14, replace `?.keyWindow` with `?.windows.first(where: { $0.isKeyWindow })`).
 UIApplication.shared.connectedScenes
     .compactMap { $0 as? UIWindowScene }
-    .first?.keyWindow?.rootViewController?.present(alertController, animated: true) {
+    .first { $0.activationState == .foregroundActive }?
+    .keyWindow?.rootViewController?.present(alertController, animated: true) {
         // optional code for what happens after the alert controller has finished presenting
     }
 ```
 ```objc
-// UIApplication.sharedApplication.keyWindow is deprecated in iOS 13+.
-UIWindowScene *windowScene = (UIWindowScene *)[[[UIApplication sharedApplication] connectedScenes] allObjects].firstObject;
+// UIApplication.sharedApplication.keyWindow is deprecated in iOS 13+. connectedScenes is a
+// NSSet with no guaranteed ordering, so filter for the foreground-active scene explicitly.
+UIWindowScene *windowScene = nil;
+for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+    if ([scene isKindOfClass:[UIWindowScene class]] &&
+        scene.activationState == UISceneActivationStateForegroundActive) {
+        windowScene = (UIWindowScene *)scene;
+        break;
+    }
+}
 [windowScene.keyWindow.rootViewController presentViewController:alert
                                                        animated:YES
                                                      completion:^{
