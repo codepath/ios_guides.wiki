@@ -53,7 +53,7 @@ When collaborating using Git, you will inevitably run into "merge conflicts". Ho
 ### Add Files and Directories to .gitignore
 - Navigate to your Xcode Project folder in Terminal.
 - Open your `.gitignore` file using, `open .gitignore`  
-- Copy and paste the [latest and greatest list of files and folders you want to ignore](https://raw.githubusercontent.com/github/gitignore/master/Swift.gitignore) into the .gitignore file.
+- Copy and paste the [latest and greatest list of files and folders you want to ignore](https://raw.githubusercontent.com/github/gitignore/main/Swift.gitignore) into the .gitignore file.
 
 ### Create and Configure .gitattributes File
   
@@ -146,11 +146,12 @@ Once you've added your SSH key, the SSH repository URL will look like `git@gith
 
 #### HTTPS Setup
 
-There is no additional setup required for using HTTPS. However, you'll need to enter your username and password each time you run the `git pull` or `git push` commands:
+Since [August 13, 2021](https://github.blog/security/application-security/token-authentication-requirements-for-git-operations/), GitHub no longer accepts your account password for Git operations over HTTPS. You need to authenticate with a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) (or use the [GitHub CLI](https://cli.github.com/) / [Git Credential Manager](https://github.com/git-ecosystem/git-credential-manager) to handle it for you). When Git prompts for a password, paste your token in place of the password:
+
 ```
-git push origin master
-<enter your username at prompt>
-<enter your password at prompt>
+git push
+<enter your GitHub username at prompt>
+<paste your personal access token at prompt>
 ```
 
 #### Create a new Repository on GitHub  

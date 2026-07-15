@@ -1,4 +1,4 @@
-Xcode allows us to choose from 3 different modal transitions, Cover Vertical, Flip Horizontal and Cross Dissolve. Unfortunately, there is no provided way to adjust these stock transitions; they are what they are. Fortunately, we can create all types of cool custom transitions to fit all your app building needs using a few custom transition classes that we will provide. 
+Xcode's segue inspector lets us pick from the four built-in modal transitions defined by [`UIModalTransitionStyle`](https://developer.apple.com/documentation/uikit/uimodaltransitionstyle): Cover Vertical, Flip Horizontal, Cross Dissolve, and Partial Curl. Unfortunately, there is no provided way to adjust these stock transitions; they are what they are. Fortunately, we can create all types of cool custom transitions to fit all your app building needs using a few custom transition classes that we will provide. 
 
 ![custom transition tumblr example](https://i.imgur.com/1Sx2rfi.gif)  
 
