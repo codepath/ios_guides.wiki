@@ -13,9 +13,11 @@ This page covers the basics of adding Apple's iOS frameworks to your project. By
 
 ## Adding Frameworks to Project
 
-![Adding Framework gif](https://i.imgur.com/YxSGTfD.gif)
+For Apple's own frameworks (MapKit, CoreLocation, MessageUI, ContactsUI, etc.), modern Xcode auto-links them when you `import` the module — the compiler embeds a link directive in the object file and the linker picks it up automatically. This behavior is controlled by two build settings that both default to on in new projects: `CLANG_ENABLE_MODULES` and `CLANG_MODULES_AUTOLINK` (surfaced in Build Settings as **Enable Modules (C and Objective-C)** and **Link Frameworks Automatically**). In most cases, adding `import Foo` to your Swift file is enough — you should not need to touch Build Phases.
 
-Click on your project, select your app target, press general, then add the framework you need. For example, MapKit.framework
+If you have disabled auto-linking, or you're wiring up a non-modular third-party library that ships as a plain `.framework`, add it manually: select your target, open the **General** tab, and add the framework under **Frameworks, Libraries, and Embedded Content**.
+
+![Adding Framework gif](https://i.imgur.com/YxSGTfD.gif)
 
 ## Using a linked Framework
 

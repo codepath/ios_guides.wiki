@@ -9,11 +9,13 @@ While setting up breakpoints in your code is usually the first place to check, i
 * What is the server response?
 * If an authenticated request is needed, a valid access token being used?
 
-You should first try to verify whether your API calls are correct by visiting [https://dhc.restlet.com/](https://dhc.restlet.com/).   You can also install a Chrome browser extension [Dev HTTP Client](https://chrome.google.com/webstore/detail/dhc-rest-client/aejoelaoggembcahagimdiliamlcdmfm) or any other available REST-based client tester. 
+You should first try to verify whether your API calls are correct using a standalone HTTP client. [Postman](https://www.postman.com/) is the most widely used option and runs on macOS/Windows/Linux; [Insomnia](https://insomnia.rest/) and the [Talend API Tester Chrome extension](https://chromewebstore.google.com/detail/talend-api-tester-free-ed/aejoelaoggembcahagimdiliamlcdmfm) (formerly "DHC Rest Client") are common alternatives.
 
 <img src="https://imgur.com/GfVK80o.png" width="600"/>
 
 ## Debugging with AFNetworking
+
+> **Note:** [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [AFNetworkActivityLogger](https://github.com/AFNetworking/AFNetworkActivityLogger) were both archived by their maintainers on January 17, 2023 and receive no further releases. For new projects, use [Alamofire](https://github.com/Alamofire/Alamofire) (the recommended migration target) and attach an [`EventMonitor`](https://github.com/Alamofire/Alamofire/blob/master/Documentation/AdvancedUsage.md#eventmonitor-protocol) to the `Session` to log requests and responses — for example, `Session(eventMonitors: [ClosureEventMonitor()])`. The AFNetworking recipe below is preserved for teams still maintaining legacy code.
 
 If you are using AFNetworking for your main networking library, add the [AFNetworkActivityLogger](https://github.com/AFNetworking/AFNetworkActivityLogger) to your `Podfile`:
 
