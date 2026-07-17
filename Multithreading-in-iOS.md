@@ -1,6 +1,6 @@
 ## Overview
 
-Production applications will often need to perform heavier operations such as downloading high-resolution images or a executing non-cached database queries. To prevent stalling the main thread (and a hit in frame rate), Apple has provided a few tools to help you out! We'll take a look at Grand Central Dispatch, [`Operation`](https://developer.apple.com/documentation/foundation/operation)s, and the [`performSelectorInBackground`](https://developer.apple.com/documentation/objectivec/nsobject/1412247-performselectorinbackground) method on `NSObject`.
+Production applications will often need to perform heavier operations such as downloading high-resolution images or a executing non-cached database queries. To prevent stalling the main thread (and a hit in frame rate), Apple has provided a few tools to help you out! We'll take a look at Grand Central Dispatch, [`Operation`](https://developer.apple.com/documentation/foundation/operation)s, and the [`performSelector(inBackground:with:)`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/performselector(inbackground:with:)) method on `NSObject`.
 
 ## Available Options
 
