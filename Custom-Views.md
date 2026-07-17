@@ -234,7 +234,7 @@ A nib can be manually loaded by creating an instance of [`UINib`][uinib] and
 then calling [`instantiate(withOwner:options:)`][instantiatewithowner].
 
 [uinib]: https://developer.apple.com/documentation/uikit/uinib
-[instantiatewithowner]: https://developer.apple.com/documentation/uikit/uinib/1614137-instantiate
+[instantiatewithowner]: https://developer.apple.com/documentation/uikit/uinib/instantiate(withowner:options:)
 
 ```swift
         // nil here means use the default main bundle

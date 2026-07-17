@@ -94,8 +94,8 @@ Diving into the networking and model layers for data-driven apps:
 - [Notate: Annotated YouTube Lectures](http://www.notatevideo.com/)
 - Blogs
   - [Hacking with Swift](https://www.hackingwithswift.com). Clear and concise tutorials on iOS app development, from beginner to advanced. Updated regularly.
-  - [NSHipster](http://nshipster.com/). A journal of the overlooked bits in Objective-C and Cocoa.
-  - [objc.io](http://www.objc.io/). A periodical about best practices and advanced techniques.
-  - [NSScreencast](http://nsscreencast.com/). Screencasts that implement things on iOS.
+  - [NSHipster](https://nshipster.com/). A journal of the overlooked bits in Objective-C and Cocoa.
+  - [objc.io](https://www.objc.io/). A periodical about best practices and advanced techniques.
+  - [NSScreencast](https://nsscreencast.com/). Screencasts that implement things on iOS.
   - [Mike Ash's blog](https://www.mikeash.com/pyblog/). There is nothing this guy doesn't know.
 
