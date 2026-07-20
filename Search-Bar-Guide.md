@@ -5,7 +5,7 @@ Providing a way for users to search through a collection of items is a
 fairly common task in iOS projects.  A standard interface for
 implementing search behaviors is the [search bar][searchbar].
 
-[searchbar]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/UIKitUICatalog/UISearchBar.html#//apple_ref/doc/uid/TP40012857-UISearchBar-SW1
+[searchbar]: https://developer.apple.com/documentation/uikit/uisearchbar
 
 There are a few common ways to work with Search Bars:
 
@@ -21,8 +21,8 @@ search interface using any kind of view to display the search results.
 unavailable to apps built against iOS 13+ — use `UISearchController`
 instead.)
 
-[uisearchbar]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchBar_Class/
-[uisearchcontroller]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchController/
+[uisearchbar]: https://developer.apple.com/documentation/uikit/uisearchbar
+[uisearchcontroller]: https://developer.apple.com/documentation/uikit/uisearchcontroller
 
 This guide covers the very basics of working with each of these classes.
 None of these classes actually implements the "searching" behavior of
@@ -48,8 +48,8 @@ if the search operation is slow (e.g. requires making a slow API call)
 you'll want to wait until the user taps the search button before
 updating the search results.
 
-[textdidchange]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/index.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBar:textDidChange:
-[searchbuttonclicked]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/index.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarSearchButtonClicked:
+[textdidchange]: https://developer.apple.com/documentation/uikit/uisearchbardelegate/searchbar(_:textdidchange:)
+[searchbuttonclicked]: https://developer.apple.com/documentation/uikit/uisearchbardelegate/searchbarsearchbuttonclicked(_:)
 
 ### Example searching a table
 We start out with a single view application with [a basic
@@ -256,16 +256,16 @@ There is currently no built-in object in the Interface Builder Object
 Library for a `UISearchController`.  The easiest way to create one is to
 do it programmatically.  This also creates a `UISearchBar` and sets the
 search controller's
-[`searchBar`](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchController/#//apple_ref/occ/instp/UISearchController/searchBar)
+[`searchBar`](https://developer.apple.com/documentation/uikit/uisearchcontroller/searchbar)
 property to it.  You can add this search bar to your view hierarchy
 programmatically.
 
 In order to update your search results you'll have to implement the
-[`UISearchResultsUpdating`](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchResultsUpdating_ClassRef/)
-protocol and set the search controller's [`searchResultsUpdater`](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchController/#//apple_ref/occ/instp/UISearchController/searchResultsUpdater) property.
+[`UISearchResultsUpdating`](https://developer.apple.com/documentation/uikit/uisearchresultsupdating)
+protocol and set the search controller's [`searchResultsUpdater`](https://developer.apple.com/documentation/uikit/uisearchcontroller/searchresultsupdater) property.
 
 You don't need to implement the
-[`UISearchControllerDelegate`](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISearchControllerDelegate_Ref/index.html#//apple_ref/swift/intf/UISearchControllerDelegate)
+[`UISearchControllerDelegate`](https://developer.apple.com/documentation/uikit/uisearchcontrollerdelegate)
 unless you need to hook into the events around the presentation of the
 search interface.
 

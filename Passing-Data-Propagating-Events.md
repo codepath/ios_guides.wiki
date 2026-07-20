@@ -5,7 +5,7 @@ processed][maineventloop], you'll need a way for objects in your
 application to propagate these events and to get the data they need from
 each other in order to respond properly.
 
-[maineventloop]: https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/MainEventLoop.html
+[maineventloop]: https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/MainEventLoop.html
 
 In iOS, there are quite a few standard ways to pass data and propagate
 events between objects:
@@ -41,8 +41,8 @@ color picker view controller.
 
 ## Delegate Pattern
 
-The [delegate pattern](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html) is a common pattern in iOS. It can be used to communicate events between multiple
-view controllers, between view controllers and views, etc. If you've implemented a TableView, then you've used the delegate pattern when you implemented [UITableViewDataSource](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDataSource_Protocol) and [UITableViewDelegate](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol).
+The [delegate pattern](https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html) is a common pattern in iOS. It can be used to communicate events between multiple
+view controllers, between view controllers and views, etc. If you've implemented a TableView, then you've used the delegate pattern when you implemented [UITableViewDataSource](https://developer.apple.com/documentation/uikit/uitableviewdatasource) and [UITableViewDelegate](https://developer.apple.com/documentation/uikit/uitableviewdelegate).
 
 It can be really useful to create your own delegate. To do so, requires the following 4 steps:
 
@@ -132,8 +132,8 @@ be executed later.  These concepts allow you to implement a basic
 callback mechanism that can be used to propagate and pass on the
 responsibility of handling an event.
 
-[swiftclosures]: https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html
-[objectivecblocks]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html
+[swiftclosures]: https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/
+[objectivecblocks]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html
 
 Passing blocks is common in iOS frameworks and libraries where a single
 callback (as opposed to a protocol containing many methods used with
@@ -287,8 +287,8 @@ method `onButtonTap` of the class `CodePathViewController` when it is tapped.
 One downside is that it is not easy to use the target-action pattern to invoke methods 
 that require two or more parameters.
 
-[targetaction]: https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html
-[events]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIControl_Class/index.html#//apple_ref/doc/constant_group/Control_Events
+[targetaction]: https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html
+[events]: https://developer.apple.com/documentation/uikit/uicontrol/event
 
 _TODO: rewrite example in Objective-C to use target-action pattern_
 
