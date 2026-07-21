@@ -737,6 +737,6 @@ Once inside of a playground, you can write Swift code and see it run immediately
 We highly recommend checking out Playgrounds while you are learning Swift.
 
 ## References
-* [WWDC 2014 videos](https://developer.apple.com/videos/wwdc2014/)
+* [WWDC 2014: Introduction to Swift](https://developer.apple.com/videos/play/wwdc2014/402/)
 * [A Swift Tour](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/)
 * [Apple Developer Resources: Swift](https://developer.apple.com/swift/resources/)
