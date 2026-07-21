@@ -30,9 +30,9 @@ done in the `main.m` file._
 [se0383]: https://github.com/swiftlang/swift-evolution/blob/main/proposals/0383-deprecate-uiapplicationmain-and-nsapplicationmain.md
 
 [delegatepattern]: http://en.wikipedia.org/wiki/Delegation_pattern
-[uiapplicationdelegate]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html
-[uiapplication]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplication_Class/
-[uiapplicationdelegateprop]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplication_Class/#//apple_ref/occ/instp/UIApplication/delegate
+[uiapplicationdelegate]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate
+[uiapplication]: https://developer.apple.com/documentation/uikit/uiapplication
+[uiapplicationdelegateprop]: https://developer.apple.com/documentation/uikit/uiapplication/delegate
 [attribute]: https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Attributes.html
 
 ### The entry point to your application
@@ -46,7 +46,7 @@ view controller.  For example, in applications that require log ins,
 this is a good place to check whether there is a current user and
 initialize different view controllers depending on the "logged in" state.
 
-[didfinishlaunching]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:didFinishLaunchingWithOptions:
+[didfinishlaunching]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didfinishlaunchingwithoptions:)
 
 ### The root view controller
 
@@ -57,7 +57,7 @@ controller_.  This is the first view controller that will load and
 present its view to the user.  More on root view controllers can be
 found below.
 
-[mainwindow]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html#//apple_ref/occ/intfp/UIApplicationDelegate/window
+[mainwindow]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/window
 
 #### The root view controller in storyboard applications
 In simple storyboard applications, you can avoid working with the
@@ -188,8 +188,8 @@ themselves][drawrect] on the screen) and responding to user actions.  Every
 view in an iOS application will be a subclass of
 [`UIView`][uiview]
 
-[uiview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/index.html
-[drawrect]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/index.html#//apple_ref/occ/instm/UIView/drawRect:
+[uiview]: https://developer.apple.com/documentation/uikit/uiview
+[drawrect]: https://developer.apple.com/documentation/uikit/uiview/draw(_:)
 
 UIKit comes with a selection of [predefined views][viewcatalog] that are
 fairly comprehensive and, used creatively, can implement many UI
