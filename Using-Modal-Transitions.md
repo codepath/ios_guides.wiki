@@ -113,6 +113,7 @@ class PhotoViewController : UIViewController {
 // PhotoViewController.h
 @interface PhotoViewController : UIViewController
 @property (strong, nonatomic) UIImage *image;
+@end
 ```
 Then, in the destination view controller, after the view loads, set the image property of the image view.
 
