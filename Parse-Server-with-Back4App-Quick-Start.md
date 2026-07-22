@@ -52,7 +52,7 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
    }
    Parse.initialize(with: parseConfig)
    ```
-   - You'll need to replace the `parseAppId`, `parseClientKey` and `parseServerUrlString` strings with the actual values from your Parse server found in the [Dashboard - App Settings](https://guides.codepath.org/ios/Parse-Server-with-Back4App-Quick-Start#app-settings)
+   - You'll need to replace the `parseAppId`, `parseClientKey` and `parseServerUrlString` strings with the actual values from your Parse server found in the [Dashboard - App Settings](https://guides.codepath.com/ios/Parse-Server-with-Back4App-Quick-Start#app-settings)
 
 ## Test and confirm your server and app setup
 
