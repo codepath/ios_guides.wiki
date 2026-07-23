@@ -66,11 +66,12 @@ Within our `didPressLogin` method, we want to check to see what was entered into
 
 ```swift
 @IBAction func didPressLogin(_ sender: Any) {
-        
-if emailField.text == "Text we are looking for" && passwordField.text == "Other text we are looking for" {
-   // Code that runs if both email and password match the text we are looking for in each case       
-} else {
-   // Code that runs if either the email or password do NOT match the text we are looking for in each case        
+
+    if emailField.text == "Text we are looking for" && passwordField.text == "Other text we are looking for" {
+        // Code that runs if both email and password match the text we are looking for in each case
+    } else {
+        // Code that runs if either the email or password do NOT match the text we are looking for in each case
+    }
 }
 ```
    - NOTE: `&&` is used to when `this` **and** `that` have to be **true** to meet the condition.
