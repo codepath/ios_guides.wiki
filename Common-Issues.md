@@ -80,8 +80,8 @@ Breakpoints are an essential debugging tool, however it's easy to accidentally s
 
 ## Common Compiler Errors
 
-#### 1. Use of unresolved identifier...
-- **Translation:** There is a word that Xcode does not recognize entered as a variable or constant.
+#### 1. Cannot find 'X' in scope
+- **Translation:** There is a word that Xcode does not recognize entered as a variable or constant. (Older Xcode / Swift toolchains phrased the same problem as "Use of unresolved identifier".)
 - **Common Causes:** 
    - 1. You forgot to define the variable first using **var** or as a constant using **let**.
    - 2. You did not define the variable or constant up top as a "global" variable and are trying to reference the variable in different places throughout your Swift file.

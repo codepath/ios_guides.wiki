@@ -20,7 +20,7 @@ The main set of debugging skills we'll go over are:
 
 Apple also provides additional tools for testing code and other circumstances:
 
-* [Using Playgrounds and Swift REPL](https://developer.apple.com/swift/blog/?id=18) (Read-eval-print-loop)
+* [Swift REPL and Debugger](https://www.swift.org/documentation/lldb/) (Read-eval-print-loop; Xcode playgrounds are built on the same LLDB-based REPL)
 * [Simulating location](https://developer.apple.com/documentation/xcode/simulating-location-in-tests)
 * [Instruments](https://developer.apple.com/tutorials/instruments)
 

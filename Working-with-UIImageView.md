@@ -67,7 +67,7 @@ AsyncImage(url: URL(string: "https://i.imgur.com/tGbaZCY.jpg")) { image in
 
 ### Using AlamofireImage
 
-[AlamofireImage](https://github.com/Alamofire/AlamofireImage) is the image-loading companion to [Alamofire](https://github.com/Alamofire/Alamofire) and is the direct equivalent of AFNetworking's old UIImageView category. It is actively maintained — current release is 4.4, requires Xcode 16+ and iOS 10+, and ships built-in caching, image transitions, and image filters.
+[AlamofireImage](https://github.com/Alamofire/AlamofireImage) is the image-loading companion to [Alamofire](https://github.com/Alamofire/Alamofire) and is the direct equivalent of AFNetworking's old UIImageView category. It is actively maintained — the current release is 4.4.0 (April 2026), and ships built-in caching, image transitions, and image filters. The iOS deployment minimum depends on how you integrate: the Swift Package (`Package.swift`) targets iOS 12+, while the CocoaPods podspec still declares iOS 10.0 — check [Package.swift](https://github.com/Alamofire/AlamofireImage/blob/master/Package.swift) or [AlamofireImage.podspec](https://github.com/Alamofire/AlamofireImage/blob/master/AlamofireImage.podspec) for the current values, and the [releases page](https://github.com/Alamofire/AlamofireImage/releases) for the Xcode / Swift toolchain the version you integrate was built with.
 
 Add it via Swift Package Manager (`https://github.com/Alamofire/AlamofireImage`) or [[CocoaPods]] (`pod 'AlamofireImage'`), then:
 
