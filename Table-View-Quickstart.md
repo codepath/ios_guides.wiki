@@ -283,7 +283,7 @@ under the `Selection Segue` section.
 #### Handling row selection programmatically
 
 You can also respond programmatically by implementing the
-`UITableViewDelegate` method [`didSelectRowAtIndexPath:`][didselectrow].
+`UITableViewDelegate` method [`tableView(_:didSelectRowAt:)`][didselectrow].
 
 [didselectrow]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:didselectrowat:)
 
