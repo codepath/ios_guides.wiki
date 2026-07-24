@@ -2,7 +2,7 @@ By default, modal transitions can only be one of a few stock transitions. As of 
 
 ### Step 1: Setting up the Transition
 
-Create a modal transition in the Storyboard, as usual. Before a segue occurs, the framework will call a method called `prepareForSegue` in the source view controller. You'll have to override that method and specify that you want a custom transition.
+Create a modal transition in the Storyboard, as usual. Before a segue occurs, the framework will call `prepare(for:sender:)` on the source view controller. You'll have to override that method and specify that you want a custom transition.
 
 ```swift
 override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
