@@ -1,6 +1,7 @@
-TODO:
+<!-- TODO:
 * Awaking from Push Notifications
 * Awaking from Location Changes
+-->
 
 # State Changes in an iOS app
 An iOS application can transition between the following states:
