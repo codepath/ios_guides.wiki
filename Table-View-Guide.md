@@ -532,7 +532,7 @@ Putting everything together we get a table that looks like this:
 
 ![Table With Custom Cells](https://i.imgur.com/B2pYrj4l.png)
 
-Make sure to import your `customCell.h` file so your Table View can access it's properties.
+Make sure to import your `DemoPrototypeCell.h` file so your Table View can access its properties.
 
 ### Creating a separate NIB for your cell
 
@@ -550,7 +550,7 @@ in UIKit.  Most files you create with Interface Builder will have the
 `.xib` extension.  We'll use the two names interchangeably throughout
 this guide._
 
-The procedure in for working with a separate NIB is almost the same as
+The procedure for working with a separate NIB is almost the same as
 working with prototype cells.  You still design your cell in Interface
 Builder and associate it with a custom cell class that inherits from
 `UITableViewCell`.  The only difference is that you must now explicitly

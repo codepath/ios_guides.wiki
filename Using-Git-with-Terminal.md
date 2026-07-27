@@ -1,7 +1,7 @@
 Git is an essential tool in the developer's toolkit. Git stores your files like a stream of snapshots, allowing you and other collaborators to make changes to projects and keep everything in sync. This Guide introduces using Git with Terminal. You can click the video link in each section for a video walkthrough or [watch the video playlist now](https://www.youtube.com/playlist?list=PLrT2tZ9JRrf4KDwVwtpszLUxf_CuL2l4y).
 
 ### Basic Terminal Navigation
-The Terminal is much like the finder, but less pretty. There are just a few basic commands needed to navigate around in Terminal. Using Terminal, we often refer to folders as directories. Check out this [Terminal Cheat Sheet for Mac](https://github.com/0nn0/terminal-mac-cheatsheet/blob/master/README.markdown) for a more complete list of commands.
+The Terminal is much like the Finder, but less pretty. There are just a few basic commands needed to navigate around in Terminal. Using Terminal, we often refer to folders as directories. Check out this [Terminal Cheat Sheet for Mac](https://github.com/0nn0/terminal-mac-cheatsheet/blob/master/README.markdown) for a more complete list of commands.
 - Open up terminal, cmd + space "terminal".
 - `pwd` Figure out which directory you are currently in by "Printing the Working Directory".
 - `ls` List the directories and files inside the current directory.
@@ -9,8 +9,8 @@ The Terminal is much like the finder, but less pretty. There are just a few basi
 - `cd [folder]` Go into the folder. e.g. `cd Desktop/Developer`
    - `cd` This by itself will navigate all the way out to your **Home Directory** 
    - `cd ..` Back out to the parent directory of the current directory.
-- `open [file]` Same as "double-clicking" a file or folder in finder.
-   - `open .` Opens the current folder or file in finder or it's default application. 
+- `open [file]` Same as "double-clicking" a file or folder in Finder.
+   - `open .` Opens the current folder or file in Finder or its default application. 
 - `clear` When you need a fresh Terminal window  
   
 **Hint** If you can't find the path to a file or folder through terminal, search for it using Finder, then drag the file or folder right into your terminal window! If you are trying to change to that directory, you will need to type `cd` before dragging in the folder.  

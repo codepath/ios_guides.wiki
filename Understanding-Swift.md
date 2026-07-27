@@ -659,9 +659,9 @@ struct Profile {
     }
 }  
 ```  
-What is `mutating` you ask? Well, normally Struct's are read only. This is because in order for them to be fast, they need to take up space on `Stack` instead of `Heap`. A simple way to explain this is to imagine that Stack is writing with a Pen and Heap is writing with a Pencil. Some of you might think "well what's the big deal? they both write." But think about all the extra work that comes with a Pencil - You need an eraser, you have to clean the eraser off the paper and can end up using more material if you edit a lot. A pen, on the other hand, you just write (we're assuming you're not using an erasable pen or white-out) and it's set.  
-Mutating gives you an ability to say, "Hey, this Struct will be read only, but if I make it a variable, I might want to update its properties, so please give me the ability to edit that Struct".  
-There's a little more to this under the hood, but Structs tend to be pretty thread safe, so you can assume every Struct exists by itself and it's pretty safe to edit like this.  
+What is `mutating` you ask? Structs (and enums) are **value types**, and Swift disallows changing their stored properties from within their own instance methods by default — if `updateBMI()` above tried to reassign `self.BMI` in a plain method, the compiler would reject it. Adding the `mutating` keyword opts a method into that behavior, so it can change the instance's properties (or even reassign `self` entirely) and any changes are written back to the value the caller was working with.  
+There's still a `let` vs `var` gate on top of that: a mutating method can only be called on a `var`-bound struct instance. Assign the struct to a `let` and the whole instance is a constant — even a mutating method won't run, and even its `var` properties can't be reassigned.  
+Because value types are copied on assignment, each variable owns its own value, which reduces the shared-mutable-state pitfalls you see with reference types. That isn't automatic thread safety, though — a struct that holds a reference-typed property still shares that inner state, and concurrent mutation of the same variable still needs synchronization.  
   
 **Other Property Observers**  
 There are other property observers for every stage of a state change - willSet, set/get are included. `willSet` has the added ability of being able to compare `newValue` to the original value (called the property name).  
