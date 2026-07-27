@@ -74,7 +74,7 @@ We can tell which way a user is panning by looking at the gesture property, **ve
 Since we are focusing on the user's **last** gesture movement, we will check for the velocity in the `.ended` condition of our gesture state conditional statement.
 
 - Get the velocity: `let velocity = sender.velocity(in: view)`. [Pan Gesture Recognizer](https://guides.codepath.com/ios/Using-Gesture-Recognizers#example-2-pan-gesture-recognizer-1)
-- Define Instance variables to store the tray's position when it's "up" and "down" as well as the offset amount that the tray will move down when it is in it's down position.
+- Define Instance variables to store the tray's position when it's "up" and "down" as well as the offset amount that the tray will move down when it is in its down position.
      
 ```swift
 var trayDownOffset: CGFloat!

@@ -659,7 +659,7 @@ struct Profile {
     }
 }  
 ```  
-What is `mutating` you ask? Well, normally Struct's are read only. This is because in order for them to be fast, they need to take up space on `Stack` instead of `Heap`. A simple way to explain this is to imagine that Stack is writing with a Pen and Heap is writing with a Pencil. Some of you might think "well what's the big deal? they both write." But think about all the extra work that comes with a Pencil - You need an eraser, you have to clean the eraser off the paper and can end up using more material if you edit a lot. A pen, on the other hand, you just write (we're assuming you're not using an erasable pen or white-out) and it's set.  
+What is `mutating` you ask? Well, normally Structs are read only. This is because in order for them to be fast, they need to take up space on `Stack` instead of `Heap`. A simple way to explain this is to imagine that Stack is writing with a Pen and Heap is writing with a Pencil. Some of you might think "well what's the big deal? they both write." But think about all the extra work that comes with a Pencil - You need an eraser, you have to clean the eraser off the paper and can end up using more material if you edit a lot. A pen, on the other hand, you just write (we're assuming you're not using an erasable pen or white-out) and it's set.  
 Mutating gives you an ability to say, "Hey, this Struct will be read only, but if I make it a variable, I might want to update its properties, so please give me the ability to edit that Struct".  
 There's a little more to this under the hood, but Structs tend to be pretty thread safe, so you can assume every Struct exists by itself and it's pretty safe to edit like this.  
   

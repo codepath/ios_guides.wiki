@@ -10,7 +10,7 @@ The Terminal is much like the finder, but less pretty. There are just a few basi
    - `cd` This by itself will navigate all the way out to your **Home Directory** 
    - `cd ..` Back out to the parent directory of the current directory.
 - `open [file]` Same as "double-clicking" a file or folder in finder.
-   - `open .` Opens the current folder or file in finder or it's default application. 
+   - `open .` Opens the current folder or file in Finder or its default application. 
 - `clear` When you need a fresh Terminal window  
   
 **Hint** If you can't find the path to a file or folder through terminal, search for it using Finder, then drag the file or folder right into your terminal window! If you are trying to change to that directory, you will need to type `cd` before dragging in the folder.  
