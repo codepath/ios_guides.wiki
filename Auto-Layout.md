@@ -56,17 +56,20 @@ The most straightforward way to add constraints is through Interface Builder. In
 
 ### Programmatic
 
-You can manually attach constraints in code using the NSLayoutConstraints. However, by default, auto resizing masks are translated into constraints so remember to turn off `translatesAutoresizingMaskIntoConstraints`.
+You can attach constraints in code by constructing `NSLayoutConstraint` objects. Before adding programmatic constraints to a view, set `translatesAutoresizingMaskIntoConstraints` to `false` on that view, otherwise UIKit will translate the view's autoresizing mask into constraints that conflict with yours.
 
-Adding constraints one-by-one is extremely verbose, so the framework supports a "Visual Formatting Language." It is a domain specific language that resembles ASCII art. 
+Since iOS 9, the recommended API is [`NSLayoutAnchor`](https://developer.apple.com/documentation/uikit/nslayoutanchor) — a fluent factory exposed as properties on `UIView`, `UILayoutGuide`, and `UIViewController`. Apple's own documentation notes that the anchor API "provides several advantages over using the `NSLayoutConstraint` API directly."
 
+```swift
+titleLabel.translatesAutoresizingMaskIntoConstraints = false
+NSLayoutConstraint.activate([
+    titleLabel.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+    titleLabel.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+    titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
+])
 ```
-|-[findButton]-[findNextButton]-[findField(>=20)]-|
-```
 
-This specifies a "find" button, a "find next" button, and a text field that must be greater than or equal to 20.
-
-To create these constraints, call `NSLayoutConstraint`'s `constraints(withVisualFormat:options:metrics:views:)` method. It takes a string, and a dictionary that specifies the views those variables map to, e.g. "findButton" mapping to the UIButton instance.
+An older alternative — [Visual Format Language](https://developer.apple.com/documentation/uikit/nslayoutconstraint/constraints(withvisualformat:options:metrics:views:)) — lets you describe multiple constraints with an ASCII-art-like string such as `|-[findButton]-[findNextButton]-[findField(>=20)]-|`. It still works, but anchors are the more common style in current Apple sample code and tutorials.
 
 ## Resources
 

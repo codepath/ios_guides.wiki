@@ -8,7 +8,7 @@ First, register your app at `developer.apple.com` and make sure the `Associated 
 
 <img src="https://cdn-images-1.medium.com/max/2000/1*1APbM4gmiSnVg84uATVcdg.png"/>
 
-Inside your XCode project, add the associated link in the format `applinks:my.example.com`:
+Inside your Xcode project, add the associated link in the format `applinks:my.example.com`:
 
 <img src="https://cdn-images-1.medium.com/max/2000/1*gpKxDQbEYD9QrPutkpsEgw.png"/>
 
