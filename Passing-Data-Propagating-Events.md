@@ -241,7 +241,7 @@ the following code tells the `button` to call `self.onButtonTap()` when
 it is tapped.
 
 This pattern is pretty much the same as creating an `@IBAction`
-from the interface builder in XCode; however, this is done in code. 
+from the interface builder in Xcode; however, this is done in code. 
 It's used when you have to dynamically create view objects in code 
 and add actions to it based on control events.
 

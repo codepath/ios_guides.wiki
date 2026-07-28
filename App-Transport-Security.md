@@ -76,7 +76,7 @@ The results will show you whether default connections will fail, and whether usi
 
 ### Further Troubleshooting
 
-Troubleshooting ATS-related issues can be difficult to do.  The error codes you see in the XCode device logs are the first place to check.  Next, if this information is insufficient, you may need to examine via packet tracing since these network protocols operate at a lower level than HTTP.
+Troubleshooting ATS-related issues can be difficult to do.  The error codes you see in the Xcode device logs are the first place to check.  Next, if this information is insufficient, you may need to examine via packet tracing since these network protocols operate at a lower level than HTTP.
 
 #### Error codes
 
