@@ -9,7 +9,7 @@ UITextFields are views which a user can type into. Anytime you need to enter a u
    - Email/Username TextField
    - Password TextField
 - Add the "Log In" Button [Add a Button from Object Library](https://github.com/codepath/ios_guides/wiki/Configure-a-Button#step-1-add-button-from-object-library)
-- Add the UIActivityView. [Add an Activity Indicator](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard)
+- Add the Activity Indicator. [Add an Activity Indicator](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard)
  
 ![Add Elements to Storyboard gif](https://i.imgur.com/muYoQQ8.gif)  
 
@@ -31,7 +31,7 @@ There are many properties you can set to customize your text field. We will want
 ### Step 4: Configure Activity Indicator Properties
 
 - Change the style to white. 
-- Select, "Hides When Stopped". [Add Activity Indicator to Storyboard](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard)  
+- Select "Hides When Stopped". [Add Activity Indicator to Storyboard](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard)  
 ![Activity Indicator Style](https://i.imgur.com/ib87r65.png)
 
 ### Step 5: Create Outlets for Elements

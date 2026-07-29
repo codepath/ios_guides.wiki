@@ -6,7 +6,7 @@ In this guide, we will simulate an **Infinite Scrolling** experience. Simulated 
 ![infinite scroll demo|220](https://i.imgur.com/Ue5ZaZe.gif)
   
 ### Step 1: Position the UIActivityIndicatorView
-We will put a UIActivityViewIndicator inside the UIScrollView, directly in the middle. We set its initial position when the ViewController loads. It will always be animating and will only be revealed when we scroll to the very bottom. After a delay, a new ImageView will be added and the Activity Indicator will be moved down below the new ImageView.
+We will put a UIActivityIndicatorView inside the UIScrollView, directly in the middle. We set its initial position when the ViewController loads. It will always be animating and will only be revealed when we scroll to the very bottom. After a delay, a new ImageView will be added and the Activity Indicator will be moved down below the new ImageView.
 
 - [Add an Activity Indicator to Storyboard](https://guides.codepath.com/ios/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard) inside of the ScrollView.
 - **Set Behavior** to **Animating**, in the Attributes Inspector for the Activity Indicator.
@@ -24,8 +24,8 @@ We will put a UIActivityViewIndicator inside the UIScrollView, directly in the m
 
 ### Step 2: Register for Scroll Events 
 We will need to interface with our ScrollView more programmatically in order to get **contentOffset** data as well as call a special ScrollView method when our ScrollView has come to a stop. To get this information from our ScrollView, we will first need to [register for Scroll Events](https://guides.codepath.com/ios/Using-UIScrollView#registering-for-scroll-events).
-- [Set the ScrollView Delegate](https://guides.codepath.com/ios/Using-UIScrollView#step-2-set-the-scroll-view-delegate)
 - [Declare the UIScrollViewDelegate](https://guides.codepath.com/ios/Using-UIScrollView#step-1-declaring-the-uiscrollviewdelegate)
+- [Set the ScrollView Delegate](https://guides.codepath.com/ios/Using-UIScrollView#step-2-set-the-scroll-view-delegate)
 
 ### Step 3: Create a Variable to Keep Track Of ImageViews
 We will be creating a new ImageView each time we scroll to the bottom of our ScrollView. In order to figure out where we should place the next ImageView as well as how much to adjust the contentSize of our ScrollView, we will need to keep track of how many ImageViews have been created. We will do this in a variable called, `numberOfImageViews`.
