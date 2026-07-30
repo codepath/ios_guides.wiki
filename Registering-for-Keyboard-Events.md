@@ -85,7 +85,7 @@ fieldSuperview.frame.origin.y = initialY
 
 ![kb hide show gif|150](https://i.imgur.com/pyaO52E.gif)  
 
-If you run the simulator now, you notice that when you click on the text field it will animate up as it should, but when you click away you cannot hide the keyboard. So we need to have the keyboard hide event triggered. A common way to do this is to tap away from the text field trigger a keyboard hide. 
+If you run the simulator now, you notice that when you click on the text field it will animate up as it should, but when you click away you cannot hide the keyboard. So we need to have the keyboard hide event triggered. A common way to do this is to tap away from the text field to trigger a keyboard hide. 
 
 - Drag and drop a UITapGesture recognizer from the Object Library to the background view. 
 - Ctrl+click and drag from the Tap Gesture Recognizer to the View Controller shown in the assistant editor. We will select the Action option and name the handler ```didTap```. 

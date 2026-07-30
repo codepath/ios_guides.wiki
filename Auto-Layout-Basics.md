@@ -237,11 +237,11 @@ most prominent examples are [`UILabels`][uilabel],
 [uiimageview]: https://developer.apple.com/documentation/uikit/uiimageview
 
 ### Intrinsic content size of a view
-Views that can determine the size they that "should be" have what is
+Views that can determine the size they "should be" have what is
 known as an **intrinsic content size**.  This size
 is the size the view has determined would be best to display its current
 content.  For example a `UILabel`'s intrinsic content size will change
-depending the text in the label, and a `UIImageView`'s intrinsic content
+depending on the text in the label, and a `UIImageView`'s intrinsic content
 size will depend on the image it has loaded.
 
 When using Auto Layout, you do not necessarily have to provide width and
@@ -251,7 +251,7 @@ the views.  To get a sense of how intrinsic content size works we can
 consider some examples.
 
 ### Two labels: one on top of another
-Here we add constraints for two labels that located vertically adjacent
+Here we add constraints for two labels that are located vertically adjacent
 to each other.  We pin the first label to the top left corner, specify
 the vertical space between the labels, pin the second label to the left
 margin and also give both labels a width.  Notice that we did not have
