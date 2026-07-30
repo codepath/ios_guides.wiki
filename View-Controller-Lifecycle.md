@@ -6,7 +6,7 @@
 
 - When it is called / When it is used : 
     - View controllers are usually created from storyboards. When this is the case, init(coder:) is the initializer that gets called and you have to override.
-    - It provides an NSCoder instance as a parameter, which you need only if you are using iOS serialization APIs. This is not used often, so you can ignore the parameter. If you are curious, serialization transforms an object in a byte stream that you can save on disk or send over the network.
+    - It provides an NSCoder instance as a parameter, which you need only if you are using iOS serialization APIs. This is not used often, so you can ignore the parameter. If you are curious, serialization transforms an object into a byte stream that you can save on disk or send over the network.
 
 - Application : 
     - During the initialization phase of a view controller, you usually allocate the resources that the view controller will need during its lifetime. These include model objects or other auxiliary controllers, like network controllers.
@@ -36,7 +36,7 @@
     - Good place to init and setup objects used in the viewController.
 
 - viewDidLoad V/S viewDidAppear : 
-    - If you need to repeat them (background activity/ UI changes/ make network calls ) to update the data in the view controller ,viewDidAppear(_:) is more appropriate to do so.
+    - If you need to repeat them (background activity / UI changes / make network calls) to update the data in the view controller, viewDidAppear(_:) is more appropriate to do so.
 
 - Important thing to remember : 
     - This method is called only once in the lifetime of a view controller, so you use it for things that need to happen only once. If you need to perform some task every time a view controller comes on screen, then you need the following methods.
@@ -79,7 +79,7 @@
 
 - After a view controller gets removed from the screen, this method gets called.
 - You usually override this method to stop tasks that should not run while a view controller is not on screen.
-- For example, you can stop listening to notifications, observing other objects properties, monitoring the device sensors or a network call that is not needed anymore.
+- For example, you can stop listening to notifications, observing other objects' properties, monitoring the device sensors or a network call that is not needed anymore.
 
 **deinit**
 

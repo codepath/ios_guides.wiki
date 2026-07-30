@@ -50,7 +50,7 @@ You spend most of your time working with UIKit, which provides all the view clas
 
 Other interesting frameworks include:
 
-* Address Book - Accessing the user's contacts
+* Contacts - Accessing the user's contacts (Apple's replacement for the AddressBook framework, which has been deprecated since iOS 9)
 * Map Kit - Displaying maps
 * EventKit - Working with the user's calendar
 * Core Graphics - Drawing

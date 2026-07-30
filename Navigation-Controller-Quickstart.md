@@ -41,7 +41,7 @@ control-dragging from a prototype cell.
 <img src="https://github.com/codepath/ios_guides/assets/74223402/3632374d-7e44-4299-9d70-c8ad56fb2f18">
 
 ### Step 4: Set an identifier for the segue
-We'll need a way figure out which segue is firing when we write the code
+We'll need a way to figure out which segue is firing when we write the code
 to configure the new view controller.  You can set a unique identifier for each
 segue in the Attributes Inspector after selecting it.
 

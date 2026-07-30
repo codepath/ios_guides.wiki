@@ -9,9 +9,9 @@ height.  At this point in time it was often possible to describe an
 app's layout by specifying the absolute position and size of views.
 
 These days, most applications will want their layout to be responsive to
-changes the screen size or the content they are displaying.  _Auto Layout_
+changes in the screen size or the content they are displaying.  _Auto Layout_
 provides a convenient way for you to describe how the size and position
-of your [views][viewsguide] should change when the size and position
+of your [views][viewsguide] should change when the size and position of
 their parent views or neighboring views change.  This can happen for
 example when:
 
@@ -48,8 +48,8 @@ be consistent for landscape orientations.
 
 ## Basic constraints
 In Auto Layout, you describe your application's layout by adding
-constraints that define relationships between the size and position its
-views.  __In order for Auto Layout to function properly you'll need to
+constraints that define relationships between the size and position of
+its views.  __In order for Auto Layout to function properly you'll need to
 provide enough constraints for each view so that the system can
 determine its size (width and height) and location (the x and y
 coordinates of the top left corner of the view).__
@@ -138,7 +138,7 @@ constraints](#conflicting-constraints).
 
 <a href="https://i.imgur.com/Awq5yF4.gif"><img src="https://i.imgur.com/Awq5yF4.gif" title="source: imgur.com" /></a>
 
-You can edit an constraint by selecting the view associated with that
+You can edit a constraint by selecting the view associated with that
 constraint and using the Size inspector, or simply selecting the
 constraint directly in the Scene Outline.
 
@@ -151,10 +151,10 @@ inset distance from its parent view.
 
 ### Constraint Errors and Warnings
 
-The Auto Layout system will give an error if it us unable to determine
+The Auto Layout system will give an error if it is unable to determine
 the correct position and size of any of the views in your scene.  It
-will provide you with a warning there is issue that may result
-unexpected behavior&mdash;for example something that would result in
+will provide you with a warning when there is an issue that may result
+in unexpected behavior&mdash;for example something that would result in
 your interface not looking like it appears in interface builder.
 
 #### Misplaced Views
@@ -189,7 +189,7 @@ the view's location on the canvas by selecting "Update Constraints" from
 the issues button or in the Auto Layout error inspector.
 
 After "updating constraints", you should check to see if the system
-modified your constraints in the a sensible way since sometimes
+modified your constraints in a sensible way since sometimes
 constraints will be updated in a way you did not intend.  In particular,
 do not use this option if Interface Builder tells you that you have
 "Conflicting Constraints" since this will update all constraints to fit
@@ -237,21 +237,21 @@ most prominent examples are [`UILabels`][uilabel],
 [uiimageview]: https://developer.apple.com/documentation/uikit/uiimageview
 
 ### Intrinsic content size of a view
-Views that can determine the size they that "should be" have what is
+Views that can determine the size they "should be" have what is
 known as an **intrinsic content size**.  This size
 is the size the view has determined would be best to display its current
 content.  For example a `UILabel`'s intrinsic content size will change
-depending the text in the label, and a `UIImageView`'s intrinsic content
+depending on the text in the label, and a `UIImageView`'s intrinsic content
 size will depend on the image it has loaded.
 
-When using Auto Layout, you do not necessary have to provide width and
+When using Auto Layout, you do not necessarily have to provide width and
 height constraints for views with an intrinsic content size since the
 system will take this into account when computing the final layout of
 the views.  To get a sense of how intrinsic content size works we can
 consider some examples.
 
 ### Two labels: one on top of another
-Here we add constraints for two labels that located vertically adjacent
+Here we add constraints for two labels that are located vertically adjacent
 to each other.  We pin the first label to the top left corner, specify
 the vertical space between the labels, pin the second label to the left
 margin and also give both labels a width.  Notice that we did not have
@@ -307,10 +307,10 @@ resistance priority.
 <a href="https://imgur.com/VVGXUgP"><img src="https://i.imgur.com/VVGXUgP.gif" title="source: imgur.com" /></a>
 
 #### Content hugging
-Sometimes you'll want to views to be a fixed distance from each other
+Sometimes you'll want views to be a fixed distance from each other
 and for one of the views to expand to fill the available
 space — this is common for example with buttons.  This can be
-accomplished by pinning the views to the surround views and adding a
+accomplished by pinning the views to the surrounding views and adding a
 fixed constraint for the space between them.  You can specify which view
 should fill the available space by changing the **content hugging
 priority** of a view.  A lower content hugging priority means the view is

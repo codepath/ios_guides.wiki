@@ -31,7 +31,7 @@ Drag a Gesture recognizer from the Object Library and drop it onto the View you 
 ### Step 3: Create an Action for your Gesture Recognizer
 Ctrl-drag from your Gesture Recognizer to the ViewController swift file to create an action. It's often easier to drag from the Gesture Recognizer in the Document Outline. 
 - NOTES: 
-   1. Be sure to change the type from **AnyObject** to the specific Gesture Recognizer you are using. i.e. UIPanGestureRecognizer, etc.. 
+   1. Be sure to change the type from **AnyObject** to the specific Gesture Recognizer you are using. i.e. UIPanGestureRecognizer, etc. 
    1. Make sure the view you attached the gesture to has **User Interaction Enabled**  <img src="https://i.imgur.com/fuZIcIP.png" height="30" /><br>
 
    ![Create an Action for your Gesture Recognizer](https://i.imgur.com/ddu28U5.gif)<br>
@@ -42,7 +42,7 @@ Ctrl-drag from your Gesture Recognizer to the ViewController swift file to creat
 
 When the gesture recognizer detects the gesture, it will call the event handler method on the target. Declare the method you want called by the gesture recognizer.
 
-Gesture recognizers call the same selector as it transitions through various states. For example, a pan gesture recognizer calls the selector when the user first touches down on the view, and then it calls the selector repeatedly as the user drags their finger across the screen, and finally it calls the selector one last time when the user lifts their finger off the screen.
+A gesture recognizer calls the same selector as it transitions through various states. For example, a pan gesture recognizer calls the selector when the user first touches down on the view, and then it calls the selector repeatedly as the user drags their finger across the screen, and finally it calls the selector one last time when the user lifts their finger off the screen.
 
 #### Example: Tap gesture recognizer
 
@@ -220,7 +220,7 @@ Now the pinch and scale gesture recognizers should work simultaneously.
 
 Slide out trays, Hamburger menus, and any other view you want to move by sliding your finger can be configured using a UIPanGesture Recognizer.
 
-The following steps describe the process of creating a **vertically** sliding Tray. If you would like to make a Hamburger style **horizontally** sliding View, use the same concepts described below, but use the x-components of the translation in place the y-components. If you want a view that can be panned in all directions, use both x and y-components of the translation.
+The following steps describe the process of creating a **vertically** sliding Tray. If you would like to make a Hamburger style **horizontally** sliding View, use the same concepts described below, but use the x-components of the translation in place of the y-components. If you want a view that can be panned in all directions, use both x and y-components of the translation.
 
 ### Step 1: Add a UIView to Serve as Your Tray
 - You can [add a View in Storyboard](https://guides.codepath.com/ios/Creating-Nested-Views#step-1-add-the-superview) or [add a view programmatically](https://guides.codepath.com/ios/Programmatically-Creating-Views)
@@ -285,7 +285,7 @@ trayView.center = CGPoint(x: trayOriginalCenter.x, y: trayOriginalCenter.y + tra
 ### Step 5: Animate Tray to Open or Closed Positions
 ![Slide Out Tray Example gif](https://i.imgur.com/P4v6iHa.gif)  
 
-When a user stops panning the Tray, we want the tray to animate to an up or down position. We will infer that if the users last gesture movement was downward, they intend to close the tray to it's down position. Conversely, if they are NOT panning down, they must be panning up, and intend to open the tray to it's up position.  
+When a user stops panning the Tray, we want the tray to animate to an up or down position. We will infer that if the user's last gesture movement was downward, they intend to close the tray to its down position. Conversely, if they are NOT panning down, they must be panning up, and intend to open the tray to its up position.  
   
 We can tell which way a user is panning by looking at the gesture property, **velocity**. Like translation, velocity has a value for both x and y components. If the **y component** of the velocity is a **positive** value, the user is **panning down**. If the **y component** is **negative**, the user is **panning** up.
 
@@ -305,7 +305,7 @@ var trayDown: CGPoint!
 ```swift
 trayDownOffset = 160
 trayUp = trayView.center
-trayDown = CGPoint(x: trayView.center.x ,y: trayView.center.y + trayDownOffset)
+trayDown = CGPoint(x: trayView.center.x, y: trayView.center.y + trayDownOffset)
 ```
 - Back in your `didPanTray(_:)` method, within the gesture state, `.ended`, create a conditional statement to check the y component of the velocity. In the case that the tray is moving down, animate the tray position to the `trayDown` point, otherwise, animate it towards the `trayUp` point. [Animating View Properties](https://guides.codepath.com/ios/Animating-View-Properties)
 

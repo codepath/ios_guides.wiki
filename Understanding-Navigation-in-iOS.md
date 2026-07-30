@@ -1,6 +1,6 @@
 ### Overview
 
-There are three basic types of Navigation mechanism in iOS :
+There are three basic types of Navigation mechanisms in iOS:
 
 1. Push Navigation
 2. Modal Navigation
@@ -20,6 +20,6 @@ A modal Segue is just one VC presenting another VC modally. The VCs don't have t
 
 ### Tab Bar Navigation
 
-Tab bar controllers are simple to use navigation controllers. They are generally used, when there are different logical flow in your app and you want to switch from one controller to another.  
+Tab bar controllers are simple to use navigation controllers. They are generally used, when there are different logical flows in your app and you want to switch from one controller to another.  
 
 ![Tab bar](https://i.imgur.com/WhoidE5.gif)
