@@ -36,7 +36,7 @@
     - Good place to init and setup objects used in the viewController.
 
 - viewDidLoad V/S viewDidAppear : 
-    - If you need to repeat them (background activity/ UI changes/ make network calls ) to update the data in the view controller ,viewDidAppear(_:) is more appropriate to do so.
+    - If you need to repeat them (background activity / UI changes / make network calls) to update the data in the view controller, viewDidAppear(_:) is more appropriate to do so.
 
 - Important thing to remember : 
     - This method is called only once in the lifetime of a view controller, so you use it for things that need to happen only once. If you need to perform some task every time a view controller comes on screen, then you need the following methods.
