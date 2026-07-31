@@ -1,13 +1,13 @@
 ### Add activity indicator to storyboard
 - Add the Activity Indicator View to your storyboard from the Object Library
 - Choose a style and color
-- Select "Hides When Stopped" in order to automatically hide the activity indicator any time it's not animating.</br>
+- Select "Hides When Stopped" in order to automatically hide the activity indicator any time it's not animating.<br>
    
    <img src="https://i.giphy.com/WBc6LPZSc8uPjEb2SG.gif" width="600" />
  
 
 ### Create an Outlet
-- <kbd>control</kbd> + <kbd>drag</kbd> from activity in storyboard canvas (or document outline) to swift file.</br>
+- <kbd>control</kbd> + <kbd>drag</kbd> from activity in storyboard canvas (or document outline) to Swift file.<br>
    
    <img src="https://i.imgur.com/Oj0RZyM.gif" width="600" />
 

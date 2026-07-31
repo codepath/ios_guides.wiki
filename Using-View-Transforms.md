@@ -1,5 +1,5 @@
 
-There are 3 types of 2 dimensional transforms that you can apply to views: translation, scale, and rotation. You can also use the view transform property to set a 3D perspective transform.
+There are 3 types of 2 dimensional transforms that you can apply to views: translation, scale, and rotation. The view's `transform` property is a `CGAffineTransform`, so it only covers these 2D transforms — to apply a 3D perspective transform, set a `CATransform3D` on the view's underlying layer instead, as shown in [[Using Perspective Transforms]].
 
 ### Applying a Scale Transform
 

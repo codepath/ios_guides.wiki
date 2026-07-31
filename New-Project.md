@@ -2,11 +2,11 @@
 
 ## 1. Create the Project
 
-1. Launch Xcode and choose "Create a new Xcode project" or from within Xcode, Click on File -> New -> Project</br>
+1. Launch Xcode and choose "Create a new Xcode project" or from within Xcode, click on File -> New -> Project<br>
 
    <img width="300" alt="Xcode_launch" src="https://github.com/codepath/ios_guides/assets/74223402/2cba5b3e-c1e9-4ae3-a91d-5c76cd725930">
 
-1. Create an iOS App, and click *Next*.</br>
+1. Create an iOS App, and click *Next*.<br>
    
    <img width="400" alt="Xcode_selection" src="https://github.com/codepath/ios_guides/assets/74223402/de13dfad-6f64-4d1a-a2b0-c327a11161fb">
 
@@ -17,11 +17,11 @@
    - **Interface** - This is how you will be graphically building your user interfaces. **SwiftUI** is Apple's recommended choice for new projects. Select **Storyboard** if you are following a course or guide that targets UIKit.
    - **Language** - Use Swift or Objective-C, depending on your preferences, the course you are enrolled in, or your app requirements.
    - **Storage** - Leave it as None. Selecting Core Data will add the boilerplate setup code for you.
-   - **Include Tests** - This is optional. Read more about Unit Tests from [Apple](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode).</br>
+   - **Include Tests** - This is optional. Read more about Unit Tests from [Apple](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode).<br>
 
-   </br><img width="400" alt="Xcode_project_details" src="https://github.com/codepath/ios_guides/assets/74223402/5d3bde1b-f2d2-4325-95db-ea61ae2d3d98">
+   <br><img width="400" alt="Xcode_project_details" src="https://github.com/codepath/ios_guides/assets/74223402/5d3bde1b-f2d2-4325-95db-ea61ae2d3d98">
 
-1. When you click *Next*, you'll be prompted for a location to save it. Enable "Create a Git repository."</br>
+1. When you click *Next*, you'll be prompted for a location to save it. Enable "Create a Git repository."<br>
 
    <img width="500" alt="Xcode_git_repo" src="https://github.com/codepath/ios_guides/assets/74223402/9facbc7d-5a83-4934-9f54-727899139948">
 

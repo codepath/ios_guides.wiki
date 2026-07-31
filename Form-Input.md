@@ -35,7 +35,7 @@ backed by a
 Additionally you should only use static cells when the structure of your
 forms will never change.
 
-[staticcells]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/TableView_iPhone/TableViewCells/TableViewCells.html#//apple_ref/doc/uid/TP40007451-CH7-SW20
+[staticcells]: https://developer.apple.com/documentation/uikit/filling-a-table-with-data#Specify-data-statically-in-the-storyboard
 
 To create a table with static cells you'll need to drag a `Table View
 Controller` into the scene from the Object Library and set `Content` to
