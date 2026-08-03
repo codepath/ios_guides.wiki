@@ -16,3 +16,11 @@ let storyboard = UIStoryboard(name: "Main", bundle: nil)
 // Cast it as the custom view controller type you created in order to access its properties and methods
 let customViewController = storyboard.instantiateViewController(withIdentifier: "CustomViewController") as! CustomViewController
 ```
+
+On iOS 13 and later, you can avoid the forced cast by using the generic [`instantiateViewController(identifier:creator:)`](https://developer.apple.com/documentation/uikit/uistoryboard/instantiateviewcontroller(identifier:creator:)) method instead — it infers the view controller's type from your type annotation (the `creator` parameter defaults to `nil`, so you can omit it):
+
+```swift
+let customViewController: CustomViewController = storyboard.instantiateViewController(identifier: "CustomViewController")
+```
+
+Note: this snippet only compiles when your project's minimum deployment target ("iOS Deployment Target" in Build Settings, labeled "Minimum Deployments" on the target's General tab in newer Xcode versions) is iOS 13.0 or later. If your project still supports older iOS versions, keep using the `instantiateViewController(withIdentifier:)` form above, or choose between the two at runtime with `if #available(iOS 13.0, *)`.

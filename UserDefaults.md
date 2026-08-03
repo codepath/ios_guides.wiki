@@ -20,7 +20,7 @@ defaults.set(123.00, forKey: "myDouble")
 // Set a Bool value for some key.
 defaults.set(true, forKey: "myBool")
 // Set a Data value for some key.
-defaults.set(data, forKey: "currentUserData")
+defaults.set(data, forKey: "myData")
 
 ```
 ```objc
@@ -36,7 +36,7 @@ NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 // Set a Bool value for some key.
  [defaults setBool:YES forKey:@"myBool"];
 // Set a Data value for some key.
- [defaults setObject:data forKey:@"currentUserData"];
+ [defaults setObject:data forKey:@"myData"];
 
 ```
 
