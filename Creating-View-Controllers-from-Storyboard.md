@@ -22,3 +22,5 @@ On iOS 13 and later, you can avoid the forced cast by using the generic [`instan
 ```swift
 let customViewController: CustomViewController = storyboard.instantiateViewController(identifier: "CustomViewController")
 ```
+
+Note: this snippet only compiles when your project's minimum deployment target ("iOS Deployment Target" in Build Settings, labeled "Minimum Deployments" on the target's General tab in newer Xcode versions) is iOS 13.0 or later. If your project still supports older iOS versions, keep using the `instantiateViewController(withIdentifier:)` form above, or choose between the two at runtime with `if #available(iOS 13.0, *)`.
