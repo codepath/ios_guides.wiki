@@ -1,9 +1,9 @@
 
-While UIPageViewController comes with its own UIPageControl, its often useful to add your own, so you have greater control over its placement. Also, sometimes you don't want a full UIPageViewController, but you just want a UIScrollView with paging enabled.
+While UIPageViewController comes with its own UIPageControl, it's often useful to add your own, so you have greater control over its placement. Also, sometimes you don't want a full UIPageViewController, but you just want a UIScrollView with paging enabled.
 
 ### Step 1: Add and configure UIScrollView
 
-- Add a UIScrollview to the storyboard.
+- Add a UIScrollView to the storyboard.
 - Create an outlet from the Scroll View.
 - Add the `UIScrollViewDelegate` protocol to your ViewController. ![ScrollViewDelegate gif](https://i.imgur.com/m8OftbU.png)
 - within the `viewDidLoad` method, set the scroll view content size and scroll view delegate. Your content size will vary according to how big your scrollable area is.
