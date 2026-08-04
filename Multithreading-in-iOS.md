@@ -7,7 +7,7 @@ Production applications will often need to perform heavier operations such as do
 1. Grand Central Dispatch
    * Grand Central Dispatch is a technology that abstracts away the low-level details of multithreading. When using GCD, you only have to think about the tasks you want to perform. These tasks can then be added to serial or concurrent queues. Moreover, you can add tasks to groups and run code after all tasks within the group complete!
 2. `Operation` and `OperationQueue`
-   * `Operation`s and `OperationQueue`s provide you with a higher-level API, when compared to GCD. They were first introduced in iOS 4 and are actually implemented with GCD under the hood. Typically, you'll want to use this API over GCD, unless you're performing a simple unit of work on a specific queue. `Operation`s provide you with powerful functionality such as cancellation and dependencies.
+   * `Operation`s and `OperationQueue`s provide you with a higher-level API, when compared to GCD. They have been available since iOS 2 and are actually implemented with GCD under the hood. Typically, you'll want to use this API over GCD, unless you're performing a simple unit of work on a specific queue. `Operation`s provide you with powerful functionality such as cancellation and dependencies.
 3. `performSelectorInBackground`
    * If you need to perform a simple unit of work on a new thread, `NSObject` provides you with
   `performSelectorInBackground(_:withObject:)`. Using this, you can run a function (with an argument) on a background thread.

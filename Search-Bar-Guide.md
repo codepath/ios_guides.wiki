@@ -460,7 +460,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UISearchResu
         ...
         searchController.searchBar.sizeToFit()
         searchBarPlaceholder.addSubview(searchController.searchBar)
-        automaticallyAdjustsScrollViewInsets = false
+        collectionView.contentInsetAdjustmentBehavior = .never
         definesPresentationContext = true
     }
 
