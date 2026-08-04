@@ -20,7 +20,7 @@ First make sure you have two View Controllers. Control-Drag from the source View
 
 ### Step 3: Popping a View Controller
 
-By default, navigation controllers provide a navigation bar with a back button. If you want to go back to the previous view controller using code, then you can call the popViewController method, as shown below.
+By default, navigation controllers provide a navigation bar with a back button. If you want to go back to the previous view controller using code, then you can call the `popViewController(animated:)` method, as shown below.
 
 ```swift
 //In Swift

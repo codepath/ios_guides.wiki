@@ -22,7 +22,7 @@ It's super easy to take any ViewController you already have setup and incorporat
 - In the case that you have a ScrollView with a "Feed" ImageView, nest the Activity Indicator inside the ScrollView alongside the "Feed" ImageView. [UIActivityIndicatorView](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView), [Add the Subviews](https://github.com/codepath/ios_guides/wiki/Creating-Nested-Views#step-2-add-the-subviews)  
 ![Activity Doc Outline](https://i.imgur.com/TVB7y4G.png) 
 
-- Make sure you select, **Hides When Stopped** in The Activity Indicator Attributes Inspector.  
+- Make sure you select **Hides When Stopped** in the Activity Indicator Attributes Inspector.  
 ![Hides When Stopped](https://i.imgur.com/ib87r65.png)  
 
 ### Step 3: Setup viewWillAppear
