@@ -3,7 +3,7 @@ Scroll views allow you to display content in an area on the screen that
 is smaller than the size of the content.  They allow the user to pan
 (scroll) and/or zoom the content.  The
 [`UITableView`][uitableview] and [`UICollectionView`][uicollectionview]
-are a subclasses of [`UIScrollView`][uiscrollview], so many of the
+are subclasses of [`UIScrollView`][uiscrollview], so many of the
 points below will apply to them as well.
 
 [uitableview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html
@@ -66,7 +66,7 @@ class ViewController: UIViewController {
 What is shown in the scrollable content area of a scroll view is
 determined by its subviews.  The frame of each subview is relative to
 the top left of the content area.  A scroll view can contain more than
-one subview.  In this example we add a series differently-colored
+one subview.  In this example we add a series of differently-colored
 subviews.  Each subview has the same width as the scroll view, but we
 offset the top of their frames so they do not overlap each other.
 
@@ -81,11 +81,11 @@ class ViewController: UIViewController {
         let contentHeight = scrollView.bounds.height * 3
         scrollView.contentSize = CGSize(width: contentWidth, height: contentHeight)
 
-        let subviewHeight = CGFloat(120)
-        var currentViewOffset = CGFloat(0);
+        let subviewHeight: CGFloat = 120
+        var currentViewOffset: CGFloat = 0
 
         while currentViewOffset < contentHeight {
-            let frame = CGRectMake(0, currentViewOffset, contentWidth, subviewHeight).rectByInsetting(dx: 5, dy: 5)
+            let frame = CGRect(x: 0, y: currentViewOffset, width: contentWidth, height: subviewHeight).insetBy(dx: 5, dy: 5)
             let hue = currentViewOffset/contentHeight
             let subview = UIView(frame: frame)
             subview.backgroundColor = UIColor(hue: hue, saturation: 1, brightness: 1, alpha: 1)
@@ -131,7 +131,7 @@ Here's what our example looks like when running:
 
 ## Scrolling programmatically
 ### Set content offset
-You can programmatically scroll the contents a scroll view by setting its
+You can programmatically scroll the contents of a scroll view by setting its
 `contentOffset` property.
 
 ```swift
@@ -140,8 +140,8 @@ class ViewController: UIViewController {
 
     ...
 
-    @IBAction func didTapDownButton(sender: AnyObject) {
-        let newOffset = CGPointMake(scrollView.contentOffset.x, scrollView.contentOffset.y + 300)
+    @IBAction func didTapDownButton(_ sender: Any) {
+        let newOffset = CGPoint(x: scrollView.contentOffset.x, y: scrollView.contentOffset.y + 300)
         scrollView.setContentOffset(newOffset, animated: true)
     }
 }
@@ -165,7 +165,7 @@ class ViewController: UIViewController {
 
 ### Scrolling to a subview
 If you want to make sure a given view is visible on screen you can
-you can use the `scrollRectToVisible` method.
+use the `scrollRectToVisible(_:animated:)` method.
 
 ```swift
 class ViewController: UIViewController {
@@ -174,12 +174,12 @@ class ViewController: UIViewController {
 
     override func viewDidLoad() {
         ...
-        grayView = UIView(frame: CGRectMake(50, 620, scrollView.contentSize.width - 100, 150))
-        grayView.backgroundColor = UIColor.grayColor()
+        grayView = UIView(frame: CGRect(x: 50, y: 620, width: scrollView.contentSize.width - 100, height: 150))
+        grayView.backgroundColor = UIColor.gray
         scrollView.addSubview(grayView)
     }
 
-    @IBAction func didTapScrollButton(sender: AnyObject) {
+    @IBAction func didTapScrollButton(_ sender: Any) {
         scrollView.scrollRectToVisible(grayView.frame, animated: true)
     }
 
@@ -212,8 +212,8 @@ UIView *grayView;
 ## Using paging mode
 ### Enabling paging
 You can force the scroll view to snap to "page" boundaries by setting
-the `pagingEnabled` property.  The size of a page is equal to the size
-of the scroll view.  You'll generally want to disable to scroll
+the `isPagingEnabled` property.  The size of a page is equal to the size
+of the scroll view.  You'll generally want to disable the scroll
 indicators when paging is enabled.  Here we allow the user to
 horizontally page through three views.
 
@@ -227,16 +227,16 @@ class ViewController: UIViewController, UIScrollViewDelegate {
         let pageWidth = scrollView.bounds.width
         let pageHeight = scrollView.bounds.height
 
-        scrollView.contentSize = CGSizeMake(3*pageWidth, pageHeight)
-        scrollView.pagingEnabled = true
+        scrollView.contentSize = CGSize(width: 3 * pageWidth, height: pageHeight)
+        scrollView.isPagingEnabled = true
         scrollView.showsHorizontalScrollIndicator = false
 
-        let view1 = UIView(frame: CGRectMake(0, 0, pageWidth, pageHeight))
-        view1.backgroundColor = UIColor.blueColor()
-        let view2 = UIView(frame: CGRectMake(pageWidth, 0, pageWidth, pageHeight))
-        view2.backgroundColor = UIColor.orangeColor()
-        let view3 = UIView(frame: CGRectMake(2*pageWidth, 0, pageWidth, pageHeight))
-        view3.backgroundColor = UIColor.purpleColor()
+        let view1 = UIView(frame: CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight))
+        view1.backgroundColor = UIColor.blue
+        let view2 = UIView(frame: CGRect(x: pageWidth, y: 0, width: pageWidth, height: pageHeight))
+        view2.backgroundColor = UIColor.orange
+        let view3 = UIView(frame: CGRect(x: 2 * pageWidth, y: 0, width: pageWidth, height: pageHeight))
+        view3.backgroundColor = UIColor.purple
 
         scrollView.addSubview(view1)
         scrollView.addSubview(view2)
@@ -294,12 +294,12 @@ class ViewController: UIViewController, UIScrollViewDelegate {
         pageControl.numberOfPages = 3
     }
 
-    @IBAction func pageControlDidPage(sender: AnyObject) {
+    @IBAction func pageControlDidPage(_ sender: Any) {
         let xOffset = scrollView.bounds.width * CGFloat(pageControl.currentPage)
-        scrollView.setContentOffset(CGPointMake(xOffset,0) , animated: true)
+        scrollView.setContentOffset(CGPoint(x: xOffset, y: 0), animated: true)
     }
 
-    func scrollViewDidEndDecelerating(scrollView: UIScrollView) {
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
         pageControl.currentPage = Int(scrollView.contentOffset.x / scrollView.bounds.width)
     }
 }
@@ -313,7 +313,7 @@ class ViewController: UIViewController, UIScrollViewDelegate {
 
 @property (weak, nonatomic) IBOutlet UIScrollView *scrollView;
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
-- (IBAction)pageControlDidPage:(id)sender
+- (IBAction)pageControlDidPage:(id)sender;
 
 @end
 
@@ -345,7 +345,7 @@ class ViewController: UIViewController, UIScrollViewDelegate {
 
 ## Pinch to zoom
 Basic zooming behavior via pinch gestures is provided by the scroll view
-if you implement the `viewForZoomingInScrollView` delegate method.
+if you implement the `viewForZooming(in:)` delegate method.
 Since a scroll view can have more than one subview, this method will
 identify which view will be zoomed when the pinch gesture fires.  You'll
 also need to set the `minimumZoomScale` and `maximumZoomScale`.
@@ -361,14 +361,14 @@ class ViewController: UIViewController, UIScrollViewDelegate {
         scrollView.minimumZoomScale = 0.25
         scrollView.maximumZoomScale = 2
 
-        let image = UIImage(named: "romanesco-broccoli")
+        guard let image = UIImage(named: "romanesco-broccoli") else { return }
         imageView = UIImageView(image: image)
-        scrollView.contentSize = image!.size
+        scrollView.contentSize = image.size
         scrollView.addSubview(imageView)
         scrollView.zoomScale = 0.5
     }
 
-    func viewForZoomingInScrollView(scrollView: UIScrollView) -> UIView? {
+    func viewForZooming(in scrollView: UIScrollView) -> UIView? {
         return imageView
     }
 }
@@ -377,6 +377,8 @@ class ViewController: UIViewController, UIScrollViewDelegate {
 ```objc
 //  ViewController.m
 @implementation ViewController
+
+UIImageView *imageView;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -407,7 +409,7 @@ when working with a scroll view:
 
 1. the scroll view's (frame) size.  This determines how the scroll view
    fits inside its parent view and its size as it appears on the screen to the user.
-2. the scroll view's _content size_.  This determines the size of
+2. the scroll view's _content size_.  This determines the size
    available to the scrollable content within the scroll view.
 
 In order to use a scroll view with auto layout you must still specify

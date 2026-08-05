@@ -2,7 +2,7 @@
 
 ### Step 1: Create an App Record in App Store Connect
 
-Open [App Store Connect](https://appstoreconnect.apple.com) and log in with your AppleID. Select the MyApps icon to go to manage your App Records. Click the + icon and select "New iOS App" as shown here.
+Open [App Store Connect](https://appstoreconnect.apple.com) and log in with your Apple ID. Open the Apps section to manage your App Records. Click the add button (+), select "New App", and choose iOS as the platform, as shown here.
 
 ![Create an App in App Store Connect|700](https://i.imgur.com/95JJRJU.gif)
 
@@ -18,28 +18,30 @@ You cannot submit your App for testing without at least one icon image for your 
 
 ![Add Icon|700](https://i.imgur.com/nJkyncD.gif)
 
-You can use a site like [Makeappicon](http://makeappicon.com/) to construct images of all the useful dimensions for you.
+You can use a site like [Makeappicon](https://makeappicon.com/) to construct images of all the useful dimensions for you.
 
 ### Step 4: Archive and Submit
 We need to archive the app, validate it, and then submit it so that a build of it will show up in App Store Connect. First, switch the build target to iOS Device. Then, select the Product | Archive menu option, which will bring up the Archive Organizer. Click on the "Validate..." button, which will start a process that may run for up to 15 minutes. (Sometimes this hangs for some reason so if it runs longer than 15 minutes you may want to cancel it and run again). If you did not have any validation errors you will now be able to submit your App to App Store Connect. Click on the "Submit..." button and wait again. (If you had any errors in Validation you will not be able to submit and must fix those and then perform Validation again)
 
 ![Archive and Submit|700](https://i.imgur.com/LAce2LX.gif)
 
-### Step 5: Add User Roles
+_Note: the screenshots in the remaining steps show an older App Store Connect design; the section and button names in the text reflect the current layout._
 
-If you need to add new users to your project go to the **Users and Access** section of [App Store Connect](https://appstoreconnect.apple.com) (this section was previously named "Users and Roles"). And follow the wizard. Note that the email needs to be the user's AppleID.
+### Step 5: Add Users to Your Team
 
-![Users and Roles|700](https://i.imgur.com/37E2TfW.gif)
+If you need to add new users to your project go to the **Users and Access** section of [App Store Connect](https://appstoreconnect.apple.com) (this section was previously named "Users and Roles"). Then follow the wizard. Note that the email needs to be the user's Apple ID.
+
+![Users and Access|700](https://i.imgur.com/37E2TfW.gif)
 
 ### Step 6: Add Internal Testers
 
-Go to the MyApps section of [App Store Connect](https://appstoreconnect.apple.com) and select your App. Then, go to the prerelease subsection of your App. And check any users that you would like to test your App. Then click the Save button when you are done.
+Go to the Apps section of [App Store Connect](https://appstoreconnect.apple.com) and select your App. Then open the **TestFlight** tab and, in the sidebar, click the add button (+) next to **Internal Testing** to create a testing group. On the group's page, click **Invite Testers** and select the team members you would like to test your App.
 ![Add Internal Testers|700](https://i.imgur.com/KJ0Vsa6.gif)
 
 
-### Step 7: Turn Testing On
+### Step 7: Distribute a Build to Your Testers
 
-Go back to the Builds section of Prerelease and flip the TestFlight Beta Testing switch on. If you go back to the Internal Testers section you will notice that the users you selected for testing have now been invited.
+Add your uploaded build to the internal group with the **Add Builds** button (or select "Enable automatic distribution" when creating the group to have every new build delivered automatically). Once a build is available to the group, the testers you selected are invited by email.
 ![Turn Testing On|700](https://i.imgur.com/pNs3JOG.gif)
 
 ### Step 8: Users Accept Invitation

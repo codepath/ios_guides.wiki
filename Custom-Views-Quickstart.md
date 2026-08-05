@@ -12,6 +12,8 @@ both the home page view controller as well as the individual story view
 controller.  This quickstart gives a recipe for making a custom view in
 Interface Builder and using it in another part of your application.
 
+> **Note:** This recipe uses UIKit (`UIView` subclasses and nib files). For a brand-new component, consider building it in [SwiftUI](https://developer.apple.com/documentation/swiftui) (iOS 13+) instead, where reusable views are declared entirely in code. If you already have a UIKit custom view built with this recipe, you can use it inside a SwiftUI hierarchy by wrapping it in a [`UIViewRepresentable`](https://developer.apple.com/documentation/swiftui/uiviewrepresentable). The steps below remain the right approach inside existing UIKit codebases.
+
 ## Creating a Custom View
 ### Step 1: Design custom view Interface Builder
 Create a `.xib` file by selecting `File -> New -> File... -> iOS -> User

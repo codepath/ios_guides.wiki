@@ -13,9 +13,33 @@ You should first try to verify whether your API calls are correct using a standa
 
 <img src="https://imgur.com/GfVK80o.png" width="600"/>
 
-## Debugging with AFNetworking
+## Logging with Alamofire
 
-> **Note:** [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [AFNetworkActivityLogger](https://github.com/AFNetworking/AFNetworkActivityLogger) were both archived by their maintainers on January 17, 2023 and receive no further releases. For new projects, use [Alamofire](https://github.com/Alamofire/Alamofire) (the recommended migration target) and attach an [`EventMonitor`](https://github.com/Alamofire/Alamofire/blob/master/Documentation/AdvancedUsage.md#eventmonitor-protocol) to the `Session` to log requests and responses — for example, `Session(eventMonitors: [ClosureEventMonitor()])`. The AFNetworking recipe below is preserved for teams still maintaining legacy code.
+If you use [Alamofire](https://github.com/Alamofire/Alamofire) as your networking library, attach an [`EventMonitor`](https://github.com/Alamofire/Alamofire/blob/master/Documentation/AdvancedUsage.md#eventmonitor-protocol) to your `Session` to log every request and response:
+
+```swift
+import Alamofire
+
+final class RequestLogger: EventMonitor {
+    let queue = DispatchQueue(label: "com.yourapp.request-logger")
+
+    func requestDidResume(_ request: Request) {
+        print("Resuming: \(request)")
+    }
+
+    func request<Value>(_ request: DataRequest, didParseResponse response: DataResponse<Value, AFError>) {
+        debugPrint("Finished: \(response)")
+    }
+}
+
+let session = Session(eventMonitors: [RequestLogger()])
+```
+
+Route your requests through this `session` instance (instead of the default `AF` session) and each request's method, URL, and parsed response are printed to the console.
+
+## Debugging with AFNetworking (legacy)
+
+> **Note:** [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [AFNetworkActivityLogger](https://github.com/AFNetworking/AFNetworkActivityLogger) were both archived by their maintainers on January 17, 2023 and receive no further releases. For new projects, use Alamofire (the recommended migration target) with an `EventMonitor` as shown above. The AFNetworking recipe below is preserved for teams still maintaining legacy code.
 
 If you are using AFNetworking for your main networking library, add the [AFNetworkActivityLogger](https://github.com/AFNetworking/AFNetworkActivityLogger) to your `Podfile`:
 
@@ -32,6 +56,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
   AFNetworkActivityLogger.shared().startLogging()
 
+  return true
 }
 ```
 
@@ -68,7 +93,7 @@ It is also often useful to monitor the network traffic to help diagnose these is
 
 ***On your PC***:
 
-1. Download a 30-day trial of [Charles Proxy](https://www.charlesproxy.com/download/).  There are versions available for Windows, Mac OS, and Linux.
+1. Download a 30-day trial of [Charles Proxy](https://www.charlesproxy.com/download/).  There are versions available for Windows, macOS, and Linux.
 
 2. You will need to insert a special root certificate in order to inspect SSL traffic. 
     a. If you are running an iOS simulator, run Charles Proxy and navigate to `Help` -> `SSL Proxying` -> `Install Charles Root Certificate on iOS Simulators`.    You will need to restart your app/simulator for this certificate to take into effect.
@@ -76,7 +101,7 @@ It is also often useful to monitor the network traffic to help diagnose these is
 
      <img src="https://imgur.com/Ac5QR0x.png"/>
 
-3. SSL sites that must be inspected must be explicitly declared by going to `Proxy` -> `SSL Proxying Settings`.  Type the domain name and port 443 assuming the site is connecting to a standard SSL port.  You can also use wildcards (i.e. `*.twitter.com, port 443')
+3. SSL sites that must be inspected must be explicitly declared by going to `Proxy` -> `SSL Proxying Settings`.  Type the domain name and port 443 assuming the site is connecting to a standard SSL port.  You can also use wildcards (i.e. `*.twitter.com`, port 443)
 
      <img src="https://imgur.com/YXTqq93.png"/>
 

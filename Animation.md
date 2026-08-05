@@ -2,7 +2,7 @@
 
 iOS was built from the ground up to support animation. It is absolutely required to maintain the illusion of a touch-based interface.
 
-This guide covers UIKit's `UIView.animate` and Core Animation's `CABasicAnimation`. If you are building a new screen in SwiftUI, animations are driven by state changes via [`withAnimation`](https://developer.apple.com/documentation/swiftui/withanimation(_:_:)) and the [value-based `.animation(_:value:)` view modifier](https://developer.apple.com/documentation/swiftui/view/animation(_:value:)) — see Apple's [SwiftUI animations documentation](https://developer.apple.com/documentation/swiftui/animations) for the modern API. The UIKit APIs below remain the right choice for animating views inside a UIKit hierarchy.
+This guide covers UIKit's `UIView.animate` and Core Animation's `CABasicAnimation`. If you are building a new screen in SwiftUI, animations are driven by state changes via [`withAnimation`](https://developer.apple.com/documentation/swiftui/withanimation(_:_:)) and the [value-based `.animation(_:value:)` view modifier](https://developer.apple.com/documentation/swiftui/view/animation(_:value:)) — see Apple's [SwiftUI animations documentation](https://developer.apple.com/documentation/swiftui/animations) for the modern API. The UIKit APIs below remain the right choice for animating views inside a UIKit hierarchy, and the [SwiftUI Equivalents](#swiftui-equivalents) section at the end maps each UIKit example to its SwiftUI counterpart.
 
 ## Simple Animation with UIKit
 
@@ -85,6 +85,50 @@ myView.layer.add(animation, forKey: "MyAnimationKey")
 The `position` key is the name of the property you want animated. The `forKey` argument in the `add(_:forKey:)` method is a made-up key you will use to identify the animation in flight.
 
 One caveat from the above example is that we made sure to update the underlying `layer.position` value in addition to applying the animation. Otherwise, the animation would have completed and then the layer would have immediately jumped back to initial position. 
+
+## SwiftUI Equivalents
+
+SwiftUI has no `UIView.animate(withDuration:animations:)` — instead you change state and let SwiftUI animate the difference. The UIKit examples above map as follows.
+
+**Simple animation.** Wrap the state change in [`withAnimation(_:_:)`](https://developer.apple.com/documentation/swiftui/withanimation(_:_:)); any view whose layout reads that state animates to its new value:
+
+```swift
+withAnimation(.easeInOut(duration: 0.35)) {
+    isMoved.toggle()
+}
+```
+
+Alternatively, attach the value-based [`animation(_:value:)`](https://developer.apple.com/documentation/swiftui/view/animation(_:value:)) modifier so the view animates whenever the observed value changes:
+
+```swift
+Circle()
+    .offset(x: isMoved ? 120 : 0)
+    .animation(.easeInOut(duration: 0.35), value: isMoved)
+```
+
+**Animation curve and delay.** The `options: .curveEaseInOut` / `delay:` example maps onto the `Animation` value itself — for example `.easeInOut(duration: 0.35).delay(0.5)` (see [`delay(_:)`](https://developer.apple.com/documentation/swiftui/animation/delay(_:))).
+
+**Springs.** Spring behavior is also part of the `Animation` value: use [`spring(response:dampingFraction:blendDuration:)`](https://developer.apple.com/documentation/swiftui/animation/spring(response:dampingfraction:blendduration:)), or the newer [`spring(duration:bounce:blendDuration:)`](https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)) form, where a `bounce` of 0 is a critically damped spring (no overshoot) and positive values up to 1.0 add bounciness:
+
+```swift
+withAnimation(.spring(duration: 0.5, bounce: 0.3)) {
+    isMoved.toggle()
+}
+```
+
+**Completion handlers.** On iOS 17+, [`withAnimation(_:completionCriteria:_:completion:)`](https://developer.apple.com/documentation/swiftui/withanimation(_:completioncriteria:_:completion:)) adds a completion closure, mirroring the UIKit `completion:` example:
+
+```swift
+withAnimation(.easeInOut(duration: 0.35)) {
+    isMoved.toggle()
+} completion: {
+    print("Animation completed.")
+}
+```
+
+Earlier deployment targets have no built-in SwiftUI animation-completion callback; schedule follow-up work separately (for example with `DispatchQueue.main.asyncAfter` matched to the animation duration).
+
+**Explicit animation.** SwiftUI does not expose the layer tree, so there is no direct `CABasicAnimation` equivalent. Multi-step animations use the [`keyframeAnimator(initialValue:trigger:content:keyframes:)`](https://developer.apple.com/documentation/swiftui/view/keyframeanimator(initialvalue:trigger:content:keyframes:)) modifier (iOS 17+), and custom animatable properties conform to [`Animatable`](https://developer.apple.com/documentation/swiftui/animatable).
 
 ## References
 

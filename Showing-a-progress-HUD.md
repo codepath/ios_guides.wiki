@@ -1,41 +1,24 @@
 ### Overview
 
-In mobile apps, it's helpful to give the user an indication that content is being loaded while the app sends a network request to get new data. A common method is to use a **Progress HUD (Heads Up Display)** while fetching the data. We can use [CocoaPods](http://guides.codepath.com/ios/CocoaPods) to install a library that provides us with a convenient way to show a loading indicator while our network request is pending.
+In mobile apps, it's helpful to give the user an indication that content is being loaded while the app sends a network request to get new data. A common method is to use a **Progress HUD (Heads Up Display)** while fetching the data. We can install a library that provides us with a convenient way to show a loading indicator while our network request is pending. In this guide we'll use [MBProgressHUD][mbprogresshud], a popular drop-in HUD library.
+
+> **Note:** If your app uses SwiftUI and targets iOS 14 or later, the built-in [`ProgressView`](https://developer.apple.com/documentation/swiftui/progressview) shows a loading indicator with no third-party library needed. MBProgressHUD remains handy in UIKit view controllers like the example below.
 
 #### Sample Progress HUD
 
 ![Progress HUD][progress-HUD]
 
-### Setting Up the Podfile
+### Installing MBProgressHUD with Swift Package Manager
 
-We'll start by doing `pod init` to create a template **Podfile**. It should contain some lines at the top similar to the below:
-    
-    # Uncomment the next line to define a global platform for your project
-    # platform :ios, "15.0"
-    ...
-    use_frameworks!
+The simplest way to add MBProgressHUD to your project is with Swift Package Manager, which is built into Xcode. Select `File -> Add Package Dependencies...`, paste the repository URL `https://github.com/jdg/MBProgressHUD` into the search field, and add the **MBProgressHUD** library product to your app target. See the [project README][mbprogresshud] for the current release and the full list of supported install methods.
 
-This tells CocoaPods that your project will be using *frameworks* instead of *static libraries* heading toward a more [complex][1] **Podfile** that works with *Swift*.
+### Alternative: Installing with CocoaPods
 
-You could also include the line **below** to suppress any warnings from *Pods* we install if you're getting a lot of noise from them:
-
-    inhibit_all_warnings!
-
-### Installing the Pod
-
-Next navigate to the [CocoaPods website][cocoapods] where they have a directory of different *PodSpecs*.
-
-![search-blank][search-blank]
-
-A quick search for **"Progress"** or **"Loading"** finds us a few different *Pods* we could use, in this case we're going to install **MBProgressHUD**.
-
-![search-progress][search-progress]
-
-**Edit your Podfile** to include the new *Pod* we found:
+If your project already manages dependencies with [CocoaPods](https://guides.codepath.org/ios/CocoaPods), **edit your Podfile** to include the pod:
 
     pod 'MBProgressHUD'
 
-Notice that since we did not specify a target platform, *CocoaPods* will infer this from what was already defined in our project. Then we download the package and incorporate it into our project with the following commands in the **Terminal**:
+Since we did not specify a version or target platform, *CocoaPods* will resolve the latest published version and infer the platform from what was already defined in your project. Then we download the package and incorporate it into our project with the following commands in the **Terminal**:
 
     pod install && open *.xcworkspace
 
@@ -84,10 +67,6 @@ class ViewController: UIViewController {
 }
 ```
 
-[1]: https://guides.cocoapods.org/syntax/podfile.html
+[mbprogresshud]: https://github.com/jdg/MBProgressHUD
 
-[cocoapods]: https://cocoapods.org/
-
-[search-blank]: https://i.imgur.com/7MPsssu.png
-[search-progress]: https://i.imgur.com/QYYJhY3.png
 [progress-HUD]: https://i.imgur.com/8Kl9bQ1l.png

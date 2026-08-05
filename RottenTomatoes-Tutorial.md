@@ -1,4 +1,6 @@
-> **⚠️ This tutorial no longer works as written.** The public Rotten Tomatoes API it depends on was retired years ago (the `developer.rottentomatoes.com` portal no longer exists), and the [AFNetworking](https://github.com/AFNetworking/AFNetworking) library it installs was deprecated in January 2023 with no further releases. Keep this page only as a historical reference for the overall app-building flow — for a current networked-list approach, see [[Network Programming|Network-Programming]] (`URLSession` + `Codable`).
+> **⚠️ This tutorial no longer works as written.** The public Rotten Tomatoes API it depends on was retired years ago (the `developer.rottentomatoes.com` portal no longer exists), and the [AFNetworking](https://github.com/AFNetworking/AFNetworking) library it installs was deprecated in January 2023 with no further releases. This page is retained only as a historical reference for the overall app-building flow; it will not be updated.
+>
+> **To build this app today:** the same exercise — fetching a JSON list of current movies and showing it in a table view — works against [TMDB's "Now Playing" endpoint](https://developer.themoviedb.org/reference/movie-now-playing-list) (`https://api.themoviedb.org/3/movie/now_playing`, requires registering for an API key). Use `URLSession` + `Codable` as shown in [[Network Programming|Network-Programming]] instead of AFNetworking and `NSURLConnection`.
 
 This is a tutorial that shows how to implement an app that display movies that are currently being played at theaters using the RottenTomatoes API
 
