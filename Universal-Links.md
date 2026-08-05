@@ -77,7 +77,7 @@ Keep in mind that Safari will not attempt to launch the app if it is already on 
 
 _When a user browses your website in Safari and taps a universal link in the same domain, the system opens that link in Safari, respecting the user’s most likely intent to continue within the browser. If the user taps a universal link in a different domain, the system opens the link in your app._
 
-You will need to either expose a URL with a different domain (e.g. deeplink.example.com) or use a third-party service like [branch.io](http://branch.io), which supports custom domains.
+You will need to either expose a URL with a different domain (e.g. deeplink.example.com) or use a third-party service like [branch.io](https://www.branch.io/), which supports custom domains.
 
 ### References
 
