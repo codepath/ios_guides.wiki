@@ -1,4 +1,4 @@
-_Updated with iOS 10.3, Xcode 8.3.3 and Swift 3_
+_Updated with iOS 26, Xcode 26 and Swift 6_
 
 ## Overview
 
@@ -41,7 +41,7 @@ selects a name in the table we will show a detail view controller that
 allows the user to edit the name.
 
 The process for using navigation controllers in storyboard applications
-actually quite different than when using them programmatically since the
+is actually quite different from when using them programmatically since the
 concept of a _segue_ does not exist outside the storyboard.  We'll
 create the example first with storyboards.  Then we'll show how the same
 example would be built without using storyboards.
@@ -49,7 +49,7 @@ example would be built without using storyboards.
 ### Using navigation controllers in storyboards
 
 First we'll set up our table to show the list of names.  Starting with
-the Xcode `Single View Application` template.  We add a table view to
+the Xcode `App` template.  We add a table view to
 the initial view controller that Xcode has generated and add a single prototype cell that just uses the built-in `UITableViewCell`
 class.  We hook up our Table View's `dataSource` property to finish the
 initial setup.  If you are unfamiliar with table views please refer to 
@@ -72,6 +72,7 @@ class ViewController: UIViewController, UITableViewDataSource {
     @IBOutlet weak var tableView: UITableView!
 
     override func viewDidLoad() {
+        super.viewDidLoad()
         tableView.dataSource = self
     }
 
@@ -150,7 +151,7 @@ class NameController: UIViewController {
 }
 ```
 
-When the user selects name by tapping on a row in the table, we want to
+When the user selects a name by tapping on a row in the table, we want to
 display the `NameController` by pushing it onto the navigation stack.
 This can be done by control-dragging from the prototype cell to our name
 controller and selecting `show` under `Selection Segue`.  Once this is
@@ -178,8 +179,8 @@ You'll notice at least one problem immediately with the current behavior:
 the name we selected is not populated in first and last name fields of
 our `NameController`.  We'll need to configure the name controller
 before it gets displayed on the screen.  We do this by first providing
-an identifier to our selection segue.  Next we write some code  in our
-_root view controller_'s [`prepareForSegue`][prepareforsegue] method to
+an identifier to our selection segue.  Next we write some code in our
+_root view controller_'s [`prepare(for:sender:)`][prepareforsegue] method to
 respond should a segue with this identifier be triggered.
 
 [prepareforsegue]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/prepareForSegue:sender:
@@ -190,17 +191,17 @@ highlighted to indicate that segue will be triggered by selecting a cell.
 
 <img src="https://github.com/codepath/ios_guides/assets/74223402/ffa04866-6728-441d-8e7c-fc58d239611b">
 
-In our root view controller's `prepareForSegue` method, we check to see
+In our root view controller's `prepare(for:sender:)` method, we check to see
 if the segue that was triggered matches the identifier we gave our segue
 in the storyboard.  If it does we know that the segue was triggered in
-response a user selecting a cell, and thus the `sender` parameter will
+response to a user selecting a cell, and thus the `sender` parameter will
 be the cell.  If for example the segue had been triggered by a button
 tap, the `sender` would be the button.
 
-The `segue` parameter of `prepareForSegue` gives us access to the
-`destinationViewController` so that we can configure the new view
+The `segue` parameter of `prepare(for:sender:)` gives us access to the
+`destination` view controller so that we can configure the new view
 controller before it is displayed.  In this case we know that for this
-particular segue the `destinationViewController` will be a
+particular segue the `destination` will be a
 `NameController`.  We'll have to update our `NameController` to have the
 ability to set the name and have it displayed properly when the view is
 loaded.  Finally, we also deselect the row since we won't want it to be
@@ -212,12 +213,13 @@ class ViewController: UIViewController, UITableViewDataSource {
     ...
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "showNameControllerSegue" {
-            let cell = sender as! UITableViewCell
-            if let indexPath = tableView.indexPath(for: cell) {
-                let nameController = segue.destination as! NameController
-                nameController.fullName = names[indexPath.row]
-                tableView.deselectRow(at: indexPath, animated: true)
+            guard let cell = sender as? UITableViewCell,
+                  let indexPath = tableView.indexPath(for: cell),
+                  let nameController = segue.destination as? NameController else {
+                return
             }
+            nameController.fullName = names[indexPath.row]
+            tableView.deselectRow(at: indexPath, animated: true)
         }
     }
  }
@@ -231,6 +233,7 @@ class NameController: UIViewController {
     var fullName: String?
 
     override func viewDidLoad() {
+        super.viewDidLoad()
         if let fullName = self.fullName {
             let firstLast = fullName.components(separatedBy: " ")
             firstNameTextField.text = firstLast[0]
@@ -270,12 +273,13 @@ class ViewController: UIViewController, UITableViewDataSource {
     ...
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "showNameControllerSegue" {
-            let cell = sender as! UITableViewCell
-            if let indexPath = tableView.indexPath(for: cell) {
-                let nameController = segue.destination as! NameController
-                nameController.fullName = names[indexPath.row]
-                tableView.deselectRow(at: indexPath, animated: true)
+            guard let cell = sender as? UITableViewCell,
+                  let indexPath = tableView.indexPath(for: cell),
+                  let nameController = segue.destination as? NameController else {
+                return
             }
+            nameController.fullName = names[indexPath.row]
+            tableView.deselectRow(at: indexPath, animated: true)
         }
     }
 
@@ -286,7 +290,7 @@ class ViewController: UIViewController, UITableViewDataSource {
 }
 ```
 
-Next, we'll add an unwind segue by control-dragging our `Save Name` scene icon to the `Exit` icon, and selecting the @IBAction `saveButton segue` we just created. Afterwards we'll have to hook up our `Save` button to this segue by control-dragging from the button to the `Exit` outlet and selecting the same `@IBAction` we just created. The `Exit` outlet is the red exit door that appears above of your active view controller in the storyboard.
+Next, we'll add an unwind segue by control-dragging our `Save Name` scene icon to the `Exit` icon, and selecting the `saveName:` @IBAction we just created. Afterwards we'll have to hook up our `Save` button to this segue by control-dragging from the button to the `Exit` outlet and selecting the same `@IBAction` we just created. The `Exit` outlet is the red exit door that appears above your active view controller in the storyboard.
 
 <img src="https://github.com/codepath/ios_guides/assets/74223402/400e1d42-3a9d-412a-a19e-40347eb72923">
 
@@ -311,19 +315,20 @@ class ViewController: UIViewController, UITableViewDataSource {
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "showNameControllerSegue" {
-            let cell = sender as! UITableViewCell
-            if let indexPath = tableView.indexPath(for: cell) {
-                let namesController = segue.destination as! NameController
-                namesController.fullName = names[indexPath.row]
-                tableView.deselectRow(at: indexPath, animated: true)
-                selectedIndexPath = indexPath
+            guard let cell = sender as? UITableViewCell,
+                  let indexPath = tableView.indexPath(for: cell),
+                  let namesController = segue.destination as? NameController else {
+                return
             }
+            namesController.fullName = names[indexPath.row]
+            tableView.deselectRow(at: indexPath, animated: true)
+            selectedIndexPath = indexPath
         }
     }
 
     @IBAction func saveName(segue: UIStoryboardSegue) {
-        let nameController = segue.source as! NameController
-        let name = nameController.firstNameTextField.text! + " " + nameController.lastNameTextField.text!
+        guard let nameController = segue.source as? NameController else { return }
+        let name = (nameController.firstNameTextField.text ?? "") + " " + (nameController.lastNameTextField.text ?? "")
 
         if let indexPath = selectedIndexPath {
             names[indexPath.row] = name
@@ -335,7 +340,7 @@ class ViewController: UIViewController, UITableViewDataSource {
 ```
 
 Notice that we were able to obtain a reference to the name controller in
-`saveName` by using `segue.sourceViewController`.  This makes sense
+`saveName` by using `segue.source`.  This makes sense
 because the name controller is the source of the _unwind segue_, whereas
 the destination controller is the root view controller.  The other thing
 to note is that we had to maintain an additional state variable
@@ -354,19 +359,27 @@ set up more code ourselves to handle events and interface between view
 controllers.
 
 As above we'll first set up our table to show the list of names.  We'll
-start again with the Xcode `Single View Application` template.  Xcode 6
-and above will automatically create a `Main.storyboard` file and include
+start again with the Xcode `App` template.  Xcode
+will automatically create a `Main.storyboard` file and include
 it in our build settings.  We will go ahead and remove this file and
-update `Info.plist` file (under `Supporting Files`) to remove the
+update the `Info.plist` file to remove the
 reference to it by clicking on the minus sign after selecting `Main
 storyboard file base name`.
 
 <a href="https://imgur.com/wTiqnWZ"><img src="https://i.imgur.com/wTiqnWZ.png" title="source: imgur.com" /></a>
 
 Without the storyboard, we'll have to set up our window and root view
-controller manually by changing the `didFinishLaunchingWithOptions`
+controller manually in the `application(_:didFinishLaunchingWithOptions:)`
 method in our `AppDelegate`.  More on the `AppDelegate` can be found in
 the [[basic application architecture guide|Application Architecture]].
+
+_NB: Projects created with current versions of Xcode use the
+[scene-based lifecycle](https://developer.apple.com/documentation/uikit/specifying-the-scenes-your-app-supports)
+by default.  If your project has a `SceneDelegate`, the equivalent
+window setup belongs in its `scene(_:willConnectTo:options:)` method,
+and the storyboard reference to remove lives under `Application Scene
+Manifest` in `Info.plist`.  To keep this example focused we use the
+classic `AppDelegate`-only lifecycle._
 
 
 
@@ -378,7 +391,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow(frame: UIScreen.main.bounds)
         window?.rootViewController = ViewController()
         window?.makeKeyAndVisible()
@@ -442,7 +455,7 @@ We can do this all in code by simply instantiating a
 `UINavigationController` and setting its properties.  Since we want the
 navigation controller to be the first view controller shown when the app is
 loaded, we can do this in our `AppDelegate`'s
-`didFinishLaunchingWithOptions` method where we also set the
+`application(_:didFinishLaunchingWithOptions:)` method where we also set the
 _application window_'s root view controller to be the navigation
 controller.
 
@@ -452,7 +465,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow(frame: UIScreen.main.bounds)
         let mainVC = ViewController()
         let navigationVC = UINavigationController(rootViewController: mainVC)
@@ -475,7 +488,7 @@ controller class to display and allow the user to edit an individual
 name.  Instead of laying out our view programmatically as we did in the
 main `ViewController` class, we'll create new class `NameController` and
 associated `.xib` by selecting `File -> New -> File... -> iOS -> Source
--> Cocoa Touch Class`.  Be sure to tick in the `Also Create XIB file`.
+-> Cocoa Touch Class`.  Be sure to tick the `Also create XIB file` checkbox.
 
 <a href="https://imgur.com/2LNtYpi"><img src="https://i.imgur.com/2LNtYpi.png" title="source: imgur.com" /></a>
 
@@ -496,7 +509,7 @@ fields into the code view.
 <a href="https://imgur.com/bEH8mLO"><img src="https://i.imgur.com/bEH8mLO.gif" title="source: imgur.com" /></a>
 
 We'll go ahead and add the code that will allow us to configure the
-`NameController` to with the `fullName` that it will display when
+`NameController` with the `fullName` that it will display when
 loaded.
 
 ```swift
@@ -510,6 +523,7 @@ class NameController: UIViewController {
     var fullName: String?
 
     override func viewDidLoad() {
+        super.viewDidLoad()
         if let fullName = self.fullName {
             let firstLast = fullName.components(separatedBy: " ")
             firstNameTextField.text = firstLast[0]
@@ -519,29 +533,12 @@ class NameController: UIViewController {
 }
 ```
 
-_NB: The following only affects Swift projects:_
-
-_Previously when initializing a view controller class named `Foo` via the
-default (argumentless) initializer, UIKit will look for a matching
-`Foo.xib` and load the UI elements from this file.  In the latest
-versions of Xcode Apple has changed this behavior (for Swift classes
-only) to look for an associated `.xib` named `YourProjectName.Foo.xib`._
-
-_There are a few ways to work around this behavior discussed
-[here][vcinit1] and [here][vcinit2].  In this example we simply
-renamed our `NameController.xib` file to
-`NavigationNoStoryboard.NameController.xib` where
-`NavigationNoStoryboard` was the name of our project._
-
-[vcinit1]: http://stackoverflow.com/a/25152545
-[vcinit2]: http://stackoverflow.com/a/25539016
-
 Remember that we want to show the `NameController` and add it to the
 navigation stack when the user selects a name in our main
 `ViewController` containing the table of names.  By having our main
 `ViewController` implement the `UITableViewDelegate` protocol we have a
-convenient hook to respond to the row selection event by overriding the
-[`didSelectRowAtIndexPath`][didselectrow] method.  Again, you should
+convenient hook to respond to the row selection event by implementing the
+[`tableView(_:didSelectRowAt:)`][didselectrow] method.  Again, you should
 refer to the [[table view guide|Table View Guide]] if you are unfamiliar with this aspect of
 table views.
 
@@ -615,7 +612,7 @@ However, since we defined our `NameController` outside of a storyboard,
 there is no way in general, to tell what view controller has
 instantiated it and pushed it onto the navigation stack (if there is
 even a navigation stack).  For example, later on, we might want to reuse
-`NameController` to edit names a different situation where we
+`NameController` to edit names in a different situation where we
 instantiated it and presented it from a view controller class we haven't
 even created at this time.
 
@@ -623,7 +620,7 @@ Thus maintaining a reference to something of type `ViewController` would
 unnecessarily couple the `ViewController` and `NameController` classes.
 To solve this problem we can introduce a protocol (sometimes called
 interface in other programming environments) `NameControllerDelegate` to
-represent something that is able to respond events from
+represent something that is able to respond to events from
 `NameController`.   We'll make our main `ViewController` implement
 `NameControllerDelegate` similar to how it implemented
 `UITableViewDelegate` in order to respond to events from the
@@ -643,8 +640,8 @@ After putting everything together the code looks like this:
 ```swift
 import UIKit
 
-protocol NameControllerDelegate: class {
-    func nameController(nameVC: NameController, didSaveName name: String)
+protocol NameControllerDelegate: AnyObject {
+    func nameController(_ nameVC: NameController, didSaveName name: String)
 }
 
 class NameController: UIViewController {
@@ -656,6 +653,7 @@ class NameController: UIViewController {
     var fullName: String?
 
     override func viewDidLoad() {
+        super.viewDidLoad()
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Save", style: .plain, target: self, action: #selector(NameController.saveButtonTapped))
         self.navigationItem.title = "Edit Name"
 
@@ -666,8 +664,8 @@ class NameController: UIViewController {
         }
     }
 
-    func saveButtonTapped() {
-        let name = firstNameTextField.text + " " + lastNameTextField.text
+    @objc func saveButtonTapped() {
+        let name = (firstNameTextField.text ?? "") + " " + (lastNameTextField.text ?? "")
         delegate?.nameController(self, didSaveName: name)
     }
 }
@@ -699,12 +697,12 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         self.navigationController?.pushViewController(nameVC, animated: true)
     }
 
-    func nameController(nameVC: NameController, didSaveName name: String) {
+    func nameController(_ nameVC: NameController, didSaveName name: String) {
         if let indexPath = selectedIndexPath {
             names[indexPath.row] = name
             tableView.reloadRows(at: [indexPath], with: .automatic)
         }
-        self.navigationController?.popViewControllerAnimated(true)
+        self.navigationController?.popViewController(animated: true)
     }
 }
 ```
@@ -714,8 +712,8 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
 There are quite a few things to note in the above code.
 
 * We restrict that only class types (as opposed to structs) can
-  implement our `NameControllerDelegate` protocol by including the
-`class` keyword in the declaration in the inherited protocols list after
+  implement our `NameControllerDelegate` protocol by including
+`AnyObject` in the inherited protocols list after
 the colon.  This is so we can declare our `delegate` property as a
 `weak` reference (since structs cannot be weak references).  This point
 is language specific to Swift.
@@ -744,27 +742,28 @@ pattern][targetaction] (sometimes called target-selector).  This
 invocation basically means "call the method identified by `action` on
 the `target` object when the button is tapped".
 
-_NB:  In Objective-C the `action` parameter has to a be
-[`selector`][selector].  In Swift, strings are automatically converted
-to selectors when necessary._
+_NB:  In Objective-C the `action` parameter has to be a
+[`selector`][selector].  In Swift, you create a selector with the
+`#selector` expression, which is why `saveButtonTapped` is marked
+`@objc` — the method must be visible to the Objective-C runtime._
 
 * As before in our storyboard example, we need to maintain an additional
   state variable `selectedIndexPath` so that when the delegate method
 `didSaveName` is called, we can know which name to update.
 
 * Notice that we set `nameVC.delegate = self` when configuring the
-  `NameController` in `didSelectRowAtIndexPath` since we implement
+  `NameController` in `tableView(_:didSelectRowAt:)` since we implement
 `NameControllerDelegate` in `ViewController`.  It is a common mistake
 to forget to set the delegate.
 
-* We deselect the row in `didSelectRowAtIndexPath` since we won't want
+* We deselect the row in `tableView(_:didSelectRowAt:)` since we won't want
   it to be selected once we go back from the `NameController`.
 
 * We follow delegate method [naming conventions][namingconventions] by
   passing the delegating object (`NameController`) back as the first
 argument in our `didSaveName` method.
 
-* Without an _unwind segue_ we have to manually pop top the view
+* Without an _unwind segue_ we have to manually pop the top view
   controller in `didSaveName`.  When this method is called, this will be
 the `NameController`.  Notice that we didn't have to set up this action
 for the `Back` button due to a built-in behavior.
@@ -833,7 +832,7 @@ directly in the storyboard.  For example, to add more buttons to the
 navigation item, you can simply drag buttons from the Object Library as
 we did in our storyboard example
 [above](#unwind-segues-and-passing-information-back-up-the-hierarchy).
-Note that a view controller's the navigation item will not be an element
+Note that a view controller's navigation item will not be an element
 in your storyboard by default.  You must drag a navigation item from the
 Object Library to your view controller (as we did in our storyboard
 example above) in order to have access to it&mdash;although, embedding
@@ -864,17 +863,17 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
 
         self.navigationItem.title = "Names"
         if let navigationBar = navigationController?.navigationBar {
-            navigationBar.setBackgroundImage(UIImage(named: "codepath-logo"), forBarMetrics: .default)
+            navigationBar.setBackgroundImage(UIImage(named: "codepath-logo"), for: .default)
             navigationBar.tintColor = UIColor(red: 1.0, green: 0.25, blue: 0.25, alpha: 0.8)
 
             let shadow = NSShadow()
-            shadow.shadowColor = UIColor.gray.colorWithAlphaComponent(0.5)
-            shadow.shadowOffset = CGSizeMake(width: 2, high: 2)
+            shadow.shadowColor = UIColor.gray.withAlphaComponent(0.5)
+            shadow.shadowOffset = CGSize(width: 2, height: 2)
             shadow.shadowBlurRadius = 4
             navigationBar.titleTextAttributes = [
-                NSFontAttributeName : UIFont.boldSystemFont(ofSize: 22),
-                NSForegroundColorAttributeName : UIColor(red: 0.5, green: 0.15, blue: 0.15, alpha: 0.8),
-                NSShadowAttributeName : shadow
+                .font: UIFont.boldSystemFont(ofSize: 22),
+                .foregroundColor: UIColor(red: 0.5, green: 0.15, blue: 0.15, alpha: 0.8),
+                .shadow: shadow
             ]
         }
     }
@@ -926,14 +925,14 @@ class NameController: UIViewController {
         let titleLabel = UILabel()
 
         let shadow = NSShadow()
-        shadow.shadowColor = UIColor.redColor().colorWithAlphaComponent(0.5)
-        shadow.shadowOffset = CGSizeMake(width: 2, high: 2)
+        shadow.shadowColor = UIColor.red.withAlphaComponent(0.5)
+        shadow.shadowOffset = CGSize(width: 2, height: 2)
         shadow.shadowBlurRadius = 4
 
         let titleText = NSAttributedString(string: "Edit Name", attributes: [
-            NSFontAttributeName : UIFont.boldSystemFont(ofSize: 28),
-            NSForegroundColorAttributeName : UIColor(red: 0.5, green: 0.25, blue: 0.15, alpha: 0.8),
-            NSShadowAttributeName : shadow
+            .font: UIFont.boldSystemFont(ofSize: 28),
+            .foregroundColor: UIColor(red: 0.5, green: 0.25, blue: 0.15, alpha: 0.8),
+            .shadow: shadow
             ])
 
         titleLabel.attributedText = titleText
@@ -1055,7 +1054,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         ...
     }
 
-    func tableView(tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let nameVC = NameController()
         nameVC.fullName = names[indexPath.row]
         nameVC.delegate = self

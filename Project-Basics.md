@@ -6,15 +6,17 @@ This page will help you understand the files and boilerplate structure of a basi
 
 <img src="https://i.imgur.com/L4YIFdq.png" width="300"/>
 
-Depending on which language you choose to start your app, you will find different starter files in your Project Navigator panel. 
+Depending on which language and interface option you choose when creating your app, you will find different starter files in your Project Navigator panel. 
 In newer versions of Xcode, the file extensions are now hidden and replaced with icons. Swift files end in `.swift`. Objective-C uses two files: `.h` for headers, and `.m` for the corresponding implementation.
 
-### For Objective-C basic apps the navigator includes: 
-* **AppDelegate files:** This handles the application lifecycle and is the entry point for critical events in the life of your app. For instance, in `AppDelegate.m` , fill in `application(application, didFinishLaunchingWithOptions:options)` with any code you want run after your application finishes launching. For more, read about [[App Architecture|Application-Architecture]]
+Note that new Swift projects created with the SwiftUI interface contain neither an AppDelegate nor a storyboard — they declare an [`App`](https://developer.apple.com/documentation/swiftui/app) structure and build their UI from SwiftUI views. The files below appear when you choose the Storyboard interface, which is available for both Swift and Objective-C.
+
+### For Storyboard-based (UIKit) apps the navigator includes: 
+* **AppDelegate files:** This handles the application lifecycle and is the entry point for critical events in the life of your app. For instance, in `AppDelegate.swift` (or `AppDelegate.m`), fill in `application(_:didFinishLaunchingWithOptions:)` with any code you want run after your application finishes launching. For more, read about [[App Architecture|Application-Architecture]]
 
 * **SceneDelegate files:** The SceneDelegate is similar to AppDelegate in that it handles lifecycle logic, but focuses on what is displayed in the current screen instead of the whole application.
 
-* **ViewController:** Every screen you display will have 2 ViewController files (`.h` and `.m`). You will spend a large portion of your time editing these files and creating new ones. 
+* **ViewController:** Every screen you display will have a ViewController source file (a single `.swift` file, or an `.h`/`.m` pair in Objective-C). You will spend a large portion of your time editing these files and creating new ones. 
 
 * **Main (Storyboard):** In more recent versions of Xcode, the Storyboard interface builder is called `Main`.
 
@@ -34,7 +36,7 @@ The asset catalogue is the `Assets` folder. If you select this folder in Xcode, 
 
 ### Main (Storyboard):
 
-You can lay out your views with a drag and drop GUI to save time and reduce boilerplate code. These designs are saved to a `.storyboard` or `.xib` file, which is loaded at runtime. If you would rather set up your UI programmatically, for reasons covered in the [[Interface Builder|Interface Builder]] guide, you can configure it in your `Info.plist` in the `Build Settings` Tab, and write the setup code in the `AppDelegate`.
+You can lay out your views with a drag and drop GUI to save time and reduce boilerplate code. These designs are saved to a `.storyboard` or `.xib` file, which is loaded at runtime. If you would rather set up your UI programmatically, for reasons covered in the [[Interface Builder|Interface Builder]] guide, remove the storyboard entries from the target's Info tab (or from the `Info.plist` file, in projects that keep a standalone one) — the [`UIMainStoryboardFile`](https://developer.apple.com/documentation/bundleresources/information-property-list/uimainstoryboardfile) ("Main storyboard file base name") key and, in scene-based apps, the [`UISceneStoryboardFile`](https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationscenemanifest/uisceneconfigurations/uiwindowscenesessionroleapplication/uiscenestoryboardfile) ("Storyboard Name") entry under the Application Scene Manifest — and create the window and root view controller yourself in the `SceneDelegate` (or in the `AppDelegate`, in apps that don't use scenes).
 
 ### Info:
 The Info file is a Property List or `.plist` file. The

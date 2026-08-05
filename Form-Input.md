@@ -12,6 +12,8 @@ meaningful information for the application's
 [htmlforms]: http://www.w3.org/TR/html4/interact/forms.html
 [formaction]: http://www.w3.org/TR/html4/interact/forms.html#adef-action
 
+> **Note:** This guide covers UIKit form input built on table views. For a new settings or preferences screen, consider SwiftUI's [`Form`](https://developer.apple.com/documentation/swiftui/form) (iOS 13+), which handles the cell-reuse and state-tracking concerns below for you. You can present a SwiftUI form from an existing UIKit app by wrapping it in a [`UIHostingController`](https://developer.apple.com/documentation/swiftui/uihostingcontroller). The UIKit techniques below remain the right tool inside existing UIKit codebases.
+
 We'll focus on the very common use case of embedding form inputs in a
 table view.  This will allow us to highlight some points that require
 extra care when working with inputs in iOS.  For example, if the table

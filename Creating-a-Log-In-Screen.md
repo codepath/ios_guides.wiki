@@ -84,7 +84,7 @@ Now, let's look at some common things you might want to do in the case that the 
    - `loginButton.isSelected = true`
 - Within the conditional statement, if the Email and Password have been entered correctly, you can tell your UIActivityIndicatorView to stop animating `loginIndicator.stopAnimating()` and take the user to the next screen using `performSegue(withIdentifier: "yourSegue", sender: nil)` 
    - **NOTE:** You will need to create a modal Segue and give it an ID. [Create the Segue](https://github.com/codepath/ios_guides/wiki/Using-Modal-Transitions#step-1-create-the-segue), [Triggering the Transition Manually](https://github.com/codepath/ios_guides/wiki/Using-Modal-Transitions#triggering-the-transition-manually)
-- Within the conditional statement, if the Email or Password are incorrect, stop the UIActivityIndicatorView from animating, `loginIndicator.stopAnimating()` and create/show an alert telling the user that "email or password is incorrect". [Using UIAlertController](https://guides.codepath.com/ios/Using-UIAlertController)
+- Within the conditional statement, if the Email or Password are incorrect, stop the UIActivityIndicatorView from animating, `loginIndicator.stopAnimating()` and create/show an alert telling the user that "email or password is incorrect". [Using UIAlertController](https://guides.codepath.org/ios/Using-UIAlertController)
 - You will need to wrap the above code in a short delay so the user can see the activity indicator animate. Use [`DispatchQueue.main.asyncAfter(deadline:execute:)`](https://developer.apple.com/documentation/dispatch/dispatchqueue/asyncafter(deadline:execute:)) — see [[Calling a Method After Delay|Calling-a-Method-After-Delay]] for details.
 
 Example `didPressLogin` method might look like this...

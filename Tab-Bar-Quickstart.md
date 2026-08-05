@@ -54,19 +54,26 @@ view controller class as you would with any other view controller.
 
 You can instantiate a tab bar controller programmatically and use it as
 you would any other view controller.  If you need it to be your root view
-controller the best place to do this is in the App Delegate. The example below creates a Tab Bar Controller with two simple View Controllers (each with a different background color).
+controller the best place to do this is in the scene delegate's
+[`scene(_:willConnectTo:options:)`](https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:))
+method, which UIKit calls when your app's scene connects. The example below creates a Tab Bar Controller with two simple View Controllers (each with a different background color).
+
+If your project loads `Main.storyboard`, also remove the
+[`UISceneStoryboardFile`](https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationscenemanifest/uisceneconfigurations/uiwindowscenesessionroleapplication/uiscenestoryboardfile)
+("Storyboard Name") entry under the Application Scene Manifest in the
+target's Info tab so UIKit doesn't load the storyboard as well.
 
 ```swift
-// AppDelegate.swift
+// SceneDelegate.swift
 
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     var window: UIWindow?
     
-    func application(_ application: UIApplication,
-        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-            window = UIWindow(frame: UIScreen.main.bounds)
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions) {
+            guard let windowScene = scene as? UIWindowScene else { return }
+            window = UIWindow(windowScene: windowScene)
             
             // Set up the first View Controller
             let vc1 = UIViewController()
@@ -87,8 +94,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             // Make the Tab Bar Controller the root view controller
             window?.rootViewController = tabBarController
             window?.makeKeyAndVisible()
-            
-            return true
     }
     
     // ...
@@ -96,14 +101,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 ```objective_c
-// AppDelegate.m
+// SceneDelegate.m
 
 // ...
 
-- (BOOL)application:(UIApplication *)application
-didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session
+      options:(UISceneConnectionOptions *)connectionOptions {
     
-    self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+    if (![scene isKindOfClass:[UIWindowScene class]]) { return; }
+    UIWindowScene *windowScene = (UIWindowScene *)scene;
+    self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
     
     // Set up the first View Controller
     UIViewController *vc1 = [[UIViewController alloc] init];
@@ -124,8 +131,6 @@ didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Make the Tab Bar Controller the root view controller
     self.window.rootViewController = tabBarController;
     [self.window makeKeyAndVisible];
-    
-    return YES;
 }
 
 // ...

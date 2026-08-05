@@ -13,10 +13,20 @@ In the Utilities Panel, you can change the state of the button that you are conf
 
 ![Change Button States|700](https://i.imgur.com/mFcyb1W.gif)
 
-### Step 4: Configure title/image insets
-You can control the amount the title or image edges are inset within the button. In the Utilities Panel on the far right, scroll down to the adjacent Edge, Inset labels. Select either title or image in the edge drop down. Then you can control the left, right, top, and bottom inset amounts of the corresponding title or image edges.  
+### Step 4: Adjust content insets and padding
+Modern buttons are laid out by [`UIButton.Configuration`](https://developer.apple.com/documentation/uikit/uibutton/configuration-swift.struct) (iOS 15+). Pick a configuration style, then set [`contentInsets`](https://developer.apple.com/documentation/uikit/uibutton/configuration-swift.struct/contentinsets) (the distance from the button's content area to its bounds), [`imagePadding`](https://developer.apple.com/documentation/uikit/uibutton/configuration-swift.struct/imagepadding) (the distance between the button's image and text), and [`titlePadding`](https://developer.apple.com/documentation/uikit/uibutton/configuration-swift.struct/titlepadding) (the distance between the title and subtitle labels):
 
-> **Note:** These Edge/Inset controls set `titleEdgeInsets` / `imageEdgeInsets`, which Apple deprecated in iOS 15. Buttons that use the modern [`UIButton.Configuration`](https://developer.apple.com/documentation/uikit/uibutton/configuration-swift.struct) ignore these properties — set `configuration.contentInsets`, `imagePadding`, and `titlePadding` instead.
+```swift
+var config = UIButton.Configuration.plain()
+config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16)
+config.imagePadding = 8
+config.titlePadding = 4
+button.configuration = config
+```
+
+In Interface Builder, setting the button's **Style** in the Attributes Inspector to Plain, Gray, Tinted, or Filled opts the button into a `UIButton.Configuration`.
+
+> **Legacy:** Buttons whose Style is **Default** still use the Attributes Inspector's adjacent Edge/Inset controls (select title or image in the Edge drop down, then set the top, bottom, left, and right amounts), shown in the animation below. These controls set `titleEdgeInsets` / `imageEdgeInsets`, which Apple deprecated in iOS 15 — configuration-based buttons ignore them.
 
 ![Button Insets|700](https://i.imgur.com/72kMTmW.gif)
 

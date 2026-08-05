@@ -8,7 +8,7 @@ as the [navigation controller](Navigation-Controller#) and [tab bar
 controller](Tab-Bar-Controller-Guide#)&mdash;to help developers manage
 and transition between multiple view controllers.
 
-[containercatalog]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Introduction.html
+[containercatalog]: https://developer.apple.com/documentation/uikit/view-controllers
 
 To build really unique user experiences, you can also define your own
 custom container view controllers that manage the display of and
@@ -53,7 +53,7 @@ class TwoTabViewController: UIViewController {
 ## Step 4: Add logic to add and remove child views
 The main responsibility of a container view controller is to display the
 child view controllers' views.  You'll need to add code to keep track of
-which child views are currently being shown.  You'll also need help iOS
+which child views are currently being shown.  You'll also need to help iOS
 propagate events (such as `viewDidLoad`) to the child view controllers
 by calling certain methods before and after adding/removing a child view
 controller's view.
@@ -118,11 +118,11 @@ class TwoTabViewController: UIViewController {
         activeViewController = firstViewController
     }
 
-    @IBAction func didTapFirstButton(sender: AnyObject) {
+    @IBAction func didTapFirstButton(_ sender: Any) {
         activeViewController = firstViewController
     }
 
-    @IBAction func didTapSecondButton(sender: AnyObject) {
+    @IBAction func didTapSecondButton(_ sender: Any) {
         activeViewController = secondViewController
     }
 }
@@ -132,17 +132,20 @@ class TwoTabViewController: UIViewController {
 As of this writing, there is no easy way to use and configure custom
 container view controllers in a storyboard.  Your best bet is to
 instantiate and configure any custom container view controllers
-programmatically.  If your custom container is
-the root view controller, a good place to do this is in the
-[app delegate](Application-Architecture#the-entry-point-to-your-application)
+programmatically.  If your custom container is the root view
+controller, a good place to do this is the scene delegate's
+[`scene(_:willConnectTo:options:)`][scenewillconnect] method, which is
+where a UIKit app targeting iOS 13+ sets up its window (see the
+[application lifecycle guide](Understanding-the-Application-Lifecycle)).
 
 ```swift
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+
         let vc1 = UIViewController()
         let vc2 = UIViewController()
 
@@ -153,16 +156,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         twoTabVC.firstViewController = vc1
         twoTabVC.secondViewController = vc2
 
-        window = UIWindow(frame: UIScreen.main.bounds)
+        window = UIWindow(windowScene: windowScene)
         window?.rootViewController = twoTabVC
         window?.makeKeyAndVisible()
-
-        return true
     }
     ...
 }
 
 ```
+
+[scenewillconnect]: https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:)
 
 ## Further reading
 * [Our container view controllers guide](Container-View-Controllers) gives a more in depth
@@ -170,4 +173,4 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 * [Apple's official guide][appleguide] provides comprehensive coverage
   of this topic
 
-[appleguide]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ImplementingaContainerViewController.html
+[appleguide]: https://developer.apple.com/documentation/uikit/creating-a-custom-container-view-controller

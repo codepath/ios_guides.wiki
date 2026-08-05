@@ -10,7 +10,7 @@
   - [Displaying and handling selection of menu items](#displaying-and-handling-selection-of-menu-items)
 - [Using custom container view controllers](#using-custom-container-view-controllers)
   - [Relationship segues don't exist for custom container view controllers](#relationship-segues-dont-exist-for-custom-container-view-controllers)
-  - [Setting up in the AppDelegate](#setting-up-in-the-appdelegate)
+  - [Setting up in the SceneDelegate](#setting-up-in-the-scenedelegate)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -32,6 +32,17 @@ have been very large view controllers, managing multiple aspects of an
 application, into smaller view controllers with a coherent logical
 responsibility in the app.
 
+This guide uses UIKit with nibs and storyboards.  Since iOS 13, UIKit
+apps manage their window through a scene delegate rather than the app
+delegate (see [Setting up in the
+SceneDelegate](#setting-up-in-the-scenedelegate) below and the
+[application lifecycle guide](Understanding-the-Application-Lifecycle)),
+and apps built with SwiftUI (iOS 14+) use the [SwiftUI `App` life
+cycle][swiftuiapp] instead.  The child view controller techniques shown
+here still apply whenever you work with UIKit view controllers.
+
+[swiftuiapp]: https://developer.apple.com/documentation/swiftui/app
+
 ## View controller life cycle and events
 Aside from encapsulating a logical portion of the application and
 managing the related events between the models and views, a view
@@ -40,7 +51,7 @@ the system.  These include life cycle events like `viewDidLoad`,
 `viewWillAppear`, `viewDidDisappear`, etc.  They also include changes in
 the associated view's size (say due to a change in the orientation of
 the device) such as
-[`viewWillTransitionToSize`](viewwilltransitiontosize).  When
+[`viewWillTransition(to:with:)`][viewwilltransitiontosize].  When
 implementing a custom container view controller we must be careful to
 forward these events to any child view controllers.
 
@@ -81,7 +92,7 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
     @IBOutlet weak var navItem: UINavigationItem!
     @IBOutlet weak var tableViewHeightConstraint: NSLayoutConstraint!
     ...
-    @IBAction func didTapMenuButton(sender: AnyObject) {
+    @IBAction func didTapMenuButton(_ sender: Any) {
     }
     ...
 }
@@ -276,7 +287,7 @@ relationship segue for your custom container view controllers.
 
 This means that is difficult to set custom container view controllers as the
 root view of your storyboard.  We can try something like implementing
-`initWithCoder` to load our nib and then setting the custom class of
+`init?(coder:)` to load our nib and then setting the custom class of
 a view controller in the storyboard (see the [custom views
 guide](Custom-Views#) for more information on how nibs are loaded).
 
@@ -295,20 +306,22 @@ place to initialize the other view controllers that will be in our
 make our `MenuViewController` reusable, this clearly breaks
 encapsulation.
 
-### Setting up in the AppDelegate
+### Setting up in the SceneDelegate
 One way we can solve this problem is to manually set up the root view
-controller in the
-[AppDelegate](Application-Architecture#the-entry-point-to-your-application)
-(the way it was done before storyboards existed).  This can be done as
+controller in code.  Since iOS 13, a UIKit app's window belongs to a
+scene, so the place to do this is the scene delegate's
+[`scene(_:willConnectTo:options:)`][scenewillconnect] method (in the
+older AppDelegate-only lifecycle this was done in
+`application(_:didFinishLaunchingWithOptions:)`).  This can be done as
 follows.
 
 ```swift
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = (scene as? UIWindowScene) else { return }
 
         let vc1 = UIViewController()
         let vc2 = UIViewController()
@@ -323,20 +336,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         vc3.view.backgroundColor = UIColor.yellow
 
         let menuViewController = MenuViewController(nibName: "MenuViewController", bundle: nil)
-
-        // the window object is already created for us since this is a storyboard app
-        // we would have to initialize this manually in non-storyboard apps
-        window?.rootViewController = menuViewController
-
         menuViewController.viewControllers = [vc1, vc2, vc3]
-        return true
+
+        // in a storyboard app the scene creates the window for us; since we
+        // are replacing the root view controller ourselves we create it manually
+        window = UIWindow(windowScene: windowScene)
+        window?.rootViewController = menuViewController
+        window?.makeKeyAndVisible()
     }
     ...
 }
 ```
 
+[scenewillconnect]: https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:)
+
 Notice that we instantiated our `MenuViewController` by calling
-[`initWithNibName`][initwithnibname].  We can also load in other view
+[`init(nibName:bundle:)`][initwithnibname].  We can also load in other view
 controllers (say the items in our menu) this way.  Since this was a demo
 app we just instantiated the child view controllers as instances of
 `UIViewController`.  If we had needed to instantiate a view

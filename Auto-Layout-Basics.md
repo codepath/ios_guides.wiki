@@ -3,10 +3,13 @@ common uses cases for using Auto Layout in Interface Builder. You can also check
 official Auto Layout guide](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG).
 
 ## What is Auto Layout and why use it?
-Until the introduction of iPad and iPhone 5, all screens in the iOS
-world had the same [point][pointsvspixels] dimensions of 320x480 width x
-height.  At this point in time it was often possible to describe an
-app's layout by specifying the absolute position and size of views.
+In the first few years of iOS, every iPhone screen had the same
+[point][pointsvspixels] dimensions of 320x480 width x height, and it was
+often possible to describe an app's layout by specifying the absolute
+position and size of views.  Screen sizes have diversified ever since:
+the original iPad (2010) introduced a 768x1024-point display, the iPhone
+5 (2012) stretched the iPhone screen to 320x568 points, and today's
+lineup spans many more sizes.
 
 These days, most applications will want their layout to be responsive to
 changes in the screen size or the content they are displaying.  _Auto Layout_

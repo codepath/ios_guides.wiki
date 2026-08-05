@@ -21,6 +21,8 @@ the low-level event handling logic with the view.
 [drawrect]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/#//apple_ref/occ/instm/UIView/drawRect:
 [uiresponder]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIResponder_Class/
 
+> **Note:** This guide covers building custom views with UIKit (`UIView` subclasses and nib files). For a brand-new reusable component, consider building it in [SwiftUI](https://developer.apple.com/documentation/swiftui) (iOS 13+) instead — SwiftUI views are declared entirely in code, so the nib-loading machinery below doesn't apply. If you already have a UIKit custom view like the one in this guide, you can bridge it into a SwiftUI hierarchy by wrapping it in a [`UIViewRepresentable`](https://developer.apple.com/documentation/swiftui/uiviewrepresentable). The UIKit techniques below remain the right tool inside existing UIKit codebases.
+
 ## How views are defined and instantiated
 In order to define our own custom views, we need to understand how views
 are defined and created.  Each view is an instance of some subclass of
