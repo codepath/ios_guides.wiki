@@ -348,18 +348,20 @@ Since we will be using multiple gesture recognizers at the same time, we will ne
 Within the `didPinch` method... 
 - Access the **scale** parameter of the Pinch Gesture Recognizer and store it in a constant.
 - Access the view that was pinched and store it in a constant.
-   - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
+   - `sender.view` returns a generic UIView, so we use a conditional cast (`as? UIImageView`) to specify that we are working with a UIImageView and bail out if the cast fails.
+- Store the previous transform state of the imageView in a constant.
 - Modify the scale component of the imageView's transform property.
-   - NOTE: We use the instance method `scaledBy(x:y:)` instead of the initializer `CGAffineTransform(scaleX:y:)`. This is because `scaledBy(x:y:)` returns a new transform built on top of the existing transform, whereas `CGAffineTransform(scaleX:y:)` would overwrite it completely. [Combining Transforms](https://guides.codepath.org/ios/Using-View-Transforms#combining-transforms)
+   - NOTE: We use `scaledBy(x:y:)` instead of `CGAffineTransform(scaleX:y:)`. This is because `scaledBy(x:y:)` is called on the previous transform — it adds the new scale onto `previousTransform`, whereas `CGAffineTransform(scaleX:y:)` builds a brand-new transform that overwrites the existing one. [Combining Transforms](https://guides.codepath.org/ios/Using-View-Transforms#combining-transforms)
 - Set the scale of the UIPinchGestureRecognizer back to 1.
-   - Resetting the scale is necessary because we are adding the scale to the existing transform each time the method is called. If we didn't reset the scale, each time around the scale that was applied would compound and our Image View would scale out of control! But don't take my word for it, run the app without resetting the scale back to 1 and see what happens! 
+   - Resetting the scale is necessary because we are adding the scale to the `previousTransform` each time the method is called. If we didn't reset the scale, each time around the scale that was added to the `previousTransform` would be doubled and our Image View would scale out of control! But don't take my word for it, run the app without resetting the scale back to 1 and see what happens! 
 
 ```swift
-@IBAction func didPinch(sender: UIPinchGestureRecognizer) {
-let scale = sender.scale
-let imageView = sender.view as! UIImageView
-imageView.transform = imageView.transform.scaledBy(x: scale, y: scale)
-sender.scale = 1
+@IBAction func didPinch(_ sender: UIPinchGestureRecognizer) {
+   let scale = sender.scale
+   guard let imageView = sender.view as? UIImageView else { return }
+   let previousTransform = imageView.transform
+   imageView.transform = previousTransform.scaledBy(x: scale, y: scale)
+   sender.scale = 1
 }
 ```
 
@@ -370,16 +372,18 @@ sender.scale = 1
 Within the `didRotate` method... 
 - Access the **rotation** parameter of the Rotation Gesture Recognizer and store it in a constant.
 - Access the view that was rotated and store it in a constant.
-   - `sender.view` returns a generic UIView so we need to specify that we are working with a UIImageView using `as! UIImageView`.
+   - `sender.view` returns a generic UIView, so we use a conditional cast (`as? UIImageView`) to specify that we are working with a UIImageView and bail out if the cast fails.
+- Store the previous transform state of the imageView in a constant.
 - Modify the rotation component of the imageView's transform property.
-   - NOTE: We use the instance method `rotated(by:)` instead of the initializer `CGAffineTransform(rotationAngle:)` for the same reasons we chose our scale transform method. [Combining Transforms](https://guides.codepath.org/ios/Using-View-Transforms#combining-transforms)
+   - NOTE: We use `rotated(by:)` instead of `CGAffineTransform(rotationAngle:)` for the same reasons we chose our scale transform method. [Combining Transforms](https://guides.codepath.org/ios/Using-View-Transforms#combining-transforms)
 - Set the rotation of the UIRotationGestureRecognizer back to 0.  
   
 ```swift    
-@IBAction func didRotate(sender: UIRotationGestureRecognizer) {
+@IBAction func didRotate(_ sender: UIRotationGestureRecognizer) {
    let rotation = sender.rotation
-   let imageView = sender.view as! UIImageView
-   imageView.transform = imageView.transform.rotated(by: rotation)
+   guard let imageView = sender.view as? UIImageView else { return }
+   let previousTransform = imageView.transform
+   imageView.transform = previousTransform.rotated(by: rotation)
    sender.rotation = 0
 }
 ```

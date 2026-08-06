@@ -14,7 +14,7 @@ Time spent: `<Number of hours spent>`
 #### Optional
 
 - [ ] Compose screen is faded in while the buttons animate in.
-- [ ] Login button should show animate the login form over the view controller.
+- [ ] Login button should animate the login form over the view controller.
 - [ ] Discover bubble should bob up and down unless the SearchViewController is tapped.
 
 ### Walkthrough

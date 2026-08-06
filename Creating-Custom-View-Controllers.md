@@ -12,7 +12,7 @@ In Storyboard, drag a new UIViewController onto the canvas, as shown in the figu
 
 Each view controller should have a name that describes what kind of information or task it has. It's either displaying information, e.g., HomeFeedViewController, TweetsViewController, or ProfileViewController. Or, it's a form to create data, e.g., CreateUserViewController, CreateCheckInViewController.
 
-To create a new view controller, select File->New->File and select a Cocoa Touch Class. Choose whether to create it with **Swift** or **Objective-C** and inherit from `UIViewController`. Don't create it with a `xib` (a separate Interface Builder file), as you will most likely add it to an existing storyboard.
+To create a new view controller, press Command-N (or use the File > New menu) to open the file template chooser and select a Cocoa Touch Class. Choose whether to create it with **Swift** or **Objective-C** and inherit from `UIViewController`. Don't create it with a `xib` (a separate Interface Builder file), as you will most likely add it to an existing storyboard.
 
 View Controllers are often in their own folder or "group" in the project explorer. The figure below shows creating a new view controller and adding it to a new group.
 
