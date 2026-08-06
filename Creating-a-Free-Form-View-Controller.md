@@ -4,18 +4,14 @@ Sometimes, it's convenient to have a long or wide view controller in Storyboard 
   
 ### Step 1: Set the view controller to be freeform
 
-In the Storyboard, make sure the view controller is selected, then click the Ruler icon, select freeform, and choose your dimensions.
+In the Storyboard, make sure the view controller is selected, then open the Size inspector (the Ruler icon), set **Simulated Size** to **Freeform**, and choose your dimensions.
 
 ![Free](https://i.imgur.com/EMWaad4.png)
 
-### Step 2: Configure the Autoresizing masks
+### Step 2: Add constraints so the layout adapts at runtime
 
-At runtime, the app will attempt to shrink the view controller back down to a normal phone size. Sometimes, you want the subviews to shrink with it, and sometimes you want it to stay the same size.
+The freeform size is a design-time convenience only — at runtime the view controller's root view is resized to the actual device screen. Storyboards use Auto Layout by default, so how your subviews respond to that resize is determined by their [constraints](https://guides.codepath.org/ios/Auto-Layout-Basics). Sometimes you want a subview to shrink with the root view, and sometimes you want it to stay the same size.
 
-For example, if it contains a scrollview, you probably want the scrollview to shrink down. In that case, set the autoresizing mask to have a flexible height and flexible width, as shown below. Tap the arrows in order to highlight them red.
+For example, if the scene contains a scroll view, you probably want it to shrink down: pin its edges to the root view so it resizes with it. For a fixed-size UIImageView, give it width and height constraints (or rely on its intrinsic content size) so it keeps its dimensions when the root view shrinks.
 
-![Flexible height](https://i.imgur.com/eHRC9VN.png)
-
-For a fixed size UIImageView, you probably don't want the view to change dimensions. In that case, unselect the flexible height and width arrows.
-
-![Fixed height](https://i.imgur.com/nLQEfZr.png)
+If a storyboard has Auto Layout turned off (an unusual, legacy configuration set in the File inspector), the Size inspector shows autoresizing arrows instead of constraints; flexible width/height arrows make a subview shrink with its superview, while unselecting them keeps it a fixed size.

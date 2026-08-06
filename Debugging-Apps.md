@@ -119,8 +119,6 @@ Whenever your app crashes, the [Debug Area][debugarea] is where you will get inf
 
 We've gone over how to set breakpoints to essentially freeze the state of the app, but this doesn't give us much visibility into the code. The [Debug Area][debugarea] is how we poke around and get direct information about what the exact state of the app is.
 
-<a href="https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app"><img width="600" src="https://developer.apple.com/library/mac/recipes/xcode_help-debugger/Art/debug_area-c_debugging_2x.png" title="Debug area explanation" /></a>
-
 ### Using the Variable View
 
 When the app hits a breakpoint, the [Variable View][variableview] shows you all the variables immediately available in the context where the app is paused. 
@@ -151,9 +149,7 @@ The print-object command (**po**) takes an Objective-C object as its argument, a
 
 ## Using the native Debug View Hierarchy
 
-As we are dealing with UI in an app, not just inputs and outputs, we also find the [Debug View Hierarchy][debugviewhierarchy] to be a useful tool. As you're running your app in Xcode, it's possible to tap on the following button to see how your app is laid out.
-
-<a href="https://developer.apple.com/documentation/xcode/diagnosing-issues-in-the-appearance-of-your-running-app"><img width="300" src="https://developer.apple.com/library/tvos/documentation/DeveloperTools/Conceptual/debugging_with_xcode/Art/dbgah-debug_button_bar-vdbgr_2x.png" title="Debug area explanation" /></a>
+As we are dealing with UI in an app, not just inputs and outputs, we also find the [Debug View Hierarchy][debugviewhierarchy] to be a useful tool. As you're running your app in Xcode, it's possible to click the Debug View Hierarchy button in the debug bar to see how your app is laid out.
 
 The [Debug View Hierarchy][debugviewhierarchy] provides you with a 3D view of the app. You can visually troubleshoot whether the view you're unable to see is:
 

@@ -1,6 +1,6 @@
 This guide provides a quick overview and basic examples of the most
 common uses cases for using Auto Layout in Interface Builder. You can also check out [Apple's
-official Auto Layout guide](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG).
+official Auto Layout documentation](https://developer.apple.com/documentation/uikit/view-layout).
 
 ## What is Auto Layout and why use it?
 In the first few years of iOS, every iPhone screen had the same
@@ -27,9 +27,8 @@ In Auto Layout you describe a view's layout by providing one or more
 _constraints_ that describe how its size and position are related to
 the size and position of other views.
 
-[appleautolayoutguide]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/Introduction/Introduction.html
-[viewsguide]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/Introduction/Introduction.html
-[pointsvspixels]: https://developer.apple.com/library/ios/documentation/2DDrawing/Conceptual/DrawingPrintingiOS/GraphicsDrawingOverview/GraphicsDrawingOverview.html#//apple_ref/doc/uid/TP40010156-CH14-SW7
+[viewsguide]: https://developer.apple.com/documentation/uikit/views-and-controls
+[pointsvspixels]: https://developer.apple.com/design/human-interface-guidelines/images
 
 ### Example of layout problem
 To get a sense of the kind of problem that arises when laying out views
@@ -322,11 +321,57 @@ hugging priority means a view wants to be as close to its intrinsic
 content size as possible.
 
 ## Manipulating constraints programmatically
-## VFL
+Everything Interface Builder does with constraints can also be done in
+code.  The most common reasons to work with constraints programmatically
+are laying out views you create in code and animating a layout by
+changing a constraint's `constant` at runtime.
 
-The Visual Format Language is a declarative language that is used to define Auto Layout constraints for views.
+Two things to know before creating constraints in code:
 
-To use VFL, ensure `translatesAutoresizingMaskIntoConstraints` is set to `false`.
+1. Set [`translatesAutoresizingMaskIntoConstraints`](https://developer.apple.com/documentation/uikit/uiview/translatesautoresizingmaskintoconstraints)
+   to `false` on any view you lay out with your own constraints.  Views
+   you create in code have this property set to `true` by default, which
+   makes the system generate constraints from the view's frame — those
+   generated constraints will conflict with the ones you add.  (Views
+   you add in Interface Builder get `false` automatically.)
+2. Constraints only work once the views share a common ancestor, so add
+   the view to its superview before activating constraints.
+
+The preferred API is the [layout anchor](https://developer.apple.com/documentation/uikit/nslayoutanchor)
+API: each view exposes anchors (`topAnchor`, `leadingAnchor`,
+`widthAnchor`, `centerXAnchor`, ...) whose `constraint(...)` methods
+build [`NSLayoutConstraint`](https://developer.apple.com/documentation/uikit/nslayoutconstraint)
+objects.  Activate them in a batch with
+[`NSLayoutConstraint.activate(_:)`](https://developer.apple.com/documentation/uikit/nslayoutconstraint/activate(_:)).
+For example, this pins a view to the top-right corner of the safe area
+with a fixed size — the programmatic equivalent of the "Pinning to one
+or more edges" example above:
+
+```swift
+let redView = UIView()
+redView.backgroundColor = .red
+redView.translatesAutoresizingMaskIntoConstraints = false
+view.addSubview(redView)
+
+NSLayoutConstraint.activate([
+    redView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
+    redView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
+    redView.widthAnchor.constraint(equalToConstant: 100),
+    redView.heightAnchor.constraint(equalToConstant: 100)
+])
+```
+
+To modify a constraint later (for example to animate a view to a new
+position), keep a reference to it in a property and change its
+`constant`, then call `layoutIfNeeded()` inside an animation block.
+You can also connect an `@IBOutlet` to a constraint created in
+Interface Builder and adjust its `constant` the same way.
+
+### Visual Format Language (VFL)
+
+The Visual Format Language is an older, string-based way to define Auto Layout constraints for views.
+
+As with anchors, ensure `translatesAutoresizingMaskIntoConstraints` is set to `false`.
 
 ```swift
   func addConstraints() {
@@ -350,7 +395,54 @@ To use VFL, ensure `translatesAutoresizingMaskIntoConstraints` is set to `false`
   }
 ```
 
-### Understanding debug output
+## Understanding debug output
+When Auto Layout cannot satisfy all of your active constraints at
+runtime, it does not crash.  Instead it prints a report to the console
+that starts with:
+
+```
+Unable to simultaneously satisfy constraints.
+	Probably at least one of the constraints in the following list is one you don't want.
+```
+
+followed by the list of conflicting `NSLayoutConstraint` objects, and a
+line beginning `Will attempt to recover by breaking constraint` — the
+system then discards one of the constraints so it can continue, which is
+why an unsatisfiable layout usually shows up as one view being the wrong
+size or in the wrong place rather than as a crash.
+
+Tips for reading the dump:
+
+* Each constraint is printed in an equation-like form, e.g.
+  `<NSLayoutConstraint:0x... UIView:0x....height == 100>`.  Views appear
+  as class names plus memory addresses, which makes big dumps hard to
+  read.  You can give a constraint a name by setting its
+  [`identifier`](https://developer.apple.com/documentation/uikit/nslayoutconstraint/identifier)
+  property (also editable in the constraint's Attributes inspector in
+  Interface Builder);
+  the identifier is then printed in the log in place of the address soup.
+* A constraint of class `NSAutoresizingMaskLayoutConstraint` in the list
+  is a strong hint that you forgot to set
+  `translatesAutoresizingMaskIntoConstraints = false` on a view you are
+  constraining in code — the conflicting constraints were generated from
+  the view's frame, not added by you.
+* The last line of the report suggests making a symbolic breakpoint at
+  `UIViewAlertForUnsatisfiableConstraints`.  Add one via Breakpoint
+  Navigator → + → Symbolic Breakpoint with that symbol name, and the
+  debugger will pause at the moment the conflict happens so you can
+  inspect the views involved instead of reading addresses out of a log
+  after the fact.
+
+The other class of layout problem, _ambiguity_ (too few constraints —
+the runtime counterpart of Interface Builder's "Missing Constraints"),
+produces no console output at all; the system silently picks one of the
+possible layouts.  While paused in the debugger you can check
+[`hasAmbiguousLayout`](https://developer.apple.com/documentation/uikit/uiview/hasambiguouslayout)
+on a view and call
+[`constraintsAffectingLayout(for:)`](https://developer.apple.com/documentation/uikit/uiview/constraintsaffectinglayout(for:))
+(e.g. `po view.constraintsAffectingLayout(for: .vertical)` in the LLDB
+console) to see which constraints the layout engine is actually using
+for an axis.
 
 ## Other topics
 ### Springs and Struts and AutoResizing Mask
