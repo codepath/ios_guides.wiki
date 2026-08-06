@@ -51,5 +51,5 @@ NSURLRequest *request = [NSURLRequest requestWithURL:url
 
 ### Step 6: Add Networking Permissions
 
-- [App Transport Security Guide](http://guides.codepath.com/ios/App-Transport-Security)
+- [App Transport Security Guide](https://guides.codepath.org/ios/App-Transport-Security)
 

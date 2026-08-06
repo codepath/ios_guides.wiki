@@ -152,13 +152,13 @@ The basic setup for this Use Case will include two UIViewControllers with a UINa
 
 #### Step 1: Create a ViewController with a TableView
 
-- [Create a basic Table View](https://guides.codepath.com/ios/Using-UITableView#basic-table-view) including the two required table view methods.
+- [Create a basic Table View](https://guides.codepath.org/ios/Using-UITableView#1-basic-table-view) including the two required table view methods.
 - Add a UILabel inside your cell  
 <img src="https://i.imgur.com/weWzUm5.png" width="250"/>
 
 #### Step 2: Create a Custom Cell
 
-- [Set up a table view with Custom Cell](https://guides.codepath.com/ios/Using-UITableView#table-view-with-custom-cells)
+- [Set up a table view with Custom Cell](https://guides.codepath.org/ios/Using-UITableView#2-table-view-with-custom-cells)
 - Create an outlet from the label in your prototype cell to your Custom Cell file.  
 <img src="https://i.imgur.com/DdPMHDZ.gif " width="500"/> 
   
@@ -169,7 +169,7 @@ In this Use Case, we will Embed in a **Navigation Controller** to our **TableVie
   
 #### Step 4: Create the Detail View Controller
 - Add a new UIViewController to the Storyboard to serve as the **Detail ViewController**.  
-- Create a Custom Swift ViewController File called, **DetailViewController** and associate it with the Detail ViewController in Storyboard. [Create the Custom Swift View Controller](https://guides.codepath.com/ios/Creating-Custom-View-Controllers#step-2-create-the-swift-view-controller)  
+- Create a Custom Swift ViewController File called, **DetailViewController** and associate it with the Detail ViewController in Storyboard. [Create the Custom Swift View Controller](https://guides.codepath.org/ios/Creating-Custom-View-Controllers#step-2-create-the-swift-view-controller)  
 <img src="https://i.imgur.com/ySXR8th.png" width="250" />  
   
 - Add a UILabel to the Detail ViewController.

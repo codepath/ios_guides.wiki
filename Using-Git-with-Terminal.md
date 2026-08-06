@@ -164,7 +164,7 @@ git push
   
     ![Link to the remote repository gif|800](https://i.imgur.com/48uur3D.gif)  
 
-   - NOTE: Decide if you want the remote to use [SSH or HTTPS](https://guides.codepath.com/ios/Using-Git-with-Terminal#ssh-setup) before setting your remote in the next step. I like ssh for the convenience of not always having to input my credentials.  
+   - NOTE: Decide if you want the remote to use [SSH or HTTPS](https://guides.codepath.org/ios/Using-Git-with-Terminal#ssh-setup) before setting your remote in the next step. I like ssh for the convenience of not always having to input my credentials.  
 
     ```bash
     git remote add origin https://github.com/yourUserName/yourRepoName.git
