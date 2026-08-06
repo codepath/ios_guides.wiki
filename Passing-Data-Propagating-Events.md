@@ -46,7 +46,7 @@ view controllers, between view controllers and views, etc. If you've implemented
 
 It can be really useful to create your own delegate. To do so, requires the following 4 steps:
 
-1. Create a [protocol](http://guides.codepath.com/ios/Understanding-Swift#protocols) that has methods for each event:
+1. Create a [protocol](https://guides.codepath.org/ios/Understanding-Swift#protocols) that has methods for each event:
 
     ```swift
     protocol ColorPickerDelegate: AnyObject {

@@ -1,14 +1,14 @@
 In this guide, we will simulate an **Infinite Scrolling** experience. Simulated Infinite Scrolling allows a user to continually scroll through content, pausing briefly at the bottom of each scroll to simulate network loading. To achieve this effect, we will leverage the following concepts:
-- [Using UIScrollView](https://guides.codepath.com/ios/Using-UIScrollView)
-- [Using UIActivityIndicator View](https://guides.codepath.com/ios/Using-UIActivityIndicatorView)
-- [Programmatically Creating Views](https://guides.codepath.com/ios/Programmatically-Creating-Views)  
+- [Using UIScrollView](https://guides.codepath.org/ios/Using-UIScrollView)
+- [Using UIActivityIndicator View](https://guides.codepath.org/ios/Using-UIActivityIndicatorView)
+- [Programmatically Creating Views](https://guides.codepath.org/ios/Programmatically-Creating-Views)  
   
 ![infinite scroll demo|220](https://i.imgur.com/Ue5ZaZe.gif)
   
 ### Step 1: Position the UIActivityIndicatorView
 We will put a UIActivityIndicatorView inside the UIScrollView, directly in the middle. We set its initial position when the ViewController loads. It will always be animating and will only be revealed when we scroll to the very bottom. After a delay, a new ImageView will be added and the Activity Indicator will be moved down below the new ImageView.
 
-- [Add an Activity Indicator to Storyboard](https://guides.codepath.com/ios/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard) inside of the ScrollView.
+- [Add an Activity Indicator to Storyboard](https://guides.codepath.org/ios/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard) inside of the ScrollView.
 - **Set Behavior** to **Animating**, in the Attributes Inspector for the Activity Indicator.
 - **Create an outlet for the Activity Indicator**. We will name ours, `infiniteLoadingIndicator`.
 - **Set the Activity Indicator position** within the `viewDidLoad` method. We will place it 20px below the feed ImageView.
@@ -23,9 +23,9 @@ We will put a UIActivityIndicatorView inside the UIScrollView, directly in the m
 ```
 
 ### Step 2: Register for Scroll Events 
-We will need to interface with our ScrollView more programmatically in order to get **contentOffset** data as well as call a special ScrollView method when our ScrollView has come to a stop. To get this information from our ScrollView, we will first need to [register for Scroll Events](https://guides.codepath.com/ios/Using-UIScrollView#registering-for-scroll-events).
-- [Declare the UIScrollViewDelegate](https://guides.codepath.com/ios/Using-UIScrollView#step-1-declaring-the-uiscrollviewdelegate)
-- [Set the ScrollView Delegate](https://guides.codepath.com/ios/Using-UIScrollView#step-2-set-the-scroll-view-delegate)
+We will need to interface with our ScrollView more programmatically in order to get **contentOffset** data as well as call a special ScrollView method when our ScrollView has come to a stop. To get this information from our ScrollView, we will first need to [register for Scroll Events](https://guides.codepath.org/ios/Using-UIScrollView#registering-for-scroll-events).
+- [Declare the UIScrollViewDelegate](https://guides.codepath.org/ios/Using-UIScrollView#step-1-declaring-the-uiscrollviewdelegate)
+- [Set the ScrollView Delegate](https://guides.codepath.org/ios/Using-UIScrollView#step-2-set-the-scroll-view-delegate)
 
 ### Step 3: Create a Variable to Keep Track Of ImageViews
 We will be creating a new ImageView each time we scroll to the bottom of our ScrollView. In order to figure out where we should place the next ImageView as well as how much to adjust the contentSize of our ScrollView, we will need to keep track of how many ImageViews have been created. We will do this in a variable called, `numberOfImageViews`.
@@ -39,13 +39,13 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
 ```
 
 ### Step 4: Create and Configure a Method for When Scrolling has Stopped.
-- We will employ a special ScrollView method, `scrollViewDidEndDecelerating` to tell us when the Scroll has come to a complete stop. You can put this method anywhere in the ViewController. [Implement the Desired Event](https://guides.codepath.com/ios/Using-UIScrollView#step-3-implement-the-desired-event) 
+- We will employ a special ScrollView method, `scrollViewDidEndDecelerating` to tell us when the Scroll has come to a complete stop. You can put this method anywhere in the ViewController. [Implement the Desired Event](https://guides.codepath.org/ios/Using-UIScrollView#step-3-implement-the-desired-event) 
 
 - When the ScrollView stops, we need to check if the ScrollView has indeed reached the bottom. We will use a conditional statement and the **contentOffset** of the ScrollView to help us tell if the ScrollView has scrolled all the way to the bottom.   
 
-- We will [run a block after a delay](https://guides.codepath.com/ios/Calling-a-Method-After-Delay) using `DispatchQueue.main.asyncAfter` so that the Activity Indicator gets a moment to animate before we add the next ImageView to the ScrollView Content.
+- We will [run a block after a delay](https://guides.codepath.org/ios/Calling-a-Method-After-Delay) using `DispatchQueue.main.asyncAfter` so that the Activity Indicator gets a moment to animate before we add the next ImageView to the ScrollView Content.
 
-- When the delay is finished, we will [programmatically create a new Image View](https://guides.codepath.com/ios/Programmatically-Creating-Views), put another copy of our Feed Image in it, and position it directly below the previous ImageView. We will reference the variable we created to keep track of how many ImageViews have been created and multiply it by the height of our ImageView to figure out how far down to place it each time.
+- When the delay is finished, we will [programmatically create a new Image View](https://guides.codepath.org/ios/Programmatically-Creating-Views), put another copy of our Feed Image in it, and position it directly below the previous ImageView. We will reference the variable we created to keep track of how many ImageViews have been created and multiply it by the height of our ImageView to figure out how far down to place it each time.
 
 - Move the Activity Indicator down below the new ImageView that was created.
 

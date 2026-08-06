@@ -19,7 +19,7 @@ The guides philosophy is all about cutting down the content keeping the guides *
 The most important thing is to **save people as much time as possible**. Include the maximum amount of useful code that we can in the smallest amount of space and 90% should be code in most cases. A few key principles to keep in mind:
 
  * **Start with an image** (if applicable) that shows what will be covered in the guide
-   * The [UICollectionView guide](http://guides.codepath.com/ios/Collection-View-Guide) is a good example.
+   * The [UICollectionView guide](https://guides.codepath.org/ios/Collection-View-Guide) is a good example.
  * Have **short introductions** that explain the reason why the concept matters
  * Always **share references** at the bottom of the guide that cites all sources
  
@@ -69,5 +69,5 @@ Check the [issues](https://github.com/codepath/ios_guides/issues) for this repos
 
 ### Linking to Other Guides
 
- * Link to other guides using: https://guides.codepath.com/ios/Understanding-Swift
+ * Link to other guides using: https://guides.codepath.org/ios/Understanding-Swift
  * **Don't** link to other guides using: https://github.com/codepath/ios_guides/wiki/Understanding-Swift
