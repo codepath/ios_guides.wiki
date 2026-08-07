@@ -447,29 +447,21 @@ for an axis.
 ## Other topics
 ### Springs and Struts and AutoResizing Mask
 
-<!---
-- autolayout is per interface builder document:
-- http://stackoverflow.com/questions/9370072/xcode-4-3-not-presenting-autoresizing-panel-in-size-inspector
-- Tip: If you want to remove all constraints and start over, choose Issues > Clear Constraints.
--->
+Before Auto Layout, iOS views were laid out with the "springs and struts"
+model: each view carried an _autoresizing mask_ describing which margins
+stayed fixed (struts) and which dimensions stretched (springs) when its
+superview's bounds changed.  That model still exists in UIKit as the
+[`autoresizingMask`](https://developer.apple.com/documentation/uikit/uiview/autoresizingmask-swift.property)
+property — when a view's bounds change, it resizes its subviews according
+to each subview's mask, and the default (empty) mask means the subview is
+not resized at all.
 
-<!---
-- what is layout?
-- why autolayout?
-- specifies how to respond to change
-
-- examples of most common use cases
-
-
-- auto resizing mask / Springs and struts
-
-- Tip: If you want to remove all constraints and start over, choose Issues > Clear Constraints.
-
-- overconstrained
-- underconstrained
-
-
-
-
-
--->
+The main place this legacy model intersects with Auto Layout today is the
+[`translatesAutoresizingMaskIntoConstraints`](https://developer.apple.com/documentation/uikit/uiview/translatesautoresizingmaskintoconstraints)
+property.  For views you create in code, the system sets it to `true` and
+generates constraints that duplicate the autoresizing mask's behavior —
+those generated constraints fully specify the view's size and position, so
+any constraints you add on top will conflict.  Set the property to `false`
+on a programmatically created view before adding your own constraints.
+Views you add in Interface Builder don't need this: the system sets the
+property to `false` for them automatically.
