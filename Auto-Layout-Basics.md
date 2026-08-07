@@ -461,7 +461,8 @@ The main place this legacy model intersects with Auto Layout today is the
 property.  For views you create in code, the system sets it to `true` and
 generates constraints that duplicate the autoresizing mask's behavior —
 those generated constraints fully specify the view's size and position, so
-any constraints you add on top will conflict.  Set the property to `false`
+you can't add your own constraints to modify that size or position without
+introducing conflicts.  Set the property to `false`
 on a programmatically created view before adding your own constraints.
 Views you add in Interface Builder don't need this: the system sets the
 property to `false` for them automatically.
