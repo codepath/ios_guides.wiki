@@ -1856,54 +1856,46 @@ Here is the model for parsing from the network:
 ```swift
 import UIKit
 
-private let apiKey = "53eb9541b4374660d6f3c0001d6249ca:19:70900879"
-private let resourceUrl = URL(string: "http://api.nytimes.com/svc/topstories/v1/home.json?api-key=\(apiKey)")!
+private let apiKey = "YOUR-API-KEY"
+private let resourceUrl = URL(string: "https://api.nytimes.com/svc/topstories/v2/home.json?api-key=\(apiKey)")!
 
 class Story {
     var headline: String?
     var thumbnailUrl: String?
 
-    init(jsonResult: NSDictionary) {
+    init(jsonResult: [String: Any]) {
         if let title = jsonResult["title"] as? String {
             headline = title
         }
 
-        if let multimedia = jsonResult["multimedia"] as? NSArray {
-            // 4th element is will contain the image of the right size
-            if multimedia.count >= 4 {
-                if let mediaItem = multimedia[3] as? NSDictionary {
-                    if let type = mediaItem["type"] as? String {
-                        if type == "image" {
-                            if let url = mediaItem["url"] as? String{
-                                thumbnailUrl = url
-                            }
-                        }
-                    }
-                }
+        if let multimedia = jsonResult["multimedia"] as? [[String: Any]] {
+            // 4th element will contain the image of the right size
+            if multimedia.count >= 4,
+               let type = multimedia[3]["type"] as? String,
+               type == "image",
+               let url = multimedia[3]["url"] as? String {
+                thumbnailUrl = url
             }
         }
     }
 
-    class func fetchStories(successCallback: ([Story]) -> Void, error: ((NSError?) -> Void)?) {
-        NSURLSession.sharedSession().dataTaskWithURL(resourceUrl, completionHandler: {(data, response, requestError) -> Void in
-            if let requestError = requestError? {
+    class func fetchStories(successCallback: @escaping ([Story]) -> Void, error: ((Error?) -> Void)?) {
+        URLSession.shared.dataTask(with: resourceUrl) { (data, response, requestError) in
+            if let requestError = requestError {
                 error?(requestError)
-            } else {
-                if let data = data? {
-                    let json = NSJSONSerialization.JSONObjectWithData(data, options: nil, error: nil) as NSDictionary
-                    if let results = json["results"] as? NSArray {
-                        var stories: [Story] = []
-                        for result in results as [NSDictionary] {
-                            stories.append(Story(jsonResult: result))
-                        }
-                        successCallback(stories)
-                    }
-                } else {
-                    // unexpected error happened
-                    error?(nil)
+            } else if let data = data,
+                      let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+                      let results = json["results"] as? [[String: Any]] {
+                var stories: [Story] = []
+                for result in results {
+                    stories.append(Story(jsonResult: result))
                 }
+                successCallback(stories)
+            } else {
+                // unexpected error happened
+                error?(nil)
             }
-        }).resume()
+        }.resume()
     }
 }
 ```
@@ -1926,7 +1918,7 @@ class Story {
 
 @implementation Story
 
-NSString *apiKey = @"53eb9541b4374660d6f3c0001d6249ca:19:70900879";
+NSString *apiKey = @"YOUR-API-KEY";
 
 - (void)initWithDictionary:(NSDictionary *)dictionary {
     
@@ -1948,7 +1940,7 @@ NSString *apiKey = @"53eb9541b4374660d6f3c0001d6249ca:19:70900879";
 + (void)fetchStories:(void(^)(NSArray *))successCallback error:(void(^)(NSError *))error{
     
     NSURLSessionConfiguration *configuration = [NSURLSessionConfiguration defaultSessionConfiguration];
-    NSString *resourceUrl = [NSString stringWithFormat: @"http://api.nytimes.com/svc/topstories/v1/home.json?api-key=%@",apiKey];
+    NSString *resourceUrl = [NSString stringWithFormat: @"https://api.nytimes.com/svc/topstories/v2/home.json?api-key=%@",apiKey];
     
     NSURL *URL = [NSURL URLWithString:resourceUrl];
     NSURLRequest *request = [NSURLRequest requestWithURL:URL];
