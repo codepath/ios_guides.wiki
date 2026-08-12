@@ -15,6 +15,6 @@ Assuming that you already added the image asset to the project, open the UIImage
 
 ### Adding ImageView with Image from Media Library
 
-Locate the Image Asset you want in the Media Library and drag it into a ViewController on the Storyboard.  
+Open the Media Library (long-press the **+** Library button in Xcode's toolbar, use the *View -> Libraries* menu, or press *shift-command-M*), then locate the Image Asset you want and drag it into a ViewController on the Storyboard.  
   
 ![Adding ImageView from Media Library](https://i.imgur.com/nJWwJA6.gif)
