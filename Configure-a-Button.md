@@ -1,5 +1,5 @@
 ### Step 1: Add Button from Object Library
-In the bottom of the far right Utilities Panel, show the Object Library. Then, in the search bar type in 'button' to filter the results. Click and drag the Button icon onto your view in the storyboard.  
+Open the Library (click the **+** Library button in Xcode's toolbar, use the *View -> Libraries* menu, or press *shift-command-L*). Then, in the search bar type in 'button' to filter the results. Click and drag the Button icon onto your view in the storyboard.  
 
 ![Add Button|700](https://i.imgur.com/TtyGj0S.gif)
 

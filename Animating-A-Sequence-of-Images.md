@@ -8,7 +8,7 @@ Make sure the images for your animation are all the same size.
 
 ### Step 2: Add an ImageView
 We will hold our image animation in a UIImageView. It will need to be the same size as our image "frames".  
-- Add a UIImageView to your ViewController. You can do this in Storyboard or programmatically. View the [Using UIImageView](http://courses.codepath.com/courses/ios_for_designers/pages/using_uiimageview) article to learn how to use the `UIImageView` class. **HINT:** A simple way is to just drag the first image "frame" on to the Storyboard from the *Media Library* at the bottom of the *Utilities* pane and it will automatically create an ImageView the correct size of your image frame. 
+- Add a UIImageView to your ViewController. You can do this in Storyboard or programmatically. View the [Using UIImageView](https://github.com/codepath/ios_guides/wiki/Using-UIImageView) article to learn how to use the `UIImageView` class. **HINT:** A simple way is to just drag the first image "frame" on to the Storyboard from the *Media Library* (long-press the **+** Library button in Xcode's toolbar, use the *View -> Libraries* menu, or press *shift-command-M*) and it will automatically create an ImageView the correct size of your image frame. 
 - If you created your ImageView in Storyboard, create an outlet named `imageView` to your ViewController code file by <kbd>ctrl + drag</kbd> from the ImageView.
   
 ### Step 3: Declare Your Instance Variables  
