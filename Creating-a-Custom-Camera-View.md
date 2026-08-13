@@ -17,6 +17,8 @@ At the top of your ViewController file, **import AVFoundation**
 
 ![Import AVFoundation](https://i.imgur.com/VhEZphd.png) 
 
+> **Note:** Camera access requires the user's permission. Add the [`NSCameraUsageDescription`](https://developer.apple.com/documentation/bundleresources/information-property-list/nscamerausagedescription) key ("Privacy - Camera Usage Description" in the Info.plist editor) with a message explaining why your app needs the camera — the system terminates your app if it attempts to use a capture device without that key. The first time your app accesses the camera, the system prompts the user with that message; you can check [`AVCaptureDevice.authorizationStatus(for:)`](https://developer.apple.com/documentation/avfoundation/avcapturedevice/authorizationstatus(for:)) before setting up the capture session and, when the status is `.notDetermined`, call [`AVCaptureDevice.requestAccess(for:completionHandler:)`](https://developer.apple.com/documentation/avfoundation/avcapturedevice/requestaccess(for:completionhandler:)) to prompt at a moment that makes sense for your app. See Apple's [Requesting authorization to capture and save media](https://developer.apple.com/documentation/avfoundation/requesting-authorization-to-capture-and-save-media) for a complete example.
+
 ### Step 3: Create Outlets and Actions
 Create **Outlets** for the UIView and UIImageView. 
 - Name the UIView, `previewView`.

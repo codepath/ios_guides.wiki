@@ -1,6 +1,6 @@
 ## Overview
 
-[OAuth](http://oauth.net/2/) is an authentication and authorization framework for Internet users to log into third party websites using their Google, Facebook, Twitter or other accounts without exposing their password. Put simply Oauth enables the "Login with Facebook Account (or other social accounts)" to third party apps. When you authenticate to an app using some social account, Oauth defines mechanisms where certain user permissions are delegated to the app. For example, the app may have permissions to query your facebook page to retrieve your name, profile picture and other details which it can then use to create your profile page on the app. App's typically do this by querying API's exposed by the service.
+[OAuth](https://oauth.net/2/) is an authentication and authorization framework for Internet users to log into third party websites using their Google, Facebook, Twitter or other accounts without exposing their password. Put simply, OAuth enables the "Login with Facebook Account (or other social accounts)" to third party apps. When you authenticate to an app using some social account, OAuth defines mechanisms where certain user permissions are delegated to the app. For example, the app may have permissions to query your Facebook page to retrieve your name, profile picture and other details which it can then use to create your profile page on the app. Apps typically do this by querying APIs exposed by the service.
 
 ## Implementing OAuth in an iOS app
 
