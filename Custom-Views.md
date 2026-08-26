@@ -5,21 +5,21 @@ comes with a [catalog of views][viewcatalog] that can be used to build
 many kinds of user interfaces.  However, you can also define your own
 [custom view][applecustomview] classes.  You might want to create a
 custom view:
-[viewcatalog]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/UIKitUICatalog/
+[viewcatalog]: https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls
 [applecustomview]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/CreatingViews/CreatingViews.html#//apple_ref/doc/uid/TP40009503-CH5-SW23
 
 1. to create a reusable component that appears in many places in your
    application(s).  The view can encapsulate both the visual appearance
 and the behavior of the component.
-2. to do customized drawing logic. You must create a subclass `UIView`
-   in order to override [`drawRect`][drawrect].
+2. to do customized drawing logic. You must create a subclass of `UIView`
+   in order to override [`draw(_:)`][drawrect].
 3. to do low-level event handling since `UIView` is a subclass of
    [`UIResponder`][uiresponder].  This is rare.  Gesture recognizers are
 generally preferred because they can be reused since they do not couple
 the low-level event handling logic with the view.
 
-[drawrect]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/#//apple_ref/occ/instm/UIView/drawRect:
-[uiresponder]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIResponder_Class/
+[drawrect]: https://developer.apple.com/documentation/uikit/uiview/draw(_:)
+[uiresponder]: https://developer.apple.com/documentation/uikit/uiresponder
 
 > **Note:** This guide covers building custom views with UIKit (`UIView` subclasses and nib files). For a brand-new reusable component, consider building it in [SwiftUI](https://developer.apple.com/documentation/swiftui) (iOS 13+) instead — SwiftUI views are declared entirely in code, so the nib-loading machinery below doesn't apply. If you already have a UIKit custom view like the one in this guide, you can bridge it into a SwiftUI hierarchy by wrapping it in a [`UIViewRepresentable`](https://developer.apple.com/documentation/swiftui/uiviewrepresentable). The UIKit techniques below remain the right tool inside existing UIKit codebases.
 
@@ -42,30 +42,30 @@ process by which a storyboard instantiates its objects is mostly the
 same._
 
 [nibfile]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html
-[uiview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/index.html
+[uiview]: https://developer.apple.com/documentation/uikit/uiview
 
 Views are generally created in one of two ways:
 
 1. You can programmatically instantiate a view by calling
-   [`initWithFrame`][initwithframe].  This is generally done in a view
+   [`init(frame:)`][initwithframe].  This is generally done in a view
 controller's `viewDidLoad` method or in code that is responding to some
 event.  In this case you will need to manually add the view to the view
 hierarchy.
 
 2. If a nib includes (possibly as a subview) a view of some (possibly
    custom) class, then when the nib is loaded, an instance of that class
-will be created by calling [`initWithCoder`][initwithcoder].  If the
+will be created by calling [`init(coder:)`][initwithcoder].  If the
 view was a subview then it will automatically be inserted into the
 [top-level view][toplevelobjects]'s hierarchy.  If the view was a
-top-level view, then you will have manually add the view to the view
+top-level view, then you will have to manually add the view to the view
 hierarchy.
 
-[initwithframe]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/#//apple_ref/occ/instm/UIView/initWithFrame:
-[initwithcoder]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/index.html#//apple_ref/occ/intfm/NSCoding/initWithCoder:
+[initwithframe]: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+[initwithcoder]: https://developer.apple.com/documentation/foundation/nscoding/init(coder:)
 [toplevelobjects]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html#//apple_ref/doc/uid/10000051i-CH4-SW17
 
 If we want our custom views to support both use cases we'll have to
-override both `initWithFrame` and `initWithCoder` in custom view
+override both `init(frame:)` and `init(coder:)` in custom view
 classes.
 
 ## Example: an image view with caption
@@ -131,9 +131,9 @@ class CaptionableImageView: UIView {
 }
 ```
 
-Note that both our `initWithCoder` and `initWithFrame` methods call
+Note that both our `init(coder:)` and `init(frame:)` methods call
 another method `initSubviews` that does the real initialization work.
-This is a common pattern when you need to create a custom view can be
+This is a common pattern when you need to create a custom view that can be
 used both programmatically and within a nib.
 
 ### Programmatic instantiation
@@ -166,7 +166,7 @@ custom class in the attributes inspector.
 
 Here we've added the custom view to our main view controller in the
 storyboard.  We can get a reference to this view as we would any other
-by creating an `@IBOutlet`.  You can verify that the `initWithCoder`
+by creating an `@IBOutlet`.  You can verify that the `init(coder:)`
 method is called for `CaptionableImageView` when storyboard is loaded by
 adding a breakpoint.
 
@@ -250,7 +250,7 @@ Two important things happen when `instantiate(withOwner:options:)` is called:
 
 1.  Every object described in the nib is initialized.  In particular,
     any view objects will have an instance of their (possibly custom)
-class created via `initWithCoder`.
+class created via `init(coder:)`.
 2.  Any property connected by an outlet is set to the appropriate
     object.  In particular, any outlets on file's owner will be set _on the owner object you passed in_.
 
@@ -304,7 +304,7 @@ controller.  For example if a nib defines a view controller's root view
 [initwithnibnamed]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:
 -->
 
-[kvccompliant]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/KeyValueCoding/Articles/KeyValueCoding.html
+[kvccompliant]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html
 
 ## Using custom views defined in a nib
 In this section we'll reimplement our
@@ -370,7 +370,7 @@ class CaptionableImageView: UIView {
 }
 ```
 
-Regardless of being instantiated either from `initWithCoder` or `initWithFrame`,
+Regardless of being instantiated either from `init(coder:)` or `init(frame:)`,
 we load the nib with this `CaptionableImageView` as the owner.  This
 will set the `label` and `imageView` properties to point to the ones
 described in the nib.
@@ -410,7 +410,7 @@ class CaptionableImageView: UIView {
 ### Loading programmatically
 How we use the `CaptionableImageView` actually remains exactly the same
 [as before](#programmatic-instantiation) when we defined it completely
-programmatically.  We call `initWithFrame` and the logic inside the
+programmatically.  We call `init(frame:)` and the logic inside the
 `CaptionableImageView` itself handles the loading of the nib and
 management of its internal view hierarchy for us.
 
@@ -436,7 +436,7 @@ or storyboard remains exactly the same [as
 before](#embedding-in-a-nib-or-storyboard) when we defined the custom
 view programmatically.  We add a `View` object to our nib/storyboard in
 Interface Builder and set its custom class to `CaptionableImageView`.
-When this nib/storyboard is loaded it will call `initWithCoder` which
+When this nib/storyboard is loaded it will call `init(coder:)` which
 will load `CaptionableImageView.xib` and set up the internal view
 hierarchy and outlets for us.
 
@@ -444,7 +444,7 @@ hierarchy and outlets for us.
 
 Recall from [above](#how-views-are-defined-and-instantiated) that when
 `instantiate(withOwner:options:)` is called on a nib, any view in the nib will be
-instantiated by calling [`initWithCoder`][initwithcoder] on that view's
+instantiated by calling [`init(coder:)`][initwithcoder] on that view's
 (possibly custom) class.  You might be wondering then why we don't
 simply set the custom class of the top-level view to be our custom class
 `CaptionableImageView`.  This would save us the trouble of having to
@@ -507,13 +507,13 @@ This works perfectly fine except for the fact that we now have to
 load the nib `CaptionableImageView.xib` everywhere we want to
 use `CaptionableImageView`.  In particular it is not possible to embed
 `CaptionableImageView` as a subview in another nib/storyboard. This is
-because when the `initWithCoder` method is called on
+because when the `init(coder:)` method is called on
 `CaptionableImageView` during the outer nib's loading process, nothing
 happens since we are not loading the `CaptionableImageView.xib`
 anywhere.
 
 What happens now if we try to add back the logic for loading the nib inside
-`initWithCoder`/`initWithFrame`?
+`init(coder:)`/`init(frame:)`?
 
 ```swift
 class CaptionableImageView: UIView {
@@ -538,39 +538,39 @@ class CaptionableImageView: UIView {
 
 Now suppose we add a view to our storyboard with custom class
 `CaptionableImageView`.  When our storyboard is loaded it will call our
-`initWithCoder` method.  This will then try to load the nib in
+`init(coder:)` method.  This will then try to load the nib in
 `initSubviews`.  However, since the top-level view in the nib had its
 custom class set to `CaptionableImageView`, the nib loading process will
-then call our `initWithCoder` method again!  **We are stuck in an
+then call our `init(coder:)` method again!  **We are stuck in an
 infinite loop if loading the nib triggers loading the same nib again in
-`initWithCoder`.**
+`init(coder:)`.**
 
 A common pattern to get around this is to set our custom class and bind
 all the outlets to file's owner as we did
 [above](#using-custom-views-defined-in-a-nib).  Then loading the nib in
-`initWithFrame`/`initWithCoder` will not trigger another `initWithCoder`
+`init(frame:)`/`init(coder:)` will not trigger another `init(coder:)`
 on our custom class when the top-level view is instantiated.
 
 **In other words, do not set the Content View's Custom Class as your UIView subclass in your nib. Leave it blank, i.e., as UIView. Only the File's Owner's Custom Class should be set to your UIView subclass in your nib.**
 
 ## A note about view controllers
 So far we have only discussed using nibs with views.  However, something that is relatively common is to instantiate a nib with the
-file's owner set to a view controller.  This allows you bind outlets to
+file's owner set to a view controller.  This allows you to bind outlets to
 elements inside a nib directly to properties inside your view
 controller.
 
 Perhaps the most common usage of this is in the view controller's
-[`initWithNibName`][initWithNibName]
+[`init(nibName:bundle:)`][initWithNibName]
 method.  This will load the nib, instantiate the view controller, and
 set the view controller's view to be the top-level view instantiated
 from the nib.  It will also bind any outlets on the file's owner object
-to properties in view controller.
+to properties in the view controller.
 
-[initwithnibname]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ViewLoadingandUnloading/ViewLoadingandUnloading.html#//apple_ref/doc/uid/TP40007457-CH10
+[initwithnibname]: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
 
 The process by which a view controller gets loaded from a storyboard is
-similar except that it will call the view controllers `initWithCoder`
+similar except that it will call the view controller's `init(coder:)`
 method and set up the nib separately.  More information on that process
-can be found [here][storyboardloading]
+can be found [here][storyboardloading].
 
-[storyboardloading]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ViewLoadingandUnloading/ViewLoadingandUnloading.html#//apple_ref/doc/uid/TP40007457-CH10
+[storyboardloading]: https://developer.apple.com/documentation/uikit/displaying-and-managing-views-with-a-view-controller

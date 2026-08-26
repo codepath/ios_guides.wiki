@@ -4,7 +4,7 @@ user interface elements.  You can also create a _custom view_ to
 encapsulate the visual appearance and behavior of your own reusable
 component.
 
-[viewcatalog]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/UIKitUICatalog/
+[viewcatalog]: https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls
 
 For example, in a news reading application we might want a standard
 component to display images with a caption using a consistent style on

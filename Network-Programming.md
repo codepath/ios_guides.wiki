@@ -70,10 +70,10 @@ network requests.
 
 iOS provides a couple of higher level libraries for concurrent
 programming: [Grand Central Dispatch][gcd] and
-[NSOperationQueue][operationqueues].  You'll be able use either to
-ensure you that a piece of code does or does not run on the main thread.
+[NSOperationQueue][operationqueues].  You'll be able to use either to
+ensure that a piece of code does or does not run on the main thread.
 
-[gcd]: https://developer.apple.com/library/mac/documentation/Performance/Reference/GCD_libdispatch_Ref/index.html
+[gcd]: https://developer.apple.com/documentation/dispatch
 [operationqueues]: https://developer.apple.com/library/mac/documentation/General/Conceptual/ConcurrencyProgrammingGuide/OperationObjects/OperationObjects.html
 
 You should never make a synchronous network request on the main thread
