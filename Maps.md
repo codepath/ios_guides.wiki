@@ -259,4 +259,4 @@ One reason to use alternate maps is for cross platform consistency.
 
 ## References
 * [Apple's Location and Maps Programming Guide](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/Introduction/Introduction.html)
-* [Apple's MapKit Framework Reference](https://developer.apple.com/library/mac/documentation/MapKit/Reference/MapKit_Framework_Reference/index.html)
+* [Apple's MapKit documentation](https://developer.apple.com/documentation/mapkit)

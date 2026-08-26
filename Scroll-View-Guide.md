@@ -6,9 +6,9 @@ is smaller than the size of the content.  They allow the user to pan
 are subclasses of [`UIScrollView`][uiscrollview], so many of the
 points below will apply to them as well.
 
-[uitableview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html
-[uicollectionview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UICollectionView_class/index.html#//apple_ref/occ/cl/UICollectionView
-[uiscrollview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIScrollView_Class/index.html
+[uitableview]: https://developer.apple.com/documentation/uikit/uitableview
+[uicollectionview]: https://developer.apple.com/documentation/uikit/uicollectionview
+[uiscrollview]: https://developer.apple.com/documentation/uikit/uiscrollview
 
 ## Basic Usage
 ### Step 1: Add scroll view to view hierarchy
@@ -415,6 +415,16 @@ when working with a scroll view:
 In order to use a scroll view with auto layout you must still specify
 _both_ of these sizes.
 
+Since iOS 11, `UIScrollView` exposes two layout guides that make this
+distinction explicit: constraints against the
+[`contentLayoutGuide`](https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide)
+relate to the scrollable content area, while constraints against the
+[`frameLayoutGuide`](https://developer.apple.com/documentation/uikit/uiscrollview/framelayoutguide)
+involve the frame rectangle of the scroll view itself.  Prefer anchoring
+to these guides in new code — they express the same edge-versus-content
+distinction described below without the ambiguity of constraining
+directly to the scroll view's edges.
+
 One approach to accomplishing this is to use auto layout constraints
 _only_ to determine the scroll view's size relative to its parents and
 neighbors.  The content size and size of subviews inside the scroll
@@ -443,4 +453,4 @@ constraints on the content size.  It is typical here to set a fixed size
 for a single main scrollable subview and to place other views inside this
 subview.
 
-A comprehensive discussion of this topic can be found [here](https://developer.apple.com/library/ios/technotes/tn2154/_index.html).
+A comprehensive discussion of the constraint-based approach can be found in Apple's archived [Technical Note TN2154](https://developer.apple.com/library/archive/technotes/tn2154/_index.html), which predates the iOS 11 layout guides described above.
