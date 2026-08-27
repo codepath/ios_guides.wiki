@@ -26,10 +26,10 @@ view controller][containervc].  An in-depth guide by Apple covering
 navigation controllers and all other built-in container view controllers
 can be found [here][uikitcontainers].
 
-[stack]: http://en.wikipedia.org/wiki/Stack_%28abstract_data_type%29
-[containervc]: https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ImplementingaContainerViewController.html
-[navigationcontroller]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UINavigationController_Class/index.html
-[uikitcontainers]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Introduction.html#//apple_ref/doc/uid/TP40011313-CH1-SW1
+[stack]: https://en.wikipedia.org/wiki/Stack_%28abstract_data_type%29
+[containervc]: https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/ImplementingaContainerViewController.html
+[navigationcontroller]: https://developer.apple.com/documentation/uikit/uinavigationcontroller
+[uikitcontainers]: https://developer.apple.com/library/archive/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Introduction.html#//apple_ref/doc/uid/TP40011313-CH1-SW1
 
 ## Basic use of the navigation controller
 
@@ -123,7 +123,7 @@ controller's translucent grey navigation bar (or a gap of space above the first 
 
 <img width=250 src="https://github.com/codepath/ios_guides/assets/74223402/b80ce889-ada1-4fde-9717-cee4bcf5d391">
 
-[rootvc]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UINavigationController_Class/index.html#//apple_ref/occ/instm/UINavigationController/initWithRootViewController:
+[rootvc]: https://developer.apple.com/documentation/uikit/uinavigationcontroller/init(rootviewcontroller:)
 
 #### Pushing a view controller onto the navigation stack
 We'll need to create another view controller class to display and allow
@@ -183,7 +183,7 @@ an identifier to our selection segue.  Next we write some code in our
 _root view controller_'s [`prepare(for:sender:)`][prepareforsegue] method to
 respond should a segue with this identifier be triggered.
 
-[prepareforsegue]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/prepareForSegue:sender:
+[prepareforsegue]: https://developer.apple.com/documentation/uikit/uiviewcontroller/prepare(for:sender:)
 
 We give the segue an identifier by selecting the storyboard and using
 the Attributes Inspector.  Notice that our prototype cell is also
@@ -542,7 +542,7 @@ convenient hook to respond to the row selection event by implementing the
 refer to the [[table view guide|Table View Guide]] if you are unfamiliar with this aspect of
 table views.
 
-[didselectrow]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:
+[didselectrow]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:didselectrowat:)
 
 ```swift
 class ViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
@@ -606,7 +606,7 @@ The typical pattern to accomplish this in iOS programmatically is to use a
 so that it can inform the main `ViewController` when the user has saved
 changes to a name and what the new name is.
 
-[delegatepattern]: https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html
+[delegatepattern]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html
 
 However, since we defined our `NameController` outside of a storyboard,
 there is no way in general, to tell what view controller has
@@ -768,11 +768,11 @@ argument in our `didSaveName` method.
 the `NameController`.  Notice that we didn't have to set up this action
 for the `Back` button due to a built-in behavior.
 
-[arc1]: http://en.wikipedia.org/wiki/Automatic_Reference_Counting
-[arc2]: https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/AutomaticReferenceCounting.html
-[targetaction]: https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html
-[selector]: https://developer.apple.com/library/mac/documentation/General/Conceptual/DevPedia-CocoaCore/Selector.html
-[namingconventions]: https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/CodingGuidelines/Articles/NamingMethods.html#//apple_ref/doc/uid/20001282-1001803-BCIDAIJE
+[arc1]: https://en.wikipedia.org/wiki/Automatic_Reference_Counting
+[arc2]: https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/
+[targetaction]: https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html
+[selector]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Selector.html
+[namingconventions]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CodingGuidelines/Articles/NamingMethods.html#//apple_ref/doc/uid/20001282-1001803-BCIDAIJE
 
 ## Customizing the appearance of navigation bar
 There are several ways to customize the appearance of the navigation bar
@@ -809,15 +809,15 @@ to manually manage the `UINavigationBar`'s navigation item stack by
 [pushing][pushnavitem]/[popping][popnavitem] navigation items in order
 to achieve the appearance you want.
 
-[navitems]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationBar_Class/index.html#//apple_ref/occ/instp/UINavigationBar/items
-[topitem]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationBar_Class/index.html#//apple_ref/occ/instp/UINavigationBar/topItem
-[backitem]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationBar_Class/index.html#//apple_ref/occ/instp/UINavigationBar/backItem
-[navbarproperty]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UINavigationController_Class/index.html#//apple_ref/occ/instp/UINavigationController/navigationBar
-[navitemproperty]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/navigationItem
-[uinavigationbar]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationBar_Class/index.html
-[uinavigationitem]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationItem_Class/index.html
-[pushnavitem]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationBar_Class/index.html#//apple_ref/occ/instm/UINavigationBar/pushNavigationItem:animated:
-[popnavitem]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationBar_Class/index.html#//apple_ref/occ/instm/UINavigationBar/popNavigationItemAnimated:
+[navitems]: https://developer.apple.com/documentation/uikit/uinavigationbar/items
+[topitem]: https://developer.apple.com/documentation/uikit/uinavigationbar/topitem
+[backitem]: https://developer.apple.com/documentation/uikit/uinavigationbar/backitem
+[navbarproperty]: https://developer.apple.com/documentation/uikit/uinavigationcontroller/navigationbar
+[navitemproperty]: https://developer.apple.com/documentation/uikit/uiviewcontroller/navigationitem
+[uinavigationbar]: https://developer.apple.com/documentation/uikit/uinavigationbar
+[uinavigationitem]: https://developer.apple.com/documentation/uikit/uinavigationitem
+[pushnavitem]: https://developer.apple.com/documentation/uikit/uinavigationbar/pushitem(_:animated:)
+[popnavitem]: https://developer.apple.com/documentation/uikit/uinavigationbar/popitem(animated:)
 
 ### Customization inside a storyboard
 When working in a project with storyboards, many of the things you might
@@ -849,7 +849,7 @@ stack.__  Apple has been changing the behavior of these properties
 somewhat frequently in recent iOS versions, so you may have to
 experiment a bit to achieve the effect you want.
 
-[navbarproperites]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationBar_Class/index.html#//apple_ref/doc/uid/TP40006887-CH3-SW16
+[navbarproperites]: https://developer.apple.com/documentation/uikit/uinavigationbar
 
 Continuing with our example from above we can customize our navigation
 bar as follows.
@@ -973,7 +973,7 @@ class NameController: UIViewController {
 ```
 <a href="https://imgur.com/BYV6p9s"><img src="https://i.imgur.com/BYV6p9s.gif" title="source: imgur.com" /></a>
 
-[titleview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationItem_Class/index.html#//apple_ref/occ/instp/UINavigationItem/titleView
+[titleview]: https://developer.apple.com/documentation/uikit/uinavigationitem/titleview
 
 ### Setting bar button items for a navigation item
 You can also configure the button(s) that appear to the
@@ -983,9 +983,9 @@ item by providing your own `UIBarButtonItem` or array of
 number of properties you can use to customize it.  Of particular note is
 the fact that you can provide an arbitrary `UIView` as a custom view.
 
-[leftbutton]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationItem_Class/index.html
-[rightbutton]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UINavigationItem_Class/index.html#//apple_ref/occ/instp/UINavigationItem/rightBarButtonItems
-[uibarbuttonitem]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIBarButtonItem_Class/index.html
+[leftbutton]: https://developer.apple.com/documentation/uikit/uinavigationitem/leftbarbuttonitems
+[rightbutton]: https://developer.apple.com/documentation/uikit/uinavigationitem/rightbarbuttonitems
+[uibarbuttonitem]: https://developer.apple.com/documentation/uikit/uibarbuttonitem
 
 ```swift
 class NameController: UIViewController {
