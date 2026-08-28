@@ -313,7 +313,7 @@ pre-created instance of `UITableViewCell` and then we proceed to populate this c
 
 #### Notes about the cell reuse pattern
 * Be sure to provide a unique reuse identifier for each type of cell
-  that you in your table so that you don't end up accidentally getting
+  that you use in your table so that you don't end up accidentally getting
 an instance of the wrong type of cell.  Also be sure to register
 a cell identifier with the `UITableView` before attempting to dequeue
 a cell using that identifier.  Attempting to call
@@ -321,7 +321,7 @@ a cell using that identifier.  Attempting to call
 cause your app to crash.
 
 * When we explicitly instantiated each cell object in `cellForRowAt` we
-  were able to specify the cell `style: .Default`.  When we called
+  were able to specify the cell `style: .default`.  When we called
 `dequeueReusableCell(withIdentifier: for:)` there was no place to specify the style.
 When using `dequeueReusableCell(withIdentifier: for:)` you have no control over the
 initialization of your cell.  [In practice][cellstyle], you will want to create
@@ -686,13 +686,13 @@ import UIKit
 class DemoProgrammaticTableViewCell: UITableViewCell {
     let cityLabel = UILabel(), stateLabel = UILabel()
 
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initViews()
     }
     
-    required init(coder aDecoder: NSCoder) {
-        super.init(coder: aDecoder)!
+    required init?(coder aDecoder: NSCoder) {
+        super.init(coder: aDecoder)
         initViews()
     }
     
@@ -1607,26 +1607,26 @@ import UIKit
 
 class DemoProgrammaticTableViewCell: UITableViewCell {
 
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initViews()
 
     }
 
-    required init(coder aDecoder: NSCoder) {
+    required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
         initViews()
     }
 
     func initViews() {
         selectedBackgroundView = UIView(frame: frame)
-        selectedBackgroundView.backgroundColor = UIColor(red: 0.5, green: 0.7, blue: 0.9, alpha: 0.8)
+        selectedBackgroundView?.backgroundColor = UIColor(red: 0.5, green: 0.7, blue: 0.9, alpha: 0.8)
     }
 
-    override func setSelected(selected: Bool, animated: Bool) {
+    override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
         let fontSize: CGFloat = selected ? 34.0 : 17.0
-        self.textLabel?.font = self.textLabel?.font.fontWithSize(fontSize)
+        self.textLabel?.font = self.textLabel?.font.withSize(fontSize)
     }
 }
 ```
