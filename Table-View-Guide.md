@@ -1328,7 +1328,7 @@ overload) can be used to register `UITableViewHeaderFooterViews` for reuse
   used to obtain a `UITableViewHeaderFooterView` instance from the
 reusable views pool
 * We can implement custom header views by creating a NIB and subclassing
-  `UITableViewHeaderFooterViews`.
+  `UITableViewHeaderFooterView`.
 * We can customize the height of our header views by implementing
   [`tableView(_:heightForHeaderInSection:)`][heightforheader]
 
@@ -1381,7 +1381,9 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
     }
 
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: HeaderViewIdentifier)!
+        guard let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: HeaderViewIdentifier) else {
+            return nil
+        }
         header.textLabel?.text = data[section].0
         return header
     }
