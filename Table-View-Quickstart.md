@@ -151,11 +151,11 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
 Implement methods from the `UITableViewDataSource` protocol in order to
 tell the table what data to show in its table.
 
-Return the total number of rows from the `numberOfRowsInSection` method.
+Return the total number of rows from the `tableView(_:numberOfRowsInSection:)` method.
 
-The `cellForRowAtIndexPath` requires that a table view cell is obtained,
+The `tableView(_:cellForRowAt:)` method requires that a table view cell is obtained,
 configured with the correct data and returned.  Get an instance of the
-prototype cell by calling `dequeueReusableCellWithIdentifier` on the
+prototype cell by calling `dequeueReusableCell(withIdentifier:for:)` on the
 table view and passing it the identifier that was set in [Step
 6](#step-6-set-prototype-cells-reuse-identifier).
 

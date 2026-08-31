@@ -187,6 +187,24 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchBarDelega
 @end
 ```
 
+> **Note:** As of the iOS 27 SDK, `UITableViewCell`'s built-in
+> [`textLabel`](https://developer.apple.com/documentation/uikit/uitableviewcell/textlabel)
+> property (along with `detailTextLabel` and `imageView`) is deprecated. On
+> iOS 14 and later, the replacement is a
+> [list content configuration](https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-swift.struct):
+>
+> ```swift
+> var content = cell.defaultContentConfiguration()
+> content.text = filteredData[indexPath.row]
+> cell.contentConfiguration = content
+> ```
+>
+> ```objc
+> UIListContentConfiguration *content = [cell defaultContentConfiguration];
+> content.text = self.filteredData[indexPath.row];
+> cell.contentConfiguration = content;
+> ```
+
 Here's what this looks like when running.  Notice that the search
 results are displayed in the same table, and there is no presentation of
 a separate search interface.

@@ -89,6 +89,18 @@ class ViewController: UIViewController, UITableViewDataSource {
 
 ```
 
+> **Note:** As of the iOS 27 SDK, `UITableViewCell`'s built-in
+> [`textLabel`](https://developer.apple.com/documentation/uikit/uitableviewcell/textlabel)
+> property (along with `detailTextLabel` and `imageView`) is deprecated. On
+> iOS 14 and later, the replacement is a
+> [list content configuration](https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-swift.struct):
+>
+> ```swift
+> var content = cell.defaultContentConfiguration()
+> content.text = names[indexPath.row]
+> cell.contentConfiguration = content
+> ```
+
 <img width=250 src="https://github.com/codepath/ios_guides/assets/74223402/50c0c811-edc9-4d9d-9d4b-8a848d40b3b9">
 
 #### Adding the navigation controller and setting the root view controller
