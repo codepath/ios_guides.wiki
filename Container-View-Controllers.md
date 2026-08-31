@@ -276,6 +276,18 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
 }
 ```
 
+> **Note:** As of the iOS 27 SDK, `UITableViewCell`'s built-in
+> [`textLabel`](https://developer.apple.com/documentation/uikit/uitableviewcell/textlabel)
+> property (along with `detailTextLabel` and `imageView`) is deprecated. On
+> iOS 14 and later, the replacement is a
+> [list content configuration](https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-swift.struct):
+>
+> ```swift
+> var content = cell.defaultContentConfiguration()
+> content.text = viewControllerArray[indexPath.row].title
+> cell.contentConfiguration = content
+> ```
+
 ## Using custom container view controllers
 ### Relationship segues don't exist for custom container view controllers
 If you are familiar with built-in container view controllers such as the

@@ -149,6 +149,23 @@ NSArray *data;
 @end
 ```
 
+> **Note:** As of the iOS 27 SDK, `UITableViewCell`'s built-in
+> [`textLabel`](https://developer.apple.com/documentation/uikit/uitableviewcell/textlabel)
+> property — along with `detailTextLabel` and `imageView` — is deprecated.
+> On iOS 14 and later, the replacement is a
+> [list content configuration](https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-swift.struct):
+> ask the cell for its default configuration with `defaultContentConfiguration()`,
+> set your content on it, and assign it back to the cell's `contentConfiguration` property:
+>
+> ```swift
+> var content = cell.defaultContentConfiguration()
+> content.text = data[indexPath.row]
+> cell.contentConfiguration = content
+> ```
+>
+> The snippets in this guide keep `textLabel` so they run on older
+> deployment targets, but new code should prefer content configurations.
+
 Provided that the `@IBOutlet` `tableView` has been connected to a
 `UITableView` in your storyboard, you will see something like this when running
 the above code:
@@ -176,8 +193,8 @@ is responsible for telling the `UITableView` how many rows are in each section
 of the table.  Since we only have one section, we simply return the length of
 our `data` array which corresponds to the number of total cells we want.  To
 create tables with multiple sections we would implement the
-[`numberOfSections`][numberofsections] method and possibly return different
-values in our [`numberOfRowsInSection`][numberofrowsinsection] method depending
+[`numberOfSections(in:)`][numberofsections] method and possibly return different
+values in our [`tableView(_:numberOfRowsInSection:)`][numberofrowsinsection] method depending
 the `section` that was passed in.
 
 2. `func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell` is responsible for
@@ -187,8 +204,8 @@ identifies a specific row in a specific section of the table the via the
 `indexPath.section` and `indexPath.row`.  Since we are only working with
 one section, we can ignore `section` for now.
 
-[numberofsections]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDataSource_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDataSource/numberOfSectionsInTableView:
-[numberofrowsinsection]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDataSource_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:numberOfRowsInSection:
+[numberofsections]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/numberofsections(in:)
+[numberofrowsinsection]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:numberofrowsinsection:)
 [nsindexpath]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/index.html
 
 ## Reusing `UITableViewCells`
@@ -218,7 +235,7 @@ currently being displayed and to be able to respond if the set of visible rows
 is changed.  Luckily `UITableView` has built-in methods that make cell reuse
 quite simple to implement.  We can modify our code example above to read
 
-[cellforrowatindexpath]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDataSource_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:cellForRowAtIndexPath:
+[cellforrowatindexpath]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:cellforrowat:)
 
 ```swift
 import UIKit
@@ -299,17 +316,17 @@ NSString *CellIdentifier = @"com.codepath.MyFirstTableViewCell";
 ```
 
 In `viewDidLoad` we call our `UITableView`'s
-[`register(AnyClass?, forCellReuseIdentifier:`][register] to associate the
+[`register(_:forCellReuseIdentifier:)`][register] to associate the
 built-in class `UITableViewCell` with the constant string identifier
 `CellIdentifier`.  Notice that we do not explicitly create an instance here.
 The `UITableView` will handle the creation of all cell objects for us.
 
-In `cellForRowAt indexPath:`, we call
-[`dequeueReusableCell(withIdentifier: for:)`][dequeuecell] to obtain a
+In `tableView(_:cellForRowAt:)`, we call
+[`dequeueReusableCell(withIdentifier:for:)`][dequeuecell] to obtain a
 pre-created instance of `UITableViewCell` and then we proceed to populate this cell with the data for the given row before returning it.
 
-[register]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/registerClass:forCellReuseIdentifier:
-[dequeuecell]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/dequeueReusableCellWithIdentifier:forIndexPath:
+[register]: https://developer.apple.com/documentation/uikit/uitableview/register(_:forcellreuseidentifier:)-3l3ct
+[dequeuecell]: https://developer.apple.com/documentation/uikit/uitableview/dequeuereusablecell(withidentifier:for:)
 
 #### Notes about the cell reuse pattern
 * Be sure to provide a unique reuse identifier for each type of cell
@@ -317,13 +334,13 @@ pre-created instance of `UITableViewCell` and then we proceed to populate this c
 an instance of the wrong type of cell.  Also be sure to register
 a cell identifier with the `UITableView` before attempting to dequeue
 a cell using that identifier.  Attempting to call
-`dequeueReusableCell(withIdentifier: for:)` with an unregistered identifier will
+`dequeueReusableCell(withIdentifier:for:)` with an unregistered identifier will
 cause your app to crash.
 
 * When we explicitly instantiated each cell object in `cellForRowAt` we
   were able to specify the cell `style: .default`.  When we called
-`dequeueReusableCell(withIdentifier: for:)` there was no place to specify the style.
-When using `dequeueReusableCell(withIdentifier: for:)` you have no control over the
+`dequeueReusableCell(withIdentifier:for:)` there was no place to specify the style.
+When using `dequeueReusableCell(withIdentifier:for:)` you have no control over the
 initialization of your cell.  [In practice][cellstyle], you will want to create
 your own subclass of `UITableViewCell` and add initialization common to all
 cells in the class in the initializer.
@@ -337,7 +354,7 @@ With more complex cells, however, you may want to provide convenience
 methods that wrap the configuration logic within the custom cell class.
 
 * There are no guarantees on the state of the cell that is returned by
-  `dequeueReusableCell(withIdentifier: for:)`.  __The cell will not necessarily
+  `dequeueReusableCell(withIdentifier:for:)`.  __The cell will not necessarily
 be in the newly initialized state.__  In general, it will have
 properties that were previously set when configuring it with the data of
 another row.  Be sure reconfigure __all__ properties to match the data of
@@ -353,7 +370,9 @@ UIKit provides a number of [cell styles][defaultcellstyles] that can be
 used with the built-in `UITableViewCell` class.  Depending on the cell
 style you specify when initializing the `UITableViewCell` you can use
 the properties `textLabel`, `detailTextLabel`, and `imageView` to
-configure the contents of your cell.  In practice, you'll almost never
+configure the contents of your cell.  As of the iOS 27 SDK, all three of
+these properties are deprecated in favor of content configurations (see
+the note near the top of this guide).  In practice, you'll almost never
 use any of the built-in cell styles except maybe the default one that
 contains a single `textLabel`.  However, you should be aware of these
 properties when subclassing `UITableViewCell` and avoid using these
@@ -423,7 +442,7 @@ a unique string that can be used to identify this type of cell.
 
 <a href="https://i.imgur.com/bK2jiMD.png"><img src="https://i.imgur.com/bK2jiMD.png" title="Setting the Reuse Identifier" /></a>
 
-You can now use this identifier when calling `dequeueReusableCell(withIdentifier: for:)`
+You can now use this identifier when calling `dequeueReusableCell(withIdentifier:for:)`
 in your implementation of `cellForRowAt indexPath:`.
 
 ```swift
@@ -1001,7 +1020,7 @@ figure out the row height for you.  One way you accomplish this is to
 instantiate a reference cell that is not in your view hierarchy and use
 it to compute the height of each row after configuring it with the data
 for the row.  You can call [`layoutSubviews`][layoutsubviews] and
-[`systemLayoutSizeFittingSize`][systemlayoutsize] to obtain the size
+[`systemLayoutSizeFitting(_:)`][systemlayoutsize] to obtain the size
 height that would be produced by Auto Layout.  A more detailed
 discussion of this technique can be found
 [here][stackoverflowcellheight].
@@ -1021,16 +1040,16 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         let cellNib = UINib(nibName: "DemoNibTableViewCell", bundle: Bundle.main)
         tableView.register(cellNib, forCellReuseIdentifier: "com.codepath.DemoNibTableViewCell")
 
-        referenceCell = cellNib.instantiateWithOwner(nil, options: nil).first as DemoNibTableViewCell
+        referenceCell = (cellNib.instantiate(withOwner: nil, options: nil).first as! DemoNibTableViewCell)
         referenceCell.frame = tableView.frame // makes reference cell have the same width as the table
     }
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        let cityState = data[indexPath.row].componentsSeparatedByString(", ")
+        let cityState = data[indexPath.row].components(separatedBy: ", ")
         referenceCell.cityLabel.text = cityState.first
         referenceCell.stateLabel.text = cityState.last
         referenceCell.layoutSubviews()
-        return referenceCell.systemLayoutSizeFittingSize(UILayoutFittingCompressedSize).height
+        return referenceCell.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize).height
     }
 
     ...
@@ -1072,7 +1091,7 @@ DemoNibTableViewCell *referenceCell;
 @end
 ```
 [layoutsubviews]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/#//apple_ref/occ/instm/UIView/layoutSubviews
-[systemlayoutsize]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/#//apple_ref/occ/instm/UIView/systemLayoutSizeFittingSize:
+[systemlayoutsize]: https://developer.apple.com/documentation/uikit/uiview/systemlayoutsizefitting(_:)
 [stackoverflowcellheight]: http://stackoverflow.com/a/18746930
 
 In some cases, the height of your cell may be entirely dominated by one
@@ -1121,11 +1140,11 @@ import UIKit
 class ViewController: UIViewController, UITableViewDataSource {
     ...
 
-    let accessoryTypes: [UITableViewCellAccessoryType] = [.none, .DisclosureIndicator, .DetailDisclosureButton, .Checkmark, .DetailButton]
+    let accessoryTypes: [UITableViewCell.AccessoryType] = [.none, .disclosureIndicator, .detailDisclosureButton, .checkmark, .detailButton]
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier("com.codepath.DemoPrototypeCell", forIndexPath: indexPath) as DemoPrototypeCell
-        let cityState = data[indexPath.row].componentsSeparatedByString(", ")
+        let cell = tableView.dequeueReusableCell(withIdentifier: "com.codepath.DemoPrototypeCell", for: indexPath) as! DemoPrototypeCell
+        let cityState = data[indexPath.row].components(separatedBy: ", ")
         cell.cityLabel.text = cityState.first
         cell.stateLabel.text = cityState.last
         cell.accessoryType = accessoryTypes[indexPath.row % accessoryTypes.count]
@@ -1175,13 +1194,13 @@ NSArray *accessoryTypes;
 
 <a href="https://imgur.com/6MDpnCK"><img src="https://i.imgur.com/6MDpnCKl.png" title="Accessory Types" /></a>
 
-If you use the `.DetailDisclosureButton` or `.DetailButton` accessory
+If you use the `.detailDisclosureButton` or `.detailButton` accessory
 types you can handle the event of a tap on your button by implementing
-the [accessoryButtonTappedForRowWithIndexPath][accessorytapped] method
+the [`tableView(_:accessoryButtonTappedForRowWith:)`][accessorytapped] method
 in your `UITableViewDelegate`.
 
 
-[accessorytapped]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:accessoryButtonTappedForRowWithIndexPath:
+[accessorytapped]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:accessorybuttontappedforrowwith:)
 
 
 ### Custom accessory views
@@ -1233,8 +1252,8 @@ import UIKit
 class ViewController: UIViewController, UITableViewDataSource {
     ...
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier("com.codepath.DemoPrototypeCell", forIndexPath: indexPath) as DemoPrototypeCell
-        let cityState = data[indexPath.row].componentsSeparatedByString(", ")
+        let cell = tableView.dequeueReusableCell(withIdentifier: "com.codepath.DemoPrototypeCell", for: indexPath) as! DemoPrototypeCell
+        let cityState = data[indexPath.row].components(separatedBy: ", ")
         cell.cityLabel.text = cityState.first
         cell.stateLabel.text = cityState.last
 
@@ -1280,45 +1299,44 @@ class ViewController: UIViewController, UITableViewDataSource {
 Rows in a `UITableView` can be grouped under section headers.  You can
 control how many sections are in the table and how many rows are
 in each section by implementing the
-[`numberOfSections`][numberofsections] and the
-[`numberOfRowsInSection`][numberofrowsinsection] methods respectively in
+[`numberOfSections(in:)`][numberofsections] and the
+[`tableView(_:numberOfRowsInSection:)`][numberofrowsinsection] methods respectively in
 our `UITableViewDataSource`.  You would then need your
-[`cellForRowAtIndexPath`][cellforrowatindexpath] implementation to
+[`tableView(_:cellForRowAt:)`][cellforrowatindexpath] implementation to
 support multiple sections and return the correct row under the correct
 section specified by the `indexPath`.
 
 ### Section header views
 You can control the view displayed for a section header by implementing
-[`viewForHeaderInSection`][viewforheader] and returning a
+[`tableView(_:viewForHeaderInSection:)`][viewforheader] and returning a
 [`UITableViewHeaderFooterView`][headerfooterview] configured with data
 specific to the section.  Although, you might opt to implement the simpler
-[`titleForHeaderInSection:`][headertitle] if you are OK with the default
+[`tableView(_:titleForHeaderInSection:)`][headertitle] if you are OK with the default
 styling.
 
-[headertitle]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDataSource_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:titleForHeaderInSection:
-[viewforheader]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForHeaderInSection:
-[headerfooterview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewHeaderFooterView_class/index.html
+[headertitle]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:titleforheaderinsection:)
+[viewforheader]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:viewforheaderinsection:)
+[headerfooterview]: https://developer.apple.com/documentation/uikit/uitableviewheaderfooterview
 
 Each of the concepts and methods we discussed for using
 `UITableViewCells` has an analogue for `UITableViewHeaderFooterViews`.
 
-* [`registerNib:forHeaderFooterViewReuseIdentifier:`][registerheadernib]
-  and
-[`registerClass:forHeaderFooterViewReuseIdentifier:`][registerheaderclass]
-can be used to register `UITableViewHeaderFooterViews` for reuse
-* [`dequeueReusableHeaderFooterViewWithIdentifier:`][dequeueheader] is
+* [`register(_:forHeaderFooterViewReuseIdentifier:)`][registerheaderclass]
+  (which accepts a class, or a [`UINib`][registerheadernib] in its other
+overload) can be used to register `UITableViewHeaderFooterViews` for reuse
+* [`dequeueReusableHeaderFooterView(withIdentifier:)`][dequeueheader] is
   used to obtain a `UITableViewHeaderFooterView` instance from the
 reusable views pool
 * We can implement custom header views by creating a NIB and subclassing
   `UITableViewHeaderFooterViews`.
-* We can customize the height of our header views by implementing [`heightForHeaderInSection:
-`][heightforheader]
+* We can customize the height of our header views by implementing
+  [`tableView(_:heightForHeaderInSection:)`][heightforheader]
 
 
-[dequeueheader]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/dequeueReusableHeaderFooterViewWithIdentifier:
-[registerheadernib]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/registerNib:forHeaderFooterViewReuseIdentifier:
-[registerheaderclass]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/registerClass:forHeaderFooterViewReuseIdentifier:
-[heightforheader]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForHeaderInSection:
+[dequeueheader]: https://developer.apple.com/documentation/uikit/uitableview/dequeuereusableheaderfooterview(withidentifier:)
+[registerheadernib]: https://developer.apple.com/documentation/uikit/uitableview/register(_:forheaderfooterviewreuseidentifier:)-1rgvc
+[registerheaderclass]: https://developer.apple.com/documentation/uikit/uitableview/register(_:forheaderfooterviewreuseidentifier:)-20ybb
+[heightforheader]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:heightforheaderinsection:)
 
 _NB: The above discussion regarding section headers applies equally
 to footers by replacing "header" with "footer" throughout._
@@ -1356,15 +1374,15 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier(CellIdentifier, forIndexPath: indexPath) as UITableViewCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: CellIdentifier, for: indexPath)
         let citiesInSection = data[indexPath.section].1
         cell.textLabel?.text = citiesInSection[indexPath.row]
         return cell
     }
 
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        let header = tableView.dequeueReusableHeaderFooterViewWithIdentifier(HeaderViewIdentifier) as! UITableViewHeaderFooterView
-        header.textLabel.text = data[section].0
+        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: HeaderViewIdentifier)!
+        header.textLabel?.text = data[section].0
         return header
     }
 
@@ -1460,11 +1478,11 @@ appearance when it is selected.
 
 ### Handling cell selection at the table level
 To respond to a cell being selected you can implement
-[`didSelectRowAtIndexPath:`][didselectrow] in your
+[`tableView(_:didSelectRowAt:)`][didselectrow] in your
 `UITableViewDelegate`.  Here is one way we can implement a simple
 checklist:
 
-[didselectrow]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:
+[didselectrow]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:didselectrowat:)
 
 ```swift
 import UIKit
@@ -1492,16 +1510,16 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRowAtIndexPath(indexPath, animated: true)
+        tableView.deselectRow(at: indexPath, animated: true)
         checked[indexPath.row] = !checked[indexPath.row]
-        tableView.reloadRowsAtIndexPaths([indexPath], withRowAnimation: .Automatic)
+        tableView.reloadRows(at: [indexPath], with: .automatic)
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCellWithIdentifier(CellIdentifier, forIndexPath: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: CellIdentifier, for: indexPath)
         cell.textLabel?.text = data[indexPath.row]
         if checked[indexPath.row] {
-            cell.accessoryType = .Checkmark
+            cell.accessoryType = .checkmark
         } else {
             cell.accessoryType = .none
         }

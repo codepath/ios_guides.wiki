@@ -87,6 +87,18 @@ func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> U
 }
 ```
 
+> **Note:** As of the iOS 27 SDK, `UITableViewCell`'s built-in
+> [`textLabel`](https://developer.apple.com/documentation/uikit/uitableviewcell/textlabel)
+> property (along with `detailTextLabel` and `imageView`) is deprecated. On
+> iOS 14 and later, the replacement is a
+> [list content configuration](https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-swift.struct):
+>
+> ```swift
+> var content = cell.defaultContentConfiguration()
+> content.text = "This is row \(indexPath.row)"
+> cell.contentConfiguration = content
+> ```
+
 ### 2. Table View with Custom Cells
 
 In practice, a UITableViewCell is rarely appropriate for your table views. Instead, you'll often need to create a custom cell with different subviews and custom highlight and selection effects. To create and use a custom cell, follow the steps below.
