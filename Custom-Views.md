@@ -301,7 +301,7 @@ necessary elements in the nib directly to properties in the view
 controller.  For example if a nib defines a view controller's root view
 
 
-[initwithnibnamed]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:
+[initwithnibnamed]: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
 -->
 
 [kvccompliant]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html
