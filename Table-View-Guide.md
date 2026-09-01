@@ -13,12 +13,12 @@ animating the addition or removal of rows.
 
 This guide covers typical use cases and common issues that arise when
 using `UITableViews`.  All our examples are provided in Swift, but they
-should be easy to adapt for an Objective-C project.  A more
-comprehensive guide by Apple (written for Objective-C) can found
+should be easy to adapt for an Objective-C project.  Apple's own
+collection of table view documentation can be found
 [here][tableviewprogrammingguide].
 
-[tableviewprogrammingguide]: https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/TableView_iPhone/AboutTableViewsiPhone/AboutTableViewsiPhone.html#//apple_ref/doc/uid/TP40007451-CH1-SW1
-[uitableview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html
+[tableviewprogrammingguide]: https://developer.apple.com/documentation/uikit/table-views
+[uitableview]: https://developer.apple.com/documentation/uikit/uitableview
 
 ## Your first `UITableView`
 In order to use a `UITableView`, you must first add one to your view
@@ -69,11 +69,11 @@ practice you will almost always want to do something that requires implementing
 your own `UITableViewDelegate`.
 
 [delegatepattern]: http://en.wikipedia.org/wiki/Delegation_pattern
-[datasource]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/dataSource
-[uitableviewdatasource]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDataSource_Protocol/index.html
-[uitableviewcell]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/
-[delegate]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/delegate
-[uitableviewdelegate]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html
+[datasource]: https://developer.apple.com/documentation/uikit/uitableview/datasource
+[uitableviewdatasource]: https://developer.apple.com/documentation/uikit/uitableviewdatasource
+[uitableviewcell]: https://developer.apple.com/documentation/uikit/uitableviewcell
+[delegate]: https://developer.apple.com/documentation/uikit/uitableview/delegate
+[uitableviewdelegate]: https://developer.apple.com/documentation/uikit/uitableviewdelegate
 
 The following is the most basic way to set up a UITableView.
 
@@ -206,12 +206,12 @@ one section, we can ignore `section` for now.
 
 [numberofsections]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/numberofsections(in:)
 [numberofrowsinsection]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:numberofrowsinsection:)
-[nsindexpath]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/index.html
+[nsindexpath]: https://developer.apple.com/documentation/foundation/indexpath
 
 ## Reusing `UITableViewCells`
 
 An implementation of the
-[`cellForRowAt`][cellforrowat] method must return an
+[`cellForRowAt`][cellforrowatindexpath] method must return an
 instance of [`UITableViewCell`][uitableviewcell] that is configured with
 the data for the row specified by the `indexPath`.  In the above code, we
 created a new instance of the UIKit-provided `UITableViewCell`
@@ -678,7 +678,7 @@ code in `viewDidLoad` loads your NIB by creating an instance of
 identifier.
 
 [nib]: https://developer.apple.com/library/mac/documentation/General/Conceptual/DevPedia-CocoaCore/NibFile.html
-[uinib]: https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UINib_Ref/index.html
+[uinib]: https://developer.apple.com/documentation/uikit/uinib
 
 ### Laying out your cell programmatically
 
@@ -692,7 +692,7 @@ implement the [`init(style:reuseIdentifier:)`][initwithstyle] method
 since this is the one that will be called by the `UITableView` when
 instantiating cells.  As with any other `UIView`, you can also take
 the advantage of other entry points in the view's lifecycle (e.g.
-[`drawRect:`][drawrect]) when programming your custom cell.
+[`draw(_:)`][drawrect]) when programming your custom cell.
 
 Once you are ready to use the cell, you must then register your custom
 cell __class__ for reuse in your view controller similarly to how we
@@ -842,8 +842,8 @@ NSArray *data;
 @end
 ```
 
-[initwithstyle]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/#//apple_ref/occ/instm/UITableViewCell/initWithStyle:reuseIdentifier:
-[drawrect]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/index.html#//apple_ref/occ/instm/UIView/drawRect:
+[initwithstyle]: https://developer.apple.com/documentation/uikit/uitableviewcell/init(style:reuseidentifier:)
+[drawrect]: https://developer.apple.com/documentation/uikit/uiview/draw(_:)
 
 ## Setting the height of rows in a table
 
@@ -865,7 +865,7 @@ logic for each cell until it needs to appear on the screen.
 ### Fixed row height
 If you want all the cells in your table to the same height you should
 set the [`rowHeight`][rowheight] property on your `UITableView`.  You
-should __not__ implement the [`heightForRowAtIndexPath:`][heightforrow]
+should __not__ implement the [`tableView(_:heightForRowAt:)`][heightforrow]
 method in your `UITableViewDelegate`.
 
 ```swift
@@ -901,8 +901,8 @@ class ViewController: UIViewController, UITableViewDataSource {
 @end
 ```
 
-[rowheight]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/rowHeight
-[heightforrow]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForRowAtIndexPath:
+[rowheight]: https://developer.apple.com/documentation/uikit/uitableview/rowheight
+[heightforrow]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:heightforrowat:)
 
 ### Variable row height
 There are two ways to have different row heights on a per cell basis.
@@ -956,13 +956,13 @@ If your estimate is wildly incorrect or if you have extremely variable
 row heights, you may find the behavior and sizing of the scroll bar
 to be less than satisfactory.  In this case, you may want to implement
 the
-[`estimatedHeightForRowAtIndexPath:`][estimatedrowheightforindexpath]
+[`tableView(_:estimatedHeightForRowAt:)`][estimatedrowheightforindexpath]
 method in your `UITableViewDelegate`.  This is rare in practice and is
 only useful if you have a way of estimating the individual row heights
 that are significantly faster than computing the exact height.
 
-[estimatedrowheight]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/estimatedRowHeight
-[estimatedrowheightforindexpath]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:estimatedHeightForRowAtIndexPath:
+[estimatedrowheight]: https://developer.apple.com/documentation/uikit/uitableview/estimatedrowheight
+[estimatedrowheightforindexpath]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:estimatedheightforrowat:)
 
 #### Automatically resizing rows with Auto Layout
 Using Auto Layout will compute the height of rows for
@@ -1012,7 +1012,7 @@ class ViewController: UIViewController, UITableViewDataSource {
 #### Manually computing row heights
 
 In other situations, you will need to manually compute the height of each row in your table and provide it to `UITableView` by implementing the
-[`heightForRowAtIndexPath:`][heightforrow] method in your
+[`tableView(_:heightForRowAt:)`][heightforrow] method in your
 `UITableViewDelegate`.
 
 If you are using Auto Layout, you may wish to still have Auto Layout
@@ -1090,7 +1090,7 @@ DemoNibTableViewCell *referenceCell;
 
 @end
 ```
-[layoutsubviews]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/#//apple_ref/occ/instm/UIView/layoutSubviews
+[layoutsubviews]: https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()
 [systemlayoutsize]: https://developer.apple.com/documentation/uikit/uiview/systemlayoutsizefitting(_:)
 [stackoverflowcellheight]: http://stackoverflow.com/a/18746930
 
@@ -1101,11 +1101,11 @@ subviews.  For example, if the height of you row is determined by an
 image thumbnail with some padding around it, you can simply return the
 value of the size of the image added to the appropriate padding.  In
 many cases, the height of your row will be determined by the height of
-the text in one or more labels.  In these cases, you can compute the space a piece of text will occupy without actually rendering it by calling `NSString`'s [`boundingRectWithSize`][boundingrectwithsize]
+the text in one or more labels.  In these cases, you can compute the space a piece of text will occupy without actually rendering it by calling `NSString`'s [`boundingRect(with:options:attributes:context:)`][boundingrectwithsize]
 method.  A discussion of how to do this in Swift can be found
 [here][boundingrectwithsizeswift]
 
-[boundingrectwithsize]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/NSString_UIKit_Additions/index.html#//apple_ref/occ/instm/NSString/boundingRectWithSize:options:attributes:context:
+[boundingrectwithsize]: https://developer.apple.com/documentation/foundation/nsstring/boundingrect(with:options:attributes:context:)
 [boundingrectwithsizeswift]: http://www.iosmike.com/2014/08/dynamically-resizing-labels-in-swift.html
 
 ## Cell Accessory Views
@@ -1123,8 +1123,8 @@ You can use either the built-in accessory views via the
 the [`accessoryView`][accessoryview] property.  You should __not__ set
 both properties.
 
-[accessorytype]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/index.html#//apple_ref/occ/instp/UITableViewCell/accessoryType
-[accessoryview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/index.html#//apple_ref/occ/instp/UITableViewCell/accessoryView
+[accessorytype]: https://developer.apple.com/documentation/uikit/uitableviewcell/accessorytype
+[accessoryview]: https://developer.apple.com/documentation/uikit/uitableviewcell/accessoryview
 
 ### Built-in accessory views
 There are a few built-in accessory views that can be activated by
@@ -1467,11 +1467,11 @@ while we are still scrolling within the section.
 
 The table view section style can be changed in Interface Builder under
 the Attributes Inspector or can be set when the table view is
-[initialized][initwithstyle] if it is created programmatically.
+[initialized][initframestyle] if it is created programmatically.
 
 <a href="https://imgur.com/IZhr8uI"><img src="https://i.imgur.com/IZhr8uI.png" title="source: imgur.com" /></a>
 
-[initwithstyle]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/initWithFrame:style:
+[initframestyle]: https://developer.apple.com/documentation/uikit/uitableview/init(frame:style:)
 
 ## Handling row selection
 `UITableView` and `UITableViewCell` have several built-in facilities for
@@ -1620,7 +1620,7 @@ You can have a cell change its background when selected by setting the
 respond programmatically to the selection event by overriding the
 [`setSelected`][setSelected] method in your custom cell class.
 
-[setselected]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/#//apple_ref/occ/instm/UITableViewCell/setSelected:animated:
+[setselected]: https://developer.apple.com/documentation/uikit/uitableviewcell/setselected(_:animated:)
 
 ```swift
 import UIKit
@@ -1699,9 +1699,9 @@ class DemoProgrammaticTableViewCell: UITableViewCell {
 ```
 <a href="https://imgur.com/0RT2qmn"><img src="https://i.imgur.com/0RT2qmn.gif" title="source: imgur.com" /></a>
 
-[allowsselection]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/allowsSelection
-[cellselectionstyle]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/#//apple_ref/occ/instp/UITableViewCell/selectionStyle
-[selectedbackgroundview]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/#//apple_ref/occ/instp/UITableViewCell/selectedBackgroundView
+[allowsselection]: https://developer.apple.com/documentation/uikit/uitableview/allowsselection
+[cellselectionstyle]: https://developer.apple.com/documentation/uikit/uitableviewcell/selectionstyle
+[selectedbackgroundview]: https://developer.apple.com/documentation/uikit/uitableviewcell/selectedbackgroundview
 
 ## Customizing the cell selection effect
 
@@ -1713,7 +1713,7 @@ In iOS, you can customize what happens for both of these events.
 
 To customize what happens for the **Selected** event, you can use one of the following options:
 
-1. Set the cell [selectionStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/#//apple_ref/occ/instp/UITableViewCell/selectionStyle) property. This allows you to set the color to [gray or have no color at all](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/#//apple_ref/c/tdef/UITableViewCellSelectionStyle).
+1. Set the cell [selectionStyle](https://developer.apple.com/documentation/uikit/uitableviewcell/selectionstyle) property. This allows you to set the color to [gray or have no color at all](https://developer.apple.com/documentation/uikit/uitableviewcell/selectionstyle-swift.enum).
 
     ```swift
     // No color when the user selects cell
@@ -1724,7 +1724,7 @@ To customize what happens for the **Selected** event, you can use one of the fol
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     ```
 
-2. Set a custom [selectedBackgroundView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/#//apple_ref/occ/instp/UITableViewCell/selectedBackgroundView). This gives you full control to create a view and set it as the cell's `selectedBackgroundView`.
+2. Set a custom [selectedBackgroundView](https://developer.apple.com/documentation/uikit/uitableviewcell/selectedbackgroundview). This gives you full control to create a view and set it as the cell's `selectedBackgroundView`.
 
     ```swift
     // Use a red color when the user selects the cell
@@ -2005,7 +2005,7 @@ _to be completed..._
 
 Pull-to-refresh is a ubiquitous method to update your list with the latest information. Apple provides developers with [`UIRefreshControl`][uirefreshcontrol], as a standard way to implement this behavior. As `UIRefreshControl` is for lists, it can be used with `UITableView`, `UICollectionView`, and `UIScrollView`.
 
-[uirefreshcontrol]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIRefreshControl_class/index.html
+[uirefreshcontrol]: https://developer.apple.com/documentation/uikit/uirefreshcontrol
 
 <a href="https://imgur.com/nVf3hiL"><img src="https://i.imgur.com/nVf3hiL.gif" title="source: imgur.com" /></a>
 
@@ -2102,7 +2102,7 @@ override func viewDidLoad() {
 	
     // Initialize a UIRefreshControl
     let refreshControl = UIRefreshControl()
-    refreshControl.addTarget(self, action: #selector(refreshControlAction(_:)), for: UIControlEvents.valueChanged)
+    refreshControl.addTarget(self, action: #selector(refreshControlAction(_:)), for: .valueChanged)
 }
 ```
 ```objc
@@ -2115,7 +2115,7 @@ override func viewDidLoad() {
 }
 ```
 #### Insert the refresh control into the list
-The `UIRefreshControl` now needs to be added to the table view.
+The `UIRefreshControl` now needs to be attached to the table view. Assign it to the table view's [`refreshControl`](https://developer.apple.com/documentation/uikit/uiscrollview/refreshcontrol) property (added to `UIScrollView` in iOS 10 and inherited by `UITableView` and `UICollectionView`) and UIKit will manage its placement and layout for you.
 
 ```swift
 override func viewDidLoad() {
@@ -2123,9 +2123,9 @@ override func viewDidLoad() {
 	
     // Initialize a UIRefreshControl
     let refreshControl = UIRefreshControl()
-    refreshControl.addTarget(self, action: #selector(refreshControlAction(_:)), for: UIControlEvents.valueChanged)
+    refreshControl.addTarget(self, action: #selector(refreshControlAction(_:)), for: .valueChanged)
     // add refresh control to table view
-    tableView.insertSubview(refreshControl, at: 0)
+    tableView.refreshControl = refreshControl
 }
 ```
 ```objc
@@ -2135,12 +2135,12 @@ override func viewDidLoad() {
     // Initialize a UIRefreshControl
     UIRefreshControl *refreshControl = [[UIRefreshControl alloc] init];
     [refreshControl addTarget:self action:@selector(beginRefresh:) forControlEvents:UIControlEventValueChanged];
-    [self.tableView insertSubview:refreshControl atIndex:0];
+    self.tableView.refreshControl = refreshControl;
 }
 ```
 
 ### Understanding a UIRefreshControl
-The `UIRefreshControl` is a subclass of `UIView`, and consequently a view, so it can be added as a subview to another view. It's behavior and interaction is already built in. `UIRefreshControl` is a subclass of `UIControl`, and pulling down on the parent view will initiate a `UIControlEventValueChanged` event. When the event is triggered, a bound action will be fired. In this action, we update the data source and reset the `UIRefreshControl`. 
+The `UIRefreshControl` is a subclass of `UIView`, and consequently a view, so it can be added as a subview to another view. Its behavior and interaction are already built in. `UIRefreshControl` is a subclass of `UIControl`, and pulling down on the parent view will initiate a `UIControlEventValueChanged` event. When the event is triggered, a bound action will be fired. In this action, we update the data source and reset the `UIRefreshControl`. 
 
 ### Creating a custom pull-to-refresh
 For now, see the following [reference][customRefreshControl]
@@ -2154,11 +2154,7 @@ The following are common mistakes:
 - Is the UI changing in a strange sequence or the wrong order? Did you update the UI on the main thread (`DispatchQueue.main.async { ... }`)?
 
 ### Further notes
-Apple documentation does specify that [`UIRefreshControl`][uirefreshcontrol] is only meant to be used with a `UITableViewController` where it is included, however, we have not seen any problems in practice before.
-
->Because the refresh control is specifically designed for use in a table
->view that's managed by a table view controller, using it in a different
->context can result in undefined behavior.
+Older versions of Apple's documentation said [`UIRefreshControl`][uirefreshcontrol] was only meant to be used with a `UITableViewController`, and that using it elsewhere could result in undefined behavior. That restriction is gone: since iOS 10, `UIScrollView` (and therefore `UITableView` and `UICollectionView`) has an official [`refreshControl`](https://developer.apple.com/documentation/uikit/uiscrollview/refreshcontrol) property, and the current documentation describes `UIRefreshControl` as "a standard control that you attach to any `UIScrollView` object, including table views and collection views."
 
 ## Propagating events from within a custom cell
 _to be completed..._
@@ -2211,7 +2207,7 @@ Here is a sample image of what we're going to make:
 
 In order to detect when to request more data, we need to use the `UIScrollViewDelegate`. `UITableView` is a subclass of `UIScrollView` and therefore can be treated as a `UIScrollView`. For `UIScrollView`, we use the `UIScrollViewDelegate` to perform actions when scrolling events occur. We want to detect when a `UIScrollView` has scrolled, so we use the method [`scrollViewDidScroll`][scrollviewdidscrolllink].
 
-[scrollviewdidscrolllink]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScroll:
+[scrollviewdidscrolllink]:https://developer.apple.com/documentation/uikit/uiscrollviewdelegate/scrollviewdidscroll(_:)
 
 Add `UIScrollViewDelegate` to the protocol list and add the `scrollViewDidScroll` function:
 
@@ -2455,7 +2451,7 @@ There are a number of different ways a progress indicator can be added. Many coc
 
 We make use of Apple's [`UIActivityIndicatorView`][activityindicatorlink] to show a loading spinner, that can be switched on and off.
 
-[activityindicatorlink]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIActivityIndicatorView_Class/
+[activityindicatorlink]:https://developer.apple.com/documentation/uikit/uiactivityindicatorview
 
 <img src="https://i.sstatic.net/9fmTG.png" title="Spinner" /></a>
 
