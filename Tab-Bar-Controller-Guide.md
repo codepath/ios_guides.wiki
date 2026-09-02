@@ -3,7 +3,7 @@
 <a href="https://imgur.com/WhoidE5"><img src="https://i.imgur.com/WhoidE5.gif" title="source: imgur.com" /></a>
 
 Tab bar controllers are implemented by the
-[UITabBarController][uitabbarcontroller] class.  They allow a user of to
+[UITabBarController][uitabbarcontroller] class.  They allow a user to
 switch between multiple arbitrary view controllers by maintaining an
 [array of `UIViewControllers`][viewcontrollersprop].
 
@@ -12,7 +12,7 @@ different parts of your application, or they can be used to display two
 different views of the same backing data.  Tab bar controllers also have
 the built-in ability to display a "More..." interface when more than 5
 tabs are added.  They can also let the user customize which tabs are
-shown by on the main tab bar when there are more than 5 tabs.  An
+shown on the main tab bar when there are more than 5 tabs.  An
 example of this behavior is found in the standard iOS "Music" app.
 
 This guide covers common use cases for tab bar controllers.  A more in
@@ -28,7 +28,10 @@ app will have only two tabs one to display the current time, and the
 other will implement the stopwatch functionality.
 
 ## Using tab bar controllers in storyboards
-We create a new "Single View Application" and add two subclasses of
+We create a new project from the iOS **App** template (in Xcode 11 and
+earlier this template was called *Single View Application* / *Single
+View App*; Apple consolidated several iOS app templates into one **App**
+template in Xcode 12) and add two subclasses of
 `UIViewController` via `File -> New -> iOS -> Source -> Cocoa Touch
 Class`.  We create a `ClockViewController` and a
 `StopwatchViewController`.
@@ -44,9 +47,9 @@ Initial View Controller` checkbox.
 <a href="https://imgur.com/WgiEuBZ"><img src="https://i.imgur.com/WgiEuBZ.png" title="source: imgur.com" /></a>
 
 ### Adding tabs to the tab bar controller
-We can add more tabs by dragging a new view controller frm
+We can add more tabs by dragging a new view controller from
 the Object Library onto the storyboard and then control-dragging from
-the tab bar controller to our the new view controller and then selecting
+the tab bar controller to the new view controller and then selecting
 `Relationship Segues -> view controllers`.  This will add the new view
 controller to the tab bar controller's array of view controllers. It
 also automatically adds a tab bar item to our new view controller which
@@ -64,7 +67,7 @@ tab bar to `ClockViewController` and the other to
 connect `@IBOutlets` as we would any other view controller.
 
 We add a single label to the `ClockViewController`.  It will display the
-current time.  We add a label to the `StopwatchViewController` top
+current time.  We add a label to the `StopwatchViewController` to
 display the elapsed time and add two buttons for "start" and
 "stop/reset".  We add `@IBOutlets` for our two labels and add
 `@IBActions` to respond to each button being tapped.
@@ -466,7 +469,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 In More tab, user can tap on Edit button. That will allow user to reorder
-tabs so that they can pick the which 4 view controllers will appear on the tab view
+tabs so that they can pick which 4 view controllers will appear on the tab view
 and which view controllers will be in More tab.
 
 <a href="https://imgur.com/QEmPU1e"><img src="https://i.imgur.com/QEmPU1e.gif" title="source: imgur.com" /></a>

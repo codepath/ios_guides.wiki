@@ -1,4 +1,4 @@
-Configure a simple repeating timer as in the snippet below. After calling the scheduledTimerWithTimeInterval method, the timer is immediately scheduled and will call the function at the time interval.
+Configure a simple repeating timer as in the snippet below. After calling the [`scheduledTimer(timeInterval:target:selector:userInfo:repeats:)`](https://developer.apple.com/documentation/foundation/timer/scheduledtimer(timeinterval:target:selector:userinfo:repeats:)) method, the timer is immediately scheduled and will call the method at the time interval.
 
 ### Step 1: Declaring the Method
 
