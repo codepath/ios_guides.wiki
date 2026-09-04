@@ -2144,7 +2144,7 @@ The `UIRefreshControl` is a subclass of `UIView`, and consequently a view, so it
 
 ### Creating a custom pull-to-refresh
 For now, see the following [reference][customRefreshControl]
-[customRefreshControl]: http://www.jackrabbitmobile.com/design/ios-custom-pull-to-refresh-control/
+[customRefreshControl]: https://www.jackrabbitmobile.com/blog/ios-custom-pull-to-refresh-control/
 
 ### Gotchas
 The following are common mistakes:
