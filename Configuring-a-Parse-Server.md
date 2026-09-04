@@ -8,7 +8,7 @@ While there are many [alternate options to Parse](https://github.com/relatedcode
 
 You can review this [Wiki](https://github.com/parse-community/parse-server/wiki) to understand the current development progress of this app.  There are a few notable differences in the open source version:
 
-* **Authentication**: By default, only an application ID is needed to authenticate with open source Parse.  The [base configuration](https://github.com/parse-community/parse-server-example/blob/master/index.js#L13-L18) that comes with the one-click deploy options does not require authenticating with any other types of keys.   Therefore, specifying client keys on Android or iOS is not needed.
+* **Authentication**: By default, only an application ID is needed to authenticate with open source Parse.  The [base configuration](https://github.com/parse-community/parse-server-example/blob/master/config.ts) that comes with the one-click deploy options does not require authenticating with any other types of keys.  Therefore, specifying client keys on Android or iOS is not needed.
 
 * **Push notifications**: Because of the implicit [security issues](https://github.com/parse-community/parse-server/issues/396#issuecomment-183792657) with allowing push notifications to be sent through Android or iOS directly to other devices, this feature is disabled.  Normally in Parse.com you can toggle an option to override this security restriction.  For open source Parse, you must implement pre-defined code written in JavaScript that can be called by the clients to execute, otherwise known as [Parse Cloud Code](https://docs.parseplatform.org/cloudcode/guide/).
 
@@ -175,5 +175,5 @@ Some things to keep in mind when enabling push notifications:
 
 * Make sure your bundle ID matches what you specified in your `index.js`.  If you get `Invalid Token` responses, it means that you may have a mismatch issue.
 * If you are using a development certificate, make sure it is marked as `production: false` in your Parse server configuration.
-* Verify you can connect to Apple's APNS service by following [these instructions](https://github.com/argon/node-apn/wiki/Preparing-Certificates).
+* Verify you can connect to Apple's APNS service by following [these instructions](https://github.com/node-apn/node-apn/wiki/Preparing-Certificates).
 * Enable network logging on your iOS client by reviewing [this Parse guide](https://github.com/parse-community/Parse-SDK-iOS-OSX/wiki/Network-Debug-Tool).
