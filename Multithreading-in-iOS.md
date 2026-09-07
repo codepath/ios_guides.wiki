@@ -23,7 +23,7 @@ Let's walk through an example where we download an image from a remote URL and t
 private func loadWallpaper() {
     DispatchQueue.global(qos: .background).async { [weak self] in
         guard
-            let wallpaperURL = URL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-157301.jpg"),
+            let wallpaperURL = URL(string: "https://picsum.photos/seed/wallpaper1/1920/1080.jpg"),
             let imageData = try? Data(contentsOf: wallpaperURL)
         else {
             return
@@ -71,9 +71,9 @@ To use `loadWallpaper(_:url:)` a call site could look like so:
 ```swift
 private func fetchAllWallpapers() {
         let urls = [
-            "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329991.jpg",
-            "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329805.jpg",
-            "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-330201.jpg"
+            "https://picsum.photos/seed/wallpaper2/1920/1080.jpg",
+            "https://picsum.photos/seed/wallpaper3/1920/1080.jpg",
+            "https://picsum.photos/seed/wallpaper4/1920/1080.jpg"
         ]
 
         let wallpaperGroup = DispatchGroup()
@@ -100,7 +100,7 @@ While GCD can be extremely powerful, the modern `DispatchQueue` API is already c
 ```swift
 DispatchQueue.global(qos: .background).async { [weak self] in
     guard
-        let url = URL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-157301.jpg"),
+        let url = URL(string: "https://picsum.photos/seed/wallpaper1/1920/1080.jpg"),
         let data = try? Data(contentsOf: url)
     else {
         return
@@ -244,7 +244,7 @@ Lastly, to make the download and resize operations dependent, we can use them li
 
 if let cacheDirectoryURL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first {
     let targetURL = cacheDirectoryURL.appendingPathComponent("wallpaper.jpg")
-    let downloadOperation = downloadWallpaper(url: URL(string: "http://wallpapers.wallhaven.cc/wallpapers/full/wallhaven-329991.jpg")!, path: targetURL)
+    let downloadOperation = downloadWallpaper(url: URL(string: "https://picsum.photos/seed/wallpaper2/1920/1080.jpg")!, path: targetURL)
 
     let resizeOperation = ResizeImageOperation(size: CGSize(width: imageView.bounds.size.width * 2, height: imageView.bounds.size.height * 2), path: targetURL)
     resizeOperation.addDependency(downloadOperation)
