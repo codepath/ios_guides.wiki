@@ -14,7 +14,7 @@ This page covers a range of topics to serve as a primer for building data-driven
 
 ## 2. Instagram App
 
-In covering Parse SDK functionality, we will be using example of building an Instagram like application from ground up (i.e. with your own backend). In each of the following section we will following use cases to build a basic version of the application:
+In covering Parse SDK functionality, we will be using the example of building an Instagram-like application from the ground up (i.e. with your own backend). The following sections use these use cases to build a basic version of the application:
 
 * User account creation, user login and session persistence
 * User can take a photo, add a caption, and post it to "Instagram"
@@ -22,7 +22,7 @@ In covering Parse SDK functionality, we will be using example of building an Ins
 
 The final application should look something like following:
 
-<img src="https://i.imgur.com/EjhojU6.gif" alt="Instangram app demo"/>
+<img src="https://i.imgur.com/EjhojU6.gif" alt="Instagram app demo"/>
 
 ### 2.1 Architecture Overview:
 
@@ -31,13 +31,13 @@ Below is a quick overview of the app architecture:
 <img src="https://i.imgur.com/Xo47jSc.gif" alt="Parse" width="750" />
 
 1. To fetch the data from the cloud (Parse server) you will be using `PFQuery` ([More details](https://guides.codepath.org/ios/Building-Data-driven-Apps-with-Parse#fetching-data-from-parse-via-pfquery))
-1. To add data to cloud you will be using `PFObject` and it's methods. ([More details](https://guides.codepath.org/ios/Building-Data-driven-Apps-with-Parse#8-parse-data-objects-pfobject-parse-files-pffileobject))
+1. To add data to the cloud you will be using `PFObject` and its methods. ([More details](https://guides.codepath.org/ios/Building-Data-driven-Apps-with-Parse#8-parse-data-objects-pfobject--parse-files-pffileobject))
 
 ### 2.2 Data Schema Design
 
-An important aspect of the any data driven application is to be able to design the data schema. This helps in data organization so that related data is stored in to a single table or class (in `Parse` terminology) and non-related data is stored into different tables or classes.
+An important aspect of any data-driven application is to be able to design the data schema. This helps in data organization so that related data is stored into a single table or class (in `Parse` terminology) and non-related data is stored into different tables or classes.
 
-For this app, we will be using just 1 additional data class (represented by `PFObject`) apart from `_User` class that Parse SDK created when first user is registered. `_User` is specifically reserved for `PFUser` and we can not change the class name for `PFUser`. However, we do get to name other classes that store the data. This class is will be called `Post` and will have following fields:
+For this app, we will be using just 1 additional data class (represented by `PFObject`) apart from the `_User` class that the Parse SDK creates when the first user is registered. `_User` is specifically reserved for `PFUser` and we cannot change the class name for `PFUser`. However, we do get to name other classes that store the data. This class will be called `Post` and will have the following fields:
 
 ```
 1. objectId: unique id for the user post (default field)
@@ -67,7 +67,7 @@ This tutorial assumes you already have a Parse Server running — none of the sn
 * Deploy a managed instance in a few minutes using the [Parse Server with Back4App Quick Start](https://guides.codepath.org/ios/Parse-Server-with-Back4App-Quick-Start).
 * [Host and configure your own Parse Server](https://guides.codepath.org/ios/Configuring-a-Parse-Server) if you want full control over the deployment.
 
-Once the server is up, connect your app by following the [client SDK integration](https://guides.codepath.org/ios/Configuring-a-Parse-Server#enabling-client-sdk-integration) section of that guide.
+Once the server is up, connect your app by following the [Add Parse client to an Xcode project](https://guides.codepath.org/ios/Configuring-a-Parse-Server#4-add-parse-client-to-an-xcode-project) section of that guide.
 
 All snippets on this page use the classic [Parse Apple SDK](https://github.com/parse-community/Parse-SDK-iOS-OSX) (`PFUser`, `PFObject`, `PFQuery`), which remains actively maintained. The recommended way to install it is Swift Package Manager: in Xcode choose File > Add Packages..., enter the repository URL above, and select the submodules you need (at minimum `ParseObjC`). The Parse community also publishes [ParseSwift](https://github.com/parse-community/Parse-Swift), a separate protocol-oriented, pure-Swift SDK — note that it is not a port of the Apple SDK and is not backwards compatible with the `PF*` classes used here.
 
@@ -85,11 +85,7 @@ Parse provides a specialized user class called `PFUser` that automatically handl
 
 ## 4. User Registration
 
-One of the basic use cases for user management is to have them sign up. Once you have setup a view (in storyboard) and created a corresponding view controller (as shown in below image):
-
-<!--a target="_blank" href="https://i.imgur.com/6kvrKOU.png"><img src="https://i.imgur.com/6kvrKOU.png" alt="Parse User Sign Up" width="750"/></a-->
-
-The following code snippet shows how to sign up user:
+One of the basic use cases for user management is to have them sign up. Once you have set up a view (in storyboard) and created a corresponding view controller, the following code snippet shows how to sign up a user:
 
 ```swift
 func registerUser() {
@@ -145,9 +141,7 @@ func registerUser() {
 
 ## 5. User Login
 
-Once the user has signed up, next step is to have them log in to your app. The image below shows the Xcode setup to do the same, followed by code snippet for user login (note that the username you enter is case sensitive).
-
-<!--a target="_blank" href="https://i.imgur.com/DEKJjP0.png"><img src="https://i.imgur.com/DEKJjP0.png" alt="Parse User Login" width="750"/></a-->
+Once the user has signed up, the next step is to have them log in to your app. The code snippet below shows how to log in a user (note that the username you enter is case sensitive).
 
 ```swift
 func loginUser() {
@@ -202,7 +196,7 @@ Once a user successfully logs into your application, Parse caches the logged in 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 
         // Code to initialize Parse
-        // (See the 'Enabling Client SDK integration' section of the Configuring a Parse Server guide, if you have not already set it up)
+        // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
 
         // check if user is logged in.
         if PFUser.current() != nil {
@@ -218,7 +212,7 @@ Once a user successfully logs into your application, Parse caches the logged in 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     
     // Code to initialize Parse
-    // (See the 'Enabling Client SDK integration' section of the Configuring a Parse Server guide, if you have not already set it up)
+    // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
     
     if (PFUser.currentUser) {        
         UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
@@ -238,7 +232,7 @@ Once a user successfully logs into your application, Parse caches the logged in 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
 
         // Code to initialize Parse
-        // (See the 'Enabling Client SDK integration' section of the Configuring a Parse Server guide, if you have not already set it up)
+        // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
 
         // check if user is logged in.
         if PFUser.current() != nil {
@@ -252,7 +246,7 @@ Once a user successfully logs into your application, Parse caches the logged in 
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
     
     // Code to initialize Parse
-    // (See the 'Enabling Client SDK integration' section of the Configuring a Parse Server guide, if you have not already set it up)
+    // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
     
     if (PFUser.currentUser) {        
         UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
@@ -286,7 +280,7 @@ Storing data on Parse is built around the `ParseObject`. Each `ParseObject` cont
 
 #### 8.1.1 Creating Parse Objects
 
-Each `ParseObject` has a class name that you can use to distinguish different sorts of data. For example, in case of our application, we might call `ParseObject` to store uploaded images with name `Post`:
+Each `ParseObject` has a class name that you can use to distinguish different sorts of data. In our application, the class storing uploaded posts is named `Post` — the Objective-C snippet below creates one, while the Swift snippet uses an `Armor` class borrowed from the Parse documentation:
 
 ```swift
 import Parse
@@ -402,7 +396,7 @@ shield.saveInBackground(block: { (success, error) in
 ```
 ### Live Queries
 
-Live queries allows your client to be informed about events when changes to a given Parse query changes.  There are currently 5 type of events supported: creation, update, delete, enter (an existing object now fulfills the conditions of the Parse query), leave (when an existing object no longer fulfills the condition).  See [this documentation](https://github.com/parse-community/parse-server/wiki/Parse-LiveQuery-Protocol-Specification) for more context of the Parse LiveQuery spec.
+Live queries allow your client to be informed about events when the results of a given Parse query change.  There are currently 5 types of events supported: creation, update, delete, enter (an existing object now fulfills the conditions of the Parse query), leave (when an existing object no longer fulfills the condition).  See [this documentation](https://github.com/parse-community/parse-server/wiki/Parse-LiveQuery-Protocol-Specification) for more context of the Parse LiveQuery spec.
 
 LiveQuery now ships as a module of the main [Parse Apple SDK](https://github.com/parse-community/Parse-SDK-iOS-OSX) — the standalone [ParseLiveQuery-iOS-OSX](https://github.com/parse-community/ParseLiveQuery-iOS-OSX) repository is archived and no longer receives updates. When adding the SDK via Swift Package Manager, select the `ParseLiveQuery` product in addition to `ParseObjC`.
 
@@ -431,10 +425,11 @@ class ViewController: UIViewController {
                            .handle(Event.created) { _, armor in
                               print("\(armor.displayName)")
                            }
-   }  
+   }
+}
 ```
 
-Note that the `Armor` class must be designated by the Parse back-end to support live queries.  See [this section](https://guides.codepath.org/ios/Configuring-a-Parse-Server#adding-support-for-live-queries) on how to do so.
+Note that the `Armor` class must be designated by the Parse back-end to support live queries.  See [this section](https://guides.codepath.org/ios/Configuring-a-Parse-Server#5-optional-adding-support-for-live-queries) on how to do so.
 
 #### Handling Results from the Subscription
 When you are pushed results in your subscription handler, the callback function will not be running on the main thread.  If you want to do any UI operations (including something like reloading the table view), you must instruct the runtime to run the contents of your callback on the main thread.
@@ -458,7 +453,7 @@ subscription = client.subscribe(armorQuery)
 
 ### (Use Case) Post photos to Instagram (Parse)
 
-In this example, we will create and save an object to Parse for an image that the user wants to upload along with some other details. Let's create a `model` class for `Post` object. If you haven't already, first make sure to review the section above on [subclassing PFObject](https://guides.codepath.org/ios/Building-Data-driven-Apps-with-Parse#8-1-2-subclassing-pfobject).
+In this example, we will create and save an object to Parse for an image that the user wants to upload along with some other details. Let's create a `model` class for `Post` object. If you haven't already, first make sure to review the section above on [subclassing PFObject](https://guides.codepath.org/ios/Building-Data-driven-Apps-with-Parse#812-subclassing-pfobject).
 
 ```swift
     class Post: PFObject, PFSubclassing {
@@ -627,7 +622,7 @@ query.limit = 20;
 
 ```
 
-For more examples and list of other methods supported by `PFQuery` for specifying constraints can be found [here](https://docs.parseplatform.org/ios/guide/#query-constraints).
+More examples and a list of other methods supported by `PFQuery` for specifying constraints can be found [here](https://docs.parseplatform.org/ios/guide/#query-constraints).
 
 ### Using `NSPredicate`
 
@@ -668,7 +663,7 @@ PFQuery *query = [PFQuery queryWithClassName:@"Post" predicate:predicate];
 
 ```
 
-A complete list of features supported by Parse for `NSPredicate` can be found [here](https://docs.parseplatform.org/ios/guide#queries-specifying-constraints-with-nspredicate).
+A complete list of features supported by Parse for `NSPredicate` can be found [here](https://docs.parseplatform.org/ios/guide/#specifying-constraints-with-nspredicate).
 
 #### `Pointer` type fields and fetching their value (getting value of the object)
 
@@ -815,11 +810,11 @@ Apple's [UserNotifications documentation](https://developer.apple.com/documentat
 #### Enabling push notification 
 **Note**: This section is only applicable if you have deployed your own Parse server.
 
-Please refer to [this section](https://guides.codepath.org/ios/Configuring-a-Parse-Server#enabling-push-notifications) in `Configuring a Parse Server` guide for detailed steps on enabling push notifications on your server.
+Please refer to [this section](https://guides.codepath.org/ios/Configuring-a-Parse-Server#7-optional-enabling-push-notifications) in `Configuring a Parse Server` guide for detailed steps on enabling push notifications on your server.
 
 ## Debugging
 
-If you need to troubleshoot whether network calls to the Parse server, you can monitor the requests and responses.  First, add a few custom notification types:
+If you need to troubleshoot network calls to the Parse server, you can monitor the requests and responses.  First, add a few custom notification types:
 
 ```swift
 extension Notification.Name {
@@ -860,7 +855,7 @@ Add these functions to listen to notifications:
    let request = notification.userInfo?[PFNetworkNotificationURLRequestUserInfoKey];
 
    if let nsRequest = request as? NSMutableURLRequest {
-      print("URL: \(nsRequest.url?.absoluteString)!")
+      print("URL: \(nsRequest.url?.absoluteString ?? "")")
    }
 }
 
