@@ -1,5 +1,3 @@
-<a href="https://imgur.com/8YFquIY"><img src="https://i.imgur.com/8YFquIY.gif" title="source: imgur.com" /></a>
-
 ## Overview
 Providing a way for users to search through a collection of items is a
 fairly common task in iOS projects.  A standard interface for
