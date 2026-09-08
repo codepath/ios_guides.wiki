@@ -4,11 +4,11 @@ UIKit comes with a set of default transitions for navigation controllers and mod
 
 These transitions do not apply to the container view controllers you write yourself. However, since so many applications are built upon navigation controllers, tab bar controllers, and modals, it's a useful API to understand.
 
-There are two types of transitions. The first is an **animation transition**, which are not interactive. This includes the simple pop animation when you tap "Back" in a navigation controller.
+There are two types of transitions. The first is an **animation transition**, which is not interactive. This includes the simple pop animation when you tap "Back" in a navigation controller.
 
-The second type of transition an **interactive transition**. This is seen when you bezel-swipe to go back in a navigation controller. In this transition, the user can begin the transition, scrub back and forth while they make up their mind, and then either complete the transition or cancel it. As an interactive transition has so many possible states, its API has to be more complex than the simple animation transition.
+The second type of transition is an **interactive transition**. This is seen when you bezel-swipe to go back in a navigation controller. In this transition, the user can begin the transition, scrub back and forth while they make up their mind, and then either complete the transition or cancel it. As an interactive transition has so many possible states, its API has to be more complex than the simple animation transition.
 
-To start, this guide lists the components that work together to make a transition. Next, this guide will cover a simple, non-interactive animation transitions. Finally, it will cover interactive transitions.
+To start, this guide lists the components that work together to make a transition. Next, this guide will cover a simple, non-interactive animation transition. Finally, it will cover interactive transitions.
 
 ## The Components
 
@@ -165,6 +165,6 @@ Notice that the value is clamped so that it never reaches 1. If the transition e
 
 ### Further Reading
 * [View Controller Transitions](https://www.objc.io/issues/5-ios7/view-controller-transitions)
-* [Custom Transitions on iOS](http://objectivetoast.com/2014/03/17/custom-transitions-on-ios/)
-* [Custom UIViewController Transitions](http://www.teehanlax.com/blog/custom-uiviewcontroller-transitions/)
+* [Custom Transitions on iOS — example code](https://github.com/ObjectiveToast/CustomTransitions)
+* [Custom UIViewController Transitions — example code](https://github.com/TeehanLax/UIViewController-Transitions-Example)
 * [Custom transitions on iOS 7](https://coderwall.com/p/njtb0q/custom-transitions-on-ios-7-a-little-bit-about-ux)
