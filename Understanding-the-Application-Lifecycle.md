@@ -35,7 +35,7 @@ For example:
 
 # The scene delegate 
 
-Since iOS 13, the AppDelegate is only responsible for the application lifecycle and setup.
+Since iOS 13, in apps that opt into scene support, the AppDelegate is primarily responsible for the application lifecycle and setup.
 The SceneDelegate is responsible for what is shown on the screen (windows or scenes) — it handles and manages the way your app is shown.
 
 So, if you are not using storyboards you will need to set up the window and root view controller of your application in `scene(_:willConnectTo:options:)`
