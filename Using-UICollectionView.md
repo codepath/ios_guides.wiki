@@ -13,7 +13,7 @@ Create a view controller, and drag a UICollectionView into the view.
 #### Step 2: Configure Collection View settings
 
 In the **Utilities** Pane.
-- Set the Collection View Cell Size in the Size Inspector. I chose 120 x 120 to in order to fit 3 cells across an iPhone 6 screen.  
+- Set the Collection View Cell Size in the Size Inspector. I chose 120 x 120 in order to fit 3 cells across an iPhone 6 screen.  
 ![Set cell size](https://i.imgur.com/DqsWoPu.png)
 - Choose the Scroll Direction of Collection View.  
 ![Choose Scroll Direction](https://i.imgur.com/Sldr8wr.gif)
@@ -77,8 +77,8 @@ Use the `dequeueReusableCell(withReuseIdentifier:for:)` method to access your re
 ```swift
 func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
     // Access
-    let cell = yourCollectionView.dequeueReusableCell(withReuseIdentifier: "YourCustomCell", for: indexPath) as! YourCustomCell
-    // Do any custom modifications you your cell, referencing the outlets you defined in the Custom cell file.
+    let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "YourCustomCell", for: indexPath) as! YourCustomCell
+    // Do any custom modifications to your cell, referencing the outlets you defined in the Custom cell file.
     cell.backgroundColor = UIColor.white
     cell.label.text = "item \(indexPath.item)"
 
@@ -86,7 +86,7 @@ func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath:
 }
 ```
 
-If you run your App at this point, you will notice that there is a big gap between in the middle. We will fix this in the next step using FlowLayout methods.  
+If you run your App at this point, you will notice that there is a big gap in the middle. We will fix this in the next step using FlowLayout methods.  
   
 <img src="https://i.imgur.com/3gUrmEb.gif" width="200" />  
   

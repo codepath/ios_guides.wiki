@@ -150,7 +150,7 @@ queue.isSuspended = true
 
 `Operation`s become really powerful when you separate them out into operation subclasses. To demonstrate this, let's make a wallpaper resizing operation. Subclass `Operation` directly and override `main()` — the framework handles KVO notifications for you (see 'Subclassing Notes' in the [docs](https://developer.apple.com/documentation/foundation/operation)).
 
-> **Note:** The example below uses `UIGraphicsBeginImageContextWithOptions`, which was deprecated in iOS 17. For new code, prefer [`UIGraphicsImageRenderer`](https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer) (available since iOS 10).
+> **Note:** The example below uses `UIGraphicsBeginImageContextWithOptions`, which is deprecated as of iOS 27. For new code, prefer [`UIGraphicsImageRenderer`](https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer) (available since iOS 10).
 
 ```swift
 class ResizeImageOperation: Operation {
