@@ -305,14 +305,14 @@ func locationManager(_ manager: CLLocationManager, didChangeAuthorization status
 ### How do I know what coordinates to use? 
 
 As with many things, Google is the answer– [Coordinates of San Francisco](https://www.google.com/search?q=coordinates+of+san+francisco)
-* If the first number is South, use the negative `Latitude` in  `CLLocationCoordinate2DMake(latitude: -1.0 * Google's Latitude , longitude: Google's Longitude)`
-* If the second number is West, use a negative `Longitude` in  `CLLocationCoordinate2DMake(latitude: Google's Latitude , longitude: -1.0 * Google's Longitude)`
+* If the first number is South, use the negative `Latitude` in  `CLLocationCoordinate2D(latitude: -1.0 * Google's Latitude , longitude: Google's Longitude)`
+* If the second number is West, use a negative `Longitude` in  `CLLocationCoordinate2D(latitude: Google's Latitude , longitude: -1.0 * Google's Longitude)`
 
 You can also use this [coordinate conversion service](http://www.latlong.net/convert-address-to-lat-long.html).
 
 ### I've got a big image, how do I make a small one for my Annotation's image?
 
-Here's a snippet for resizing a UIImage for MKAnnotationView's image property:
+Here's a snippet for resizing a UIImage for MKAnnotationView's image property, using [`UIGraphicsImageRenderer`](https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer) (available since iOS 10; the older `UIGraphicsBeginImageContextWithOptions` function is deprecated as of iOS 27):
 
 ```swift
 let resizeRenderImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 45, height: 45))
@@ -321,12 +321,10 @@ resizeRenderImageView.layer.borderWidth = 3.0
 resizeRenderImageView.contentMode = .scaleAspectFill
 resizeRenderImageView.image = fullSizeImage
 
-UIGraphicsBeginImageContextWithOptions(resizeRenderImageView.frame.size, false, 0.0)
-if let context = UIGraphicsGetCurrentContext() {
-    resizeRenderImageView.layer.render(in: context)
+let renderer = UIGraphicsImageRenderer(size: resizeRenderImageView.frame.size)
+let thumbnail = renderer.image { context in
+    resizeRenderImageView.layer.render(in: context.cgContext)
 }
-let thumbnail = UIGraphicsGetImageFromCurrentImageContext()
-UIGraphicsEndImageContext()
 ```
 
 We've also added a 3 pixel white border, in good taste. 
