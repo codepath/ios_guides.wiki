@@ -51,7 +51,7 @@ While the "IB" in `IBOutlet` stands for Interface Builder, you will see it in St
 
 <img src="https://i.imgur.com/MKFzvh8.gif" width="678" height="340" />
 
-Read more: [Creating an Outlet Connection](https://developer.apple.com/library/ios/recipes/xcode_help-interface_builder/articles-connections_bindings/CreatingOutlet.html)
+Read more: [Outlet (Cocoa Application Competencies for iOS, archived)](https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/Outlet.html)
 
 ### Actions
 
@@ -65,7 +65,7 @@ You can mark methods in your code as *actions*. You can then wire controls in yo
 
 Like `IBOutlet`, you will see `IBAction` in Storyboards.
 
-More: [Creating an Action Connection](https://developer.apple.com/library/ios/recipes/xcode_help-interface_builder/articles-connections_bindings/CreatingAction.html)
+More: [Target-Action (Cocoa Application Competencies for iOS, archived)](https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html)
 
 ### File's Owner
 
@@ -87,7 +87,7 @@ func userDidTapOnNextButton(_ sender: Any) {
 }
 ```
 
-More: [Adding a Segue to a Storyboard](https://developer.apple.com/library/ios/recipes/xcode_help-interface_builder/articles-storyboard/StoryboardSegue.html)
+More: [Customizing the behavior of segue-based presentations](https://developer.apple.com/documentation/uikit/customizing-the-behavior-of-segue-based-presentations) and [Using Segues (View Controller Programming Guide, archived)](https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/UsingSegues.html)
 
 ## Disadvantages
 
@@ -109,5 +109,5 @@ If you rename an outlet in your source code, you must update your xib/storyboard
 
 ## References
 
-* [Xcode Overview: Building a User Interface](https://developer.apple.com/library/ios/documentation/ToolsLanguages/Conceptual/Xcode_Overview/UsingInterfaceBuilder.html#//apple_ref/doc/uid/TP40010215-CH42-SW1)
-* [Interface Builder Help: About Interface Builder](https://developer.apple.com/library/ios/recipes/xcode_help-interface_builder/_index.html)
+* [Xcode documentation](https://developer.apple.com/documentation/xcode)
+* [Storyboard (Cocoa Application Competencies for iOS, archived)](https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/Storyboard.html)
