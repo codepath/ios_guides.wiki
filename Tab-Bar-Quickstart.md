@@ -143,4 +143,4 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 * [Apple Human Interface Guidelines: Tabs bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
 * [Apple Documentation Archive: Tab Bar Controllers][appleguide]
 
-[appleguide]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/TabBarControllers.html
+[appleguide]: https://developer.apple.com/library/archive/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/TabBarControllers.html

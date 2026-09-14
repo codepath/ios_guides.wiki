@@ -625,7 +625,7 @@ do {
 
 ## Playgrounds
 
-Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://developer.apple.com/library/ios/recipes/Playground_Help/Chapters/CreateAndEdit.html#//apple_ref/doc/uid/TP40015166-CH36-SW1) through Xcode.
+Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://designcode.io/swiftui-handbook-xcode-playground) through Xcode.
 
 Once inside of a playground, you can write Swift code and see it run immediately (without needing to build and run a project each time). This allows you to try out different syntax and test out your code before including it into your app.
 
