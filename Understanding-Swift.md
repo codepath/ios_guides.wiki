@@ -3,7 +3,7 @@
 This guide covers the main Swift concepts you'll need as you start building apps. It is meant to introduce each topic in a way that provides enough background to get you started.
 
 * Apple's <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/" target=blank> **Official Swift Documentation**</a>
-* Download the <a href="https://developer.apple.com/swift-playgrounds/" target=blank> **Swift Playground**</a> to experiment with the latest Swift syntax
+* Download the <a href="https://developer.apple.com/swift-playground/" target=blank> **Swift Playground**</a> to experiment with the latest Swift syntax
 * You can also find more resources <a href="https://developer.apple.com/swift/resources/" target=blank> **here**</a>
 
 ## Hello World
@@ -280,7 +280,7 @@ for var index = 0; index < 3; index++ {
     print("Hello")
 }
 ```
-C-style **for loops** were removed in Swift 3, more info is available in the [SE-0007 Proposal](https://github.com/apple/swift-evolution/blob/main/proposals/0007-remove-c-style-for-loops.md).  **For-in loops** are preferred instead. The above example could be rewritten as:
+C-style **for loops** were removed in Swift 3, more info is available in the [SE-0007 Proposal](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0007-remove-c-style-for-loops.md).  **For-in loops** are preferred instead. The above example could be rewritten as:
 
 ```swift
         for _ in 0..<3 {
@@ -664,7 +664,7 @@ There's still a `let` vs `var` gate on top of that: a mutating method can only b
 Because value types are copied on assignment, each variable owns its own value, which reduces the shared-mutable-state pitfalls you see with reference types. That isn't automatic thread safety, though — a struct that holds a reference-typed property still shares that inner state, and concurrent mutation of the same variable still needs synchronization.  
   
 **Other Property Observers**  
-There are other property observers for every stage of a state change - willSet, set/get are included. `willSet` has the added ability of being able to compare `newValue` to the original value (called the property name).  
+Swift has exactly two property observers: `didSet` (shown above), which runs immediately after the new value is stored and can reference the previous value through its default `oldValue` parameter, and `willSet`, which runs just before the value is stored and receives the incoming value through its default `newValue` parameter. (The `get`/`set` keywords belong to computed properties — they are accessors, not observers.)  
 A few hints about where `didSet` can be quite powerful is when dealing with network data and data sources. When a user has the ability to get objects from a server with a regular network call, a search and tapping a keyword, it can be useful if the `var dataSource: [Models]` has `didSet` to reload the data of the view. That way you won't have to do it manually.  
   
 ## Working with JSON
@@ -730,13 +730,12 @@ do {
 
 ## Playgrounds
 
-Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://designcode.io/swiftui-handbook-xcode-playground) through Xcode.
+Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://designcode.io/tutorials/swiftui-handbook/swiftui-handbook-xcode-playground) through Xcode.
 
 Once inside of a playground, you can write Swift code and see it run immediately (without needing to build and run a project each time). This allows you to try out different syntax and test out your code before including it into your app.
 
 We highly recommend checking out Playgrounds while you are learning Swift.
 
 ## References
-* [WWDC 2014: Introduction to Swift](https://developer.apple.com/videos/play/wwdc2014/402/)
 * [A Swift Tour](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/)
 * [Apple Developer Resources: Swift](https://developer.apple.com/swift/resources/)

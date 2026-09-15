@@ -14,9 +14,67 @@ Then open the UIImageView properties pane and select the image asset (assuming y
 
 ### Scale Types
 
+How the image is scaled or positioned inside the image view is controlled
+by the view's [`contentMode`](https://developer.apple.com/documentation/uikit/uiview/contentmode-swift.property)
+property — the same "Content Mode" dropdown shown in the Attributes
+inspector above.  The three scaling modes are the ones you'll reach for
+most often:
+
+* `scaleToFill` (the default) — scales the image to exactly fill the
+  view's bounds, changing the image's aspect ratio if necessary.
+* `scaleAspectFit` — scales the image to fit inside the view while
+  maintaining its aspect ratio; any remaining area of the view's bounds
+  is transparent.
+* `scaleAspectFill` — scales the image to fill the entire view while
+  maintaining its aspect ratio; some portion of the image may be clipped.
+
+The positioning [`UIView.ContentMode`](https://developer.apple.com/documentation/uikit/uiview/contentmode-swift.enum)
+cases (`center`, `top`, `bottomRight`, and so on) don't scale the image at
+all — they pin it at its natural size to a position within the view.  The
+one remaining case, `redraw`, is different: it makes the view redisplay
+its contents (by invoking `setNeedsDisplay()`) whenever its bounds change,
+which matters for custom-drawn views rather than image views.
+
 ### Supporting Multiple Screen Densities
 
+iOS devices ship with different screen scale factors, so each image you
+add should be provided at the @1x, @2x, and @3x resolutions.  The easiest
+way to manage this is an asset catalog image set: Xcode creates a well
+for each resolution, automatically files imported images whose filenames
+end in `@2x` or `@3x` into the matching well, and the image set supplies
+the variation appropriate to the device's screen at runtime.  See
+[[Adding Image Assets]] for a walkthrough, and Apple's
+[Adding images to your Xcode project](https://developer.apple.com/documentation/xcode/adding-images-to-your-xcode-project)
+for the full details.
+
 ### Working with UIImages
+
+The image displayed by a UIImageView is a [`UIImage`](https://developer.apple.com/documentation/uikit/uiimage),
+which can represent any platform-supported image format (Apple recommends
+PNG or JPEG files for most images).  A few things worth knowing:
+
+* `UIImage(named:)` loads an image from an asset catalog or your app's
+  bundle and caches the image data automatically, so it's the recommended
+  way to load images you use frequently.
+* `UIImage(contentsOfFile:)` loads image data from disk on every call
+  without caching — use it for images outside your bundle, but avoid
+  loading the same image repeatedly with it.
+* `UIImage` objects are immutable: their properties are fixed at creation
+  time, which also makes them safe to create and use from any thread.
+
+```swift
+class MyViewController: UIViewController {
+
+    @IBOutlet weak var myImageView: UIImageView!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // Loads (and caches) the image from the asset catalog by its image-set name
+        myImageView.image = UIImage(named: "smiley_face")
+    }
+}
+```
 
 ## Loading Images from the Network
 
