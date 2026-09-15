@@ -28,9 +28,12 @@ most often:
 * `scaleAspectFill` — scales the image to fill the entire view while
   maintaining its aspect ratio; some portion of the image may be clipped.
 
-The remaining [`UIView.ContentMode`](https://developer.apple.com/documentation/uikit/uiview/contentmode-swift.enum)
+The positioning [`UIView.ContentMode`](https://developer.apple.com/documentation/uikit/uiview/contentmode-swift.enum)
 cases (`center`, `top`, `bottomRight`, and so on) don't scale the image at
-all — they pin it at its natural size to a position within the view.
+all — they pin it at its natural size to a position within the view.  The
+one remaining case, `redraw`, is different: it makes the view redisplay
+its contents (by invoking `setNeedsDisplay()`) whenever its bounds change,
+which matters for custom-drawn views rather than image views.
 
 ### Supporting Multiple Screen Densities
 
@@ -60,8 +63,17 @@ PNG or JPEG files for most images).  A few things worth knowing:
   time, which also makes them safe to create and use from any thread.
 
 ```swift
-// Loads (and caches) the image from the asset catalog by its image-set name
-imageView.image = UIImage(named: "smiley_face")
+class MyViewController: UIViewController {
+
+    @IBOutlet weak var myImageView: UIImageView!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // Loads (and caches) the image from the asset catalog by its image-set name
+        myImageView.image = UIImage(named: "smiley_face")
+    }
+}
 ```
 
 ## Loading Images from the Network
