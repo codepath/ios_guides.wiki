@@ -69,7 +69,7 @@ If you're coming from web or backend development, you'll find yourself using few
 
 Libraries are commonly packaged as dynamic frameworks. Dynamic frameworks behave similar to system frameworks, but you can bundle them alongside your app.
 
-The integration path built into Xcode is [Swift Package Manager](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app): choose File > Add Package Dependency and enter the package's source control repository URL, and Xcode fetches it and manages its version for you. Another widely used tool is the [CocoaPods](https://cocoapods.org) open source project, which acts similar to Ruby's *Bundler*, allowing you to specify external dependencies in a `Podfile` and run a single command to load them into your project.
+The integration path built into Xcode is [Swift Package Manager](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app): choose File > Add Package Dependencies and enter the package's source control repository URL, and Xcode fetches it and manages its version for you. Another widely used tool is the [CocoaPods](https://cocoapods.org) open source project, which acts similar to Ruby's *Bundler*, allowing you to specify external dependencies in a `Podfile` and run a single command to load them into your project.
 
 More: [Framing Your Work](https://apontious.com/2014/06/21/framing-your-work/) - Bundling your work in a dynamic framework
 
