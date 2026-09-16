@@ -38,7 +38,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 Your app may provide services to the OS, and other apps. For instance, you can register a custom URL scheme, so when someone launches, `myApp://home`, it opens your app, and you present the user with their home screen. You can add this support by adding a few keys to your `Info.plist`.
 
-With iOS 8, there are a number of new extensions available. You can add content to Notification Center, provide custom keyboards, or add a new sharing option. These extensions are run independent of your main app, but they are bundled within your main app.
+iOS also supports a wide range of app extensions — separate bundles that ship inside your app and vend its services to other parts of the system. For example, you can show glanceable content in a Home Screen or Lock Screen widget, provide a custom keyboard, or add an action to the share sheet. The system runs extensions as separate processes, but they are bundled within your main app.
 
 More: [App and system extensions](https://developer.apple.com/documentation/technologyoverviews/app-extensions) (Apple's current overview, which supersedes the archived [App Extension Programming Guide](https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/ExtensionOverview.html))
 
@@ -67,9 +67,9 @@ The higher level frameworks are usually exposed in Objective-C or Swift, higher 
 If you're coming from web or backend development, you'll find yourself using fewer external libraries than you're used to. You'll find yourself getting surprisingly far with only the frameworks Apple provides. However, you will likely integrate an external library here and there to fill in gaps. It may be an open source library, or an internal library used by your company.
 
 
-The Apple-recommended solution is to use a dynamic framework. Dynamic frameworks behave similar to system frameworks, but you can bundle them alongside your app.
+Libraries are commonly packaged as dynamic frameworks. Dynamic frameworks behave similar to system frameworks, but you can bundle them alongside your app.
 
-A more extensive solution is the [CocoaPods](http://cocoapods.org) open source project. This tool acts similar to Ruby's *Bundler*, allowing you to specify external dependencies in a `Podfile`, and run a single command to load them into your project.
+The integration path built into Xcode is [Swift Package Manager](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app): choose File > Add Package Dependencies and enter the package's source control repository URL, and Xcode fetches it and manages its version for you. Another widely used tool is the [CocoaPods](https://cocoapods.org) open source project, which acts similar to Ruby's *Bundler*, allowing you to specify external dependencies in a `Podfile` and run a single command to load them into your project.
 
 More: [Framing Your Work](https://apontious.com/2014/06/21/framing-your-work/) - Bundling your work in a dynamic framework
 
