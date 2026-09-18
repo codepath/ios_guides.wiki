@@ -24,7 +24,7 @@ rm -rf ~/Library/MobileDevice/Provisioning\ Profiles
 
 You can also go to Xcode and visit `Xcode`->`Settings` (or `Preferences` on macOS 12 and earlier) and remove your attached account, then re-add it.
 
-If you want to find out what code identities currently installed, you can type:
+If you want to find out what code signing identities are currently installed, you can type:
 
 ```bash
 security find-identity -v -p codesigning

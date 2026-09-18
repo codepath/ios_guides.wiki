@@ -16,7 +16,7 @@ Auto Layout is recommended when supporting multiple platforms. Say you want a vi
 
 The biggest hurdle with Auto Layout is complexity. A rule based system can be overkill for really simple things; just ask anyone who has tried to center a DIV in CSS.
 
-In a complex layout with many constraints, [performance should be considered](http://floriankugler.com/blog/2013/4/21/auto-layout-performance-on-ios). It is probably a bad idea to use it with a tableview with a large number of cells.
+In a complex layout with many constraints, performance can be a consideration. The old advice to avoid Auto Layout in table views with many cells is obsolete, though: Apple's [Creating self-sizing table view cells](https://developer.apple.com/documentation/uikit/creating-self-sizing-table-view-cells) article builds its cells on Auto Layout constraints, which is what lets rows resize themselves automatically for Dynamic Type.
 
 ## Constraints
 
