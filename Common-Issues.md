@@ -74,7 +74,7 @@ The console will be our first source for error printouts. Scroll all the way to 
 
 #### 3. App stops due to accidental breakpoint.  
 Breakpoints are an essential debugging tool, however it's easy to accidentally set a breakpoint and cause what appears to be a crash at run-time.  
--**Solution:** Navigate to the "gutter" of the ViewController file that has the accidental break point (Far left side of the file). *Right Click* or *ctrl + click* on the blue breakpoint tag and select, "Delete Breakpoint" from the dropdown menu.  
+- **Solution:** Navigate to the "gutter" of the ViewController file that has the accidental break point (Far left side of the file). *Right Click* or *ctrl + click* on the blue breakpoint tag and select, "Delete Breakpoint" from the dropdown menu.  
 
 ![Accidental breakpoint gif](https://i.imgur.com/IhcZluj.gif)
 
@@ -94,6 +94,6 @@ Breakpoints are an essential debugging tool, however it's easy to accidentally s
 
 #### 1. The Swift file in the Assistant Editor does not match the selected View Controller.  
 
--**Solution** Change from **Manual** to **Automatic** in the Assistant Editor.  
+- **Solution:** Change from **Manual** to **Automatic** in the Assistant Editor.  
 
 ![Manual to Automatic gif](https://i.imgur.com/UpEtGcg.gif)

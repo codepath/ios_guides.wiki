@@ -29,7 +29,7 @@ The ``prepare()`` method runs any code that we want right before the segue happe
 ```swift
 override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
 
-// Access the ViewController that you will be transitioning too, a.k.a, the destinationViewController.
+// Access the ViewController that you will be transitioning to, a.k.a., the destinationViewController.
 let destinationViewController = segue.destination
 
 // Set the modal presentation style of your destinationViewController to be custom.
