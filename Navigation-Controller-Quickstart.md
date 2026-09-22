@@ -130,6 +130,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
+> **Note:** `UIScreen.main`, used above to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window.windowScene.screen`) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; in a scene-based app, create the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) in the scene delegate's `scene(_:willConnectTo:options:)` method.
+
 ### Step 3: Respond to events by pushing new view controllers
 Here we respond to button taps by configuring a new view controller and
 pushing it onto the navigation stack with [`pushViewController`][pushvc].

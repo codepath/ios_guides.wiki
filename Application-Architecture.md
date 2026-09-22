@@ -112,6 +112,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
+> **Note:** `UIScreen.main`, used above to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window.windowScene.screen`) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; in a scene-based app, create the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) in the scene delegate's `scene(_:willConnectTo:options:)` method.
+
 <a href="https://imgur.com/fXE9BWw"><img src="https://i.imgur.com/fXE9BWwl.png" title="Setting Root View Controller Programmatically" /></a>
 
 ### Other hooks in the application lifecycle
