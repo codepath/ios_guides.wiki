@@ -33,6 +33,8 @@ For example:
     }
 ```
 
+> **Note:** `UIScreen.main`, used above to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window?.windowScene?.screen`) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; the scene-delegate setup below creates the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) and needs no screen bounds.
+
 # The scene delegate 
 
 Since iOS 13, in apps that opt into scene support, the AppDelegate is primarily responsible for the application lifecycle and setup.

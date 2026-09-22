@@ -391,7 +391,11 @@ by default.  If your project has a `SceneDelegate`, the equivalent
 window setup belongs in its `scene(_:willConnectTo:options:)` method,
 and the storyboard reference to remove lives under `Application Scene
 Manifest` in `Info.plist`.  To keep this example focused we use the
-classic `AppDelegate`-only lifecycle._
+classic `AppDelegate`-only lifecycle.  Note that `UIScreen.main`, used
+below to size the window, is deprecated as of iOS 26 — in a scene-based
+app, create the window with
+[`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:))
+instead._
 
 
 
