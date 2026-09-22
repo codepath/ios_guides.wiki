@@ -355,7 +355,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
-> **Note:** `UIScreen.main` (Objective-C: `UIScreen.mainScreen`), used in the snippets on this page to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window.windowScene.screen`) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; in a scene-based app, create the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) in the scene delegate's `scene(_:willConnectTo:options:)` method.
+> **Note:** `UIScreen.main` (Objective-C: `UIScreen.mainScreen`), used in the snippets on this page to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window?.windowScene?.screen` in Swift) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; in a scene-based app, create the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) in the scene delegate's `scene(_:willConnectTo:options:)` method.
 
 Make sure you provide story board id for both clock and stop watch view controllers
 in IB so that they can be initialized in code:
