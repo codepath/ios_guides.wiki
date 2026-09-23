@@ -252,11 +252,11 @@ One reason to use alternate maps is for cross platform consistency.
 * Mapbox provides a customizable, vector-tile based map SDK for iOS.
 
 ### OpenStreetMap
-* [OpenStreetMap API](http://wiki.openstreetmap.org/wiki/API)
+* [OpenStreetMap API](https://wiki.openstreetmap.org/wiki/API)
 * OpenStreetMap is a project that creates and distributes data of the world.
 * OpenStreetMap API allows reading and editing raw data, and does not provide a way to embed a map (like in MapKit or Google Maps).
-* OpenStreetMap has a lot of [map features](http://wiki.openstreetmap.org/wiki/Map_Features) like buildings, highways, shops...
+* OpenStreetMap has a lot of [map features](https://wiki.openstreetmap.org/wiki/Map_Features) like buildings, highways, shops...
 
 ## References
-* [Apple's Location and Maps Programming Guide](https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/LocationAwarenessPG/Introduction/Introduction.html)
+* [Apple's Location and Maps Programming Guide (archived)](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/LocationAwarenessPG/Introduction/Introduction.html)
 * [Apple's MapKit documentation](https://developer.apple.com/documentation/mapkit)

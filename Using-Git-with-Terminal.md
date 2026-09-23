@@ -132,7 +132,7 @@ There are many remote repository options. In this guide we will be using [GitHub
 
 #### Repository URLs
 
-There are two types of repository URLs, [HTTPS and SSH](https://help.github.com/articles/which-remote-url-should-i-use/):
+There are two types of repository URLs, [HTTPS and SSH](https://docs.github.com/en/get-started/git-basics/about-remote-repositories):
 
 - HTTPS: `https://github.com/homer/duff_project.git`
 - SSH: `git@github.com:homer/duff_project.git`
@@ -140,7 +140,7 @@ There are two types of repository URLs, [HTTPS and SSH](https://help.github.com/
 The general workflow is the same for both URLs, but there are some differences in the specifics of commands.
 
 #### SSH Setup
-You'll first need to [register your machine's SSH keys](https://help.github.com/articles/generating-an-ssh-key/) with your Github account. You only need to perform this step **once** for each machine you use.
+You'll first need to [register your machine's SSH keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) with your GitHub account. You only need to perform this step **once** for each machine you use.
 
 Once you've added your SSH key, the SSH repository URL will look like `git@github.com:myusername/reponame.git` but for your username and project. You won't need to provide credentials (username/password) for any further git commands.
 
@@ -168,8 +168,10 @@ git push
 
     ```bash
     git remote add origin https://github.com/yourUserName/yourRepoName.git
-    git push -u origin master
+    git push -u origin HEAD
     ```
+
+   - NOTE: `HEAD` pushes the branch you currently have checked out to a branch of the same name on the remote, so the command works whether your local branch is named `main` (GitHub's default name for new repositories), `master` (the historical default), or something else. You can also name the branch explicitly (for example `git push -u origin main`), or use the exact commands GitHub shows on the new-repository page.
 
 ### Syncing Local Repository With Your Remote Repository
 When you have made changes to your project and used the `git add .`, `git status` and `git commit -m "Message"` commands to update your local Git repository, the next step is to sync with your remote repository. Luckily, keeping in sync can be done with only two additional steps, `git push` and `git pull`.  
@@ -194,7 +196,7 @@ When you have made changes to your project and used the `git add .`, `git status
 alt="Loading" width="240" height="180" border="10" /></a>
   
 If you are collaborating on a project, or just want access to your project from a different computer, you will need to **clone** from the remote repository.
-- Get the url of the remote repository. You can access this by going to the remote repository in GitHub and copying the clone link, bottom right.  
+- Get the url of the remote repository. You can access this by going to the remote repository in GitHub and, above the list of files, clicking the **Code** button, then copying the HTTPS or SSH URL from the dropdown.  
   
 ![Get the url of the remote repository](https://i.imgur.com/XWEyeAo.png)  
   
@@ -238,6 +240,13 @@ Inevitably, there will come a time when you AND a collaborator will make changes
 
 - Clean your Project, cmd + shift + K
    - If your resolved conflict was in the Main.storyboard file, right + click on the storyboard file and choose **Open As -> Interface Builder - Storyboard**.
+
+- Stage the resolved file(s) and commit to finalize the merge — staging the file is what marks the conflict as resolved in Git.
+
+    ```bash
+    git add .
+    git commit -m "Resolve merge conflict in Main.storyboard"
+    ```
 
 - Finally, **push** your local changes to the remote repository.
 
