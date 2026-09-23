@@ -168,10 +168,10 @@ git push
 
     ```bash
     git remote add origin https://github.com/yourUserName/yourRepoName.git
-    git push -u origin main
+    git push -u origin HEAD
     ```
 
-   - NOTE: GitHub names the default branch `main` in any new repository. If you are pushing an older local repository whose branch is still named `master`, push that name instead (or use the exact commands GitHub shows on the new-repository page).
+   - NOTE: `HEAD` pushes the branch you currently have checked out to a branch of the same name on the remote, so the command works whether your local branch is named `main` (GitHub's default name for new repositories), `master` (the historical default), or something else. You can also name the branch explicitly (for example `git push -u origin main`), or use the exact commands GitHub shows on the new-repository page.
 
 ### Syncing Local Repository With Your Remote Repository
 When you have made changes to your project and used the `git add .`, `git status` and `git commit -m "Message"` commands to update your local Git repository, the next step is to sync with your remote repository. Luckily, keeping in sync can be done with only two additional steps, `git push` and `git pull`.  
