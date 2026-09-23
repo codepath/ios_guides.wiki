@@ -1,4 +1,4 @@
-[Testflight](https://developer.apple.com/testflight/) allows you to invite users to beta test your apps before they are available on the App store. This guide will walk you through the details of submitting an app that can be tested and invite users to test your app.
+[TestFlight](https://developer.apple.com/testflight/) allows you to invite users to beta test your apps before they are available on the App Store. This guide will walk you through the details of submitting an app that can be tested and invite users to test your app.
 
 ### Step 1: Create an App Record in App Store Connect
 
@@ -6,7 +6,7 @@ Open [App Store Connect](https://appstoreconnect.apple.com) and log in with your
 
 ![Create an App in App Store Connect|700](https://i.imgur.com/95JJRJU.gif)
 
-Note that the SKU simply needs to be a number that is greater than 1 digit and is not used by another App.
+Note that the SKU is a unique ID you give the app for internal tracking; customers never see it. It can contain letters, numbers, hyphens, periods, and underscores (but can't start with a hyphen, period, or underscore), and it can't be changed after the app record is created, so pick a value meaningful to your organization.
 
 ### Step 2: Find your Bundle ID and Version number
 Also,  your Bundle ID + Bundle Suffix must be unique and match the bundle ID in Xcode and your version number must also match the one in Xcode. You can check the bundle ID and version of your App by clicking on your project in the far left Project Navigator window as shown here:
@@ -18,14 +18,14 @@ You cannot submit your App for testing without at least one icon image for your 
 
 ![Add Icon|700](https://i.imgur.com/nJkyncD.gif)
 
-You can use a site like [Makeappicon](https://makeappicon.com/) to construct images of all the useful dimensions for you.
+Since Xcode 14, you can supply a single 1024x1024 image that is automatically resized for its targets — choose the Single Size option in the app icon's Attributes inspector in the asset catalog. If you need individual sizes (the All Sizes option), a site like [Makeappicon](https://makeappicon.com/) can construct images of all the useful dimensions for you.
 
-### Step 4: Archive and Submit
-We need to archive the app, validate it, and then submit it so that a build of it will show up in App Store Connect. First, switch the build target to iOS Device. Then, select the Product | Archive menu option, which will bring up the Archive Organizer. Click on the "Validate..." button, which will start a process that may run for up to 15 minutes. (Sometimes this hangs for some reason so if it runs longer than 15 minutes you may want to cancel it and run again). If you did not have any validation errors you will now be able to submit your App to App Store Connect. Click on the "Submit..." button and wait again. (If you had any errors in Validation you will not be able to submit and must fix those and then perform Validation again)
+### Step 4: Archive and Upload
+We need to archive the app, validate it, and then upload it so that a build of it will show up in App Store Connect. In the Scheme toolbar menu, choose a scheme and a run destination to build for. (In Xcode 15 and later even a simulator run destination works — the archive is built with all the CPU architectures for that class of device; earlier Xcode versions require a device run destination.) Then choose the Product > Archive menu option, which builds the app and shows the archive in the Archives organizer (also reachable via Window > Organizer). To confirm your app is ready to submit without submitting it yet, select the archive and click **Validate App** — Xcode performs a limited, automated initial validation and provides feedback. Once validation passes, select the archive and click **Distribute App**, then pick a distribution option: **TestFlight & App Store** uses the recommended settings to distribute through TestFlight and submit to the App Store, while **TestFlight Internal Only** restricts the build to your team and prevents it from being submitted to the App Store. (If validation reports errors, fix them and validate again before distributing.)
 
 ![Archive and Submit|700](https://i.imgur.com/LAce2LX.gif)
 
-_Note: the screenshots in the remaining steps show an older App Store Connect design; the section and button names in the text reflect the current layout._
+_Note: the screenshots in this and the remaining steps show older Xcode and App Store Connect designs; the section and button names in the text reflect the current layouts._
 
 ### Step 5: Add Users to Your Team
 
@@ -46,4 +46,4 @@ Add your uploaded build to the internal group with the **Add Builds** button (or
 
 ### Step 8: Users Accept Invitation
 
-The users will get an email and can use the link in the email to automatically be taken to the App Store to get TestFlight or if they already have TestFlight it will open up TestFlight and allow them to install the new App for testing. Note that the users need to open the email in the native iOS email client, opening up in GMail or other apps won't allow the user to download your App to test.
+The users will get an invitation email. Per [Apple's tester instructions](https://testflight.apple.com/), they should first install the TestFlight app on the iOS or iPadOS device they'll use for testing, then open the email invitation on that device and tap **View in TestFlight**, then tap **Accept** and **Install** to download your app (returning testers tap **Update** or **Open** instead). Apple's instructions do not require any particular email client for opening the invitation.

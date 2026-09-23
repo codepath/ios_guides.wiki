@@ -26,8 +26,8 @@ Apple also provides additional tools for testing code and other circumstances:
 
 There are also third-party tools that have been created to aid in coding for iOS:
 
-* Reveal
-* Xcode plugins
+* [Reveal](https://revealapp.com/)
+* [Xcode source editor extensions](https://developer.apple.com/documentation/xcodekit) — the supported way to add third-party commands to Xcode's editor; the older Xcode "plugin" mechanism stopped loading in Xcode 8
 
 Additionally, in a perfect world, the tools we are given would work flawlessly, but that is not the case. Xcode, itself, will some times be buggy. Please see [this section](#am-i-going-crazy-or-does-xcode-just-hate-me) for common gotchas and possible fixes.
 
