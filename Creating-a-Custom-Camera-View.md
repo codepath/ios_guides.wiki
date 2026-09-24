@@ -64,7 +64,7 @@ override func viewDidAppear(_ animated: Bool) {
 The session will coordinate the input and output data from the devices camera.  
 Still in `viewDidAppear`
 - Create a new session
-- Configure the session for high resolution still photo capture. We'll use a convenient preset to that. 
+- Configure the session for high resolution still photo capture. We'll use a convenient preset for that. 
 
 ```swift
 captureSession = AVCaptureSession()
@@ -77,7 +77,7 @@ self.captureSession.sessionPreset = AVCaptureSessionPresetPhoto;
 - NOTE: If you plan to upload your photo to Parse, you will likely need to change your preset to `AVCaptureSession.Preset.high` or `AVCaptureSession.Preset.medium` to keep the size under the 10mb Parse max.
 
 ### Step 7: Select Input Device
-In this example, we will be using the **rear camera**. The front camera and microphone are additional input devices at your disposal.  Printing debug comment in case the fetching the rear camera fails.
+In this example, we will be using the **rear camera**. The front camera and microphone are additional input devices at your disposal.  We print a debug message in case fetching the rear camera fails.
 Still in `viewDidAppear`
 ```swift
 guard let backCamera = AVCaptureDevice.default(for: AVMediaType.video)
@@ -132,7 +132,7 @@ self.stillImageOutput = [AVCapturePhotoOutput new];
 ```
 
 ### Step 10: Attach the Input and Output
-If there are no errors from our last step and the session is able to accept input and output, the go ahead and **add input** **add output** to the **Session**.
+If there are no errors from our last step and the session is able to accept input and output, then go ahead and **add the input** and **add the output** to the **Session**.
 
 ```swift
 stillImageOutput = AVCapturePhotoOutput()

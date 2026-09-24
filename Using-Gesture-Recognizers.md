@@ -100,7 +100,7 @@ It is common to create the gesture recognizers in the `viewDidLoad()` method, as
 #### Example: Tap gesture recognizer
 
 ```swift
-   // The didTap: method will be defined in Step 3 below.
+   // Here we use the method didTap(sender:), which we defined in the previous step, as the action.
    let tapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(didTap(sender:)))
 
    // Optionally set the number of required taps, e.g., 2 for a double click
@@ -111,7 +111,7 @@ It is common to create the gesture recognizers in the `viewDidLoad()` method, as
    yourView.addGestureRecognizer(tapGestureRecognizer)
 ```
 ```objc
-    // Here we use the method didPan(sender:), which we defined in the previous step, as the action.
+    // Here we use the method didTap:, which we defined in the previous step, as the action.
     UITapGestureRecognizer *tapGestureRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(didTap:)];
     
     // Optionally set the number of required taps, e.g., 2 for a double click
@@ -212,7 +212,7 @@ return true
 }
 ```
 
-Now the pinch and scale gesture recognizers should work simultaneously.
+Now the pinch and rotate gesture recognizers should work simultaneously.
 
 
 ## Use Case: Slide Out Tray
