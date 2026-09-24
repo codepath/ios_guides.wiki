@@ -290,8 +290,6 @@ that require two or more parameters.
 [targetaction]: https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html
 [events]: https://developer.apple.com/documentation/uikit/uicontrol/event
 
-_TODO: rewrite example in Objective-C to use target-action pattern_
-
 ## Broadcasting messages with `NotificationCenter`
 Finally, iOS provides a mechanism for implementing a basic
 subscribe/publish message queue via [notification
