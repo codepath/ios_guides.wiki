@@ -103,9 +103,9 @@ class TwoTabViewController: UIViewController {
 ```
 
 ## Step 5: Handle events
-You'll often have update which child view controllers' views are being
+You'll often have to update which child view controllers' views are being
 displayed in response to system or user events.  Here we set the active
-view controller to the be first one when our container view controller
+view controller to be the first one when our container view controller
 loads.  We also update the active view controller in response to user
 taps.
 

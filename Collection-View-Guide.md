@@ -93,7 +93,7 @@ Select the cell in the Storyboard and give it a unique identifier in the Attribu
 ### Step 6: Set the collection view's data source
 
 In your view controller's `viewDidLoad` method, set the collection view's data source and implement the required methods. 
-**Note:** You Xcode will assist you in adding the required methods or functions.  
+**Note:** Xcode will assist you in adding the required methods or functions.  
 
 
 ```swift
@@ -141,7 +141,7 @@ class ViewController: UIViewController, UICollectionViewDataSource {
 }
 ```
 
-Add an extension that implements the `UICollectionViewDataSource` protocol. Implement the `collectionView(_:numberOfItemsInSection:)` and `collectionView(_:cellForItemAt:)` methods.
+A common way to organize these methods is to move them into an [extension](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols#Adding-Protocol-Conformance-with-an-Extension) that adopts the `UICollectionViewDataSource` protocol. If you take this approach, declare the conformance on the extension only — remove `UICollectionViewDataSource` and the method stubs from the class declaration shown above. Implement the `collectionView(_:numberOfItemsInSection:)` and `collectionView(_:cellForItemAt:)` methods.
 
 ```swift
 extension ViewController: UICollectionViewDataSource {
@@ -155,10 +155,10 @@ extension ViewController: UICollectionViewDataSource {
         cell.backgroundColor = cellColor
         
         let redComponent = cellColor.cgColor.components![0] * 255
-        let blueComponent = cellColor.cgColor.components![1] * 255
-        let greenComponent = cellColor.cgColor.components![2] * 255
+        let greenComponent = cellColor.cgColor.components![1] * 255
+        let blueComponent = cellColor.cgColor.components![2] * 255
         
-        cell.colorLabel.text = String( format: "%.0f , %.0f , %.0f " , redComponent, blueComponent,greenComponent)
+        cell.colorLabel.text = String(format: "%.0f, %.0f, %.0f", redComponent, greenComponent, blueComponent)
          
         
         

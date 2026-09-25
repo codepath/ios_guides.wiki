@@ -30,7 +30,7 @@ There are many properties you can set to customize your text field. We will want
 
 ### Step 4: Configure Activity Indicator Properties
 
-- Change the style to white. 
+- Choose a style. In current Xcode the styles are Medium and Large — the White style shown in the screenshot below ([`UIActivityIndicatorView.Style.white`](https://developer.apple.com/documentation/uikit/uiactivityindicatorview/style-swift.enum/white)) was deprecated in iOS 13 in favor of [`.medium`](https://developer.apple.com/documentation/uikit/uiactivityindicatorview/style-swift.enum/medium) / `.large`; use the [`color`](https://developer.apple.com/documentation/uikit/uiactivityindicatorview/color) property to tint the indicator instead.
 - Select "Hides When Stopped".  
 ![Activity Indicator Style](https://i.imgur.com/ib87r65.png)
 
@@ -74,7 +74,7 @@ Within our `didPressLogin` method, we want to check to see what was entered into
     }
 }
 ```
-   - NOTE: `&&` is used to when `this` **and** `that` have to be **true** to meet the condition.
+   - NOTE: `&&` is used when `this` **and** `that` have to be **true** to meet the condition.
 
 ### Step 8: Do Stuff Within the Method and Conditional Statement
 Now, let's look at some common things you might want to do in the case that the email and password match or else do NOT match.
