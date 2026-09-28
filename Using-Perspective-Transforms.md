@@ -70,7 +70,7 @@ Now when you rotate your feedView, it will rotate about the far right edge (x: 1
 
 ### Step 4: Animating the transform
 
-If you want to animate the transform, you have to use Core Animation. In the example below, we animate the transform on the image view.
+If you want to animate the transform, you have to use Core Animation. In the example below, we animate the transform on the image view. Note that an explicit animation like `CABasicAnimation` doesn't modify the layer's data value — when the animation completes it is removed and the layer redraws using its current data, snapping back to where it started. To make the change stick, also set the layer's `transform` property to the final value.
 
 ```swift
 let animation = CABasicAnimation(keyPath: "transform")
@@ -78,6 +78,7 @@ animation.toValue = NSValue(caTransform3D: transform)
 animation.duration = 3
 
 imageView.layer.add(animation, forKey: "transform")
+imageView.layer.transform = transform
 
 ```
 

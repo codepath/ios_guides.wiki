@@ -241,7 +241,7 @@ enum HomeworkState {
       case .inProgress:
         return "In Progress"
       case .submitted:
-      return "Submitted"
+        return "Submitted"
     }
   }
 }
@@ -346,7 +346,7 @@ func makeAnimalDoSomething(animal: Animal){
 
 ## Memory Management
 
-Like Objective-C, Swift uses reference counting for memory management, built on [ARC](http://en.wikipedia.org/wiki/Automatic_Reference_Counting).
+Like Objective-C, Swift uses reference counting for memory management, built on [ARC](https://en.wikipedia.org/wiki/Automatic_Reference_Counting).
 
 As such, you must use *weak* references to avoid reference cycles.
 

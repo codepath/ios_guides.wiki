@@ -18,7 +18,7 @@ Image Views display images. By default, user-interaction is disabled. If you att
 
 ### UIButton
 
-You can assign buttons to trigger code on tap, to "touch up inside" event. You could also trigger code on other events, like when the user first presses down, but hasn't lifted their finger.
+You can assign buttons to trigger code on tap, via the "touch up inside" event. You could also trigger code on other events, like when the user first presses down, but hasn't lifted their finger.
 
 * [UIKit Catalog: Buttons](https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls)
 * [UIButton Class Reference](https://developer.apple.com/documentation/uikit/uibutton)
@@ -44,7 +44,7 @@ Unlike a webpage, if your view is too large to fit on screen, it won't automatic
 * [UIKit Catalog: Scroll Views](https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls)
 * [UIScrollView Class Reference](https://developer.apple.com/documentation/uikit/uiscrollview)
 
-### UITableview
+### UITableView
 
 Table views display long lists of items. It is one of the most common root views on iOS. These are covered in greater detail in [[Table View Guide|Table View Guide]].
 
