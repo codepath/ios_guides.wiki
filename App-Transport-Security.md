@@ -203,7 +203,7 @@ PORT    STATE SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 0.97 seconds
 ```
 
-In addition, there are public sites such as [https://apptransport.info](https://apptransport.info) and [www.ssllabs.com/ssltest/analyze.html](https://www.ssllabs.com/ssltest/analyze.html) that allow you to check whether public web sites are ATS-compatible.  For apptransport.info, simply add the URL at the end (i.e. https://apptransport.info/www.codepath.com) to run the test.   
+In addition, public checkers such as [www.ssllabs.com/ssltest/analyze.html](https://www.ssllabs.com/ssltest/analyze.html) allow you to check whether a public web site's TLS configuration is ATS-compatible.
 
 ### Read More
 
