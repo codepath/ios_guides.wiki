@@ -1,8 +1,8 @@
-Asset Catalogs makes media asset management easy. To add assets, like images, sounds, etc. to a project, follow the steps below to add app icons to the App Icon set and images to the Assets folder. 
+Asset Catalogs make media asset management easy. To add assets, like images, sounds, etc. to a project, follow the steps below to add app icons to the App Icon set and images to the Assets folder. 
 
 ![adding image assets](https://i.imgur.com/eulbLUE.gif)
 
-To set the app icon, simply select "App Icon" in the asset catalog and drag a .png file into the appropriate bucket. The App Icon expects various sizes for production, although you can use just one during development. The launch screen is a separate matter — since April 30, 2020, the App Store requires new apps to provide their launch screen via a `LaunchScreen.storyboard` (see the Launch Screen section below), so the old bitmap "Launch Image" asset set is no longer the modern path.
+To set the app icon, simply select "App Icon" in the asset catalog and drag a .png file into the appropriate bucket. Since Xcode 14, you can choose the **Single Size** option in the app icon's Attributes inspector and supply one 1024x1024 image that Xcode automatically resizes for every target (note that single-size icons fail App Store validation if your deployment target is older than iOS 12); the **All Sizes** option lets you override individual sizes, and slots can be filled only as needed. The launch screen is a separate matter — since April 30, 2020, the App Store requires new apps to provide their launch screen via a `LaunchScreen.storyboard` (see the Launch Screen section below), so the old bitmap "Launch Image" asset set is no longer the modern path.
 
 ### Step 1: Select the asset catalog
 

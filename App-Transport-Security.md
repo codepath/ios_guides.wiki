@@ -1,6 +1,6 @@
 # Introduction
 
-In iOS 9, Apple introduced "App Transport Security," or ATS. This defaults apps to requiring an HTTPS connection, and returning an error for non-HTTPS connections.  In addition, HTTPS connections must also be using the latest protocol, Transport Layer Security (TLS) v1.2 and will fail to establish a connection if an older version is being used by the web server.  In addition, there are hardened encryption standards that are expected that sometimes go beyond the standard TLS v1.2 implementation.
+In iOS 9, Apple introduced "App Transport Security," or ATS. This defaults apps to requiring an HTTPS connection, and returning an error for non-HTTPS connections.  In addition, HTTPS connections must use Transport Layer Security (TLS) protocol version 1.2 or later, and will fail to establish a connection if an older version is being used by the web server.  In addition, there are hardened encryption standards that are expected that sometimes go beyond the standard TLS v1.2 implementation.
 
 With modern web services, there is no reason to send data in the clear. Thanks to SSL session reuse, performance should no longer be a concern. All data should be sent over SSL.
 
@@ -107,8 +107,11 @@ $ rvictl -s <UDID>
 ```
 
 You should see:
-Starting device <UDID [SUCCEEDED]
- 
+
+```
+Starting device <UDID> [SUCCEEDED]
+```
+
 Get the list of interfaces again, and you can see the new virtual network interface, rvi0, added by the previous command:
 
 ```bash
@@ -124,7 +127,7 @@ ATS requires strict encryption ciphers.  You can use the Chrome Security tab (`V
 
 <img src="https://imgur.com/QblJSTn.png"/>
 
-Make sure web sites must implement strong encryption ciphers that implement perfect forward secrecy.  Here is the current list that iOS10 devices will support (in order of preference):
+Make sure web sites implement strong encryption ciphers that support perfect forward secrecy.  Here is the current list that iOS 10 devices will support (in order of preference):
 
 * TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
 * TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
@@ -200,7 +203,7 @@ PORT    STATE SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 0.97 seconds
 ```
 
-In addition, there are public sites such as [https://apptransport.info](https://apptransport.info) and [www.ssllabs.com/ssltest/analyze.html](https://www.ssllabs.com/ssltest/analyze.html) that allow you to check whether public web sites are ATS-compatible.  For apptransportinfo, Simply add the URL at the end (i.e. https://apptransport.info/www.codepath.com) to run the test.   
+In addition, public checkers such as [www.ssllabs.com/ssltest/analyze.html](https://www.ssllabs.com/ssltest/analyze.html) allow you to check whether a public web site's TLS configuration is ATS-compatible.
 
 ### Read More
 

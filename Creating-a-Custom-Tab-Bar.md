@@ -1,6 +1,6 @@
 Sometimes the standard iOS tab bar just doesn't have the look or functionality you need for your app. In this case, you need to create a custom tab bar from scratch.
 
-## This tutorial doesn't use views or memory as effective as standard iOS tab bar, mainly not applicable for production on its current state. Use it with cautious, customizing original tab bar isn't that hard, so use it wisely. 
+## This tutorial doesn't use views or memory as effectively as the standard iOS tab bar, and is mainly not applicable for production in its current state. Use it with caution — customizing the original tab bar isn't that hard, so use it wisely.
 
 ### Step 1: Setup your Storyboard
 
@@ -56,7 +56,7 @@ var selectedIndex: Int = 0
 
 Remember, all the ViewControllers we create in the Storyboard don't actually exist, until we set up a link to them somehow, like a segue. For our custom tab bar, we won't be using segues, so we will have to instantiate them when our main tab bar ViewController first loads.
 
-- Within the ``ViewDidLoad()`` method, access the main Storyboard through code.
+- Within the ``viewDidLoad()`` method, access the main Storyboard through code.
 
 ```swift
 let storyboard = UIStoryboard(name: "Main", bundle: nil)

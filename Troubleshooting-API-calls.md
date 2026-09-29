@@ -7,7 +7,7 @@ While setting up breakpoints in your code is usually the first place to check, i
 * Do I have the right URL pattern?
 * What is the server error code?
 * What is the server response?
-* If an authenticated request is needed, a valid access token being used?
+* If an authenticated request is needed, is a valid access token being used?
 
 You should first try to verify whether your API calls are correct using a standalone HTTP client. [Postman](https://www.postman.com/) is the most widely used option and runs on macOS/Windows/Linux; [Insomnia](https://insomnia.rest/) and the [Talend API Tester Chrome extension](https://chromewebstore.google.com/detail/talend-api-tester-free-ed/aejoelaoggembcahagimdiliamlcdmfm) (formerly "DHC Rest Client") are common alternatives.
 
@@ -96,7 +96,7 @@ It is also often useful to monitor the network traffic to help diagnose these is
 1. Download a 30-day trial of [Charles Proxy](https://www.charlesproxy.com/download/).  There are versions available for Windows, macOS, and Linux.
 
 2. You will need to insert a special root certificate in order to inspect SSL traffic. 
-    a. If you are running an iOS simulator, run Charles Proxy and navigate to `Help` -> `SSL Proxying` -> `Install Charles Root Certificate on iOS Simulators`.    You will need to restart your app/simulator for this certificate to take into effect.
+    a. If you are running an iOS simulator, run Charles Proxy and navigate to `Help` -> `SSL Proxying` -> `Install Charles Root Certificate on iOS Simulators`.    You will need to restart your app/simulator for this certificate to take effect.
     b. If you are not running an iOS simulator, skip this step for now.  You will be asked to install the SSL cert on the phone later.
 
      <img src="https://imgur.com/Ac5QR0x.png"/>
@@ -105,7 +105,7 @@ It is also often useful to monitor the network traffic to help diagnose these is
 
      <img src="https://imgur.com/YXTqq93.png"/>
 
-4. **Skip this step if you are using an emulator to test.**  If are using a device to test, disable the proxy from being used on your desktop web browser by simply going to `Proxy` -> `Proxy Settings` and uncheck the `Enable macOS proxy` option:
+4. **Skip this step if you are using a simulator to test.**  If you are using a device to test, disable the proxy from being used on your desktop web browser by simply going to `Proxy` -> `Proxy Settings` and uncheck the `Enable macOS proxy` option:
 
      <img src="https://imgur.com/zzWkuEX.png"/>
 
@@ -135,7 +135,7 @@ You can either uncheck the `Enable macOS proxy` as shown in step 4 or follow the
 
    <img src="https://imgur.com/yuRmGRC.png">
 
-4. Go to Settings and navigate to General > About > Certificate Trust Settings, and find the Charles Proxy certificate, and switch it on to enable full trust for it.  If you forget this step, all SSL connections will likely to fail.
+4. Go to Settings and navigate to General > About > Certificate Trust Settings, and find the Charles Proxy certificate, and switch it on to enable full trust for it.  If you forget this step, all SSL connections will likely fail.
 
    <img src="https://imgur.com/k62CUwH.png"/>
 
