@@ -50,7 +50,7 @@ CocoaPods uses a text file named `Podfile` to define your project's Pods. To add
 * Add `use_frameworks!`
 * Add a row for each Pod you're installing, then save
 
-```
+```ruby
 use_frameworks!
 
 pod 'MBProgressHUD'
@@ -61,7 +61,7 @@ pod 'Alamofire', '~> 5.0'
 
 * Next have CocoaPods install typing the following into terminal
 
-```
+```bash
 pod install
 ```
 
@@ -111,7 +111,7 @@ If `pod install` hangs for several minutes on `Updating spec repo "master"`, the
 * Close your Terminal window, and open a new one
 * Type the following command
 
-```
+```bash
 pod repo remove master
 ```
 

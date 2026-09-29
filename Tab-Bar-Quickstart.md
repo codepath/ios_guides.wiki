@@ -100,7 +100,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 ```
 
-```objective_c
+```objc
 // SceneDelegate.m
 
 // ...

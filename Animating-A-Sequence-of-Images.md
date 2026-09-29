@@ -21,9 +21,9 @@ var loading_2: UIImage!
 var loading_3: UIImage!
 ```  
 
-We will need to store our images an array in order to easily reference them for our animation.  
+We will need to store our images in an array in order to easily reference them for our animation.  
 - Define an instance variable for your ``images`` array. 
-- Note: ``images`` is plural because it will contain multiple images. ``[UIImage]!`` means it will contain a collection of items, each item being of type, UIImage.
+- Note: ``images`` is plural because it will contain multiple images. ``[UIImage]!`` means it will contain a collection of items, each item being of type UIImage.
 
 ```swift
 var images: [UIImage]!
