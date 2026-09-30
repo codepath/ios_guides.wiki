@@ -40,7 +40,7 @@ For example:
 Since iOS 13, in apps that opt into scene support, the AppDelegate is primarily responsible for the application lifecycle and setup.
 The SceneDelegate is responsible for what is shown on the screen (windows or scenes) — it handles and manages the way your app is shown.
 
-> **Note:** Scene support is no longer just an opt-in modernization. Apple's [TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle) states that in the next major release following iOS 26, the UIScene life cycle will be required when building with the latest SDK — an app that hasn't adopted it won't launch. The technote walks through migrating an app that still uses the pre-scene pattern shown above (adding the `UIApplicationSceneManifest` key to `Info.plist` and moving window setup into the scene delegate).
+> **Note:** Scene support is no longer just an opt-in modernization — as of the iOS 27 SDK it is required. Apple's [iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes) state that apps built with the latest SDK must adopt the scene-based life cycle or they fail to launch. Apple's [TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle) walks through migrating an app that still uses the pre-scene pattern shown above (adding the `UIApplicationSceneManifest` key to `Info.plist` and moving window setup into the scene delegate).
 
 So, if you are not using storyboards you will need to set up the window and root view controller of your application in `scene(_:willConnectTo:options:)`
 
