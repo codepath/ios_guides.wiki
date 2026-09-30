@@ -4,7 +4,7 @@
 
 [Realm Swift](https://github.com/realm/realm-swift) is a mobile object database that persists data on-disk and lets you read and write Swift objects without an ORM. This guide covers using Realm for local, on-device persistence in an iOS app.
 
-> **Status (September 2026):** MongoDB deprecated Atlas Device Sync and ended that hosted service on September 30, 2025. The local Realm database remains available as an open-source project. Active development happens on the [`community` branch of `realm/realm-swift`](https://github.com/realm/realm-swift/tree/community); the most recent release at the time of writing is `v20.0.5`. If you only need on-device persistence (no cloud sync), Realm still works — but for new projects you may also want to evaluate Apple's native [SwiftData](https://developer.apple.com/documentation/swiftdata) and [Core Data](https://developer.apple.com/documentation/coredata) before committing.
+> **Status (September 2026):** MongoDB deprecated Atlas Device Sync and ended that hosted service on September 30, 2025. The local Realm database remains available as an open-source project. Active development happens on the [`community` branch of `realm/realm-swift`](https://github.com/realm/realm-swift/tree/community); the most recent release at the time of writing is `v20.0.6`. If you only need on-device persistence (no cloud sync), Realm still works — but for new projects you may also want to evaluate Apple's native [SwiftData](https://developer.apple.com/documentation/swiftdata) and [Core Data](https://developer.apple.com/documentation/coredata) before committing.
 
 ## Requirements
 
