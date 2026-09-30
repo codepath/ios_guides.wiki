@@ -228,7 +228,7 @@ cells.
 
 ### Automatically resize row heights
 Sometimes you'll have cells that vary in height.  The easiest way to have your rows be correctly sized is to set an `estimatedRowHeight` and
-set the table view's `rowHeight` to `UITableViewAutomaticDimension`.
+set the table view's `rowHeight` to `UITableView.automaticDimension` (in Swift; `UITableViewAutomaticDimension` in Objective-C).
 This only works in iOS 8 and above.  For a discussion of other ways to
 have variable row heights see our more in depth [table view
 guide](Table-View-Guide#setting-the-height-of-rows-in-a-table).
