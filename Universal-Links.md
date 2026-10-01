@@ -33,7 +33,7 @@ The final step requires hosting an `apple-app-site-association` file over HTTPS 
 
 The modern syntax shown above — `appIDs` (plural) with a `components` array — was introduced in iOS 13 and is what Apple now recommends. Each `components` entry can match against the path (`/`), query (`?`), or fragment (`#`) and can carry an `exclude: true` flag to subtract patterns. The older syntax with a singular `appID` and a flat `paths` array is still supported if you need to serve devices running iOS 12 or earlier, but new files should prefer `components`. `components` patterns don't support regular expressions, but support `*` and `?` wildcards. See Apple's [Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains) for the full grammar.
 
-In your `AppDelegate.swift`, the `application` method that has the `restorationHandler` parameter will get called when the link is triggered. Note that the `restorationHandler` closure takes `[UIUserActivityRestoring]?` (the legacy `[Any]?` form was updated in Swift 4.2):
+How your app receives the link depends on its life cycle. In an app still using the app-delegate-only life cycle, the `application` method in `AppDelegate.swift` that has the `restorationHandler` parameter will get called when the link is triggered. Note that the `restorationHandler` closure takes `[UIUserActivityRestoring]?` (the legacy `[Any]?` form was updated in Swift 4.2):
 
 ```swift
 func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
@@ -48,6 +48,24 @@ func application(_ application: UIApplication, continue userActivity: NSUserActi
     }
 
     return false
+}
+```
+
+In a scene-based app, the system delivers the universal link to your scene delegate instead, per Apple's [Supporting universal links in your app](https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app) — and the scene-based life cycle is no longer optional: apps built with the latest SDK must adopt it or they fail to launch, per the [iOS & iPadOS 27 Release Notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes). While your app is running or suspended in memory, UIKit calls [`scene(_:continue:)`](https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:continue:)) (iOS 13+); when the link launches your app cold, the activity instead arrives in the [`userActivities`](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/useractivities) set of the connection options passed to [`scene(_:willConnectTo:options:)`](https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:)):
+
+```swift
+func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+    guard userActivity.activityType == NSUserActivityTypeBrowsingWeb,
+          let url = userActivity.webpageURL else { return }
+    // Inspect `url` and route to the appropriate screen,
+    // as in the app delegate example above.
+}
+
+func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+    if let userActivity = connectionOptions.userActivities.first(where: { $0.activityType == NSUserActivityTypeBrowsingWeb }),
+       let url = userActivity.webpageURL {
+        // The app was launched by a universal link — route based on `url`.
+    }
 }
 ```
 
