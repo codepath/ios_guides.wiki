@@ -1,4 +1,4 @@
-_Updated with iOS 26, Xcode 26 and Swift 6_
+_Updated with iOS 27, Xcode 27 and Swift 6.4_
 
 ## Overview
 
@@ -372,46 +372,43 @@ controllers.
 
 As above we'll first set up our table to show the list of names.  We'll
 start again with the Xcode `App` template.  Xcode
-will automatically create a `Main.storyboard` file and include
-it in our build settings.  We will go ahead and remove this file and
-update the `Info.plist` file to remove the
-reference to it by clicking on the minus sign after selecting `Main
-storyboard file base name`.
-
-<a href="https://imgur.com/wTiqnWZ"><img src="https://i.imgur.com/wTiqnWZ.png" title="source: imgur.com" /></a>
+will automatically create a `Main.storyboard` file and reference it from
+the project's scene configuration.  We will go ahead and remove this
+file and delete the reference to it — the `Storyboard Name`
+(`UISceneStoryboardFile`) entry under `Application Scene Manifest` in
+the `Info.plist`.
 
 Without the storyboard, we'll have to set up our window and root view
-controller manually in the `application(_:didFinishLaunchingWithOptions:)`
-method in our `AppDelegate`.  More on the `AppDelegate` can be found in
-the [[basic application architecture guide|Application Architecture]].
-
-_NB: Projects created with current versions of Xcode use the
-[scene-based lifecycle](https://developer.apple.com/documentation/uikit/specifying-the-scenes-your-app-supports)
-by default.  If your project has a `SceneDelegate`, the equivalent
-window setup belongs in its `scene(_:willConnectTo:options:)` method,
-and the storyboard reference to remove lives under `Application Scene
-Manifest` in `Info.plist`.  To keep this example focused we use the
-classic `AppDelegate`-only lifecycle.  Note that `UIScreen.main`, used
-below to size the window, is deprecated as of iOS 26 — in a scene-based
-app, create the window with
-[`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:))
-instead._
-
-
+controller manually.  Projects created with current versions of Xcode
+use the
+[scene-based lifecycle](https://developer.apple.com/documentation/uikit/specifying-the-scenes-your-app-supports),
+and as of the iOS 27 SDK adopting it is mandatory — per the
+[iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes),
+apps built with the latest SDK must adopt the scene-based life cycle or
+they fail to launch.  This means the window setup belongs in the
+`SceneDelegate`'s `scene(_:willConnectTo:options:)` method, where we
+create the window with
+[`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)).
+(You may still see older tutorials create a `UIWindow(frame:
+UIScreen.main.bounds)` in the `AppDelegate` — besides the lifecycle
+requirement, `UIScreen.main` is itself deprecated as of iOS 26.)
+Apple's
+[migration technote](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle)
+covers moving older projects onto scenes.  More on the `AppDelegate` can
+be found in the [[basic application architecture guide|Application Architecture]].
 
 ```swift
 import UIKit
 
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        window = UIWindow(frame: UIScreen.main.bounds)
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        window = UIWindow(windowScene: windowScene)
         window?.rootViewController = ViewController()
         window?.makeKeyAndVisible()
-        return true
     }
     ...
 }
@@ -457,6 +454,11 @@ class ViewController: UIViewController, UITableViewDataSource {
 }
 ```
 
+> **Note:** As with the storyboard example above, `textLabel` is
+> deprecated as of the iOS 27 SDK — on iOS 14 and later, prefer
+> configuring the cell with `defaultContentConfiguration()` as shown
+> in the earlier note.
+
 Running the app at this point gives us:
 
 <a href="https://imgur.com/OuawCqi"><img src="https://i.imgur.com/OuawCqil.png" title="source: imgur.com" /></a>
@@ -470,24 +472,23 @@ controller with the table.
 We can do this all in code by simply instantiating a
 `UINavigationController` and setting its properties.  Since we want the
 navigation controller to be the first view controller shown when the app is
-loaded, we can do this in our `AppDelegate`'s
-`application(_:didFinishLaunchingWithOptions:)` method where we also set the
-_application window_'s root view controller to be the navigation
+loaded, we can do this in our `SceneDelegate`'s
+`scene(_:willConnectTo:options:)` method where we also set the
+_window_'s root view controller to be the navigation
 controller.
 
 ```swift
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        window = UIWindow(frame: UIScreen.main.bounds)
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        window = UIWindow(windowScene: windowScene)
         let mainVC = ViewController()
         let navigationVC = UINavigationController(rootViewController: mainVC)
         window?.rootViewController = navigationVC
         window?.makeKeyAndVisible()
-        return true
     }
     ...
 }
@@ -589,7 +590,7 @@ Notice that we are able to obtain a reference to the navigation
 controller via `self.navigationController`.  This is set automatically
 for us by UIKit when any view controller comes onto the navigation
 stack.  In this case, it happened when we set this view controller as
-our navigation controller's root view controller in the `AppDelegate`
+our navigation controller's root view controller in the `SceneDelegate`
 above.
 
 We push `nameVC` onto the navigation stack and display it as the top
