@@ -33,7 +33,7 @@ behavior yourself.
 
 ## Working with UISearchBars directly
 At its core, a search bar is nothing more than a glorified text field
-packaged with a [scope](#search-bar-scopes) control and some animations
+packaged with a scope control and some animations
 and a couple of buttons.  Each search bar has a delegate that gives you
 an opportunity to respond to user actions.  The most important delegate
 methods are:
@@ -441,11 +441,11 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
 @end
 ```
 
-Here's what this looks like when running.  Notice that unlike in the
-search display controller example, we are using the same table view to
-display the search results instead of overlaying of a separate table
-view.  However, unlike when working with just the search bar, we still
-have the built in animation when transitioning to the search interface.
+Here's what this looks like when running.  Notice that we are using the
+same table view to display the search results instead of overlaying a
+separate table view.  However, unlike when working with just the search
+bar, we still have the built in animation when transitioning to the
+search interface.
 
 Also, you get the logic to show Cancel button and hide keyboard when
 user taps on cancel button for free when you use this.
@@ -456,8 +456,8 @@ user taps on cancel button for free when you use this.
 
 We can just as easily use the search controller to search a collection
 view in place.   We still have the presentation of a search interface,
-but unlike when working with the search display controller we are not
-restricted to using a table view to display the search results.
+and we are not restricted to using a table view to display the search
+results.
 
 <a href="https://imgur.com/ZEyaPyz"><img src="https://i.imgur.com/ZEyaPyz.gif" title="source: imgur.com" /></a>
 
@@ -502,7 +502,7 @@ This can be configured programmatically in your view controller's
         searchBar.sizeToFit()
 
         // the UIViewController comes with a navigationItem property
-        // this will automatically be initialized for you if when the
+        // this will automatically be initialized for you when the
         // view controller is added to a navigation controller's stack
         // you just need to set the titleView to be the search bar
         navigationItem.titleView = searchBar
@@ -514,7 +514,7 @@ This can be configured programmatically in your view controller's
     [self.searchBar sizeToFit];
     
     // the UIViewController comes with a navigationItem property
-    // this will automatically be initialized for you if when the
+    // this will automatically be initialized for you when the
     // view controller is added to a navigation controller's stack
     // you just need to set the titleView to be the search bar
     self.navigationItem.titleView = self.searchBar;
@@ -540,6 +540,24 @@ This can be configured programmatically in your view controller's
     // our search bar is inside the navigation bar.
     self.searchControllerNavi.hidesNavigationBarDuringPresentation = NO;
 ```
+
+> **Note:** On iOS 11 and later, prefer assigning the search controller
+> to the navigation item's
+> [`searchController`](https://developer.apple.com/documentation/uikit/uinavigationitem/searchcontroller)
+> property instead of placing its search bar in `titleView` — the
+> navigation controller then integrates the search bar into the
+> navigation bar for you, and the navigation item's
+> [`hidesSearchBarWhenScrolling`](https://developer.apple.com/documentation/uikit/uinavigationitem/hidessearchbarwhenscrolling)
+> property controls whether the search bar collapses into the bar as the
+> user scrolls:
+>
+> ```swift
+> navigationItem.searchController = searchController
+> ```
+>
+> ```objc
+> self.navigationItem.searchController = self.searchControllerNavi;
+> ```
 <!--
 Search Bar Scopes
 -->
