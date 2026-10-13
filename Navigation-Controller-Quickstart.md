@@ -1,4 +1,4 @@
-_Updated with iOS 26, Xcode 26 and Swift 6_
+_Updated with iOS 27, Xcode 27 and Swift 6.4_
 
 ## Overview
 <a href="https://imgur.com/7STmvxL"><img src="https://i.imgur.com/7STmvxL.gif" title="source: imgur.com" /></a>
@@ -79,8 +79,22 @@ Running this example gives us:
 ## Programmatic setup
 You can also set up a navigation controller programmatically.  If you
 need the navigation controller to be your root view controller the best
-place to do this is in the [app delegate](Application-Architecture#programmatically-setting-the-root-view-controller).
-We'll reimplement the same example as above.
+place to do this is in the scene delegate's
+[`scene(_:willConnectTo:options:)`](https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:))
+method, which UIKit calls when your app's scene connects.  As of the iOS
+27 SDK the scene-based life cycle is required — per the
+[iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes),
+apps built with the latest SDK must adopt it or they fail to launch, so
+older tutorials that create a `UIWindow(frame: UIScreen.main.bounds)` in
+the `AppDelegate` no longer work.  We'll reimplement the same example as
+above.
+
+Since we're creating the window ourselves, remove the
+[`UISceneStoryboardFile`](https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationscenemanifest/uisceneconfigurations/uiwindowscenesessionroleapplication/uiscenestoryboardfile)
+("Storyboard Name") entry under the Application Scene Manifest in the
+target's Info tab so UIKit doesn't load the storyboard's initial view
+controller as well.  We can still instantiate individual view
+controllers from the storyboard manually, as shown below.
 
 ### Step 1: Instantiate the root view controller for the navigation controller
 In this case we load the color picker view controller from our example
@@ -91,11 +105,13 @@ controller here directly or by loading a nib with
 [initwithnibname]: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
 
 ```swift
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+// SceneDelegate.swift
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions) {
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         let pickColorVC = storyboard.instantiateViewController(withIdentifier: "PickAColor") as UIViewController
         ...
@@ -106,31 +122,31 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ### Step 2: Create navigation controller with root view controller
 Here we create a navigation controller and provide it with the color
-picker view controller as its root view controller.  We also set the
-root view controller of the window object to be the navigation
-controller.
+picker view controller as its root view controller.  We then create the
+window with
+[`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:))
+and set the root view controller of the window object to be the
+navigation controller.
 
 ```swift
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+// SceneDelegate.swift
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
         ...
         let navigationController = UINavigationController(rootViewController: pickColorVC)
 
-        window = UIWindow(frame: UIScreen.main.bounds)
-        if let window = window {
-          window.rootViewController = navigationController
-          window.makeKeyAndVisible()
-        }
-        return true
+        window = UIWindow(windowScene: windowScene)
+        window?.rootViewController = navigationController
+        window?.makeKeyAndVisible()
     }
     ...
 }
 ```
-
-> **Note:** `UIScreen.main`, used above to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window?.windowScene?.screen`) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; in a scene-based app, create the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) in the scene delegate's `scene(_:willConnectTo:options:)` method.
 
 ### Step 3: Respond to events by pushing new view controllers
 Here we respond to button taps by configuring a new view controller and
@@ -142,11 +158,11 @@ pushing it onto the navigation stack with [`pushViewController`][pushvc].
 class ColorPickerViewController: UIViewController {
 
     @IBAction func didTapRedButton(sender: Any) {
-        pushViewController(title: "Red", color: UIColor.red)
+        pushViewController(title: "Red", color: UIColor.systemRed)
     }
 
     @IBAction func didTapBlueButton(sender: Any) {
-        pushViewController(title: "Blue", color: UIColor.blue)
+        pushViewController(title: "Blue", color: UIColor.systemBlue)
     }
 
     private func pushViewController(title: String, color: UIColor) {
