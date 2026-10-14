@@ -298,15 +298,24 @@ Your story board should look something like this now:
 
 <a href="https://imgur.com/L4MZl1d"><img src="https://i.imgur.com/L4MZl1d.gif" title="source: imgur.com" /></a>
 
-When the app starts up, our AppDelegate's function `didFinishLaunchingWithOptions` 
-gets called. This is where we can do any custom view controller set up.
+When the app starts up, the system connects a scene to the app and calls our
+scene delegate's [`scene(_:willConnectTo:options:)`](https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:))
+method (Objective-C: `scene:willConnectToSession:options:`). This is where we
+can do any custom view controller set up: we create a window attached to the
+scene with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:))
+and set its root view controller. Since we now create the window ourselves,
+also delete the `Storyboard Name` (`UISceneStoryboardFile`) entry under
+`Application Scene Manifest` in the `Info.plist` so the system doesn't try to
+load the storyboard's initial view controller — we still instantiate our view
+controllers from the storyboard manually.
 
-This is sample code from AppDelegate.swift:
+This is sample code from SceneDelegate.swift:
 
 ```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // create UIWindow with the same size as main screen
-        window = UIWindow(frame: UIScreen.main.bounds)
+func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        // confirm the scene is a window scene and create a UIWindow attached to it
+        guard let windowScene = scene as? UIWindowScene else { return }
+        window = UIWindow(windowScene: windowScene)
         
         // create story board. Default story board will be named as Main.storyboard in your project.
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
@@ -324,16 +333,15 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
         // Make the Tab Bar Controller the root view controller
         window?.rootViewController = tabBarController
         window?.makeKeyAndVisible()
-
-        return true
     }
 
 ```
 
 ```objc
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // create UIWindow with the same size as main screen
-    self.window = [[UIWindow alloc]initWithFrame:UIScreen.mainScreen.bounds];
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
+    // confirm the scene is a window scene and create a UIWindow attached to it
+    if (![scene isKindOfClass:[UIWindowScene class]]) { return; }
+    self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
     
     // create story board. Default story board will be named as Main.storyboard in your project.
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
@@ -351,11 +359,10 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     // Make the Tab Bar Controller the root view controller
     self.window.rootViewController = tabBarController;
     [self.window makeKeyAndVisible];
-    return YES;
 }
 ```
 
-> **Note:** `UIScreen.main` (Objective-C: `UIScreen.mainScreen`), used in the snippets on this page to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window?.windowScene?.screen` in Swift) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; in a scene-based app, create the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) in the scene delegate's `scene(_:willConnectTo:options:)` method. As of the iOS 27 SDK the scene-based life cycle is no longer optional — per the [iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes), apps built with the latest SDK must adopt it or they fail to launch; Apple's [TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle) covers migrating code like the examples on this page.
+> **Note:** Before the scene-based life cycle, apps created the window in the app delegate's `didFinishLaunchingWithOptions` method with `UIWindow(frame: UIScreen.main.bounds)` (Objective-C: `[[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds]`), and you may still see that pattern in older tutorials. It no longer works: as of the iOS 27 SDK the scene-based life cycle is required — per the [iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes), apps built with the latest SDK must adopt it or they fail to launch — and `UIScreen.main` (Objective-C: `UIScreen.mainScreen`) is itself deprecated as of iOS 26. Apple's [TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle) covers migrating code like this.
 
 Make sure you provide story board id for both clock and stop watch view controllers
 in IB so that they can be initialized in code:
@@ -391,13 +398,13 @@ Tapping the More item brings up a standard interface for selecting the remaining
 ```swift
 import UIKit
 
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        window = UIWindow(frame: UIScreen.main.bounds)
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        window = UIWindow(windowScene: windowScene)
         
         let vc1 = setUpViewController(title: "First", backgroundColor: UIColor.orange)
         let vc2 = setUpViewController(title: "Second", backgroundColor: UIColor.purple)
@@ -413,8 +420,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Make the Tab Bar Controller the root view controller
         window?.rootViewController = tabBarController
         window?.makeKeyAndVisible()
-
-        return true
     }
     
     func setUpViewController(title: String, backgroundColor: UIColor) -> UIViewController {
@@ -428,19 +433,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 ```objc
-//  AppDelegate.h
+//  SceneDelegate.h
 #import <UIKit/UIKit.h>
 
-@interface AppDelegate : UIResponder <UIApplicationDelegate>
+@interface SceneDelegate : UIResponder <UIWindowSceneDelegate>
 @property (strong, nonatomic) UIWindow *window;
 @end
 
-//  AppDelegate.m
-#import "AppDelegate.h"
-@implementation AppDelegate
+//  SceneDelegate.m
+#import "SceneDelegate.h"
+@implementation SceneDelegate
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    self.window = [[UIWindow alloc]initWithFrame:UIScreen.mainScreen.bounds];
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
+    if (![scene isKindOfClass:[UIWindowScene class]]) { return; }
+    self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
     
     UIViewController *vc1 = [self setUpViewController:@"First" withBackgroundColor:UIColor.orangeColor];
     UIViewController *vc2 = [self setUpViewController:@"Second" withBackgroundColor:UIColor.purpleColor];
@@ -457,8 +463,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     self.window.rootViewController = tabBarController;
     
     [self.window makeKeyAndVisible];
-    
-    return YES;
 }
 
 - (UIViewController*) setUpViewController:(NSString*)title withBackgroundColor:(UIColor*)backgroundColor{
@@ -468,6 +472,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     vc.tabBarItem.image = [UIImage imageNamed:@"star"];
     return vc;
 }
+
+@end
 ```
 
 In More tab, user can tap on Edit button. That will allow user to reorder

@@ -41,23 +41,28 @@ perhaps the most important is
 [didFinishLaunchingWithOptions][didfinishlaunching].  This method will
 be called once iOS has done most of the system initialization for your
 app.  It is commonly used as an entry point where you can implement
-custom logic that initializes your application and sets up the first
-view controller.  For example, in applications that require log ins,
-this is a good place to check whether there is a current user and
-initialize different view controllers depending on the "logged in" state.
+custom logic that initializes your application, such as configuring
+third-party SDKs or setting up data stores.  Under the scene-based
+life cycle (required when building with the iOS 27 SDK or later — see
+the note below), setting up the first view controller happens in the
+_scene delegate_ rather than here: the app delegate handles
+process-level events, while each scene delegate manages the life cycle
+of one instance of your app's UI.  For example, in applications that
+require log ins, the scene delegate's connection method is a good place
+to check whether there is a current user and show a different initial
+view controller depending on the "logged in" state.
 
 [didfinishlaunching]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didfinishlaunchingwithoptions:)
 
 ### The root view controller
 
-The `UIApplicationDelegate` also provides a reference to the
-application's main [window][mainwindow] object.  Of particular
-importance is the ability to set the main window's _root view
-controller_.  This is the first view controller that will load and
-present its view to the user.  More on root view controllers can be
-found below.
+In a scene-based app, each scene delegate owns the [window][scenewindow]
+object for its scene.  Of particular importance is the ability to set
+the window's _root view controller_.  This is the first view controller
+that will load and present its view to the user.  More on root view
+controllers can be found below.
 
-[mainwindow]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/window
+[scenewindow]: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/window
 
 #### The root view controller in storyboard applications
 In simple storyboard applications, you can avoid working with the
@@ -75,18 +80,26 @@ Inspector.
 
 #### Programmatically setting the root view controller
 In applications not using storyboards, you must programmatically set the
-root view controller.  This is done in your `UIApplicationDelegate`
-implementation's `didFinishLaunchingWithOptions` method.
+root view controller.  Under the scene-based life cycle this is done in
+your scene delegate's
+[`scene(_:willConnectTo:options:)`][willconnect] method: create a window
+attached to the scene with [`UIWindow(windowScene:)`][windowsceneinit],
+set its `rootViewController`, and make it key and visible.
+
+[willconnect]: https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:)
+[windowsceneinit]: https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)
 
 ```swift
 import UIKit
 
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        // Confirm the scene is a window scene in iOS or iPadOS.
+        guard let windowScene = scene as? UIWindowScene else { return }
+
         let vc = UIViewController()
 
         let label = UILabel()
@@ -99,20 +112,35 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         vc.view.backgroundColor = UIColor.cyan
         vc.view.addSubview(label)
 
-        window = UIWindow(frame: UIScreen.main.bounds)
+        window = UIWindow(windowScene: windowScene)
 
         // This can be set to any subclass of UIViewController.  You can also use conditional
         // logic here to set up different view controllers depending on application state
         window?.rootViewController = vc
         window?.makeKeyAndVisible()
-
-        return true
     }
     ...
 }
 ```
 
-> **Note:** `UIScreen.main`, used above to size the window, is deprecated as of iOS 26 — Apple recommends reading the screen from context (for example `view.window?.windowScene?.screen`) instead. It appears here because the classic `AppDelegate`-only lifecycle has no scene at launch; in a scene-based app, create the window with [`UIWindow(windowScene:)`](https://developer.apple.com/documentation/uikit/uiwindow/init(windowscene:)) in the scene delegate's `scene(_:willConnectTo:options:)` method. As of the iOS 27 SDK the scene-based life cycle is no longer optional — per the [iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes), apps built with the latest SDK must adopt it or they fail to launch; Apple's [TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle) covers migrating code like the example above.
+The system knows to create your `SceneDelegate` because its class name
+is listed (as `UISceneDelegateClassName`) under the
+`UIApplicationSceneManifest` key in the `Info.plist` — Xcode's app
+template sets this up for you.  If you remove the storyboard from the
+template project, also delete the `Storyboard Name`
+(`UISceneStoryboardFile`) entry from the scene manifest so the system
+doesn't try to load the storyboard's initial view controller.
+
+> **Note:** Before the scene-based life cycle, apps created the window
+> in the app delegate's `didFinishLaunchingWithOptions` method with
+> `UIWindow(frame: UIScreen.main.bounds)`, and you may still see that
+> pattern in older tutorials.  It no longer works: as of the iOS 27 SDK
+> the scene-based life cycle is required — per the
+> [iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes),
+> apps built with the latest SDK must adopt it or they fail to launch —
+> and `UIScreen.main` is itself deprecated as of iOS 26.  Apple's
+> [TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle)
+> covers migrating code like this.
 
 <a href="https://imgur.com/fXE9BWw"><img src="https://i.imgur.com/fXE9BWwl.png" title="Setting Root View Controller Programmatically" /></a>
 
@@ -124,7 +152,7 @@ tear down temporary state depending whether your app is in the
 foreground, and persist data before exiting. A detailed discussion of
 the application lifecycle can be found [here][applifecycle].
 
-[applifecycle]: https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/TheAppLifeCycle/TheAppLifeCycle.html#//apple_ref/doc/uid/TP40007072-CH2-SW3
+[applifecycle]: https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle
 
 ## Model-View-Controller in iOS
 Most applications you write for iOS will use a model-view-controller
@@ -197,7 +225,7 @@ UIKit comes with a selection of [predefined views][viewcatalog] that are
 fairly comprehensive and, used creatively, can implement many UI
 designs.
 
-[viewcatalog]: https://developer.apple.com/library/content/navigation/#section=Topics&topic=User%20Experience
+[viewcatalog]: https://developer.apple.com/documentation/uikit/views-and-controls
 
 You can also create custom views by subclassing any `UIView` class.
 Custom views are generally composed of one or more built-in views.  If
