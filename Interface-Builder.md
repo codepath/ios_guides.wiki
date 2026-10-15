@@ -73,7 +73,7 @@ xibs contain a placeholder object called the *File's Owner.* When your xib is lo
 
 ### awakeFromNib
 
-If you need to perform additional setup after your view is loaded from a file, don't do it in your initializer; there is no guarantee all views in your file have been instanced, yet. Instead, implement the `awakeFromNib` on the File's Owner.
+If you need to perform additional setup after your view is loaded from a file, don't do it in your initializer; there is no guarantee all views in your file have been instanced, yet. Instead, implement [`awakeFromNib()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/awakefromnib()) in the class of an object inside the xib (for example, your custom view) — it is called only after every object in the file has been loaded and all outlet and action connections are established. Note that on iOS, the nib-loading code calls `awakeFromNib()` only on the objects it instantiated from the file; it is never called on the File's Owner or other placeholder objects.
 
 ### Scenes and Segues
 
