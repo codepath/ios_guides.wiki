@@ -383,7 +383,7 @@ As with anchors, ensure `translatesAutoresizingMaskIntoConstraints` is set to `f
     //Metrics establish Fixed Constants
     let metrics = ["topSpacing": 80, "bottomSpacing": 20, "buttonHeight": 20, "buttonSpacing": 20]
 
-    //Note that priorities can be set using @. 1000 for Required. < 100 for Optional. Example: @999
+    //Note that priorities can be set using @. 1000 for Required; any value less than 1000 is Optional. Example: @999
 
     //Horizontal constraints
     for buttonName in buttonsDictionary.keys {
