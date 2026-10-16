@@ -190,48 +190,14 @@ Returns an instance of the successfully logged in `PFUser`. This also caches the
 
 ## 6. Persisting user session
 
-Once a user successfully logs into your application, Parse caches the logged in user object for convenient access throughout your application. `PFUser.current()` can be used to get the current user. You can use this functionality in `AppDelegate` to check if there is a current user in Parse cache or not. If there is a cached user already present then you can directly load the Home view controller (without asking the user to login again).
+Once a user successfully logs into your application, Parse caches the logged in user object for convenient access throughout your application. `PFUser.current()` can be used to get the current user. You can use this functionality in your `SceneDelegate` to check if there is a current user in Parse cache or not. If there is a cached user already present then you can directly load the Home view controller (without asking the user to login again).
 
-```swift
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-
-        // Code to initialize Parse
-        // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
-
-        // check if user is logged in.
-        if PFUser.current() != nil {
-            let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            // view controller currently being set in Storyboard as default will be overridden
-            window?.rootViewController = storyboard.instantiateViewController(withIdentifier: "AuthenticatedViewController")
-        }
-
-        return true
-    }
-```
-```objc
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    
-    // Code to initialize Parse
-    // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
-    
-    if (PFUser.currentUser) {        
-        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-        
-        self.window.rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"AuthenticatedViewController"];
-    }
-
-    return YES;
-}
-```
-
-
-🚨 If you get an error about `-[AppDelegate window]: unrecognized selector sent to instance`, you will need to **move** the above code to your SceneDelegate file instead, **as shown below...**
-
+The check goes in the scene delegate's [`scene(_:willConnectTo:options:)`](https://developer.apple.com/documentation/uikit/uiscenedelegate/scene(_:willconnectto:options:)) method. With a storyboard-based app, the system automatically configures the window scene and its root view controller before this method runs (see [TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle)), so overriding `window?.rootViewController` here replaces the storyboard's initial view controller when a cached user exists:
 
 ```swift
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
 
-        // Code to initialize Parse
+        // Parse itself is initialized in the app delegate's application(_:didFinishLaunchingWithOptions:)
         // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
 
         // check if user is logged in.
@@ -245,7 +211,7 @@ Once a user successfully logs into your application, Parse caches the logged in 
 ```objc
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
     
-    // Code to initialize Parse
+    // Parse itself is initialized in the app delegate's application:didFinishLaunchingWithOptions:
     // (See the 'Add Parse client to an Xcode project' section of the Configuring a Parse Server guide, if you have not already set it up)
     
     if (PFUser.currentUser) {        
@@ -255,6 +221,8 @@ Once a user successfully logs into your application, Parse caches the logged in 
     }
 }
 ```
+
+> **Note:** Older versions of this guide placed this check in the app delegate's `application(_:didFinishLaunchingWithOptions:)` and set `window?.rootViewController` there. That only works with the legacy app-delegate life cycle: in a scene-based app the app delegate has no window (in Objective-C you get `-[AppDelegate window]: unrecognized selector sent to instance`), and the scene-based life cycle is now required — per the [iOS & iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes), apps built with the latest SDK must adopt it or they fail to launch.
 
 
 ## 7. User Logout
@@ -271,7 +239,7 @@ PFUser.logOutInBackground { (error: Error?) in
     // PFUser.current() will now be nil
 }];
 ```
-The above code should be added to the action associated with the logout button (or any other event needs to log out current user)
+The above code should be added to the action associated with the logout button (or any other event that needs to log out the current user).
 
 ## 8. Parse Data Objects (`PFObject`) & Parse Files (`PFFileObject`)
 
