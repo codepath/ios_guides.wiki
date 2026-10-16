@@ -12,9 +12,9 @@ You can review this [Wiki](https://github.com/parse-community/parse-server/wiki)
 
 * **Push notifications**: Because of the implicit [security issues](https://github.com/parse-community/parse-server/issues/396#issuecomment-183792657) with allowing push notifications to be sent through Android or iOS directly to other devices, this feature is disabled.  Normally in Parse.com you can toggle an option to override this security restriction.  For open source Parse, you must implement pre-defined code written in JavaScript that can be called by the clients to execute, otherwise known as [Parse Cloud Code](https://docs.parseplatform.org/cloudcode/guide/).
 
-* **Single app aware**: The current version only supports single app instances.  There is ongoing work to make this version multi-app aware.  However, if you intend to run many different apps with different datastores, you currently would need to instantiate separate instances.
+* **Single app aware**: Each Parse Server instance serves a single app.  A [proposal to make the core server multi-app aware](https://github.com/parse-community/parse-server/pull/263) was declined by the maintainers, so if you intend to run many different apps with different datastores, you need to run a separate Parse Server instance for each.
 
-* **File upload limitations**: The backend for open source is backed by MongoDB, and the default storage layer relies on Mongo's GridFS layer.  The current limit is set for 20 MB but you depend on storing large files, you should really configure the server to use Amazon's Simple Storage Service (S3).
+* **File upload limitations**: Parse Server supports [MongoDB or PostgreSQL](https://github.com/parse-community/parse-server#readme) as its database; with MongoDB, the default storage layer relies on Mongo's GridFS layer.  The default upload limit (the `maxUploadSize` option) is 20 MB, but if you depend on storing large files, you should really configure the server to use Amazon's Simple Storage Service (S3).
 
 Many of the options need to be configured by tweaking your own configuration.  You may wish to fork the [code](https://github.com/parse-community/parse-server-example/) that helps instantiate a Parse server and change them based on your own needs.   
 
@@ -22,11 +22,11 @@ Many of the options need to be configured by tweaking your own configuration.  Y
 
 We will be using back4app.com to host our Parse dashboard. Below are the steps for deploying your Parse server on back4app.
 
-If you are interested in hosting your Parse dashboard in another platform (i.e. AWS, Azure, Google'S GCP, etc.), check out [this guide](https://github.com/parse-community/parse-server). **NOTE:** Most other hosts require a credit card to get started with a Parse dashboard.
+If you are interested in hosting your Parse dashboard in another platform (i.e. AWS, Azure, Google's GCP, etc.), check out [this guide](https://github.com/parse-community/parse-server). **NOTE:** Most other hosts require a credit card to get started with a Parse dashboard.
 
 ### Sign up to back4app
 
-Back4app is a platform that helps minimizing the workload of setting up the backend. Basically, they set up all the backend for you. Due to the nature of our course, we will mainly focus on how to connect an iOS app to your own backend server rather than teach the nitty gritties of creating a backend from scratch. 
+Back4app is a platform that helps minimize the workload of setting up the backend. Basically, they set up all the backend for you. Due to the nature of our course, we will mainly focus on how to connect an iOS app to your own backend server rather than teach the nitty gritties of creating a backend from scratch. 
 
 1. Sign Up for [Back4app](https://www.back4app.com)
 2. Create a new Parse App
@@ -139,7 +139,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 ## 5. (Optional) Adding Support for Live Queries
 
-One of the newer features of Parse is that you can monitor for live changes made to objects in your database (i.e. creation, updates, and deletes)  To get started, make sure you have defined the ParseObjects that you want in your NodeJS server.  Make sure to define a list of all the objects by declaring it in the `liveQuery` and `classNames listing`:
+One of the newer features of Parse is that you can monitor for live changes made to objects in your database (i.e. creation, updates, and deletes).  To get started, make sure you have defined the ParseObjects that you want in your NodeJS server.  Make sure to define a list of all the objects by declaring it in the `liveQuery` and `classNames` listing:
 
 ```javascript
 let api = new ParseServer({
@@ -154,7 +154,7 @@ let api = new ParseServer({
 
 See [this guide](https://docs.parseplatform.org/parse-server/guide/#live-queries) and [this spec](https://github.com/parse-community/parse-server/wiki/Parse-LiveQuery-Protocol-Specification) for more details. Parse Live Queries rely on the websocket protocol, which creates a bidirectional channel between the client and server and periodically exchanges ping/pong frames to validate the connection is still alive.
 
-Websocket URLs are usually prefixed with ws:// or wss:// (secure) URLs.  Heroku instances already provide websocket support, but if you are deploying to a different server (Amazon), you may need to make sure that TCP port 80 or TCP port 443 are available.
+Websocket URLs are usually prefixed with the ws:// or wss:// (secure) scheme.  Heroku instances already provide websocket support, but if you are deploying to a different server (Amazon), you may need to make sure that TCP port 80 or TCP port 443 are available.
 
 ## 6. (Optional) Troubleshooting
 
