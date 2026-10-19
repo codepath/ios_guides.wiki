@@ -12,7 +12,7 @@ Create a view controller, and drag a UICollectionView into the view.
 
 #### Step 2: Configure Collection View settings
 
-In the **Utilities** Pane.
+In the **Utilities** Pane:
 - Set the Collection View Cell Size in the Size Inspector. I chose 120 x 120 in order to fit 3 cells across an iPhone 6 screen.  
 ![Set cell size](https://i.imgur.com/DqsWoPu.png)
 - Choose the Scroll Direction of Collection View.  
@@ -72,7 +72,7 @@ func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection s
 }
 ```
 
-Use the `dequeueReusableCell(withReuseIdentifier:for:)` method to access your reusable cell. In order to access properties and methods in your Custom Cell Swift file, you will need to cast your cell to be of type, `YourCustomCell` using `as! YourCustomCell`. 
+Use the `dequeueReusableCell(withReuseIdentifier:for:)` method to access your reusable cell. In order to access properties and methods in your Custom Cell Swift file, you will need to cast your cell to be of type `YourCustomCell` using `as! YourCustomCell`. 
 
 ```swift
 func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {

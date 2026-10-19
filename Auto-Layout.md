@@ -2,7 +2,7 @@
 
 Traditional Cocoa layout is explicit. You set frame values, and how they should resize when the parent view resizes. If you needed something more complicated than simple "Springs and Struts," you would have to write the layout code yourself.
 
-Auto Layout is about setting up rules for your views, such as "20 pixels between these two views," and "the left view is 200px wide," and "these views are vertically aligned." Auto Layout's engine figures how to resolve all *constraints*. This allows you to focus more on intention, instead of view code.
+Auto Layout is about setting up rules for your views, such as "20 pixels between these two views," and "the left view is 200px wide," and "these views are vertically aligned." Auto Layout's engine figures out how to resolve all *constraints*. This allows you to focus more on intention, instead of view code.
 
 ### Benefits
 
@@ -46,7 +46,7 @@ Especially when dealing with text, views can have a certain elasticity. You may 
 
 ### Layout Margins
 
-Often, you'll space between a parent view and its subview. Rather than hard code these margins into the subview's constraints, specify them in the parent's layout margins. By default, subviews pinned to edges are pinned to the margins, rather than flush against the parent.
+Often, you'll want space between a parent view and its subview. Rather than hard code these margins into the subview's constraints, specify them in the parent's layout margins. By default, subviews pinned to edges are pinned to the margins, rather than flush against the parent.
 
 ## Implementation
 
@@ -73,7 +73,7 @@ An older alternative — [Visual Format Language](https://developer.apple.com/do
 
 ## Resources
 
-* [Achieving Zen with Auto Layout](http://vimeopro.com/360conferences/360idev-2013/video/75232527)
+* [Achieving Zen with Auto Layout](https://vimeopro.com/360conferences/360idev-2013/video/75232527)
 * [Apple's Auto Layout Guide (archived)](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/index.html)
 * [UIScrollView and Auto Layout (Technical Note TN2154, archived)](https://developer.apple.com/library/archive/technotes/tn2154/_index.html)
 
