@@ -20,7 +20,7 @@ The controller sits between your model and view. When you tap a button, the view
 
 Each view controller usually correlates to one screen within your app. For instance, an email client would probably have an `AccountsListViewController`. If you clicked on an account, it would push in to an `InboxViewController`, which displays a list of emails. If you tapped an email, it would display the full email within an `EmailDetailsViewController`.
 
-Your view controllers will always subclass from `UIViewController`, provided by UIKit. You can handle common events by overriding methods. For instance, if you want to start polling an endpoint when your view appears on screen, you could override `viewDidAppear(animated: Bool)`
+Your view controllers will always subclass from `UIViewController`, provided by UIKit. You can handle common events by overriding methods. For instance, if you want to start polling an endpoint when your view appears on screen, you could override `viewDidAppear(_:)`.
 
 # The App Delegate
 

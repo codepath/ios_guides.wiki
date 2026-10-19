@@ -2,7 +2,7 @@
 
 MapKit lets you use native maps in your app and overlay custom Annotations, a.k.a. Pins, including the user's location. 
 
-This page covers some of the most common tasks requiring MapKit, by the end of it you should be equipped for the majority of MapKit use cases. 
+This page covers some of the most common tasks requiring MapKit; by the end of it you should be equipped for the majority of MapKit use cases. 
 
 ![Custom MapKit annotations gif](https://i.imgur.com/WIwqNtn.gif)
 
@@ -27,7 +27,7 @@ Here are the configuration options for `MKMapView` in the "DJ tab" shown above:
 
 Type lets you choose from Satellite vs Standard vs Hybrid Map types. Allows lets you prevent the Map from moving in different ways.
 
-Shows lets you show buildings and Apple's points of interest on-map, and also lets you toggle displaying the user their location as an Annotation while on-map (See *Show the user their location on-map*, below).
+Shows lets you show buildings and Apple's points of interest on-map, and also lets you toggle displaying the user's location as an Annotation while on-map (See *Show the user their location on-map*, below).
 
 * Roughly *100% of the time* after adding a Map View in interface builder, you'll want to create an outlet for it in your view controller. 
 
@@ -41,7 +41,7 @@ class MapViewController: UIViewController{
     ...
 ```
 
-* Then *90% percent of the time* you'll want to set your `mapView.delegate = self`. 
+* Then *90% of the time* you'll want to set your `mapView.delegate = self`. 
 
 ``` swift 
 override func viewDidLoad() {
@@ -152,7 +152,7 @@ To have a different image for each Annotation, you will need to store which imag
 The following example will take a tapped Annotation's coordinate, and use it to open Apple Maps where they can get directions, etc.
 
 ```swift
-func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {
+func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
     guard let coordinate = view.annotation?.coordinate else { return }
     guard let appleMapsURL = URL(string: "https://maps.apple.com/?q=\(coordinate.latitude),\(coordinate.longitude)") else { return }
     UIApplication.shared.open(appleMapsURL, options: [:], completionHandler: nil)
@@ -338,7 +338,7 @@ var thumbnailImageByAnnotation = [NSValue : UIImage]()
 
 func addAnnotationWithThumbnailImage(thumbnail: UIImage) {
     let annotation = MKPointAnnotation()
-    let locationCoordinate = CLLocationCoordinate2DMake(37.783333, -122.416667)
+    let locationCoordinate = CLLocationCoordinate2D(latitude: 37.783333, longitude: -122.416667)
     annotation.coordinate = locationCoordinate
 
     thumbnailImageByAnnotation[NSValue(nonretainedObject: annotation)] = thumbnail
