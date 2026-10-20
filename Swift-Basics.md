@@ -163,7 +163,7 @@ In general it's a best practice to be as specific with your types as possible an
 
 ## Optionals
 
-Optionals is a very important concept in Swift and is meant to improve the safety of Swift code. By simply placing a question mark (?) after any type, it declares that variable to be optional. An optional type allows that variable to exist in one of the following two states:
+Optionals are a very important concept in Swift and are meant to improve the safety of Swift code. By simply placing a question mark (?) after any type, it declares that variable to be optional. An optional type allows that variable to exist in one of the following two states:
 
 1. There **is a value and it equals x**
 2. There **isn't a value at all**
@@ -180,7 +180,7 @@ let input: String = "123abc"
 let optionalConvertedInput: Int? = Int(input)  // optionalConvertedInput = nil
 ```
 
-Swift requires `optionalConvertedInput` to be of type `Int?` (or "optional Int") so that it is explicit that convertedInput *might* not contain a value (in the case when the conversion fails). If we were to declare `convertedInput` as simply `Int`, we'd get a compile error.
+Swift requires `optionalConvertedInput` to be of type `Int?` (or "optional Int") so that it is explicit that `optionalConvertedInput` *might* not contain a value (in the case when the conversion fails). If we were to declare `optionalConvertedInput` as simply `Int`, we'd get a compile error.
 
 There's a handy syntax in Swift that you'll use quite often when working with optionals. If we wanted to use the value of `optionalConvertedInput` later on in our code, we'd have to first check to make sure it's not `nil`. We can do so using the following code:
 
@@ -188,11 +188,11 @@ There's a handy syntax in Swift that you'll use quite often when working with op
 if let convertedInput = optionalConvertedInput {
    // Code that gets executed when optionalConvertedInput is NOT nil
 } else {
-   // OptionalConvertedInput IS nil, do something else
+   // optionalConvertedInput IS nil, do something else
 }
 ```
 
-In other languages like Java, NullPointerException's (exceptions that are fired when a null reference is accessed) are a common source of crashes. Swift's Optionals go a long way to reduce this type of programming error.
+In other languages like Java, NullPointerExceptions (exceptions that are fired when a null reference is accessed) are a common source of crashes. Swift's Optionals go a long way to reduce this type of programming error.
 
 ## Functions
 
@@ -565,7 +565,7 @@ let implicitString: String = assumedString
 
 ## Working with JSON
 
-A lot of the time when working with REST API's (like Instagram, Twitter, etc), the data that comes back will be JSON. JSON is a human readable data format (very similar to XML).
+A lot of the time when working with REST APIs (like Instagram, Twitter, etc), the data that comes back will be JSON. JSON is a human readable data format (very similar to XML).
 
 Below is an example of JSON that simulates the type of JSON you might get back when using an endpoint that returns movies and their ratings:
   * An open curly brace means the start of a dictionary
@@ -591,7 +591,7 @@ Below is an example of JSON that simulates the type of JSON you might get back w
 }
 ```
 
-Below is an example of how'd you extract the movies and ratings out of that response:
+Below is an example of how you'd extract the movies and ratings out of that response:
 
 ```swift
 // data returned from the network response will typically be of type
@@ -625,7 +625,7 @@ do {
 
 ## Playgrounds
 
-Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://designcode.io/swiftui-handbook-xcode-playground) through Xcode.
+Xcode includes a very useful tool for learning Swift called "Playgrounds". It's very easy to [create a new playground](https://designcode.io/tutorials/swiftui-handbook/swiftui-handbook-xcode-playground) through Xcode.
 
 Once inside of a playground, you can write Swift code and see it run immediately (without needing to build and run a project each time). This allows you to try out different syntax and test out your code before including it into your app.
 
