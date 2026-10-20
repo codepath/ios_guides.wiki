@@ -15,7 +15,7 @@ Interface Builder and using it in another part of your application.
 > **Note:** This recipe uses UIKit (`UIView` subclasses and nib files). For a brand-new component, consider building it in [SwiftUI](https://developer.apple.com/documentation/swiftui) (iOS 13+) instead, where reusable views are declared entirely in code. If you already have a UIKit custom view built with this recipe, you can use it inside a SwiftUI hierarchy by wrapping it in a [`UIViewRepresentable`](https://developer.apple.com/documentation/swiftui/uiviewrepresentable). The steps below remain the right approach inside existing UIKit codebases.
 
 ## Creating a Custom View
-### Step 1: Design custom view Interface Builder
+### Step 1: Design custom view in Interface Builder
 Create a `.xib` file by selecting `File -> New -> File... -> iOS -> User
 Interface -> View`.  Name your file something descriptive like
 `CaptionableImageView`.  Open this file in Interface Builder and start
@@ -28,7 +28,7 @@ class to match your `.xib` file.
 
 ### Step 3: Set custom class in Interface Builder
 Open your `.xib` file and select the `File's Owner` object in the
-Document Outline.  Select the custom class of `File's Owner` to the
+Document Outline.  Set the custom class of `File's Owner` to the
 class you just created.
 
 <a href="https://imgur.com/HyiX5S7"><img src="https://i.imgur.com/HyiX5S7.png" title="source: imgur.com" /></a>
@@ -46,8 +46,8 @@ Create an outlet for the top-level view in your `.xib` and call it
 <a href="https://imgur.com/JsnxD5D"><img src="https://i.imgur.com/JsnxD5D.gif" title="source: imgur.com" /></a>
 
 ### Step 6: Add initialization code
-In the custom view class, you'll need to override the `initWithCoder` and
-`initWithFrame` methods to load the `.xib` and add the content
+In the custom view class, you'll need to override the `init(coder:)` and
+`init(frame:)` initializers to load the `.xib` and add the content
 view to the view hierarchy.
 
 ```swift
@@ -104,7 +104,7 @@ class CaptionableImageView: UIView {
 ```
 
 ## Using a Custom View
-Once you've finish your custom view you can now use it pretty much as
+Once you've finished your custom view you can now use it pretty much as
 you would any other view.
 
 ### Using a custom view in storyboards
@@ -133,8 +133,8 @@ class ViewController: UIViewController {
 ```
 
 ### Using a custom view programmatically
-To instantiate your view programmatically, you can call `initWithFrame`
-on your custom class.  You'll have to manually add it as subview.
+To instantiate your view programmatically, you can call `init(frame:)`
+on your custom class.  You'll have to manually add it as a subview.
 
 ```swift
 class ViewController: UIViewController {
@@ -154,7 +154,7 @@ class ViewController: UIViewController {
 ```
 
 ## Further reading
-* [Our custom views guide](Custom-Views#) for a more in depth discussion
+* [Our custom views guide](Custom-Views) for a more in depth discussion
 * [Apple's official view programming guide][appleguide]
 
 [appleguide]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/CreatingViews/CreatingViews.html#//apple_ref/doc/uid/TP40009503-CH5-SW23

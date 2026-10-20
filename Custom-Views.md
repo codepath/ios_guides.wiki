@@ -138,7 +138,7 @@ used both programmatically and within a nib.
 
 ### Programmatic instantiation
 To use this programmatically is fairly straightforward.  We simply
-instantiate the view and add it as subview.
+instantiate the view and add it as a subview.
 
 ```swift
 class ViewController: UIViewController {
@@ -187,12 +187,12 @@ class ViewController: UIViewController {
 
 ## Nibs and how they are loaded
 In order to work with custom views whose layout is defined in a nib, we
-need to learn more about what exactly a nib is and how it is are loaded.
+need to learn more about what exactly a nib is and how it is loaded.
 
 Nibs declaratively define the layout and configuration of objects in
 your application&mdash;most of the time you'll use them to configure
 views and view controllers, but arbitrary objects can be configured in
-Interface Builder by dragging in an `Object ` item from the Object
+Interface Builder by dragging in an `Object` item from the Object
 Library.
 
 Nibs also contain information about how these objects are related to
@@ -291,7 +291,7 @@ error.  This is the source of the common error
 
 ```
 * The objects returned to us are not part of any view hierarchy.  Here
-  we have to add the top-level `UIView` to as a subview of our
+  we have to add the top-level `UIView` as a subview of our
 `CaptionableImageView`.
 
 <!---
@@ -311,11 +311,11 @@ In this section we'll reimplement our
 [example](#example-an-image-view-with-caption) custom view to load its
 layout from a nib.
 
-First we create a subclass of `CaptionableImageView` of `UIView` as before.
+First we create a `CaptionableImageView` subclass of `UIView` as before.
 We'll then need to create our nib by selecting `File -> New -> File...
 -> iOS -> User Interface -> View`.  It is customary to give this file
 the same name as your class, so we'll also name it
-`CaptionableImageView` (the `.xib extension gets added automatically).
+`CaptionableImageView` (the `.xib` extension gets added automatically).
 
 We can now open the nib and add the image view, label background, and label
 to our top-level view in interface builder.  In this case we'll also add
@@ -430,7 +430,7 @@ class ViewController: UIViewController {
 }
 ```
 
-### Within a another nib or storyboard
+### Within another nib or storyboard
 Again the procedure to use the `CaptionableImageView` inside another nib
 or storyboard remains exactly the same [as
 before](#embedding-in-a-nib-or-storyboard) when we defined the custom
@@ -478,8 +478,8 @@ class CaptionableImageView: UIView {
 }
 ```
 
-We can then load this view in view controller by instantiating the nib
-and extract the first object.  We can pass in `nil` as file's owner
+We can then load this view in a view controller by instantiating the nib
+and extracting the first object.  We can pass in `nil` as file's owner
 meaning don't set any outlets on file's owner.
 
 ```swift
