@@ -48,6 +48,8 @@ Especially when dealing with text, views can have a certain elasticity. You may 
 
 Often, you'll want space between a parent view and its subview. Rather than hard code these margins into the subview's constraints, specify them in the parent's layout margins. By default, subviews pinned to edges are pinned to the margins, rather than flush against the parent.
 
+> **Note:** As of iOS 27.1, the default layout margins for a plain `UIView` are zero, so a margin-pinned subview sits flush against such a parent unless you set the margins yourself. A view controller's root view still gets nonzero margins from [`systemMinimumLayoutMargins`](https://developer.apple.com/documentation/uikit/uiviewcontroller/systemminimumlayoutmargins), and a subview of that root view can inherit them by setting [`preservesSuperviewLayoutMargins`](https://developer.apple.com/documentation/uikit/uiview/preservessuperviewlayoutmargins) to `true`. See the [iOS & iPadOS 27.2 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_2-release-notes) (UIKit section).
+
 ## Implementation
 
 ### Interface Builder
