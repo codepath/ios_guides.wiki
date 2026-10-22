@@ -18,7 +18,7 @@ Release and name the outlet: mapView
 You should now see a map when you build and run your project!
 
 ## Set Up Initial Properties
-You probably want to see a particular area of the world in your app rather than the entire world. So let’s set up so initial properties of the map.
+You probably want to see a particular area of the world in your app rather than the entire world. So let’s set up some initial properties of the map.
 
 For example, let’s center the map in San Francisco (37.7833, -122.4167).
 There are two things you need to center the map at a location:
@@ -44,7 +44,7 @@ func goToLocation(_ location: CLLocation) {
 
 Build and run your app again. You should see your map centered in San Francisco (or your desired location).
 
-MKMapView already supports standard interactions like scrolling to a different part of the map and adjusting the zoom level. These interactions are enabled by default, but you can disable them by accessing the properties in the map view: zoomEnabled, scrollEnabled, pitchEnabled, rotateEnabled
+MKMapView already supports standard interactions like scrolling to a different part of the map and adjusting the zoom level. These interactions are enabled by default, but you can disable them by accessing the properties in the map view: `isZoomEnabled`, `isScrollEnabled`, `isPitchEnabled`, `isRotateEnabled`.
 
 ## Display and Navigate to User's location
 You can also center the map at the user's current location.
