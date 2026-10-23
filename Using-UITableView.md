@@ -191,16 +191,20 @@ In this Use Case, we will Embed in a **Navigation Controller** to our **TableVie
 #### Step 5: Setup the Detail View Controller Outlets and Variables  
 In this demo, we will simply display the index value in the label of the DetailViewController to prove that we know which cell was tapped. In a real application, the index could be used to pull out corresponding data from arrays or dictionaries.
 
-- Create an **Instance Variable** to hold the **index data** that will be passed from the CustomTableViewController. 
+- Create an **Instance Variable** to hold the **index data** that will be passed from the CustomTableViewController. Declare it as an optional, `Int?`, because it will be nil until the CustomTableViewController passes a value to it.
 
 ```swift
-var index: Int!
+var index: Int?
 ```    
 
-- Set the text of the Label within the `viewDidLoad` method.
+- Set the text of the Label within the `viewDidLoad` method, unwrapping the optional first.
 
 ```swift
-label.text = ("You tapped the cell at index \(index)")
+if let index = index {
+    label.text = "You tapped the cell at index \(index)"
+} else {
+    label.text = "You tapped the cell at index nil"
+}
 ```
 
 #### Step 6: Create a Segue from the Cell to the Detail ViewController
@@ -230,7 +234,7 @@ override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
     let index = indexPath?.row
     // Get in touch with the DetailViewController
     let detailViewController = segue.destination as! DetailViewController
-    // Pass on the data to the Detail ViewController by setting its indexPathRow value
+    // Pass on the data to the Detail ViewController by setting its index value
     detailViewController.index = index          
 }
 ```

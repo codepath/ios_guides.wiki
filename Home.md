@@ -91,7 +91,6 @@ Diving into the networking and model layers for data-driven apps:
   - [UIKit Documentation](https://developer.apple.com/documentation/uikit)
   - [SwiftUI Documentation](https://developer.apple.com/documentation/SwiftUI)
   - [View Programming Guide](https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/Introduction/Introduction.html)
-- [Notate: Annotated YouTube Lectures](http://www.notatevideo.com/)
 - Blogs
   - [Hacking with Swift](https://www.hackingwithswift.com). Clear and concise tutorials on iOS app development, from beginner to advanced. Updated regularly.
   - [NSHipster](https://nshipster.com/). A journal of the overlooked bits in Objective-C and Cocoa.
