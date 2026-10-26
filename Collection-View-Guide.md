@@ -252,7 +252,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         flowLayout.scrollDirection = .horizontal
         flowLayout.minimumLineSpacing = 0
         flowLayout.minimumInteritemSpacing = 0
-        flowLayout.sectionInset = UIEdgeInsetsMake(0, 0, 0, 10)
+        flowLayout.sectionInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 10)
     }
 
 }
@@ -345,7 +345,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         flowLayout.scrollDirection = .horizontal
         flowLayout.minimumLineSpacing = 0
         flowLayout.minimumInteritemSpacing = 0
-        flowLayout.sectionInset = UIEdgeInsetsMake(0, 0, 0, 10)
+        flowLayout.sectionInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 10)
    }
 
     // MARK: UICollectionViewDelegateFlowLayout methods 
@@ -360,6 +360,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             return CGSize(width: dimensions, height: dimensions / 2)
         }
     }
+}
 ```
 
 ```objc

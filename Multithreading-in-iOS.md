@@ -66,7 +66,7 @@ private func loadWallpaper(group: DispatchGroup, url: String) {
 
 - The function has been modified slightly to accept a parameter `group` of type `DispatchGroup` (we'll go into how to create these groups in the next snippet) and a target URL. Additionally, we use `DispatchQueue.global(qos: .background).async(group:)`, which automatically signals the group when the block completes — no manual `enter`/`leave` calls are needed.
 
-To use `loadWallpaper(_:url:)` a call site could look like so:
+To use `loadWallpaper(group:url:)`, a call site could look like so:
 
 ```swift
 private func fetchAllWallpapers() {

@@ -894,6 +894,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
             ]
         }
     }
+}
 ```
 
 ```objc
