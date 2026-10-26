@@ -2767,7 +2767,7 @@ First, set the separator inset to zero on the tableview.
 class MyTableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.tableView.separatorInset = UIEdgeInsetsZero
+        self.tableView.separatorInset = .zero
     }
 }
 ```
@@ -2785,10 +2785,10 @@ class MyTableViewController: UITableViewController {
 Then, in your cell, disable the margins, and the margins it may inherit from parent views.
 
 ```swift
-class MyTableViewCell: UITableViewCell
+class MyTableViewCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
-        self.layoutMargins = UIEdgeInsetsZero
+        self.layoutMargins = .zero
         self.preservesSuperviewLayoutMargins = false
     }
 }

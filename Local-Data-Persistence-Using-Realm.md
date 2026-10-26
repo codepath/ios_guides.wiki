@@ -8,7 +8,7 @@
 
 ## Requirements
 
-Realm Swift's supported Xcode range moves with each release — see the [install guide](https://github.com/realm/realm-swift/blob/community/docs/install.md) and the [releases page](https://github.com/realm/realm-swift/releases) for the values that match the version you're integrating. As of writing, the project ships two active release lines: a `10.54.x` line that requires Xcode 16.3+, and a newer `20.x` line that requires Xcode 26+. Pick the line whose Xcode requirement matches your build environment.
+Realm Swift's supported Xcode range moves with each release — see the [install guide](https://github.com/realm/realm-swift/blob/community/docs/install.md) and the [releases page](https://github.com/realm/realm-swift/releases) for the values that match the version you're integrating. As of writing, the project ships two active release lines: a `10.54.x` line that requires Xcode 16.3+, and a newer `20.x` line whose latest release (`v20.0.6`) lists Xcode 26.1 through 27.0 as supported. Pick the line whose Xcode requirement matches your build environment.
 
 Other requirements (stable across recent releases):
 
