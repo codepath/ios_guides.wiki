@@ -2044,18 +2044,18 @@ We need to implement an action to update our list. It's common to fire a network
     // Makes a network request to get updated data
     // Updates the tableView with the new data
     // Hides the RefreshControl
-    func refreshControlAction(_ refreshControl: UIRefreshControl) {
+    @objc func refreshControlAction(_ refreshControl: UIRefreshControl) {
 
         // ... Create the URLRequest `myRequest` ...
 
         // Configure session so that completion handler is executed on main UI thread
         let session = URLSession(configuration: .default, delegate: nil, delegateQueue: OperationQueue.main)
-        let task: URLSessionDataTask = session.dataTask(with: request) { (data: Data?, response: URLResponse?, error: Error?) in
+        let task: URLSessionDataTask = session.dataTask(with: myRequest) { (data: Data?, response: URLResponse?, error: Error?) in
 
             // ... Use the new data to update the data source ...
 
             // Reload the tableView now that there is new data
-            myTableView.reloadData()
+            self.tableView.reloadData()
 
             // Tell the refreshControl to stop spinning
             refreshControl.endRefreshing()
@@ -2366,7 +2366,7 @@ func loadMoreData() {
         // ... Use the new data to update the data source ...
 			
         // Reload the tableView now that there is new data
-        self.myTableView.reloadData()
+        self.tableView.reloadData()
     })
     task.resume()
 }
@@ -2405,7 +2405,7 @@ func scrollViewDidScroll(_ scrollView: UIScrollView) {
     
     NSURLSession *session  = [NSURLSession sessionWithConfiguration:configuration delegate:nil delegateQueue:[NSOperationQueue mainQueue]];
    
-    NSURLSessionDataTask *task = [session dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *requestError) {
+    NSURLSessionDataTask *task = [session dataTaskWithRequest:myRequest completionHandler:^(NSData *data, NSURLResponse *response, NSError *requestError) {
         if (requestError != nil) {
             
         }
@@ -2701,7 +2701,7 @@ func loadMoreData() {
         // ... Use the new data to update the data source ...
 
         // Reload the tableView now that there is new data
-        self.myTableView.reloadData()
+        self.tableView.reloadData()
     })
     task.resume()
 
@@ -2717,7 +2717,7 @@ func loadMoreData() {
     NSURLSessionConfiguration *configuration = [NSURLSessionConfiguration defaultSessionConfiguration];
     NSURLSession *session  = [NSURLSession sessionWithConfiguration:configuration delegate:nil delegateQueue:[NSOperationQueue mainQueue]];
    
-    NSURLSessionDataTask *task = [session dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *requestError) {
+    NSURLSessionDataTask *task = [session dataTaskWithRequest:myRequest completionHandler:^(NSData *data, NSURLResponse *response, NSError *requestError) {
         if (requestError != nil) {
             
         }
