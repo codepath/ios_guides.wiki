@@ -161,7 +161,7 @@ class MyFadeTransition: UIPercentDrivenInteractiveTransition, UIViewControllerAn
 
 If the user completed more than 50% of the gesture, we call `finish()` to finish the transition. If the user swiped less, we decide they've abandoned the transition, and call `cancel()`.
 
-Notice that the value is clamped so that it never reaches 1. If the transition ends on 1, the framework has been shown to show an animation glitch.
+Notice that the value is clamped so that it never reaches 1. If the transition ends on 1, the framework has been known to show an animation glitch.
 
 ### Further Reading
 * [View Controller Transitions](https://www.objc.io/issues/5-ios7/view-controller-transitions)

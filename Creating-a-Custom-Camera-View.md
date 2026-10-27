@@ -220,7 +220,7 @@ dispatch_async(dispatch_get_main_queue(), ^{
 });
 ```
 ### Step 14: Taking the picture
-Let's create an IBAction of the `Take photo Button` and capture a JPEG by calling our instance of `AVCapturePhotoOutput` or `stillImageOut` the method `func capturePhoto(with:, delegate:)` or `-capturePhotoWithSettings:delegate:`.  This method requires us to provide it with a setting and a delegate to deliver the capturedPhoto to.  This delegate will be this ViewController so we also need to conform to the protocol `AVCapturePhotoCaptureDelegate`
+Let's create an IBAction of the `Take photo Button` and capture a JPEG by calling `capturePhoto(with:delegate:)` (Objective-C: `-capturePhotoWithSettings:delegate:`) on our `AVCapturePhotoOutput` instance, `stillImageOutput`.  This method requires us to provide it with settings and a delegate to deliver the captured photo to.  This delegate will be this ViewController, so we also need to conform to the protocol `AVCapturePhotoCaptureDelegate`.
 ```swift
 class CameraViewControllerSwift: UIViewController, AVCapturePhotoCaptureDelegate {
     ....
