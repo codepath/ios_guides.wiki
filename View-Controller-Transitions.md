@@ -67,13 +67,13 @@ class SimpleAnimationController: NSObject, UIViewControllerAnimatedTransitioning
 }
 ```
 
-To wire this up to your view controller:
+To wire this up to your view controller, set the navigation controller's delegate in `viewDidLoad()`, as Apple's [CustomTransitions sample](https://developer.apple.com/library/archive/samplecode/CustomTransitions/Listings/CustomTransitions_Checkerboard_AAPLCheckerboardFirstViewController_m.html) does. Avoid `awakeFromNib()`: it is only sent to objects loaded from a nib or storyboard, and it can run before the view controller is embedded in a navigation controller, when [`navigationController`](https://developer.apple.com/documentation/uikit/uiviewcontroller/navigationcontroller) is still `nil`.
 
 ```swift
 class MyViewController: UIViewController, UINavigationControllerDelegate {
 
-    override func awakeFromNib() {
-        super.awakeFromNib()
+    override func viewDidLoad() {
+        super.viewDidLoad()
         self.navigationController?.delegate = self
     }
 

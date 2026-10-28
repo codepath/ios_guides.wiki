@@ -9,7 +9,7 @@ Open [App Store Connect](https://appstoreconnect.apple.com) and log in with your
 Note that the SKU is a unique ID you give the app for internal tracking; customers never see it. It can contain letters, numbers, hyphens, periods, and underscores (but can't start with a hyphen, period, or underscore), and it can't be changed after the app record is created, so pick a value meaningful to your organization.
 
 ### Step 2: Find your Bundle ID and Version number
-Also,  your Bundle ID + Bundle Suffix must be unique and match the bundle ID in Xcode and your version number must also match the one in Xcode. You can check the bundle ID and version of your App by clicking on your project in the far left Project Navigator window as shown here:
+Also, your Bundle ID + Bundle Suffix must be unique and match the bundle ID in Xcode and your version number must also match the one in Xcode. You can check the bundle ID and version of your App by clicking on your project in the far left Project Navigator window as shown here:
 
 ![Check bundle ID and version|700](https://i.imgur.com/bTMLewo.gif)
 
@@ -22,6 +22,8 @@ Since Xcode 14, you can supply a single 1024x1024 image that is automatically re
 
 ### Step 4: Archive and Upload
 We need to archive the app, validate it, and then upload it so that a build of it will show up in App Store Connect. In the Scheme toolbar menu, choose a scheme and a run destination to build for. (In Xcode 15 and later even a simulator run destination works — the archive is built with all the CPU architectures for that class of device; earlier Xcode versions require a device run destination.) Then choose the Product > Archive menu option, which builds the app and shows the archive in the Archives organizer (also reachable via Window > Organizer). To confirm your app is ready to submit without submitting it yet, select the archive and click **Validate App** — Xcode performs a limited, automated initial validation and provides feedback. Once validation passes, select the archive and click **Distribute App**, then pick a distribution option: **TestFlight & App Store** uses the recommended settings to distribute through TestFlight and submit to the App Store, while **TestFlight Internal Only** restricts the build to your team and prevents it from being submitted to the App Store. (If validation reports errors, fix them and validate again before distributing.)
+
+> **Note:** App Store Connect only accepts uploads built with a recent SDK, and Apple raises the minimum periodically. Per Apple's [submission requirements](https://developer.apple.com/app-store/submitting/), starting April 2027 iOS and iPadOS apps must be built with the iOS & iPadOS 27 SDK or later (included with Xcode 27) and target iOS 15 or later. Check that page for the requirements in effect when you upload.
 
 ![Archive and Submit|700](https://i.imgur.com/LAce2LX.gif)
 
