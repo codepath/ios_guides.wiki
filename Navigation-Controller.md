@@ -974,7 +974,7 @@ class NameController: UIViewController {
     UILabel *titleLabel = [UILabel new];
     
     NSShadow *shadow = [NSShadow new];
-    shadow.shadowColor = [[UIColor grayColor] colorWithAlphaComponent:0.5];
+    shadow.shadowColor = [[UIColor redColor] colorWithAlphaComponent:0.5];
     shadow.shadowOffset = CGSizeMake(2, 2);
     shadow.shadowBlurRadius = 4;
     
