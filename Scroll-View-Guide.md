@@ -62,6 +62,20 @@ class ViewController: UIViewController {
 @end
 ```
 
+**Note:** `viewDidLoad()` runs after the view controller loads its views
+into memory, before its view is added to the view hierarchy and laid out, so
+`scrollView.bounds` read there may not match the scroll view's final
+on-screen size.  Apple's documentation for
+[`viewIsAppearing(_:)`](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewisappearing(_:))
+(iOS 13+, Objective-C `viewIsAppearing:`) states that by the time it is
+called the view has accurate geometry, which is not yet true in
+`viewWillAppear(_:)`.  When your content size depends on the scroll
+view's size on the current device, compute `contentSize` and subview
+frames in `viewIsAppearing(_:)` instead.  The system calls that method
+each time the view appears, so create subviews once (for example, in
+`viewDidLoad()`) and only update their sizes there.  The examples in this
+guide keep all setup in `viewDidLoad()` for brevity.
+
 ### Step 3. Add content subviews
 What is shown in the scrollable content area of a scroll view is
 determined by its subviews.  The frame of each subview is relative to

@@ -132,6 +132,8 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 		return YES;
 	}
+
+	@end
 	```
 
 🎊 **Congrats!** You have successfully finished setting up your own parse server and connected it to your iOS App! The rest of the tutorials are optional.

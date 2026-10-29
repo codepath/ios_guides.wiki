@@ -917,6 +917,8 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
                                           NSShadowAttributeName : shadow};
 
 }
+
+@end
 ```
 
 <a href="https://imgur.com/AJjy8Nq"><img src="https://i.imgur.com/AJjy8Nq.gif" title="source: imgur.com" /></a>
@@ -988,6 +990,8 @@ class NameController: UIViewController {
     self.navigationItem.titleView = titleLabel;
 
 }
+
+@end
 ```
 <a href="https://imgur.com/BYV6p9s"><img src="https://i.imgur.com/BYV6p9s.gif" title="source: imgur.com" /></a>
 
@@ -1043,6 +1047,8 @@ class NameController: UIViewController {
     self.navigationItem.rightBarButtonItems = @[saveButton, segmentedButton];
     self.navigationItem.leftBarButtonItem = dummyButton;
 }
+
+@end
 ```
 <a href="https://imgur.com/FptSf6y"><img src="https://i.imgur.com/FptSf6yl.png" title="source: imgur.com" /></a>
 
@@ -1092,6 +1098,8 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
     ...
     self.navigationItem.backBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Cancel" style:UIBarButtonItemStylePlain target:nil action:nil];
 }
+
+@end
 ```
 <a href="https://imgur.com/W4XwDwF"><img src="https://i.imgur.com/W4XwDwF.gif" title="source: imgur.com" /></a>
 
