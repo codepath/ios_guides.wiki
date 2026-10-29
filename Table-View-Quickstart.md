@@ -1,6 +1,6 @@
 ## Overview
 [Table views][uitableview] are used to display grouped lists of
-*cells*.  Here are some example of table views:
+*cells*.  Here are some examples of table views:
 
 [uitableview]: https://developer.apple.com/documentation/uikit/uitableview
 
@@ -220,6 +220,7 @@ NSArray *data;
     return data.count;
 }
 
+@end
 ```
 
 ## Table view usage

@@ -14,7 +14,7 @@ Xcode's segue inspector lets us pick from the four built-in modal transitions de
 
 ### Step 3: Define the Transition Variable.  
 
-Define a "global" variable for the custom transition *above* the viewDidLoad method. It will be of type, ``FadeTransition``.  
+Define a "global" variable for the custom transition *above* the viewDidLoad method. It will be of type ``FadeTransition``.  
 
 ```swift
 var fadeTransition: FadeTransition!

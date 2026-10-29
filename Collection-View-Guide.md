@@ -139,6 +139,8 @@ class ViewController: UIViewController, UICollectionViewDataSource {
 - (NSInteger)collectionView:(nonnull UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
     <#code#>
 }
+
+@end
 ```
 
 A common way to organize these methods is to move them into an [extension](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols#Adding-Protocol-Conformance-with-an-Extension) that adopts the `UICollectionViewDataSource` protocol. If you take this approach, declare the conformance on the extension only — remove `UICollectionViewDataSource` and the method stubs from the class declaration shown above. Implement the `collectionView(_:numberOfItemsInSection:)` and `collectionView(_:cellForItemAt:)` methods.
