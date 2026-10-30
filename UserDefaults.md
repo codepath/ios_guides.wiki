@@ -69,7 +69,7 @@ let boolValue = defaults.bool(forKey: "myBool")
 let dataValue = defaults.data(forKey: "myData")
 ```
 ```objc
-// Get a string value and provide a default string in the case the string is nil.
+// Get a string value (nil if the key isn't present).
 NSString *stringValue = [defaults stringForKey:@"myString"];
 // Get an Integer value.
 NSInteger intValue = [defaults integerForKey:@"myInt"];

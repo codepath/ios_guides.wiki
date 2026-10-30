@@ -31,8 +31,8 @@
 - When this method gets called, the view of the view controller has been created and you are sure that all the outlets are in place.
 - Application : 
     - It is common to use this method to populate the user interface of the view controller with data before the user sees it.
-    - It is also a good place where to start some background activity where you need to have the user interface in place at the end.
-    - A common case are network calls that you need to do only once when the screen is loaded.
+    - It is also a good place to start some background activity where you need to have the user interface in place at the end.
+    - A common case is network calls that you need to do only once when the screen is loaded.
     - Good place to init and setup objects used in the viewController.
 
 - viewDidLoad V/S viewDidAppear : 
@@ -49,15 +49,18 @@
 - Application : 
     - Usually you use this method to update the user interface with data that might have changed while the view controller was not on the screen.
     - You can also prepare the interface for animations you want to trigger when the view controller appears.
-- viewDidLoad V/S viewDidAppear : 
+- viewDidLoad V/S viewWillAppear : 
     - Code you need to execute only once should go into an initializer or viewDidLoad().
-    - In this step the view has bounds defined but the orientation is not applied
+    - In this step the view has not been added to the view hierarchy yet, and its trait collection and geometry (size, safe area, and so forth) are not up to date.
+- viewWillAppear V/S viewIsAppearing :
+    - If an update depends on the view's traits or geometry, override [`viewIsAppearing(_:)`](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewisappearing(_:)) (available on iOS 13 and later) instead. The system calls it once per appearance, after `viewWillAppear(_:)`, when the view has been added to the hierarchy and laid out by its superview. Both callbacks run in the same `CATransaction`, so changes made in either become visible to the user at the same time.
+    - Keep using `viewWillAppear(_:)` when you need the transition coordinator to add alongside animations, or for balanced work that doesn't depend on the view's traits, hierarchy, or geometry (for example, registering for notifications here and unregistering in `viewDidDisappear(_:)`).
 
 
 
 **viewWillLayoutSubviews()**
 - Called to notify the view controller that its view is about to layout its subviews.
-- This method is called every time the frame changes like for example when rotate or it’s marked as needing layout. It’s the first step where the view bounds are final.
+- This method is called every time the frame changes (for example, on rotation) or the view is marked as needing layout. It can run multiple times during an appearance transition, or at any time while the view is visible, so keep the work here cheap and repeatable.
 - If you are not using autoresizing masks or constraints and the view size changes you probably want to update the subviews here.
 
 **viewDidLayoutSubviews()** 
