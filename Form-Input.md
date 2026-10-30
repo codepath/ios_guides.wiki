@@ -2,15 +2,15 @@
 
 This guide covers how to handle basic form input in iOS.
 
-Unlike [HTML forms][formaction], in iOS there is no standard [form
+Unlike [HTML forms][htmlforms], in iOS there is no standard [form
 submission action][formaction].  This means that it is up to you to
 define _when_ a form's contents should be processed.  It also means that
 you are responsible for _how_ to translate a form's state into
 meaningful information for the application's
 [models](Application-Architecture#models), and vice versa.
 
-[htmlforms]: http://www.w3.org/TR/html4/interact/forms.html
-[formaction]: http://www.w3.org/TR/html4/interact/forms.html#adef-action
+[htmlforms]: https://www.w3.org/TR/html4/interact/forms.html
+[formaction]: https://www.w3.org/TR/html4/interact/forms.html#adef-action
 
 > **Note:** This guide covers UIKit form input built on table views. For a new settings or preferences screen, consider SwiftUI's [`Form`](https://developer.apple.com/documentation/swiftui/form) (iOS 13+), which handles the cell-reuse and state-tracking concerns below for you. You can present a SwiftUI form from an existing UIKit app by wrapping it in a [`UIHostingController`](https://developer.apple.com/documentation/swiftui/uihostingcontroller). The UIKit techniques below remain the right tool inside existing UIKit codebases.
 
@@ -194,7 +194,7 @@ class ViewController: UIViewController {
 ```
 
 ## Dynamic Forms
-Static cells are quite limited because single `UITableView` has to
+Static cells are quite limited because a single `UITableView` has to
 contain either _all static cells_ or have _all_ of its content be
 provided dynamically.  For example it would not be possible to use
 static cells if the number of rows in _any_ section of your table was
@@ -208,7 +208,7 @@ There are a few additional challenges to overcome when working with form
 inputs in a table with dynamic content:
 
 1.  Since the cells are dynamically allocated, _inside your view
-    controller_ there is no way to obtain `@IBOutlets` to an form input
+    controller_ there is no way to obtain `@IBOutlets` to a form input
 inside a specific cell.  You must arrange a way for the cells to read
 the state of its own form inputs and for the view controller to get this
 information from the cell.
@@ -241,7 +241,7 @@ preferences page example from [above](#example-basic-preferences-page)
 to use dynamically created cells based on [prototype
 cells](Table-View-Guide#using-prototype-cells) instead of static cells.
 
-As before we have a main `ViewController` displays the current
+As before we have a main `ViewController` that displays the current
 preferences and has an "Edit Preferences" button that does a modal segue
 to our `PreferencesViewController`.  The `ViewController` class also
 contains `@IBActions` for unwind segues that happen when the user either
@@ -263,7 +263,7 @@ properties `tableStructure` and `prefValues` to keep track of this
 state.
 
 We write logic to convert a `Preferences` object into our `prefValues`.
-This allow us to update the `prefValues` to store the state of table as
+This allows us to update the `prefValues` to store the state of the table as
 we are editing without modifying the original `Preferences` object that
 is passed in.  Likewise we have a procedure to obtain a new `Preferences`
 object from the `prefValues`.  This allows the rest of the application

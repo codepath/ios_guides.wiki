@@ -7,7 +7,7 @@ This mechanism is called NSNotifications. It is commonly used for system events 
 
 ### Step 1: Register for the keyboard events
 
-Within the `init` or `viewDidLoad` methods, register for the keyboard-will-show and keyboard-will-hide notifications. The closure passed to each registration runs when that notification fires.  
+Within the `init` or `viewDidLoad` methods, register for the keyboard-will-show and keyboard-will-hide notifications. The closure passed to each registration runs when that notification fires. These closures are escaping, so Swift requires you to write `self.` explicitly when you use the view controller's properties inside them (as in Steps 6 and 7 below).  
 
 ```swift
 NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: OperationQueue.main) { (notification: Notification) in
@@ -61,7 +61,7 @@ offset = -50
 Inside the keyboard-will-show closure from Step 1, offset the y position of the fieldSuperview using your `offset` value.
 
 ```swift
-fieldSuperview.frame.origin.y = initialY + offset
+self.fieldSuperview.frame.origin.y = self.initialY + self.offset
 ```
 
 NOTE: In this example, we are offsetting our views by an arbitrary amount. Sometimes you will want to offset your views based on the actual dimensions of the keyboard. In that case, you can get the frame of the keyboard, (a CGRect), like this...
@@ -78,7 +78,7 @@ Note: If your keyboard does not show when you click within the text field, go to
 Now we will simply move the UITextField back to its original y position when the keyboard is hidden. Do this inside the keyboard-will-hide closure from Step 1.
 
 ```swift
-fieldSuperview.frame.origin.y = initialY 
+self.fieldSuperview.frame.origin.y = self.initialY
 ```
 
 ### Step 8: Hide the Keyboard When Tapping Outside the TextField

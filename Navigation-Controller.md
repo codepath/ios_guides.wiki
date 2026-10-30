@@ -972,7 +972,7 @@ class NameController: UIViewController {
 
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Save"
                                                                               style:UIBarButtonItemStylePlain
-                                                                             target:self action:@selector(saveButtonTapped:)];
+                                                                             target:self action:@selector(saveButtonTapped)];
     UILabel *titleLabel = [UILabel new];
     
     NSShadow *shadow = [NSShadow new];
@@ -1036,7 +1036,7 @@ class NameController: UIViewController {
     ...
     UIBarButtonItem *saveButton = [[UIBarButtonItem alloc] initWithTitle:@"Save"
                                                                               style:UIBarButtonItemStylePlain
-                                                                             target:self action:@selector(saveButtonTapped:)];
+                                                                             target:self action:@selector(saveButtonTapped)];
     
     UISegmentedControl *segmentedControl = [[UISegmentedControl alloc] initWithItems:@[@"Foo", @"Bar"]];
     [segmentedControl sizeToFit];

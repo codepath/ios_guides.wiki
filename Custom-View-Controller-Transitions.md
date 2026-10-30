@@ -124,10 +124,10 @@ func interactionControllerForPresentation(using animator: UIViewControllerAnimat
 
 ### Step 3: Add your gesture code
 
-This will make your interaction transition interactive based on the user's actions. Here we are using a pinchGestureRecognizer. You can use other gestures too.
+This will make your interaction transition interactive based on the user's actions. Here we are using a pinch gesture recognizer created with `UIPinchGestureRecognizer(target: self, action: #selector(onPinch(sender:)))` and added to the view. You can use other gestures too. The handler is marked `@objc` because Swift 4 and later no longer infer `@objc` for methods of `NSObject` subclasses, and `#selector` can only refer to `@objc` methods.
 
 ```swift
-func onPinch(sender: UIPinchGestureRecognizer) {
+@objc func onPinch(sender: UIPinchGestureRecognizer) {
     let scale = sender.scale
     let velocity = sender.velocity
     if (sender.state == .began) {

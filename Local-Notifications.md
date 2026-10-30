@@ -9,14 +9,15 @@ Add `import UserNotifications` to any file that schedules or handles notificatio
 ```swift
 import UserNotifications
 
-// From iOS 15, requestAuthorization supports async/await:
+// From iOS 13 (Swift concurrency back-deploys there with Xcode 13.2 and later),
+// requestAuthorization can be called with async/await:
 func requestNotificationAuthorization() async throws -> Bool {
     let center = UNUserNotificationCenter.current()
     return try await center.requestAuthorization(options: [.alert, .sound, .badge])
 }
 ```
 
-If you need to support iOS 14 or earlier, or you are not in an async context, use the completion-handler form:
+If you need to support iOS 12 or earlier, or you are not in an async context, use the completion-handler form:
 
 ```swift
 UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
