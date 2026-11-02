@@ -7,17 +7,26 @@ This mechanism is called NSNotifications. It is commonly used for system events 
 
 ### Step 1: Register for the keyboard events
 
-Within the `init` or `viewDidLoad` methods, register for the keyboard-will-show and keyboard-will-hide notifications. The closure passed to each registration runs when that notification fires. These closures are escaping, so Swift requires you to write `self.` explicitly when you use the view controller's properties inside them (as in Steps 6 and 7 below).  
+Within the `viewDidLoad` method, register the view controller as an observer of the keyboard-will-show and keyboard-will-hide notifications. Each registration names a method on the view controller that runs when that notification fires.
 
 ```swift
-NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: OperationQueue.main) { (notification: Notification) in
-   // Any code you put in here will be called when the keyboard is about to display
+NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow(_:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+```
+
+Then add the two handler methods to the view controller. `#selector` can only refer to methods that are available to the Objective-C runtime, so mark each handler with `@objc`.
+
+```swift
+@objc func keyboardWillShow(_ notification: Notification) {
+    // Any code you put in here will be called when the keyboard is about to display
 }
 
-NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: OperationQueue.main) { (notification: Notification) in
-   // Any code you put in here will be called when the keyboard is about to hide
+@objc func keyboardWillHide(_ notification: Notification) {
+    // Any code you put in here will be called when the keyboard is about to hide
 }
 ```
+
+Because the observer is the view controller itself rather than a closure, there is no escaping closure capturing `self`. Apps that target iOS 9 or later don't need to unregister observers added this way. The system cleans them up automatically. (If you use the closure-based `addObserver(forName:object:queue:using:)` instead, you must keep the returned observer object and remove it yourself. If `self` stores that observer object, capture `self` weakly inside the closure to avoid a retain cycle.)
 
 ### Step 2: Add the Views You Want to Move When the Keyboard Appears.
 
@@ -58,10 +67,10 @@ offset = -50
 
 ![keyboardWillShow demo|150](https://i.imgur.com/MjPaRct.gif)
 
-Inside the keyboard-will-show closure from Step 1, offset the y position of the fieldSuperview using your `offset` value.
+Inside the `keyboardWillShow(_:)` method from Step 1, offset the y position of the fieldSuperview using your `offset` value.
 
 ```swift
-self.fieldSuperview.frame.origin.y = self.initialY + self.offset
+fieldSuperview.frame.origin.y = initialY + offset
 ```
 
 NOTE: In this example, we are offsetting our views by an arbitrary amount. Sometimes you will want to offset your views based on the actual dimensions of the keyboard. In that case, you can get the frame of the keyboard, (a CGRect), like this...
@@ -75,10 +84,10 @@ Note: If your keyboard does not show when you click within the text field, go to
 
 ### Step 7: Move View Back When Keyboard is Hidden
 
-Now we will simply move the UITextField back to its original y position when the keyboard is hidden. Do this inside the keyboard-will-hide closure from Step 1.
+Now we will simply move the UITextField back to its original y position when the keyboard is hidden. Do this inside the `keyboardWillHide(_:)` method from Step 1.
 
 ```swift
-self.fieldSuperview.frame.origin.y = self.initialY
+fieldSuperview.frame.origin.y = initialY
 ```
 
 ### Step 8: Hide the Keyboard When Tapping Outside the TextField
@@ -94,6 +103,6 @@ If you run the simulator now, you notice that when you click on the text field i
 ```swift
 view.endEditing(true)
 ```
-This dismisses the keyboard, which posts `UIResponder.keyboardWillHideNotification` and runs the keyboard-will-hide closure from Step 1.  
+This dismisses the keyboard, which posts `UIResponder.keyboardWillHideNotification` and calls the `keyboardWillHide(_:)` method from Step 1.  
   
 ![Add tap to hide keyboard gif](https://i.imgur.com/P3JrdNq.gif)  
