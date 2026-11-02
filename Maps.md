@@ -149,21 +149,20 @@ func addAnnotationAtCoordinate(coordinate: CLLocationCoordinate2D) {
 }
 
 // add an annotation with an address: String
+@available(iOS 26.0, *)
 func addAnnotationAtAddress(address: String, title: String) {
-    let geocoder = CLGeocoder()
-    geocoder.geocodeAddressString(address) { (placemarks, error) in
-        if let placemarks = placemarks {
-            if placemarks.count != 0 {
-                let coordinate = placemarks.first!.location!
-                let annotation = MKPointAnnotation()
-                annotation.coordinate = coordinate.coordinate
-                annotation.title = title
-                self.mapView.addAnnotation(annotation)
-            }
-        }
+    guard let request = MKGeocodingRequest(addressString: address) else { return }
+    request.getMapItems { mapItems, error in
+        guard let mapItem = mapItems?.first else { return }
+        let annotation = MKPointAnnotation()
+        annotation.coordinate = mapItem.location.coordinate
+        annotation.title = title
+        self.mapView.addAnnotation(annotation)
     }
 }
 ```
+
+> **Note:** `CLGeocoder` is deprecated as of iOS 26 in favor of MapKit's [`MKGeocodingRequest`](https://developer.apple.com/documentation/mapkit/mkgeocodingrequest), which the example above uses. Its completion handler runs on the main actor, and an async `mapItems` property is also available. If your deployment target is earlier than iOS 26, fall back to `CLGeocoder().geocodeAddressString(_:completionHandler:)` on those releases and read the coordinate from the first returned placemark's `location`.
 
 ### MKAnnotationView
 MKAnnotationView is used to create an annotation with a custom image.
