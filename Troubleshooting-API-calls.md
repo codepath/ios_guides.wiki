@@ -96,7 +96,7 @@ It is also often useful to monitor the network traffic to help diagnose these is
 1. Download a 30-day trial of [Charles Proxy](https://www.charlesproxy.com/download/).  There are versions available for Windows, macOS, and Linux.
 
 2. You will need to insert a special root certificate in order to inspect SSL traffic. 
-    a. If you are running an iOS simulator, run Charles Proxy and navigate to `Help` -> `SSL Proxying` -> `Install Charles Root Certificate on iOS Simulators`.    You will need to restart your app/simulator for this certificate to take effect.
+    a. If you are running an iOS simulator, run Charles Proxy and navigate to `Help` -> `SSL Proxying` -> `Install Charles Root Certificate in iOS Simulators`.    You will need to restart your app/simulator for this certificate to take effect.
     b. If you are not running an iOS simulator, skip this step for now.  You will be asked to install the SSL cert on the phone later.
 
      <img src="https://imgur.com/Ac5QR0x.png"/>
@@ -129,7 +129,7 @@ You can either uncheck the `Enable macOS proxy` as shown in step 4 or follow the
 
    Enter the IP address of your computer running Charles in the Server field, and the port Charles is running on in the Port field (usually 8888). Leave Authentication set to Off.
 
-2. If you are on an iOS device, open Safari and go to [http://www.charlesproxy.com/getssl](http://www.charlesproxy.com/getssl).  If you are using the simulator, the certificate should already be installed if you followed the previous steps.
+2. If you are on an iOS device, open Safari and go to [https://chls.pro/ssl](https://chls.pro/ssl); Safari will prompt you to install the Charles SSL certificate.  If you are using the simulator, the certificate should already be installed if you followed the previous steps.
   
 3. Connect to any web site.  You need to go back to the PC to grant authorization for the device to connect:
 

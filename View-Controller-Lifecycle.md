@@ -53,10 +53,20 @@
     - Code you need to execute only once should go into an initializer or viewDidLoad().
     - In this step the view has not been added to the view hierarchy yet, and its trait collection and geometry (size, safe area, and so forth) are not up to date.
 - viewWillAppear V/S viewIsAppearing :
-    - If an update depends on the view's traits or geometry, override [`viewIsAppearing(_:)`](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewisappearing(_:)) (available on iOS 13 and later) instead. The system calls it once per appearance, after `viewWillAppear(_:)`, when the view has been added to the hierarchy and laid out by its superview. Both callbacks run in the same `CATransaction`, so changes made in either become visible to the user at the same time.
+    - If an update depends on the view's traits or geometry, use `viewIsAppearing(_:)` (below) instead.
     - Keep using `viewWillAppear(_:)` when you need the transition coordinator to add alongside animations, or for balanced work that doesn't depend on the view's traits, hierarchy, or geometry (for example, registering for notifications here and unregistering in `viewDidDisappear(_:)`).
 
+**viewIsAppearing(_:)**
 
+- Apple introduced this callback at [WWDC23](https://developer.apple.com/videos/play/wwdc2023/10055/) and it back-deploys to iOS 13; see Apple's [`viewIsAppearing(_:)`](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewisappearing(_:)) reference. The diagram at the top of this page predates it, so it is missing there; it belongs between `viewWillAppear(_:)` and `viewDidAppear(_:)`.
+- The system calls it once per appearance, after `viewWillAppear(_:)` and after the view has been added to the view hierarchy and laid out by its superview. By then the view controller and its view have updated trait collections and the view has accurate geometry.
+- Application :
+    - Configure or update views based on the trait collection of the view or view controller.
+    - Do work that depends on the view's size, such as programmatically scrolling a table or collection view so the selected cell is visible when the view appears.
+- Things to take care of :
+    - Call `super` in your override.
+    - Both `viewWillAppear(_:)` and `viewIsAppearing(_:)` run in the same `CATransaction`, so changes made in either become visible to the user at the same time.
+    - Unlike `viewWillLayoutSubviews()` and `viewDidLayoutSubviews()`, which can run many times, `viewIsAppearing(_:)` runs only once per appearance transition, even if the view doesn't need layout when it appears.
 
 **viewWillLayoutSubviews()**
 - Called to notify the view controller that its view is about to layout its subviews.

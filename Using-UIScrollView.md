@@ -1,10 +1,10 @@
 
-UIScrollView can be used with or without Auto Layout and you set it up differently depending on whether Auto Layout is enabled. This covers how to set up UIScrollView when Auto Layout is disabled.
+UIScrollView can be used with or without Auto Layout, and you set it up differently in each case. This guide covers frame-based setup, where you set the scroll view's `contentSize` yourself in code. If you lay out the scroll view's content with Auto Layout constraints instead, constrain the content to the scroll view's [`contentLayoutGuide`](https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide) (iOS 11+), the layout guide Apple provides for constraints related to the scroll view's content area.
 
 Note:
 
 - Try enabling the bounces vertically checkbox to allow for vertical bouncing even when the scrolling is at the edge of the content.
-- Try checking the "paging" property. If paging is on, the scroll view will act like the Photos app and snap to a grid.
+- Try checking the "paging" property. If paging is on, the scroll view stops on multiples of its own bounds when the user scrolls, so it moves one full "page" at a time, like swiping between photos in the Photos app.
 
 ### Step 1: Create an outlet for the Scroll View
 

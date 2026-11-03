@@ -124,14 +124,14 @@ Check out this [**stackoverflow**](https://stackoverflow.com/questions/64901180/
     pod install --verbose
     ```
 
-- CocoaPods currently forks the [spec repo](https://github.com/cocoapods/specs).  If the pod install fails, you may need to update your current specs:
+- CocoaPods resolves pods against a locally cached copy of the [spec repo](https://github.com/cocoapods/specs) index, which it reads from a CDN by default [since CocoaPods 1.8](https://blog.cocoapods.org/CocoaPods-1.8.0-beta/). If the pod install fails because it can't find a pod or version, update your local specs (or run `pod install --repo-update`, which runs `pod repo update` before installing):
 
     ```bash
     pod repo update
     ``` 
 
 ### Open the Xcode workspace
-   - Close the project (`MyApp.xcodeproject`) if you have it open and open the workspace (`MyApp.xcworkspace`).
+   - Close the project (`MyApp.xcodeproj`) if you have it open and open the workspace (`MyApp.xcworkspace`).
    - CocoaPods creates an additional project for all the dependencies so you need to **open the `.xcworkspace` from now on (which will contain your original project and the pods project).**:
 
      ```xml

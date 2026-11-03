@@ -6,12 +6,13 @@ While UIPageViewController comes with its own UIPageControl, it's often useful t
 - Add a UIScrollView to the storyboard.
 - Create an outlet from the Scroll View.
 - Add the `UIScrollViewDelegate` protocol to your ViewController. ![ScrollViewDelegate gif](https://i.imgur.com/m8OftbU.png)
-- Within the `viewDidLoad` method, set the scroll view delegate. Set the content size in `viewDidLayoutSubviews`, deriving it from the scroll view's own size so it is correct on every device — the scroll view's bounds are not final yet in `viewDidLoad`. Your content size will vary according to how big your scrollable area is; this example is three pages wide.
+- Within the `viewDidLoad` method, set the scroll view delegate and turn on paging with [`isPagingEnabled`](https://developer.apple.com/documentation/uikit/uiscrollview/ispagingenabled), so the scroll view stops on multiples of its own bounds and the page calculation in Step 3 lands on whole pages. Set the content size in `viewDidLayoutSubviews`, deriving it from the scroll view's own size so it is correct on every device — the scroll view's bounds are not final yet in `viewDidLoad`. Your content size will vary according to how big your scrollable area is; this example is three pages wide.
 
 ```swift
 override func viewDidLoad() {
     super.viewDidLoad()
     scrollView.delegate = self
+    scrollView.isPagingEnabled = true
 }
 
 override func viewDidLayoutSubviews() {
