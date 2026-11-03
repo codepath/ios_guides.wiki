@@ -46,7 +46,7 @@ CocoaPods uses a text file named `Podfile` to define your project's Pods. To add
 
 ### Step 3 - Add your Pods and install
 
-* `pod init` generates a `target 'YourAppName' do` … `end` block named after your app's Xcode target (with `use_frameworks!` already inside it). **Keep that block**: since CocoaPods 1.0, every Pod must be declared inside a target whose name matches the target in Xcode.
+* `pod init` generates a `target 'YourAppName' do` … `end` block named after your app's Xcode target (with `use_frameworks!` already inside it). **Keep that block**: since CocoaPods 1.0, each Xcode target that uses Pods must be declared explicitly in the Podfile with a `target` block whose name matches the target in Xcode. (Pods shared by several targets can also be declared once in an [`abstract_target`](https://guides.cocoapods.org/syntax/podfile.html#tab_abstract_target) and inherited by the targets nested inside it.)
 * Inside the target block, add a row for each Pod you're installing, then save
 
 ```ruby
