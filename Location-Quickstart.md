@@ -76,3 +76,5 @@ func locationManager(_ manager: CLLocationManager, didUpdateLocations locations:
 
 On projects whose deployment target is older than iOS 14, keep implementing the pre-iOS-14 `locationManager(_:didChangeAuthorization:)` callback and read `CLLocationManager.authorizationStatus()` as the type method.
 
+> **iOS 17 and later:** Core Location also offers [`CLLocationUpdate.liveUpdates(_:)`](https://developer.apple.com/documentation/corelocation/cllocationupdate/liveupdates(_:)), which returns [`CLLocationUpdate.Updates`](https://developer.apple.com/documentation/corelocation/cllocationupdate/updates), an asynchronous sequence of location updates that you iterate from an `async` context as an alternative to the delegate callbacks above. Each [`CLLocationUpdate`](https://developer.apple.com/documentation/corelocation/cllocationupdate) carries an optional `location` along with status properties such as `authorizationDenied`.
+

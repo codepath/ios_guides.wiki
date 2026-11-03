@@ -1,7 +1,7 @@
 ## Overview
 This guide covers 1) setting-up CocoaPods, and 2) adding and installing Pods into your Xcode project. By the end of it you'll be ready for guides on *actually using* the Pods you need. 
 
-> **New project?** Consider [Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) first — it ships with Xcode (supported for iOS since Xcode 11), needs no external install, and is Apple's recommended dependency manager for new projects. The [[CocoaPods]] guide compares it with CocoaPods.
+> **New project?** Consider [Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) first — it ships with Xcode (supported for iOS since Xcode 11), needs no external install, and is Apple's recommended dependency manager for new projects. The CocoaPods Trunk [permanently stops accepting new pods and versions on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/); existing builds keep working, but pods published through Trunk will receive no further updates. The [[CocoaPods]] guide compares SPM with CocoaPods.
 
 ### Necessary knowledge
 
@@ -31,7 +31,7 @@ sudo gem install cocoapods    # Install CocoaPods gem
 First you need to set your Terminal's Present Working Directory to the folder containing your Xcode Project.
 
 * Type the characters "`cd`" + *space*
-* Drag the folder containing your `.xcodeproject` file to your terminal, then hit your return key
+* Drag the folder containing your `.xcodeproj` file to your terminal, then hit your return key
 
 ![Watch the cd gif here](https://i.imgur.com/SJ6tkPv.gif)
 
@@ -46,18 +46,19 @@ CocoaPods uses a text file named `Podfile` to define your project's Pods. To add
 
 ### Step 3 - Add your Pods and install
 
-* First, you can delete everything in this file
-* Add `use_frameworks!`
-* Add a row for each Pod you're installing, then save
+* `pod init` generates a `target 'YourAppName' do` … `end` block named after your app's Xcode target (with `use_frameworks!` already inside it). **Keep that block**: since CocoaPods 1.0, every Pod must be declared inside a target whose name matches the target in Xcode.
+* Inside the target block, add a row for each Pod you're installing, then save
 
 ```ruby
-use_frameworks!
+target 'YourAppName' do
+  use_frameworks!
 
-pod 'MBProgressHUD'
-pod 'Alamofire', '~> 5.0'
+  pod 'MBProgressHUD'
+  pod 'Alamofire', '~> 5.0'
+end
 ```
 
-**Note: Your Pods will be different.** These are two examples.
+**Note: Your Pods and target name will be different.** These are two examples.
 
 * Next have CocoaPods install typing the following into terminal
 
@@ -73,7 +74,7 @@ pod install
 
 After your first `pod install`, CocoaPods will create a new `.xcworkspace` file for you, which includes your CocoaPods as well. **Only use your `.xcworkspace` from now on.**
 
-* Close your `.xcproject` file
+* Close your `.xcodeproj` file
 * Open your new `.xcworkspace` file, which you can find in your project's folder
 
 If you later need to change your `Podfile` to bring-in new Pods, simply run `pod install` again.

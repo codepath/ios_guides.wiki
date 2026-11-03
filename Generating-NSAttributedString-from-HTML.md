@@ -45,7 +45,7 @@ If `.characterEncoding` is omitted, the parser will try to detect the encoding f
 
 > Since OS X v10.4, `NSAttributedString` has used WebKit for all import (but not for export) of HTML documents. Because WebKit document loading is not thread safe, this has not been safe to use on background threads.
 
-In practice, that means **HTML parsing has to happen on the main thread.** Calling the initializer from a background queue will, at best, hop back to the main thread (stalling whatever you were trying to parallelize) and at worst surface as a crash or `NSInternalInconsistencyException` if the main thread is blocked.
+In practice, that means **HTML parsing has to happen on the main thread.** Apple's current [`init(data:options:documentAttributes:)`](https://developer.apple.com/documentation/foundation/nsattributedstring/init(data:options:documentattributes:)) reference says that when called from a background thread with the HTML document type, the method tries to synchronize with the main thread, fails, and times out. Even on the main thread the call can time out if the HTML references external resources (such as remote images or stylesheets), so keep the input self-contained.
 
 Do this:
 
