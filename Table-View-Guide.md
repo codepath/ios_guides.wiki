@@ -2406,14 +2406,14 @@ func scrollViewDidScroll(_ scrollView: UIScrollView) {
     NSURLSession *session  = [NSURLSession sessionWithConfiguration:configuration delegate:nil delegateQueue:[NSOperationQueue mainQueue]];
    
     NSURLSessionDataTask *task = [session dataTaskWithRequest:myRequest completionHandler:^(NSData *data, NSURLResponse *response, NSError *requestError) {
+        // Update flag, whether or not the request succeeded
+        self.isMoreDataLoading = false;
+
         if (requestError != nil) {
-            
+            // ... Handle the error ...
         }
         else
         {
-            // Update flag
-            self.isMoreDataLoading = false;
-            
             // ... Use the new data to update the data source ...
             
             // Reload the tableView now that there is new data
@@ -2718,17 +2718,15 @@ func loadMoreData() {
     NSURLSession *session  = [NSURLSession sessionWithConfiguration:configuration delegate:nil delegateQueue:[NSOperationQueue mainQueue]];
    
     NSURLSessionDataTask *task = [session dataTaskWithRequest:myRequest completionHandler:^(NSData *data, NSURLResponse *response, NSError *requestError) {
+        // Update flag and stop the loading indicator, whether or not the request succeeded
+        self.isMoreDataLoading = false;
+        [loadingMoreView stopAnimating];
+
         if (requestError != nil) {
-            
+            // ... Handle the error ...
         }
         else
         {
-            // Update flag
-            self.isMoreDataLoading = false;
-
-            // Stop the loading indicator
-            [loadingMoreView stopAnimating];
-            
             // ... Use the new data to update the data source ...
             
             // Reload the tableView now that there is new data
@@ -2752,10 +2750,186 @@ Infinite Scroll can also be implemented with the following cocoapod: [SVPullToRe
 
 ### Common Gotchas
 
-To be added...
+* **More data stops loading after one failed request?** Reset `isMoreDataLoading` (and stop the loading indicator) on every completion path, including errors. While the flag stays `true`, the `if (!isMoreDataLoading)` check in `scrollViewDidScroll` skips the request, so the user can never load another page.
+
+* **Duplicate requests or repeated pages?** UIKit calls [`scrollViewDidScroll`][scrollviewdidscrolllink] whenever the user scrolls the content, not once per drag. Set `isMoreDataLoading = true` before you start the request and leave it set until the response comes back.
+
+* **Table updates appear late or in the wrong order?** Use UIKit classes, including your table view, only from the main thread ([UIKit][uikitmainthread] documents this requirement). The examples above pass `OperationQueue.main` as the session's [`delegateQueue`][urlsessiondelegatequeue], which is the queue that runs the session's completion handlers. If you pass `nil` instead, the session creates its own serial queue, so dispatch back to the main queue (`DispatchQueue.main.async { ... }`) before you update the data source and call `reloadData()`.
+
+* **"Method does not override any method from its superclass" in the `willDisplay` example?** That snippet assumes a `UITableViewController` subclass. In a `UIViewController` that adopts `UITableViewDelegate`, remove the `override` keyword and make sure `tableView.delegate` is set (see [`UITableView` vs `UITableViewController`](#uitableview-vs-uitableviewcontroller)).
+
+[uikitmainthread]: https://developer.apple.com/documentation/uikit
+[urlsessiondelegatequeue]: https://developer.apple.com/documentation/foundation/urlsession/init(configuration:delegate:delegatequeue:)
 
 ## Editing mode
-_to be completed..._
+
+In editing mode, each table view cell can show a deletion or insertion control on its left side and a reordering control on its right side. You switch a table view into and out of editing mode by calling [`setEditing(_:animated:)`][tableviewsetediting]. Users can also delete a single row without entering editing mode by swiping across it. The sections below cover the edit button, deleting and reordering rows, and custom swipe actions.
+
+[tableviewsetediting]: https://developer.apple.com/documentation/uikit/uitableview/setediting(_:animated:)
+
+### Turning editing mode on and off
+
+Every view controller has an [`editButtonItem`][editbuttonitem], a bar button that toggles between **Edit** and **Done**. Its default action calls the view controller's [`setEditing(_:animated:)`][viewcontrollersetediting] method.
+
+* A [`UITableViewController`][uitableviewcontroller] already implements `setEditing(_:animated:)` and toggles its table view's editing mode for you, so you only need to put `editButtonItem` in the navigation bar.
+* A plain `UIViewController` that contains a table view must override `setEditing(_:animated:)`, call `super` first, and then pass the change to the table view.
+
+The examples in this section extend the city list from [Your first `UITableView`](#your-first-uitableview). Because rows will be removed and moved, `data` must be mutable, and the view controller must also be the table view's `delegate` (add `UITableViewDelegate` to its protocol list). The edit button appears only if the view controller is embedded in a [[navigation controller|Navigation-Controller]].
+
+```swift
+class ViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
+    @IBOutlet weak var tableView: UITableView!
+
+    // `var` instead of `let`, so that rows can be deleted and moved
+    var data = ["New York, NY", "Los Angeles, CA", "Chicago, IL", "Houston, TX",
+        "Philadelphia, PA", "Phoenix, AZ", "San Diego, CA", "San Antonio, TX"]
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        tableView.dataSource = self
+        tableView.delegate = self
+
+        // Shows an Edit button that changes to Done when tapped
+        navigationItem.rightBarButtonItem = editButtonItem
+    }
+
+    // The edit button calls this method, so pass the change on to the table view
+    override func setEditing(_ editing: Bool, animated: Bool) {
+        super.setEditing(editing, animated: animated)
+        tableView.setEditing(editing, animated: animated)
+    }
+
+    // ... tableView(_:numberOfRowsInSection:) and tableView(_:cellForRowAt:) as before ...
+}
+```
+```objc
+//  ViewController.m
+#import "ViewController.h"
+
+@implementation ViewController
+
+// Mutable, so that rows can be deleted and moved
+NSMutableArray *data;
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    data = [@[@"New York, NY", @"Los Angeles, CA", @"Chicago, IL", @"Houston, TX",
+              @"Philadelphia, PA", @"Phoenix, AZ", @"San Diego, CA", @"San Antonio, TX"] mutableCopy];
+    self.tableView.dataSource = self;
+    self.tableView.delegate = self;
+
+    // Shows an Edit button that changes to Done when tapped
+    self.navigationItem.rightBarButtonItem = self.editButtonItem;
+}
+
+// The edit button calls this method, so pass the change on to the table view
+- (void)setEditing:(BOOL)editing animated:(BOOL)animated {
+    [super setEditing:editing animated:animated];
+    [self.tableView setEditing:editing animated:animated];
+}
+
+// ... tableView:numberOfRowsInSection: and tableView:cellForRowAtIndexPath: as before ...
+
+@end
+```
+
+[editbuttonitem]: https://developer.apple.com/documentation/uikit/uiviewcontroller/editbuttonitem
+[viewcontrollersetediting]: https://developer.apple.com/documentation/uikit/uiviewcontroller/setediting(_:animated:)
+[uitableviewcontroller]: https://developer.apple.com/documentation/uikit/uitableviewcontroller
+
+### Deleting rows
+
+To support deletion, implement the data source method [`tableView(_:commit:forRowAt:)`][commitforrowat]. The table view calls it when the user taps a row's **Delete** button, either in editing mode or after swiping across the row. Implementing this method is also what turns on swipe-to-delete. In your implementation, remove the item from your data first and then call [`deleteRows(at:with:)`][deleterows] so the table view animates the row away. Apple's own examples follow this order.
+
+```swift
+func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+    if editingStyle == .delete {
+        // Update the data source first, then the table view
+        data.remove(at: indexPath.row)
+        tableView.deleteRows(at: [indexPath], with: .automatic)
+    }
+}
+```
+```objc
+- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (editingStyle == UITableViewCellEditingStyleDelete) {
+        // Update the data source first, then the table view
+        [data removeObjectAtIndex:indexPath.row];
+        [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationAutomatic];
+    }
+}
+```
+
+A few related rules:
+
+* If you don't implement [`tableView(_:editingStyleForRowAt:)`][editingstyleforrowat], editable rows get the `.delete` style.
+* To keep particular rows from being edited, implement [`tableView(_:canEditRowAt:)`][caneditrowat] and return `false` for them. If you don't implement it, every row is editable.
+* Don't call `setEditing(_:animated:)` from inside `tableView(_:commit:forRowAt:)`.
+
+[commitforrowat]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:commit:forrowat:)
+[deleterows]: https://developer.apple.com/documentation/uikit/uitableview/deleterows(at:with:)
+[editingstyleforrowat]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:editingstyleforrowat:)
+[caneditrowat]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:caneditrowat:)
+
+### Reordering rows
+
+The reordering control appears in editing mode only if you set each cell's [`showsReorderControl`][showsreordercontrol] property to `true` (in `tableView(_:cellForRowAt:)`) and implement the data source method [`tableView(_:moveRowAt:to:)`][moverowat]. The table view calls that method after the user drags a row into its new position. Your job there is to move the item to the matching position in your data.
+
+```swift
+func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
+    let movedItem = data.remove(at: sourceIndexPath.row)
+    data.insert(movedItem, at: destinationIndexPath.row)
+}
+```
+```objc
+- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
+    NSString *movedItem = data[sourceIndexPath.row];
+    [data removeObjectAtIndex:sourceIndexPath.row];
+    [data insertObject:movedItem atIndex:destinationIndexPath.row];
+}
+```
+
+To keep specific rows in place, implement `tableView(_:canMoveRowAt:)` and return `false` for them; those rows don't show the reordering control.
+
+[showsreordercontrol]: https://developer.apple.com/documentation/uikit/uitableviewcell/showsreordercontrol
+[moverowat]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:moverowat:to:)
+
+### Custom swipe actions
+
+To show your own buttons when the user swipes a row, implement the delegate method [`tableView(_:trailingSwipeActionsConfigurationForRowAt:)`][trailingswipeactions] (iOS 11 and later) for actions on the trailing edge, or `tableView(_:leadingSwipeActionsConfigurationForRowAt:)` for the leading edge. In a left-to-right language, the trailing edge is the right side of the row. Return a [`UISwipeActionsConfiguration`][uiswipeactionsconfiguration] built from one or more [`UIContextualAction`][uicontextualaction] objects, or return `nil` to show the default actions.
+
+Each action's handler receives a completion handler. Call it with `true` if you performed the action and `false` if you couldn't. Use the `.destructive` style for actions that delete data.
+
+```swift
+func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+    let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { action, sourceView, completionHandler in
+        self.data.remove(at: indexPath.row)
+        tableView.deleteRows(at: [indexPath], with: .automatic)
+        completionHandler(true)
+    }
+    return UISwipeActionsConfiguration(actions: [deleteAction])
+}
+```
+```objc
+- (UISwipeActionsConfiguration *)tableView:(UITableView *)tableView trailingSwipeActionsConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UIContextualAction *deleteAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive
+                                                                                title:@"Delete"
+                                                                              handler:^(UIContextualAction *action, __kindof UIView *sourceView, void (^completionHandler)(BOOL)) {
+        [data removeObjectAtIndex:indexPath.row];
+        [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationAutomatic];
+        completionHandler(YES);
+    }];
+    return [UISwipeActionsConfiguration configurationWithActions:@[deleteAction]];
+}
+```
+
+By default, a full swipe across the row performs the first action. Set the configuration's `performsFirstActionWithFullSwipe` property to `false` to turn that off.
+
+> **Note:** Older tutorials use `tableView(_:editActionsForRowAt:)` and `UITableViewRowAction`. Both have been deprecated since iOS 13. Use [`UIContextualAction`][uicontextualaction] and `UISwipeActionsConfiguration` instead.
+
+[trailingswipeactions]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:trailingswipeactionsconfigurationforrowat:)
+[uiswipeactionsconfiguration]: https://developer.apple.com/documentation/uikit/uiswipeactionsconfiguration
+[uicontextualaction]: https://developer.apple.com/documentation/uikit/uicontextualaction
 
 ## Common Questions
 
