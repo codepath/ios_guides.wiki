@@ -1,6 +1,6 @@
 Push/pop navigation is one of the common types of navigation in iPhone apps, and it is easy to set up. A navigation controller manages a stack of view controllers. It is always initialized with a view controller and view controllers can be pushed onto the stack or removed from the stack.
 
-Follow the steps below to set up a navigation controller using both Storyboard and programmatically.
+Follow the steps below to set up a navigation controller in Storyboard. To set one up programmatically, see [[Using navigation controllers without storyboards|Navigation-Controller#using-navigation-controllers-without-storyboards]].
 
 <img src="https://i.imgur.com/JBrxKdh.gif" height="568" width="320" />
 

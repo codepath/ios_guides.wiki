@@ -6,7 +6,7 @@ Often times, we want to create our own Navigation Bars in order to get the right
 
 ### Step 2: Add Nav Bar Image and Button in Storyboard
 
-- With the NavigationController selected, go to the *properties* pane and uncheck, "Show navigation bar".
+- With the NavigationController selected, go to the *properties* pane and uncheck "Show navigation bar".
 - Drag an ImageView containing your custom navigation bar image to the top of each ViewController.
 - Add a button on top of the "Back" part of the navigation bar image and delete the button text.
 ![Add Nav Bar](https://i.imgur.com/dUYB6yZ.gif)

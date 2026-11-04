@@ -21,6 +21,8 @@ Click on the segue in the Storyboard and open the Properties view to choose the 
 #### The Presentation and Transition properties
 The presentation style of a view controller governs its appearance onscreen. Full screen presentation style covers the entire screen. The Page Sheet and Form Sheet styles allow portions of the underlying view controller to show through.
 
+> **Note:** Since iOS 13, the default value of a view controller's [`modalPresentationStyle`](https://developer.apple.com/documentation/uikit/uiviewcontroller/modalpresentationstyle) is [`.automatic`](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/automatic), not full screen. For most view controllers UIKit maps it to Form Sheet on iOS 18 and later and to Page Sheet on earlier versions. In a compact-width, regular-height size class, [Form Sheet](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/formsheet) appears as a sheet with part of the background content visible near the top of the screen, so the presented view controller doesn't cover the whole screen. To cover the whole screen, set the presented view controller's `modalPresentationStyle` to [`.fullScreen`](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/fullscreen) (`UIModalPresentationFullScreen` in Objective-C) before presenting it.
+
 Below is an example of the built-in transition styles Cross Dissolve, Partial Curl, Flip Horizontal & Cover Vertical:
 
 | Cover Vertical  |  Partial Curl | Flip Horizontal  |  Cross Dissolve |  
@@ -35,7 +37,7 @@ Sometimes, you want the transition to happen, but it's not the result of a butto
 
 ![Name Segue|700](https://i.imgur.com/FcR9kUH.gif)
 
-Once, you've given the segue a unique name, you can invoke it in code, which will trigger the modal transition.
+Once you've given the segue a unique name, you can invoke it in code, which will trigger the modal transition.
 
 ```swift
 performSegue(withIdentifier: "firstSegue", sender: nil)
@@ -68,18 +70,18 @@ let userVC = mainStoryboard.instantiateViewController(withIdentifier: "userVC") 
 
 ```
 ```objc
-UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-WebViewController *webVC = [storyboard instantiateViewControllerWithIdentifier:@"WebVC"];
+UIStoryboard *mainStoryboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+UserViewController *userVC = [mainStoryboard instantiateViewControllerWithIdentifier:@"userVC"];
 ```
 
-Then, present the View Controller using the following API
+Then, present the View Controller using the following API:
 
 ```swift
 present(userVC, animated: true, completion: nil)
 
 ```
 ```objc
-[self presentViewController:webVC animated:YES completion:nil];
+[self presentViewController:userVC animated:YES completion:nil];
 ```
 ### Passing Data
 
