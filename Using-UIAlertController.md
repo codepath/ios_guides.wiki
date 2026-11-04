@@ -8,7 +8,7 @@ The alert style presents modally in the center of their presenting view controll
 
 ### Step 1: Create the UIAlertController
 
-Create the alert controller as below, setting preferredStyle to Alert
+Create the alert controller as below, setting `preferredStyle` to `.alert`:
 
 ```swift
 let alertController = UIAlertController(title: "Title", message: "Message", preferredStyle: .alert)
@@ -105,7 +105,7 @@ for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
                                                      }];
 ```
 
-## Using Action Sheets style
+## Using Action Sheet style
 
 The action sheet style anchors the view to the bottom of the presenting view controller.
 
@@ -113,7 +113,7 @@ The action sheet style anchors the view to the bottom of the presenting view con
 
 ### Step 1: Create the UIAlertController
 
-Create the alert controller as below, setting preferredStyle to ActionSheet
+Create the alert controller as below, setting `preferredStyle` to `.actionSheet`:
 
 ```swift
 let alertController = UIAlertController(title: "Title", message: "Message", preferredStyle: .actionSheet)
@@ -121,7 +121,7 @@ let alertController = UIAlertController(title: "Title", message: "Message", pref
 
 ### Step 2: Add buttons
 
-Create a UIAlertAction for each button to display and respond to. The destructive style options shows the button text in red.
+Create a UIAlertAction for each button to display and respond to. The destructive style shows the button text in red.
 
 ```swift
 let logoutAction = UIAlertAction(title: "Log Out", style: .destructive) { (action) in

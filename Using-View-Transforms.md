@@ -52,7 +52,7 @@ view.transform = view.transform.translatedBy(x: 10, y: 10)
 
 In the examples above, we were applying a single transform to a view. Sometimes, you want to be able to apply multiple transforms simultaneously. Each of the transform methods above has another method that will take an existing transform and additively apply a new transform.
 
-For example, to scale and rotate, you can first scale it, then add the rotation transform (or vice versa)
+For example, to scale and rotate, you can first scale it, then add the rotation transform (or vice versa):
 
 ```swift
 view.transform = CGAffineTransform(scaleX: 1.5, y: 1.5)

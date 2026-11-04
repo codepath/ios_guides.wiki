@@ -8,7 +8,7 @@ In the life cycle of a ViewController, the `viewWillAppear` method is called aft
 
 By default, the `viewWillAppear` and `viewDidAppear` methods are not explicitly added to the Swift ViewController file. UIKit calls them automatically on the main thread for every view controller; override either method when you need to run custom code at that lifecycle point.
 
-Unlike the `viewDidLoad` method, the `viewWillAppear` and `viewDidAppear` are called every time the ViewController is transitioned to. This makes the `viewWillAppear` a great place to setup the initial starting positions of animations and the `viewDidAppear` the perfect place to execute the animation.  
+Unlike the `viewDidLoad` method, the `viewWillAppear` and `viewDidAppear` are called every time the ViewController is transitioned to. This makes the `viewWillAppear` a great place to set up the initial starting positions of animations and the `viewDidAppear` the perfect place to execute the animation.  
 
 ## Use Case 1: Simulate Screen Loading 
 
@@ -17,7 +17,7 @@ Unlike the `viewDidLoad` method, the `viewWillAppear` and `viewDidAppear` are ca
 To simulate the loading delay we'll call [`DispatchQueue.main.asyncAfter(deadline:execute:)`](https://developer.apple.com/documentation/dispatch/dispatchqueue/asyncafter(deadline:execute:)) directly from the view controller — no helper file required. See [[Calling a Method After Delay|Calling-a-Method-After-Delay]] for more background.
  
 ### Step 2: Add/Configure Activity Indicator
-It's super easy to take any ViewController you already have setup and incorporate simulated loading.
+It's super easy to take any ViewController you already have set up and incorporate simulated loading.
 
 - In the case that you have a ScrollView with a "Feed" ImageView, nest the Activity Indicator inside the ScrollView alongside the "Feed" ImageView. [UIActivityIndicatorView](https://github.com/codepath/ios_guides/wiki/Using-UIActivityIndicatorView), [Add the Subviews](https://github.com/codepath/ios_guides/wiki/Creating-Nested-Views#step-2-add-the-subviews)  
 ![Activity Doc Outline](https://i.imgur.com/TVB7y4G.png) 
