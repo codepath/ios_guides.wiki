@@ -2889,7 +2889,10 @@ func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, t
 }
 ```
 
-To keep specific rows in place, implement `tableView(_:canMoveRowAt:)` and return `false` for them; those rows don't show the reordering control.
+To stop users from dragging specific rows, implement [`tableView(_:canMoveRowAt:)`][canmoverowat] and return `false` for them; those rows don't show the reordering control. This doesn't pin those rows to fixed positions, though: when the user drags another row past one of them, its index still shifts. To control where a dragged row is allowed to land, implement the delegate method [`tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)`][targetindexpathformove] and return the index path you want instead of the proposed one.
+
+[canmoverowat]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:canmoverowat:)
+[targetindexpathformove]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:targetindexpathformovefromrowat:toproposedindexpath:)
 
 [showsreordercontrol]: https://developer.apple.com/documentation/uikit/uitableviewcell/showsreordercontrol
 [moverowat]: https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview(_:moverowat:to:)
