@@ -1996,10 +1996,88 @@ NSString *apiKey = @"YOUR-API-KEY";
 <a href="https://imgur.com/ljCaUch"><img src="https://i.imgur.com/ljCaUchl.png" title="source: imgur.com" /></a>
 
 ## Handling updates to your data
-_to be completed..._
+
+When your data changes, for example after a network request returns, the table view doesn't notice on its own. You have to change your data first and then tell the table view what changed. Do both on the main thread (see the [Common Gotchas](#common-gotchas) for infinite scroll).
+
+The simplest option is [`reloadData()`][reloaddata]. It reloads everything the table view uses to build itself, including cells, section headers and footers. For efficiency, the table view redisplays only the visible rows. The examples in this section extend the city list from [Your first `UITableView`](#your-first-uitableview). As in the [Editing mode](#editing-mode) examples, `data` must be a `var` (a mutable array in Objective-C).
+
+```swift
+func show(_ cities: [String]) {
+    // Replace the data first, then reload the table view
+    data = cities
+    tableView.reloadData()
+}
+```
+```objc
+- (void)showCities:(NSArray *)cities {
+    // Replace the data first, then reload the table view
+    data = [cities mutableCopy];
+    [self.tableView reloadData];
+}
+```
+
+Because `reloadData()` reloads the whole table, it's more than you need when only a few rows changed. Don't call it from the methods that insert or delete rows. If only the contents of some existing rows changed, call [`reconfigureRows(at:)`][reconfigurerows] (iOS 15 and later) with their index paths. It updates the existing cells without replacing them. Apple recommends it over [`reloadRows(at:with:)`][reloadrows] unless you really need a new cell for the row.
+
+[reloaddata]: https://developer.apple.com/documentation/uikit/uitableview/reloaddata()
+[reconfigurerows]: https://developer.apple.com/documentation/uikit/uitableview/reconfigurerows(at:)
+[reloadrows]: https://developer.apple.com/documentation/uikit/uitableview/reloadrows(at:with:)
 
 ### Animating changes
-_to be completed..._
+
+To animate rows in or out, update your data and then call [`insertRows(at:with:)`][insertrows] or [`deleteRows(at:with:)`][deleterows] with the affected index paths. The table view then asks the data source for the new cells.
+
+```swift
+func addCity(_ city: String) {
+    // Update the data source first, then tell the table view about the new row
+    data.append(city)
+    let newIndexPath = IndexPath(row: data.count - 1, section: 0)
+    tableView.insertRows(at: [newIndexPath], with: .automatic)
+}
+```
+```objc
+- (void)addCity:(NSString *)city {
+    // Update the data source first, then tell the table view about the new row
+    [data addObject:city];
+    NSIndexPath *newIndexPath = [NSIndexPath indexPathForRow:data.count - 1 inSection:0];
+    [self.tableView insertRowsAtIndexPaths:@[newIndexPath] withRowAnimation:UITableViewRowAnimationAutomatic];
+}
+```
+
+To combine several inserts, deletes, reloads or moves into one animation, put them in the `updates` block of [`performBatchUpdates(_:completion:)`][performbatchupdates] (iOS 11 and later), and update your data source in the same block. Inside a batch, the table view processes deletions before insertions, whatever order you call them in. Index paths for deletions refer to the rows as they were before the batch. Index paths for insertions refer to the rows after all the deletions.
+
+```swift
+func replaceFirstCity(with city: String) {
+    tableView.performBatchUpdates({
+        // Update the data source inside the updates block, too
+        self.data.remove(at: 0)
+        self.data.append(city)
+
+        // Row 0 is counted before the update; the inserted row is counted after the deletion
+        self.tableView.deleteRows(at: [IndexPath(row: 0, section: 0)], with: .automatic)
+        self.tableView.insertRows(at: [IndexPath(row: self.data.count - 1, section: 0)], with: .automatic)
+    }, completion: nil)
+}
+```
+```objc
+- (void)replaceFirstCityWith:(NSString *)city {
+    [self.tableView performBatchUpdates:^{
+        // Update the data source inside the updates block, too
+        [data removeObjectAtIndex:0];
+        [data addObject:city];
+
+        // Row 0 is counted before the update; the inserted row is counted after the deletion
+        [self.tableView deleteRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:0 inSection:0]] withRowAnimation:UITableViewRowAnimationAutomatic];
+        [self.tableView insertRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:data.count - 1 inSection:0]] withRowAnimation:UITableViewRowAnimationAutomatic];
+    } completion:nil];
+}
+```
+
+If you'd rather not compute index paths yourself, use a diffable data source on iOS 13 and later. With [`UITableViewDiffableDataSource`][diffabledatasource], you describe the current state of your data in a snapshot and pass it to [`apply(_:animatingDifferences:completion:)`][diffableapply]. The data source works out the difference from the table view's current state and animates it. Once a table view is set up with a diffable data source, don't change its `dataSource` property.
+
+[insertrows]: https://developer.apple.com/documentation/uikit/uitableview/insertrows(at:with:)
+[performbatchupdates]: https://developer.apple.com/documentation/uikit/uitableview/performbatchupdates(_:completion:)
+[diffabledatasource]: https://developer.apple.com/documentation/uikit/uitableviewdiffabledatasource-2euir
+[diffableapply]: https://developer.apple.com/documentation/uikit/uitableviewdiffabledatasource-2euir/apply(_:animatingdifferences:completion:)
 
 ## Adding Pull-to-Refresh
 
