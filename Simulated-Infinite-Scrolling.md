@@ -11,12 +11,12 @@ We will put a UIActivityIndicatorView inside the UIScrollView, directly in the m
 - [Add an Activity Indicator to Storyboard](https://guides.codepath.org/ios/Using-UIActivityIndicatorView#add-activity-indicator-to-storyboard) inside of the ScrollView.
 - **Set Behavior** to **Animating**, in the Attributes Inspector for the Activity Indicator.
 - **Create an outlet for the Activity Indicator**. We will name ours, `infiniteLoadingIndicator`.
-- **Set the Activity Indicator position** within the `viewDidLoad` method. We will place it 20px below the feed ImageView.
+- **Set the Activity Indicator position** within the `viewDidLoad` method. We will place it 20px below the feed ImageView. Base the position on the ImageView's `frame` (where the view actually sits in the ScrollView), not on its image's `size`. A `UIImage`'s `size` is the image's own logical size in points, and the ImageView can scale the image to fit its bounds depending on its content mode, so the two match only when the frame is exactly the size of the image. Using the frame also avoids force-unwrapping `image`, which would crash if the image didn't load.
 - **Set the ScrollView Content Inset**. In order for the ScrollView to scroll up enough to reveal our Activity Indicator, we need to set the content Inset for the bottom. You can do this in the ScrollView's **Size Inspector**, but since we are already setting things up in `viewDidLoad`, we will set the Content Inset there **programmatically**.
 
 ```swift
-   // Position the Activity Indicator 20px below the bottom feed ImageView
-   infiniteLoadingIndicator.center.y = feedImageView.image!.size.height + 20
+   // Position the Activity Indicator 20px below the bottom of the feed ImageView
+   infiniteLoadingIndicator.center.y = feedImageView.frame.origin.y + feedImageView.frame.size.height + 20
 
    // Set the ScrollView bottom Content Inset to 130px
    feedScrollView.contentInset.bottom = 130
@@ -76,7 +76,7 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
                 // Add imageView to scrollView
                 scrollView.addSubview(newImageView)
                 // Move Activity Indicator down below new ImageView
-                self.infiniteLoadingIndicator.center.y = self.feedImageView.image!.size.height + 20 + self.numberOfImageViews * newImageView.image!.size.height
+                self.infiniteLoadingIndicator.center.y = newImageView.frame.origin.y + newImageView.frame.size.height + 20
                 // Increase the scrollView contentSize with each additional imageView added using
                 scrollView.contentSize = CGSize(width: self.feedImageView.frame.size.width,
                     height: self.feedImageView.frame.size.height + self.numberOfImageViews * newImageView.frame.size.height)
