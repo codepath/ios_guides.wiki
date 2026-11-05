@@ -2047,6 +2047,12 @@ To combine several inserts, deletes, reloads or moves into one animation, put th
 
 ```swift
 func replaceFirstCity(with city: String) {
+    // There is no first city to remove in an empty list, so just add the new one
+    guard !data.isEmpty else {
+        addCity(city)
+        return
+    }
+
     tableView.performBatchUpdates({
         // Update the data source inside the updates block, too
         self.data.remove(at: 0)
@@ -2060,6 +2066,12 @@ func replaceFirstCity(with city: String) {
 ```
 ```objc
 - (void)replaceFirstCityWith:(NSString *)city {
+    // There is no first city to remove in an empty list, so just add the new one
+    if (data.count == 0) {
+        [self addCity:city];
+        return;
+    }
+
     [self.tableView performBatchUpdates:^{
         // Update the data source inside the updates block, too
         [data removeObjectAtIndex:0];
