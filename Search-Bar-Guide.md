@@ -9,7 +9,7 @@ There are a few common ways to work with Search Bars:
 
 * **Directly using a [`UISearchBar`][uisearchbar]**.  This is the most
   bare bones way to use `UISearchBars`.  This can be extremely flexible if
-you want to design and program your own search interface, however does
+you want to design and program your own search interface; however, it does
 not provide as many built-in features as the other methods.
 
 * **Using a [`UISearchController`][uisearchcontroller] to help manage a
@@ -167,7 +167,8 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchBarDelega
     if (searchText.length != 0) {
         
         NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(NSString *evaluatedObject, NSDictionary *bindings) {
-            return [evaluatedObject containsString:searchText];
+            // Case-insensitive match, like the Swift example above
+            return [evaluatedObject rangeOfString:searchText options:NSCaseInsensitiveSearch].location != NSNotFound;
         }];
         self.filteredData = [self.data filteredArrayUsingPredicate:predicate];
         
@@ -359,12 +360,12 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
 }
 ```
 ```objc
-//UISearchViewController.h
-@interface UISearchViewController : UIViewController<UITableViewDelegate, UITableViewDataSource, UISearchResultsUpdating>
+//SearchControllerTableViewViewController.h
+@interface SearchControllerTableViewViewController : UIViewController<UITableViewDelegate, UITableViewDataSource, UISearchResultsUpdating>
 @end
 
-//UISearchViewController.m
-@interface UISearchViewController ()
+//SearchControllerTableViewViewController.m
+@interface SearchControllerTableViewViewController ()
 
 @property (strong, nonatomic) IBOutlet UITableView *tableView;
 @property (strong, nonatomic) UISearchController *searchController;
@@ -373,7 +374,7 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
 
 @end
 
-@implementation UISearchViewController
+@implementation SearchControllerTableViewViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -425,7 +426,8 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchResultsUp
         
         if (searchText.length != 0) {
             NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(NSString *evaluatedObject, NSDictionary *bindings) {
-                return [evaluatedObject containsString:searchText];
+                // Case-insensitive match, like the Swift example above
+                return [evaluatedObject rangeOfString:searchText options:NSCaseInsensitiveSearch].location != NSNotFound;
             }];
             self.filteredData = [self.data filteredArrayUsingPredicate:predicate];
         }
@@ -532,13 +534,13 @@ This can be configured programmatically in your view controller's
         searchController.hidesNavigationBarDuringPresentation = false
 ```
 ```objc
-    [self.searchControllerNavi.searchBar sizeToFit];
-    self.navigationItem.titleView = self.searchControllerNavi.searchBar;
+    [self.searchController.searchBar sizeToFit];
+    self.navigationItem.titleView = self.searchController.searchBar;
     
     // By default the navigation bar hides when presenting the
     // search interface.  Obviously we don't want this to happen if
     // our search bar is inside the navigation bar.
-    self.searchControllerNavi.hidesNavigationBarDuringPresentation = NO;
+    self.searchController.hidesNavigationBarDuringPresentation = NO;
 ```
 
 > **Note:** On iOS 11 and later, prefer assigning the search controller
@@ -556,7 +558,7 @@ This can be configured programmatically in your view controller's
 > ```
 >
 > ```objc
-> self.navigationItem.searchController = self.searchControllerNavi;
+> self.navigationItem.searchController = self.searchController;
 > ```
 <!--
 Search Bar Scopes

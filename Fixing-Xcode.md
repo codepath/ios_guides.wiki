@@ -8,7 +8,11 @@ If the issue is building, the first step is to clean the build, which will force
 
 ### Reset the Simulator
 
-Launch the iOS Simulator. From the *Device* menu, choose *Erase All Content and Settings...*, and click *Erase* to confirm. (In older Xcode this lived on the *iOS Simulator* menu as *Reset Content and Settings*.) To wipe every simulator at once from the terminal, run `xcrun simctl erase all`.
+In Xcode 27 and later, simulators run in Device Hub. First shut down the simulated device: click the More button (…) in the toolbar above it, or Control-click it in the sidebar, and choose *Shut Down*. Then choose *Device* -> *Reset Content and Settings*.
+
+In Xcode 26 and earlier, launch the Simulator app. From the *Device* menu, choose *Erase All Content and Settings...*, and click *Erase* to confirm. (Even older Xcode versions put this on the *iOS Simulator* menu as *Reset Content and Settings*.)
+
+To wipe every simulator at once from the terminal, run `xcrun simctl erase all`.
 
 ### Delete Derived Data
 
