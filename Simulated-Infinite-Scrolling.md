@@ -47,7 +47,7 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
 
 - When the ScrollView stops, we need to check if the ScrollView has indeed reached the bottom. We will use a conditional statement and the **contentOffset** of the ScrollView to help us tell if the ScrollView has scrolled all the way to the bottom.   
 
-- UIKit calls `scrollViewDidEndDecelerating` every time the scrolling comes to a halt, so the user can stop at the bottom again before the delay below has finished. No new content has been added yet, so the bottom check passes a second time. To avoid scheduling a second ImageView, we only start loading when `isMoreDataLoading` is `false`, and we set it to `true` before the delay starts.
+- UIKit calls `scrollViewDidEndDecelerating` each time a decelerating scroll comes to a halt. (If the user lifts their finger without any deceleration, UIKit calls `scrollViewDidEndDragging(_:willDecelerate:)` with `false` instead, and this method isn't called.) That means a second flick can decelerate to a stop at the bottom before the delay below has finished. No new content has been added yet, so the bottom check passes a second time. To avoid scheduling a second ImageView, we only start loading when `isMoreDataLoading` is `false`, and we set it to `true` before the delay starts.
 
 - We will [run a block after a delay](https://guides.codepath.org/ios/Calling-a-Method-After-Delay) using `DispatchQueue.main.asyncAfter` so that the Activity Indicator gets a moment to animate before we add the next ImageView to the ScrollView Content.
 
