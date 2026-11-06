@@ -31,17 +31,23 @@ We will need to interface with our ScrollView more programmatically in order to 
 We will be creating a new ImageView each time we scroll to the bottom of our ScrollView. In order to figure out where we should place the next ImageView as well as how much to adjust the contentSize of our ScrollView, we will need to keep track of how many ImageViews have been created. We will do this in a variable called, `numberOfImageViews`.
 
 - Create a "global" variable, (up where your outlets are), to keep track of how many ImageViews have been added. Give it an initial value of 1.
+- Create a second variable, `isMoreDataLoading`, to remember whether a new ImageView is already on its way. Give it an initial value of `false`. Step 4 uses it to ignore extra stops at the bottom while the delay is still running.
 
 ```swift
    // Define variable to keep track of added ImageViews.
    // Initial Value of 1 represents the initial ImageView
    var numberOfImageViews: CGFloat = 1
+
+   // True while we are waiting to add the next ImageView
+   var isMoreDataLoading = false
 ```
 
 ### Step 4: Create and Configure a Method for When Scrolling has Stopped.
 - We will employ a special ScrollView method, `scrollViewDidEndDecelerating` to tell us when the Scroll has come to a complete stop. You can put this method anywhere in the ViewController. [Implement the Desired Event](https://guides.codepath.org/ios/Using-UIScrollView#step-3-implement-the-desired-event) 
 
 - When the ScrollView stops, we need to check if the ScrollView has indeed reached the bottom. We will use a conditional statement and the **contentOffset** of the ScrollView to help us tell if the ScrollView has scrolled all the way to the bottom.   
+
+- UIKit calls `scrollViewDidEndDecelerating` each time a decelerating scroll comes to a halt. (If the user lifts their finger without any deceleration, UIKit calls `scrollViewDidEndDragging(_:willDecelerate:)` with `false` instead, and this method isn't called.) That means a second flick can decelerate to a stop at the bottom before the delay below has finished. No new content has been added yet, so the bottom check passes a second time. To avoid scheduling a second ImageView, we only start loading when `isMoreDataLoading` is `false`, and we set it to `true` before the delay starts.
 
 - We will [run a block after a delay](https://guides.codepath.org/ios/Calling-a-Method-After-Delay) using `DispatchQueue.main.asyncAfter` so that the Activity Indicator gets a moment to animate before we add the next ImageView to the ScrollView Content.
 
@@ -51,7 +57,7 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
 
 - Since new ImageViews have been added to our ScrollView, we need to increase the **contentSize** of our ScrollView to accommodate the new ImageView. Again, we will reference our `numberOfImageViews` variable, multiply it by the height of our new ImageView, and add that to the original contentSize.
 
-- Finally, we will increase the value of our `numberOfImageViews` variable by 1
+- Finally, we will increase the value of our `numberOfImageViews` variable by 1 and set `isMoreDataLoading` back to `false`, so the next stop at the new bottom can load another ImageView.
 
 ```swift
     // The scrollView has come to a complete stop, so do the following...
@@ -59,8 +65,10 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
         print("Scrolling Stopped")
         // If the scrollView offset + the scrollview height is greater than or equal to the height of the scrollView content,
         // We have reached the bottom, so...
-        if scrollView.contentOffset.y + scrollView.frame.size.height >= scrollView.contentSize.height {
+        if !isMoreDataLoading && scrollView.contentOffset.y + scrollView.frame.size.height >= scrollView.contentSize.height {
             print("You reached the bottom")
+            // Ignore further stops at the bottom until the new ImageView has been added
+            isMoreDataLoading = true
             // Delay for 1 second then...
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 // Create frame for new imageView, same as feed ImageView
@@ -80,8 +88,10 @@ We will be creating a new ImageView each time we scroll to the bottom of our Scr
                 // Increase the scrollView contentSize with each additional imageView added using
                 scrollView.contentSize = CGSize(width: self.feedImageView.frame.size.width,
                     height: self.feedImageView.frame.size.height + self.numberOfImageViews * newImageView.frame.size.height)
-                // add 1 to scrollViewCount
+                // add 1 to numberOfImageViews
                 self.numberOfImageViews += 1
+                // Allow the next stop at the bottom to load another ImageView
+                self.isMoreDataLoading = false
             }
         }
     }

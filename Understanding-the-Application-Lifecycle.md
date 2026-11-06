@@ -62,4 +62,4 @@ For example:
 
 ```
 
-If you are using a storyboard you simply specify the "main interface" in your project settings. (Remember to also set the initial view controller on the storyboard)
+If you are using a storyboard, put the storyboard's name in the scene configuration instead: the `UISceneStoryboardFile` key inside `UISceneConfigurations` in the `Info.plist` scene manifest (for example, `Main` for `Main.storyboard`). UIKit then creates the window and its root view controller for you, so `scene(_:willConnectTo:options:)` doesn't need to. (Remember to also set the initial view controller on the storyboard.)
