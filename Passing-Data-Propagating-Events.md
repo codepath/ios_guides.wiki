@@ -147,7 +147,8 @@ An example of an iOS library that uses blocks is
 data-task convenience methods take a completion handler that is invoked
 asynchronously when the network request finishes.  Another example is the
 [`NotificationCenter.addObserver(forName:object:queue:using:)`][notificationaddobserverforname]
-method called [below](#broadcasting-messages-with-notificationcenter).
+method, the block-based alternative to the observer registration shown
+[below](#broadcasting-messages-with-notificationcenter).
 
 [closurewikipedia]: https://en.wikipedia.org/wiki/Closure_%28computer_programming%29
 [notificationaddobserverforname]: https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(forname:object:queue:using:)
@@ -314,41 +315,41 @@ It is not normally used to pass information between two specific view
 controllers.  Nevertheless, we can adapt it to our [running
 example](#basic-example) as follows.
 
-We define `ColorPickerNotification` as an identifier that will be used
-as the name for notifications from our `ColorPickerViewController`.
+We define `colorPickerDidPickColor` as a static property on an
+extension of `Notification.Name`.  It is the name for notifications
+from our `ColorPickerViewController`.
 
 In `ViewController`, we register an observer for notifications with
 this name in `viewDidLoad` (so we only subscribe once, not on every
-button tap), retain the opaque observer token returned by
-`addObserver(forName:object:queue:using:)`, and remove it in `deinit`
-to avoid leaking the registration.  In the block that is triggered when
-the notification fires, we extract the selected color from the
-`userInfo` dictionary and call `didPickColor`.  The `didPickColor`
-method sets the background color and dismisses the
-`ColorPickerViewController`.
+button tap) by calling
+[`addObserver(_:selector:name:object:)`][notificationaddobserverselector].
+The notification center calls the `@objc` method named by the selector,
+which must take exactly one argument: the notification.  A notification
+center delivers each notification on the thread that posted it, and
+`ColorPickerViewController` posts from its "Done" button action on the
+main thread, so the handler can update the UI directly.  Apps that
+target iOS 9 or later don't need to remove an observer registered this
+way.  In the handler, we extract the selected color from the `userInfo`
+dictionary and call `didPickColor`.  The `didPickColor` method sets the
+background color and dismisses the `ColorPickerViewController`.
 
 ```swift
 class ViewController: UIViewController {
 
-    private var colorPickerObserver: NSObjectProtocol?
-
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        colorPickerObserver = NotificationCenter.default.addObserver(
-            forName: .colorPickerDidPickColor,
-            object: nil,
-            queue: .main
-        ) { [weak self] notification in
-            let selectedColor = notification.userInfo?[ColorPickerSelectedColorKey] as? UIColor
-            self?.didPickColor(selectedColor)
-        }
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleColorPicked(_:)),
+            name: .colorPickerDidPickColor,
+            object: nil
+        )
     }
 
-    deinit {
-        if let token = colorPickerObserver {
-            NotificationCenter.default.removeObserver(token)
-        }
+    @objc func handleColorPicked(_ notification: Notification) {
+        let selectedColor = notification.userInfo?[ColorPickerSelectedColorKey] as? UIColor
+        didPickColor(selectedColor)
     }
 
     @IBAction func openColorPickerTapped(_ sender: Any) {
@@ -420,3 +421,18 @@ class ColorPickerViewController: UIViewController {
     }
 }
 ```
+
+> **Note:** The block-based alternative,
+> [`addObserver(forName:object:queue:using:)`][notificationaddobserverforname],
+> returns an observer token that the notification center holds until you
+> pass it to `removeObserver(_:)`, so you have to keep the token and
+> remove it yourself.  Its block is declared `@escaping @Sendable` and
+> isn't isolated to the main actor, while `UIViewController` is
+> `@MainActor`.  Under Swift 6 strict concurrency checking, the block
+> can't synchronously call the view controller's main-actor-isolated
+> methods.  If you register
+> with `queue: .main`, wrap those calls in
+> [`MainActor.assumeIsolated { ... }`](https://developer.apple.com/documentation/swift/mainactor/assumeisolated(_:file:line:)),
+> which checks at run time that the code is running on the main actor.
+
+[notificationaddobserverselector]: https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(_:selector:name:object:)

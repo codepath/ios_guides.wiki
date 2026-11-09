@@ -62,7 +62,7 @@ buttons are from left to right:
 
 1. Update Frames -  When adding constraints, this will apply the change to the view frames.
 2. Align tool - Use to align view in relation to the main container, or to each other.
-3. Add New Constraints- The main interface for adding new constraints. Note that if you want to edit existing constraints, you must do this from the Size inspector. Adding constraints on views you already worked on will simply add more constraints, leading to conflicts.
+3. Add New Constraints- The main interface for adding new constraints. Note that if you want to edit existing constraints, use the Size inspector or select the constraint in the Scene Outline (see [Editing constraints](#editing-constraints) below). Adding constraints on views you already worked on will simply add more constraints, leading to conflicts.
 4. Resolve Auto Layout Issues - Use this as a last resort to let Xcode try its best to figure out how to handle constraints.
 5. Embed in - Used to Embed a view in another view or a Navigation  or Tab Controller.
 
@@ -287,7 +287,7 @@ horizontal space between them so that they do not run into each other.
 We do not know the exact amount of horizontal space since the contents
 of the labels might change at run time.  One way to accomplish this is
 to define an _inequality constraint_ where we can specify that a certain
-constraint's value be greater than or less than a constant.
+constraint's value be greater than or equal to, or less than or equal to, a constant.
 
 <a href="https://i.imgur.com/ImrFR31.gif"><img src="https://i.imgur.com/ImrFR31.gif" title="source: imgur.com" /></a>
 
