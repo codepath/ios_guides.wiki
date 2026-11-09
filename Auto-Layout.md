@@ -2,7 +2,7 @@
 
 Traditional Cocoa layout is explicit. You set frame values, and how they should resize when the parent view resizes. If you needed something more complicated than simple "Springs and Struts," you would have to write the layout code yourself.
 
-Auto Layout is about setting up rules for your views, such as "20 pixels between these two views," and "the left view is 200px wide," and "these views are vertically aligned." Auto Layout's engine figures out how to resolve all *constraints*. This allows you to focus more on intention, instead of view code.
+Auto Layout is about setting up rules for your views, such as "20 points between these two views," and "the left view is 200 points wide," and "these views are vertically aligned." Auto Layout's engine figures out how to resolve all *constraints*. This allows you to focus more on intention, instead of view code.
 
 ### Benefits
 
@@ -20,13 +20,13 @@ In a complex layout with many constraints, performance can be a consideration. T
 
 ## Constraints
 
-A constraint is a rule. It could involve alignment, width, spacing, and more. Views cannot have ambiguous constraints, so expect four constraints per view. Constraints cannot contradict each other.
+A constraint is a rule. It could involve alignment, width, spacing, and more. A view's constraints must define both its size and its position without ambiguity, so as a rule of thumb expect two constraints per dimension, or four per view. A view with an [intrinsic size](#intrinsic-size), such as a label or button, supplies its own width and height, so it needs fewer. Constraints cannot contradict each other.
 
 ### Constant and Multiplier
 
-Often constraints rely on the "constant" property. Say you want two views 20px apart; you will connect a constraint to the two views, and adjust the constant to "20".
+Often constraints rely on the "constant" property. Say you want two views 20 points apart; you will connect a constraint to the two views, and adjust the constant to "20".
 
-There is also the multiplier property, which multiplies the constant. It defaults to 1. If you wanted to change the distance to 40px, you could either change the constant to "40", or set the multiplier to "2."
+There is also the multiplier property. Each constraint is a linear equation of the form `item1.attribute1 = multiplier × item2.attribute2 + constant`, so the multiplier scales the second item's attribute, not the constant. A spacing constraint like the one above uses a multiplier of 1; to change the distance to 40 points, change the constant to "40". The multiplier is for proportional relationships, such as making one view's width half of another view's width with a multiplier of "0.5".
 
 ### Priorities
 
