@@ -4,7 +4,7 @@ For a deeper walkthrough of the available keys (including `NSExceptionDomains`, 
 
 ### Preferred: a domain-specific exception
 
-Right-click **Info.plist** and **Open As -> Source Code**, then add an entry for only the host(s) you need to reach over HTTP:
+Right-click **Info.plist** and **Open As -> Source Code**, then add an entry for only the host(s) you need to reach over HTTP. Projects created from several Xcode 13 and later templates start without an `Info.plist` file. In that case, add the keys in the target's **Info** tab, and Xcode adds the file to the project once you use additional fields. The entry looks like this:
 
 ```xml
 <key>NSAppTransportSecurity</key>

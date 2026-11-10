@@ -11,7 +11,7 @@ you might at least want to be familiar.
 to make URL requests and is part of Apple's Foundation Framework.
 
 * simplest way to make URL request
-* provides synchronous and asynchronous requests via with completion
+* provides synchronous and asynchronous requests via completion
   handler blocks and delegates
 * does not have much support for authentication or a session concept
 * does not have an "operation" or "task" concept associated with
@@ -20,9 +20,9 @@ to make URL requests and is part of Apple's Foundation Framework.
 * does not handle parsing of common content types
 * not much built in support for HTTP error codes / request parameters
 
-[nsurlconnectionguide]: https://developer.apple.com/reference/foundation/nsurlconnection
+[nsurlconnectionguide]: https://developer.apple.com/documentation/foundation/nsurlconnection
 
-**[NSURLSession][nsurlsessionguide]** a higher level library that is part
+**[NSURLSession][nsurlsessionguide]** is a higher level library that is part
 of Apple's Foundation Framework.
 
 * a replacement for the deprecated NSURLConnection (deprecated in iOS 9)
@@ -45,7 +45,7 @@ of Apple's Foundation Framework.
 
 [afnetworking]: https://github.com/AFNetworking/AFNetworking/
 
-**[AlamoFire][alamofire]** is another networking library by the same
+**[Alamofire][alamofire]** is another networking library by the same
 author as AFNetworking.  It is written in Swift.
 
 * Swift only
@@ -66,7 +66,7 @@ because __any updates to an application's UI elements must happen on the
 main thread__.  We'll want to keep this rule in mind when working with
 network requests.
 
-[maineventloop]: https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/MainEventLoop.html
+[maineventloop]: https://developer.apple.com/library/archive/documentation/General/Conceptual/Devpedia-CocoaApp/MainEventLoop.html
 
 iOS provides a couple of higher level libraries for concurrent
 programming: [Grand Central Dispatch][gcd] and
@@ -74,7 +74,7 @@ programming: [Grand Central Dispatch][gcd] and
 ensure that a piece of code does or does not run on the main thread.
 
 [gcd]: https://developer.apple.com/documentation/dispatch
-[operationqueues]: https://developer.apple.com/library/mac/documentation/General/Conceptual/ConcurrencyProgrammingGuide/OperationObjects/OperationObjects.html
+[operationqueues]: https://developer.apple.com/library/archive/documentation/General/Conceptual/ConcurrencyProgrammingGuide/OperationObjects/OperationObjects.html
 
 You should never make a synchronous network request on the main thread
 since this will block the thread and the UI will appear frozen while our
@@ -144,9 +144,9 @@ class Movie {
 
 #### Objective-C
 ```objc
-NSString *clientId = @"Put_Your_Client_Id_Here";
+NSString *apiKey = @"Put_Your_Client_Id_Here";
 NSString *urlString =
-[@"https://api.instagram.com/v1/media/popular?client_id=" stringByAppendingString:clientId];
+[@"https://api.themoviedb.org/3/movie/now_playing?api_key=" stringByAppendingString:apiKey];
 
 NSURL *url = [NSURL URLWithString:urlString];
 NSURLRequest *request = [NSURLRequest requestWithURL:url];
@@ -179,7 +179,7 @@ NSURLSessionDataTask *task = [session dataTaskWithRequest:request
 Before Codable was introduced to the Swift language in Swift 4, many developers had to rely on third party frameworks or building their own JSON decoding code which required a lot of boilerplate code. However, with the introduction of Codable, it's actually really easy to write 100% Swift networking code! Let's give it a try!  
   
 Let's assume you are implementing a movie list viewing application that retrieves a list of movies from a server to show the user, with the following JSON response.  
-```javascript  
+```json
 {
     "totalFilms": 100,
     "films": [{
