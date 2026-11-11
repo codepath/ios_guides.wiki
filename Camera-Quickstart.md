@@ -13,6 +13,8 @@ Select the `Info.plist` file in the documents outline. There are two ways to vie
 
 If you've never opened as Source Code before, Xcode will default to opening the `Info.plist` file in the Property List view.
 
+Projects created from several Xcode 13 and later templates start without an `Info.plist` file. In that case, add the keys in the target's **Info** tab, and Xcode adds the file to the project once you use additional fields.
+
 ### Step 2: Add Permissions
 
 If you opened `Info.plist` **as Source Code**, add the XML lines below inside the `<dict>`.

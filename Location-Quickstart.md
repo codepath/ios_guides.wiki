@@ -13,6 +13,8 @@ So the first thing you need to do is to add the appropriate keys to your Info.pl
 
 Note: requesting "Always" authorization on iOS 11 and later requires **both** keys to be present in Info.plist. If `NSLocationWhenInUseUsageDescription` is missing, `requestAlwaysAuthorization()` will silently fail and no permission prompt will be shown. For the when-in-use-only flow shown below, `NSLocationWhenInUseUsageDescription` alone is sufficient; add `NSLocationAlwaysAndWhenInUseUsageDescription` as well if your app will ever escalate to always-on background access.
 
+Projects created from several Xcode 13 and later templates start without an `Info.plist` file. In that case, add the keys in the target's **Info** tab, and Xcode adds the file to the project once you use additional fields.
+
 ### Step 3: Create the location manager
 
 In the app delegate,
