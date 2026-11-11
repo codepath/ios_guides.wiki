@@ -81,6 +81,8 @@ Edit the Info.plist to tell users why we're requesting their location:
 Click on Info.plist and add a new row with key: NSLocationWhenInUseUsageDescription and value: To show your location on the map
 ![Info.plist](https://i.imgur.com/2hz5Mok.png)
 
+Projects created from several Xcode 13 and later templates start without an `Info.plist` file. In that case, add the row in the target's **Info** tab instead, and Xcode adds the file to the project once you use additional fields.
+
 Starting in iOS 14, the system permission prompt also exposes a **Precise Location** toggle the user can turn off, granting your app reduced-accuracy results (recomputed roughly a few times per hour) instead of the device's full GPS fix. After authorization, check both `manager.authorizationStatus` and `manager.accuracyAuthorization` — the latter is a [`CLAccuracyAuthorization`](https://developer.apple.com/documentation/corelocation/claccuracyauthorization) value of either `.fullAccuracy` or `.reducedAccuracy`. If a particular workflow needs full accuracy (e.g., turn-by-turn directions), add an `NSLocationTemporaryUsageDescriptionDictionary` entry to Info.plist with a purpose key and call [`requestTemporaryFullAccuracyAuthorization(withPurposeKey:)`](https://developer.apple.com/documentation/corelocation/cllocationmanager/requesttemporaryfullaccuracyauthorization(withpurposekey:)) (iOS 14+) to ask the user to upgrade just that workflow. To default a new app to reduced accuracy on the first prompt (so the user never sees the toggle initially), set the `NSLocationDefaultAccuracyReduced` Boolean to `true` in Info.plist.
 
 To show the user's location on the map:

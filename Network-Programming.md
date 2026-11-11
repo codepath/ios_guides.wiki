@@ -130,10 +130,23 @@ class Movie {
         let task: URLSessionDataTask = session.dataTask(with: request) { (data: Data?, response: URLResponse?, error: Error?) in
             if let error = error {
                 errorCallBack?(error)
-            } else if let data = data,
-                let dataDictionary = try! JSONSerialization.jsonObject(with: data, options: []) as? NSDictionary {
-                //print(dataDictionary)
-                successCallBack(dataDictionary)
+                return
+            }
+            guard let data = data else {
+                errorCallBack?(nil)
+                return
+            }
+            do {
+                if let dataDictionary = try JSONSerialization.jsonObject(with: data, options: []) as? NSDictionary {
+                    //print(dataDictionary)
+                    successCallBack(dataDictionary)
+                } else {
+                    // The response was valid JSON, but not a JSON object
+                    errorCallBack?(nil)
+                }
+            } catch {
+                // The response wasn't valid JSON
+                errorCallBack?(error)
             }
         }
         task.resume()
@@ -240,10 +253,19 @@ class Movie {
         let task: URLSessionDataTask = session.dataTask(with: request) { (data: Data?, response: URLResponse?, error: Error?) in
             if let error = error {
                 errorCallBack?(error)
-            } else if let data = data,
-                let filmResponse = try? JSONDecoder().decode(MovieResponse.self, from: data) {
+                return
+            }
+            guard let data = data else {
+                errorCallBack?(nil)
+                return
+            }
+            do {
+                let filmResponse = try JSONDecoder().decode(MovieResponse.self, from: data)
                 //print(filmResponse.films)
                 successCallBack(filmResponse.films)
+            } catch {
+                // The JSON was invalid or didn't match MovieResponse
+                errorCallBack?(error)
             }
         }
         task.resume()
@@ -254,6 +276,41 @@ class Movie {
   
 It might not look like much, but a significant amount of code is saved from the Movie class object, and when you consume this API call, on the other side you'll get the Film objects you need to drive your UI, rather than a Dictionary you'd have to iterate over, verifying each value.  
   
+On iOS 15 and later, `URLSession` also has an `async` method, [`data(from:delegate:)`](https://developer.apple.com/documentation/foundation/urlsession/data(from:delegate:)), that returns the downloaded data and response instead of calling a completion handler. Because both it and `JSONDecoder.decode(_:from:)` throw, transfer errors and decoding errors both reach the caller as thrown errors, and there are no callbacks to forget to call:
+
+```swift
+class Movie {
+
+    // ...
+
+    @available(iOS 15.0, *)
+    class func fetchMovies() async throws -> [Film] {
+        let apiKey = "Put_Your_Client_Id_Here"
+        let url = URL(string: "https://api.themoviedb.org/3/movie/now_playing?api_key=\(apiKey)")!
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let filmResponse = try JSONDecoder().decode(MovieResponse.self, from: data)
+        return filmResponse.films
+    }
+    // ...
+}
+```
+
+To call it from synchronous code such as `viewDidLoad()`, start a `Task`. A new `Task` runs with the same actor isolation as the code that creates it, and `UIViewController` is `@MainActor`, so a `Task` created in a view controller method can update the UI directly after the `await`:
+
+```swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+    Task {
+        do {
+            let films = try await Movie.fetchMovies()
+            // Update the UI with films
+        } catch {
+            print("Failed to fetch movies: \(error)")
+        }
+    }
+}
+```
+
 Codable can save you a significant amount of time in writing networking code, and it's growing in popularity, so I highly recommend picking it up!
   
 ### AFNetworking
@@ -272,7 +329,7 @@ based on the content type.
     NSURLSessionConfiguration *configuration = [NSURLSessionConfiguration defaultSessionConfiguration];
     AFURLSessionManager *manager = [[AFURLSessionManager alloc] initWithSessionConfiguration:configuration];
     
-    NSURL *URL = [NSURL URLWithString:@"https://api.themoviedb.org/3/movie/now_playing?api_key=a07e22bc18f5cb106bfe4cc1f83ad8ed"];
+    NSURL *URL = [NSURL URLWithString:@"https://api.themoviedb.org/3/movie/now_playing?api_key=Put_Your_Client_Id_Here"];
     NSURLRequest *request = [NSURLRequest requestWithURL:URL];
     
     NSURLSessionDataTask *dataTask = [manager dataTaskWithRequest:request

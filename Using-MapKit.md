@@ -189,7 +189,7 @@ class MapViewController: UIViewController{
 
 Finally, we'll need to add a line to a file called `Info.plist`
 
-* Open `Info.plist` in your project's "Supporting Files" folder. 
+* Open your project's `Info.plist` file. Projects created from several Xcode 13 and later templates start without an `Info.plist` file. In that case, add the row in the target's **Info** tab instead, and Xcode adds the file to the project once you use additional fields. 
 * To add a new row, click on the last row, then press the (+) button that appears. 
 * Paste-in the string `NSLocationWhenInUseUsageDescription` in the *Key* column. 
 * Type-in some message into the *Value* column. E.g., `We'd like to show your location on-map!` 
