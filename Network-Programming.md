@@ -191,52 +191,60 @@ NSURLSessionDataTask *task = [session dataTaskWithRequest:request
 [Codable](https://developer.apple.com/documentation/swift/codable) is Apple's latest powerful contribution to efforts to better improve the built-in networking libraries available to iOS and Mac OS engineers. Codable is actually a typealias for [Encodable and Decodable](https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types) protocols that allows you to quickly decode and encode external representations (such as JSON strings) as native Structs in Swift.  
 Before Codable was introduced to the Swift language in Swift 4, many developers had to rely on third party frameworks or building their own JSON decoding code which required a lot of boilerplate code. However, with the introduction of Codable, it's actually really easy to write 100% Swift networking code! Let's give it a try!  
   
-Let's assume you are implementing a movie list viewing application that retrieves a list of movies from a server to show the user, with the following JSON response.  
+Let's assume you are implementing a movie list viewing application that shows the movies returned by the [TMDB "Now Playing" endpoint](https://developer.themoviedb.org/reference/movie-now-playing-list) used in the **URLSession** example above. Its JSON response looks like this (abridged — each result carries more fields than shown here):  
 ```json
 {
-    "totalFilms": 100,
-    "films": [{
-            "id": 11219,
-            "image_url": "https://movieguru.org/sample1.png",
-            "title": "The Hunt for Red October",
-            "score": 4.5
-        },
+    "dates": {
+        "maximum": "2023-05-03",
+        "minimum": "2023-03-16"
+    },
+    "page": 1,
+    "results": [
         {
-            "id": 11169,
-            "image_url": "https://movieguru.org/sample1.png",
-            "title": "Wolf of Wall Street",
-            "score": 5.0
-        },
-        {
-            "id": 13671,
-            "image_url": "https://movieguru.org/sample1.png",
-            "title": "Superbad",
-            "score": 4.2
+            "adult": false,
+            "id": 502356,
+            "original_language": "en",
+            "poster_path": "/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg",
+            "release_date": "2023-04-05",
+            "title": "The Super Mario Bros. Movie",
+            "vote_average": 7.5,
+            "vote_count": 1456
         }
-    ]
+    ],
+    "total_pages": 87,
+    "total_results": 1734
 }
 ```  
 With the power of Codable, you can implement a native Struct object with the following code.  
 ```swift  
 struct MovieResponse: Codable {
-    let totalFilms: Int
+    let page: Int
+    let totalResults: Int
     let films: [Film]
+
+    enum CodingKeys: String, CodingKey {
+        case page
+        case totalResults = "total_results"
+        case films = "results"
+    }
 }
 
 struct Film: Codable {
     let id: Int
-    let imageURL, title: String
+    let title: String
+    let posterPath: String? // Optional, in case a movie has no poster
     let score: Double
 
     enum CodingKeys: String, CodingKey {
-        case id
-        case imageURL = "image_url"
-        case title, score
+        case id, title
+        case posterPath = "poster_path"
+        case score = "vote_average"
     }
 }
 ```  
 As you can see, the Struct looks almost exactly like you would want it to look if you were using it to drive a UITableViewDataSource or a custom film details View Controller.  
-The [**CodingKey**](https://developer.apple.com/documentation/swift/codingkey) is simply an enum that allows the JSONDecoder to perform an internal switch on each key of the JSON response in order to match each key to the property name of the Struct. Can you guess why imageURL is the only case in the enum that has a declared raw value? If you're thinking it's related to **Snake Case**, you're right! While **Snake Case** works in Swift, it's not best practice, and Apple cleverly considered that an application might need properties to have different names compared to their network properties so an engineer can overwrite the property name by mapping a different variable name to each JSON parameter. If you wanted, you could make imageURL read "thumbnailURL" instead, as long as the encoding key is equal to "image_url", the JSONDecoder will know that the JSON value for key "image_url" is set to thumbnailURL.  
+When a type declares a nested `CodingKeys` enum conforming to [**CodingKey**](https://developer.apple.com/documentation/swift/codingkey), its cases are the [authoritative list of properties](https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types) that get encoded and decoded, so the structs only need to declare the fields the app uses — keys such as `dates` and `vote_count` are not read. Can you guess why some cases have a declared raw value? If you're thinking it's related to **Snake Case**, you're right! When the keys in the JSON don't match your property names, you give the `CodingKeys` enum `String` raw values, and each raw value is the key name used during encoding and decoding. That lets you name properties according to the Swift API Design Guidelines (`posterPath`, `totalResults`) instead of copying the API's `poster_path` and `total_results`, or even pick a different name altogether: `films` reads TMDB's `results` array, and `score` reads `vote_average`.  
+Note that `poster_path` is only the end of an image URL. To build the full URL, TMDB's [image basics guide](https://developer.themoviedb.org/docs/image-basics) combines a base URL and size from its `/configuration` API with the path, for example `https://image.tmdb.org/t/p/w500/1E5baAaEse26fej7uHcjOgEE2t2.jpg`.  
 So how do we use it? Easy!  
 Let's go back to the example from **URLSession**, and instead of a general NSDictionary (which would require a lot more code on the consumption side like a MovieObject class with init(fromDict dict: NSDictionary) in order to be usable in your code base), let's substitute it with our **Codable** compatible struct.  
   

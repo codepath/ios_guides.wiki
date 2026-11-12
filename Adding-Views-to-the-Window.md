@@ -41,8 +41,9 @@ let frame = window!.convert(imageView.frame, from: containerView)
 
 In the example above, the imageView is a subview of containerView. The new frame variable is the coordinate of the imageView if it were a subview of the window.
 
-To add a view to the window, simply use the add or insert subview methods.
+To add a view to the window, simply use the add or insert subview methods. A view can have only one superview, so [`addSubview(_:)`](https://developer.apple.com/documentation/uikit/uiview/addsubview(_:)) removes the image view from containerView before adding it to the window. Because a view's [`frame`](https://developer.apple.com/documentation/uikit/uiview/frame) is in its superview's coordinate system, set it to the converted frame first so the image view stays in the same place on screen:
 
 ```swift
+imageView.frame = frame
 window!.addSubview(imageView)
 ```
