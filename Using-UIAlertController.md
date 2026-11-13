@@ -107,7 +107,7 @@ for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
 
 ## Using Action Sheet style
 
-The action sheet style anchors the view to the bottom of the presenting view controller.
+The action sheet style anchors the view to the bottom of the presenting view controller. On iPad, UIKit shows an action sheet as a popover instead, and a popover needs an anchor location that you provide (see Step 3).
 
 ![Action|250](https://i.imgur.com/8JfoPh3.gif)
 
@@ -137,10 +137,30 @@ let cancelAction = UIAlertAction(title: "Cancel", style: .cancel) { (action) in
 alertController.addAction(cancelAction)
 ```
 
-### Step 3: Show the UIAlertController
+### Step 3: Anchor and show the UIAlertController
+
+When UIKit shows an action sheet as a popover, as it does on iPad, it needs to know where to point the popover. Set the anchor on the alert controller's [`popoverPresentationController`](https://developer.apple.com/documentation/uikit/uiviewcontroller/popoverpresentationcontroller) **before** calling `present(_:animated:completion:)`. Use either [`sourceView`](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller/sourceview) together with [`sourceRect`](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller/sourcerect), or [`sourceItem`](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller/sourceitem) (available since iOS 16). If you present an action sheet on iPad without an anchor, the app crashes with an exception that begins "You must provide location information for this popover through the alert controller's popoverPresentationController" ([Apple Developer Forums](https://developer.apple.com/forums/thread/688270)).
+
+The example below shows the action sheet from a button's action method and anchors it to the tapped button:
 
 ```swift
-present(alertController, animated: true) {
-    // optional code for what happens after the alert controller has finished presenting
+@IBAction func logOutTapped(_ sender: UIButton) {
+    // ... create alertController and add its actions as in Steps 1 and 2 ...
+
+    // Anchor the popover to the tapped button.
+    alertController.popoverPresentationController?.sourceView = sender
+    alertController.popoverPresentationController?.sourceRect = sender.bounds
+
+    present(alertController, animated: true) {
+        // optional code for what happens after the alert controller has finished presenting
+    }
 }
 ```
+
+Alternatively, replace the two anchor lines with a single `sourceItem` assignment. `sourceItem` takes any type that conforms to [`UIPopoverPresentationControllerSourceItem`](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontrollersourceitem), and Apple's documentation lists both `UIView` (so `UIButton` too) and `UIBarButtonItem` among the conforming types:
+
+```swift
+alertController.popoverPresentationController?.sourceItem = sender
+```
+
+To anchor to a bar button item, use `sourceItem` rather than the older [`barButtonItem`](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller/barbuttonitem) property, which Apple's documentation marks as deprecated in iOS 27.
