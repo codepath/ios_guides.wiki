@@ -100,7 +100,7 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
 
 ### Maintaining a list of view controllers
 We'll have to be able to maintain a list of view controllers that are
-available in the menu.  We'll keep an private array
+available in the menu.  We'll keep a private array
 `viewControllerArray` and will allow consumers to set this array via the
 `viewControllers` property.  To keep the implementation simple we won't
 support dynamically modifying the `viewControllers` array by inserting
@@ -134,7 +134,7 @@ class MenuViewController: UIViewController, UITableViewDataSource, UITableViewDe
 
 ### Adding and removing child view controllers
 In order to keep track of which view controller is currently being
-displayed, we'll maintain a `activeViewController` variable.  When this
+displayed, we'll maintain an `activeViewController` variable.  When this
 variable is set we'll remove the previous view controller's view and
 swap in the new active view controller's view and set the navigation bar
 title to the new active view controller's title.
@@ -156,7 +156,7 @@ controllers by calling its
 [`removeFromParent()`][removefromparent] method.
 
 More information on child view controller management and implementing
-custom view controllers can be found in [guide from Apple][applecustomvcguide].
+custom view controllers can be found in the [guide from Apple][applecustomvcguide].
 
 [willmovetoparent]: https://developer.apple.com/documentation/uikit/uiviewcontroller/willmove(toparent:)
 [didmovetoparent]: https://developer.apple.com/documentation/uikit/uiviewcontroller/didmove(toparent:)
@@ -297,7 +297,7 @@ a _relationship segue_ (e.g. to the navigation controller's root view
 controller).  Unfortunately there is no way to create a custom
 relationship segue for your custom container view controllers.
 
-This means that is difficult to set custom container view controllers as the
+This means that it is difficult to set custom container view controllers as the
 root view of your storyboard.  We can try something like implementing
 `init?(coder:)` to load our nib and then setting the custom class of
 a view controller in the storyboard (see the [custom views

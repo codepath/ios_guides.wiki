@@ -45,7 +45,7 @@ UIView.animate(withDuration: 0.3, animations: {
 }
 ```
 ```objc
-[UIView animateWithDuration:0.4
+[UIView animateWithDuration:0.3
      animations:^{
        //your animation here
       }
@@ -86,7 +86,7 @@ UIView.animate(withDuration:0.4, delay: 0.0,
   
 Sometimes you want a little spring action to make your animations seem a little more alive and less stiff. This example applies a subtle spring animation to a slide out tray.
 
-The `usingSpringWithDamping` parameter can be set with a value between 0 and 1. A setting closer to 1 decreases the amount of "springyness". A value of 0.4 to 0.5 seems to create a nice subtle springy effect, but you should experiment with different values to see what works for your particular situation.
+The `usingSpringWithDamping` parameter can be set with a value between 0 and 1. A setting closer to 1 decreases the amount of "springiness". A value of 0.4 to 0.5 seems to create a nice subtle springy effect, but you should experiment with different values to see what works for your particular situation.
 
 ```swift
 UIView.animate(withDuration:0.4, delay: 0, usingSpringWithDamping: 0.5, initialSpringVelocity: 1, options:[] , 
