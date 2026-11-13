@@ -52,7 +52,7 @@ The big difference between a view and a layer is a view can receive events. If y
 
 ### Implicit Animation in Layers
 
-When layers exist by themselves, not attached to a view, most property changes are animated by default. However, layers attached to views have this default animation turned off. When you call `UIView`'s `animate(withDuration:)`, implicit animation is turned on again.
+When layers exist by themselves, not attached to a view, most property changes are animated by default. However, layers attached to views have this default animation turned off. When you call `UIView`'s `animate(withDuration:animations:)`, implicit animation is turned on again.
 
 ### Transactions
 

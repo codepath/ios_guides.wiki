@@ -8,6 +8,7 @@ Follow the steps below to set up a navigation controller in Storyboard. To set o
 
 ### Step 1: Embed a View Controller in a Navigation Controller
 
+In your storyboard, select the view controller that should be the first screen of the navigation stack, then choose **Editor > Embed In > Navigation Controller** from the menu bar.
 
 ![Embed in Navigation|600](https://i.imgur.com/PCYxRP9.gif)
 <br/>
