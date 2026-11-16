@@ -868,6 +868,16 @@ experiment a bit to achieve the effect you want.
 
 [navbarproperites]: https://developer.apple.com/documentation/uikit/uinavigationbar
 
+> **Note:** On current iOS releases, standard bars adopt the Liquid Glass
+> material automatically. Apple's [Adopting Liquid Glass][adoptingliquidglass]
+> guide recommends reducing custom backgrounds on navigation elements such as
+> `UINavigationBar`, because custom backgrounds and appearances can interfere
+> with Liquid Glass and the scroll edge effect. Prefer letting the system
+> determine the bar's background, and check customizations like the background
+> image below on the latest iOS release.
+
+[adoptingliquidglass]: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+
 Continuing with our example from above we can customize our navigation
 bar as follows.
 

@@ -128,7 +128,9 @@ func locationManager(_ manager: CLLocationManager, didFailWithError error: Error
 If your deployment target still includes iOS 13 or earlier, also implement the deprecated `locationManager(_:didChangeAuthorization:)` for those older releases and read the status from its parameter; the iOS 14+ delegate above is the one the system prefers on current SDKs.
 
 ### Set current location in iPhone simulator
-In the simulator, select Debug > Location
+When simulators run in [Device Hub](https://developer.apple.com/documentation/xcode/device-hub), select the simulated device in the Device Hub sidebar and change its location in the Settings inspector. Apple's [Configuring the environment of a simulated device](https://developer.apple.com/documentation/xcode/configuring-the-environment-of-a-simulated-device) article lists location among the environment settings you can test on a simulated device, and the WWDC26 session [Get the most out of Device Hub](https://developer.apple.com/videos/play/wwdc2026/260/) demonstrates choosing a city there.
+
+In the older standalone Simulator app, select Debug > Location, as in the screenshot below.
 
 ![Apple](https://i.imgur.com/ktDU1oI.png)  
 *Location with Apple selected*
