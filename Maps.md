@@ -128,10 +128,13 @@ func locationManager(_ manager: CLLocationManager, didFailWithError error: Error
 If your deployment target still includes iOS 13 or earlier, also implement the deprecated `locationManager(_:didChangeAuthorization:)` for those older releases and read the status from its parameter; the iOS 14+ delegate above is the one the system prefers on current SDKs.
 
 ### Set current location in iPhone simulator
-In the simulator, select Debug > Location
+A simulated device has no GPS, so you give it a location to report. Core Location classes such as `CLLocationManager` then return that location to your app. There are three ways to set one:
 
-![Apple](https://i.imgur.com/ktDU1oI.png)  
-*Location with Apple selected*
+* **From Xcode's debug area (any recent Xcode):** While your app is running, click the **Simulate Location** button in the debug bar and pick a predefined location. To use your own coordinates, choose **Add GPX File to Project** and supply a GPX file of waypoints (`wpt`). Route (`rte`) and track (`trk`) tags aren't supported. Choose **Don't Simulate Location** to stop.
+* **From the scheme (a location every run starts with):** Choose **Edit Scheme** from the scheme menu, select the **Run** action, and click **Options**. Make sure **Allow Location Simulation** is on, then pick a city or a GPX file from the **Default Location** pop-up menu.
+* **From Device Hub (Xcode 27 and later):** In Xcode 27 and later, simulators run in Device Hub. To open it without running your app, choose **Xcode > Open Developer Tool > Device Hub**. Select the simulator in the sidebar (click **Start** if it isn't running) and open the **Settings** inspector on the right. Location is one of the environment settings you can change there. Apple's WWDC26 Device Hub session shows a city being picked in that inspector to simulate a location.
+
+The older standalone Simulator app's **Debug > Location** menu, which earlier versions of this guide described, comes from Apple's Simulator guide. Apple marked that guide deprecated as of Xcode 9.
 
 ## Add Map Annotations
 MKAnnotation is used for annotations in a map. It contains the coordinate of the annotation only. A MKAnnotationView is used to display an annotation.
