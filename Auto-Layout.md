@@ -46,7 +46,7 @@ Especially when dealing with text, views can have a certain elasticity. You may 
 
 ### Layout Margins
 
-Often, you'll want space between a parent view and its subview. Rather than hard code these margins into the subview's constraints, specify them in the parent's layout margins. By default, subviews pinned to edges are pinned to the margins, rather than flush against the parent.
+Often, you'll want space between a parent view and its subview. Rather than hard code these margins into the subview's constraints, specify them in the parent's layout margins. In Interface Builder, Control-dragging a constraint between a view and its superview uses the superview's margins by default, and the pin tool's **Constrain to margins** checkbox chooses between the superview's margins (checked) and its edges (unchecked). In code, a constraint to a view's edge anchors, such as `leadingAnchor`, is flush with the edge; to pin to the margins instead, use the anchors of the parent's [`layoutMarginsGuide`](https://developer.apple.com/documentation/uikit/uiview/layoutmarginsguide).
 
 > **Note:** As of iOS 27.1, the default layout margins for a plain `UIView` are zero, so a margin-pinned subview sits flush against such a parent unless you set the margins yourself. A view controller's root view still gets nonzero margins from [`systemMinimumLayoutMargins`](https://developer.apple.com/documentation/uikit/uiviewcontroller/systemminimumlayoutmargins), and a subview of that root view can inherit them by setting [`preservesSuperviewLayoutMargins`](https://developer.apple.com/documentation/uikit/uiview/preservessuperviewlayoutmargins) to `true`. See the [iOS & iPadOS 27.2 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_2-release-notes) (UIKit section).
 
@@ -60,7 +60,7 @@ The most straightforward way to add constraints is through Interface Builder. In
 
 You can attach constraints in code by constructing `NSLayoutConstraint` objects. Before adding programmatic constraints to a view, set `translatesAutoresizingMaskIntoConstraints` to `false` on that view, otherwise UIKit will translate the view's autoresizing mask into constraints that conflict with yours.
 
-Since iOS 9, the recommended API is [`NSLayoutAnchor`](https://developer.apple.com/documentation/uikit/nslayoutanchor) — a fluent factory exposed as properties on `UIView`, `UILayoutGuide`, and `UIViewController`. Apple's own documentation notes that the anchor API "provides several advantages over using the `NSLayoutConstraint` API directly."
+Since iOS 9, the recommended API is [`NSLayoutAnchor`](https://developer.apple.com/documentation/uikit/nslayoutanchor) — a fluent factory exposed as properties on `UIView` and `UILayoutGuide` (and on `NSView` in AppKit). Apple's own documentation notes that the anchor API "provides several advantages over using the `NSLayoutConstraint` API directly."
 
 ```swift
 titleLabel.translatesAutoresizingMaskIntoConstraints = false

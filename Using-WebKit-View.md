@@ -1,4 +1,4 @@
-Loading a URL into your app is as easy! Just add and configure a WebKit View, which replaces UIWebView starting iOS 8.  
+Loading a URL into your app is easy! Just add and configure a WebKit View, which replaces UIWebView starting in iOS 8.  
   
 ![WebView Demo|250](https://i.imgur.com/v4PlBQX.gif)
 
@@ -18,8 +18,10 @@ Choose: File -> New -> File...-> iOS -> Cocoa Touch Class
 Create an outlet named `webkitView` for the WebView by ctrl + dragging from the WebView in the Storyboard to your custom ViewController swift file.
 
 ### Step 4: Create Constant for URL
+
+**Above** the `viewDidLoad` method, create a constant to hold your URL string. We will link to the Dropbox mobile terms URL.
+
 ```swift
-//**Above** the `viewDidLoad` method, create a constant to hold your URL string. We will link to the DropBox mobile terms url.
 let url = "https://www.dropbox.com/terms?mobile=1"
 ``` 
 ```objc
@@ -31,7 +33,7 @@ NSString *urlString = @"https://www.dropbox.com/terms?mobile=1";
 Within the `viewDidLoad` method... 
 
 ```swift
-// Convert the url String to a NSURL object.
+// Convert the url String to a URL object.
 let requestURL = URL(string:url)
 // Place the URL in a URL Request.
 let request = URLRequest(url: requestURL!)

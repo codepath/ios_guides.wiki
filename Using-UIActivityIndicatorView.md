@@ -7,7 +7,7 @@
  
 
 ### Create an Outlet
-- <kbd>control</kbd> + <kbd>drag</kbd> from activity in storyboard canvas (or document outline) to Swift file.<br>
+- <kbd>control</kbd> + <kbd>drag</kbd> from the activity indicator in the storyboard canvas (or document outline) to the Swift file.<br>
    
    <img src="https://i.imgur.com/Oj0RZyM.gif" width="600" />
 
