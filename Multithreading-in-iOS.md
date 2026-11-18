@@ -150,14 +150,13 @@ queue.isSuspended = true
 
 `Operation`s become really powerful when you separate them out into operation subclasses. To demonstrate this, let's make a wallpaper resizing operation. Subclass `Operation` directly and override `main()` — the framework handles KVO notifications for you (see 'Subclassing Notes' in the [docs](https://developer.apple.com/documentation/foundation/operation)).
 
-> **Note:** The example below uses `UIGraphicsBeginImageContextWithOptions`, which is deprecated as of iOS 27. For new code, prefer [`UIGraphicsImageRenderer`](https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer) (available since iOS 10).
+> **Note:** The example below draws with [`UIGraphicsImageRenderer`](https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer) (available since iOS 10). Older code used `UIGraphicsBeginImageContextWithOptions` and `UIGraphicsGetImageFromCurrentImageContext()` for this, but those functions are deprecated as of iOS 27.
 
 ```swift
 class ResizeImageOperation: Operation {
 
     enum ResizeError {
         case fileReadError
-        case resizeError
         case writeError
     }
 
@@ -191,18 +190,15 @@ class ResizeImageOperation: Operation {
         }
 
         let imageSize = CGSize(width: finalWidth, height: finalHeight)
-        UIGraphicsBeginImageContextWithOptions(imageSize, true, 0.0)
-        defer { UIGraphicsEndImageContext() }
 
-        let rect = CGRect(origin: .zero, size: imageSize)
-        sourceImage.draw(in: rect)
+        // The resized image is fully opaque, so the context doesn't need an alpha channel
+        let format = UIGraphicsImageRendererFormat.default()
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: imageSize, format: format)
 
-        guard
-            let resizedImage = UIGraphicsGetImageFromCurrentImageContext(),
-            let imageData = resizedImage.jpegData(compressionQuality: 1.0)
-        else {
-            resizeError = .resizeError
-            return
+        // Draw the resized image and encode it as JPEG in one step
+        let imageData = renderer.jpegData(withCompressionQuality: 1.0) { _ in
+            sourceImage.draw(in: CGRect(origin: .zero, size: imageSize))
         }
 
         do {

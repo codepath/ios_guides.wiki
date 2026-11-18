@@ -1019,9 +1019,12 @@ If you are using Auto Layout, you may wish to still have Auto Layout
 figure out the row height for you.  One way you accomplish this is to
 instantiate a reference cell that is not in your view hierarchy and use
 it to compute the height of each row after configuring it with the data
-for the row.  You can call [`layoutSubviews`][layoutsubviews] and
-[`systemLayoutSizeFitting(_:)`][systemlayoutsize] to obtain the size
-height that would be produced by Auto Layout.  A more detailed
+for the row.  You can call [`setNeedsLayout()`][setneedslayout] and
+[`layoutIfNeeded()`][layoutifneeded] to lay out the cell immediately, and
+then [`systemLayoutSizeFitting(_:)`][systemlayoutsize] to obtain the
+height that would be produced by Auto Layout.  (Don't call
+[`layoutSubviews()`][layoutsubviews] directly — Apple's documentation
+says to use `setNeedsLayout()` or `layoutIfNeeded()` instead.)  A more detailed
 discussion of this technique can be found
 [here][stackoverflowcellheight].
 
@@ -1048,7 +1051,8 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         let cityState = data[indexPath.row].components(separatedBy: ", ")
         referenceCell.cityLabel.text = cityState.first
         referenceCell.stateLabel.text = cityState.last
-        referenceCell.layoutSubviews()
+        referenceCell.setNeedsLayout()
+        referenceCell.layoutIfNeeded()
         return referenceCell.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize).height
     }
 
@@ -1082,7 +1086,8 @@ DemoNibTableViewCell *referenceCell;
     NSArray *cityState = [data[indexPath.row] componentsSeparatedByString:@", "];
     referenceCell.cityLabel.text = cityState.firstObject;
     referenceCell.stateLabel.text = cityState.lastObject;
-    [referenceCell layoutSubviews];
+    [referenceCell setNeedsLayout];
+    [referenceCell layoutIfNeeded];
     return [referenceCell systemLayoutSizeFittingSize:UILayoutFittingCompressedSize].height;
 }
    
@@ -1091,13 +1096,15 @@ DemoNibTableViewCell *referenceCell;
 @end
 ```
 [layoutsubviews]: https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()
+[setneedslayout]: https://developer.apple.com/documentation/uikit/uiview/setneedslayout()
+[layoutifneeded]: https://developer.apple.com/documentation/uikit/uiview/layoutifneeded()
 [systemlayoutsize]: https://developer.apple.com/documentation/uikit/uiview/systemlayoutsizefitting(_:)
 [stackoverflowcellheight]: http://stackoverflow.com/a/18746930
 
 In some cases, the height of your cell may be entirely dominated by one
 or more elements so that you are able to figure out the row height by
 simply doing some arithmetic and without actually needing to lay out the
-subviews.  For example, if the height of you row is determined by an
+subviews.  For example, if the height of your row is determined by an
 image thumbnail with some padding around it, you can simply return the
 value of the size of the image added to the appropriate padding.  In
 many cases, the height of your row will be determined by the height of
@@ -1110,10 +1117,10 @@ method.  A discussion of how to do this in Swift can be found
 
 ## Cell Accessory Views
 
-`UITableViewCell` and every subclass of you create comes built-in
+`UITableViewCell` and every subclass you create comes built-in
 with an _accessory view_ that can be useful for displaying a status
 indicator or small control to the right of your cell's main _content
-view_.  If the accessory view is visible, the size content view will be
+view_.  If the accessory view is visible, the content view will be
 shrunk to accommodate it.  If you plan on using accessory views, be sure
 the elements in your content view are configured to properly resize when
 the width available to them changes.
