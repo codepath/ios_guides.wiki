@@ -1,6 +1,6 @@
 ## Overview
 
-A framework is bundle of code letting you add functionality to your app. Apple's frameworks let you add features like maps and the user's location. Other developers' frameworks like Parse let you easily synchronize data to the cloud. 
+A framework is a bundle of code letting you add functionality to your app. Apple's frameworks let you add features like maps and the user's location. Other developers' frameworks like Parse let you easily synchronize data to the cloud. 
 
 This page covers the basics of adding Apple's iOS frameworks to your project. By the end of it you will understand how to use frameworks' methods and classes in your project. 
 
@@ -23,7 +23,7 @@ If you have disabled auto-linking, or you're wiring up a non-modular third-party
 
 ### import
 
-In every swift file you need to access the framework's methods and classes, you'll need to `import` the framework. For example, to use MKMapView in your MapViewController, `import MapKit`.
+In every Swift file where you need to access the framework's methods and classes, you'll need to `import` the framework. For example, to use MKMapView in your MapViewController, `import MapKit`.
 
 ```swift
 import UIKit
