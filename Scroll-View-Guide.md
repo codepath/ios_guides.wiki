@@ -76,7 +76,7 @@ each time the view appears, so create subviews once (for example, in
 `viewDidLoad()`) and only update their sizes there.  The examples in this
 guide keep all setup in `viewDidLoad()` for brevity.
 
-### Step 3. Add content subviews
+### Step 3: Add content subviews
 What is shown in the scrollable content area of a scroll view is
 determined by its subviews.  The frame of each subview is relative to
 the top left of the content area.  A scroll view can contain more than
@@ -349,7 +349,7 @@ class ViewController: UIViewController, UIScrollViewDelegate {
 }
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView{
-    self.pageControl.currentPage = (NSInteger)self.scrollView.contentOffset.x/self.scrollView.bounds.size.width;
+    self.pageControl.currentPage = (NSInteger)(scrollView.contentOffset.x / scrollView.bounds.size.width);
 }
 
 @end
