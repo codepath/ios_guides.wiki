@@ -1109,11 +1109,11 @@ image thumbnail with some padding around it, you can simply return the
 value of the size of the image added to the appropriate padding.  In
 many cases, the height of your row will be determined by the height of
 the text in one or more labels.  In these cases, you can compute the space a piece of text will occupy without actually rendering it by calling `NSString`'s [`boundingRect(with:options:attributes:context:)`][boundingrectwithsize]
-method.  A discussion of how to do this in Swift can be found
-[here][boundingrectwithsizeswift]
+method.  To size multi-line text correctly, pass `.usesLineFragmentOrigin`
+in the `options` parameter.  The returned size can be fractional, so round
+it up with `ceil` before using it to size a view.
 
 [boundingrectwithsize]: https://developer.apple.com/documentation/foundation/nsstring/boundingrect(with:options:attributes:context:)
-[boundingrectwithsizeswift]: http://www.iosmike.com/2014/08/dynamically-resizing-labels-in-swift.html
 
 ## Cell Accessory Views
 

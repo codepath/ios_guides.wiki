@@ -61,7 +61,7 @@ pod install
 Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
 
 ## Adding a Pod
-You can find available Pods using the search box on the [official CocoaPods site](http://cocoapods.org/) or using the [Wantedly search](http://cocoapods.wantedly.com/). When you find a pod you want to add to your project, follow these steps:
+You can find available Pods using the search box on the [official CocoaPods site](https://cocoapods.org/). When you find a pod you want to add to your project, follow these steps:
 
 ### Create the Podfile
 You only need a single Podfile per project. The Podfile is a plain text file where you can add multiple pods.
