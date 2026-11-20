@@ -1936,6 +1936,7 @@ class Story {
 @property (nonatomic, strong) NSString *headline;
 @property (nonatomic, strong) NSString *thumbnailUrl;
 
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary;
 + (void)fetchStories:(void(^)(NSArray *))successCallback error:(void(^)(NSError *))error;
 
 @end
@@ -1947,21 +1948,23 @@ class Story {
 
 NSString *apiKey = @"YOUR-API-KEY";
 
-- (void)initWithDictionary:(NSDictionary *)dictionary {
-    
-    self.headline = dictionary[@"title"];
-    NSArray *multimedia = dictionary[@"multimedia"];
-    
-    if([multimedia isEqual:@""] != YES && multimedia.count >= 4)
-    {
-        NSDictionary *mediaItem = multimedia[3];
-        NSString *type = mediaItem[@"type"];
-        if([type isEqualToString:@"image"])
+- (instancetype)initWithDictionary:(NSDictionary *)dictionary {
+    self = [super init];
+    if (self) {
+        _headline = dictionary[@"title"];
+        NSArray *multimedia = dictionary[@"multimedia"];
+        
+        if([multimedia isEqual:@""] != YES && multimedia.count >= 4)
         {
-            NSString *url = mediaItem[@"url"];
-            self.thumbnailUrl = url;
+            NSDictionary *mediaItem = multimedia[3];
+            NSString *type = mediaItem[@"type"];
+            if([type isEqualToString:@"image"])
+            {
+                _thumbnailUrl = mediaItem[@"url"];
+            }
         }
     }
+    return self;
 }
 
 + (void)fetchStories:(void(^)(NSArray *))successCallback error:(void(^)(NSError *))error{
@@ -1985,8 +1988,7 @@ NSString *apiKey = @"YOUR-API-KEY";
             if (results) {
                 NSMutableArray *stories = [[NSMutableArray alloc] init];
                 for (NSDictionary *result in results) {
-                    Story *story = [[Story alloc] init];
-                    [story initWithDictionary:result];
+                    Story *story = [[Story alloc] initWithDictionary:result];
                     [stories addObject:story];
                 }
                 successCallback(stories);

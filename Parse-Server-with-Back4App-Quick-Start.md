@@ -41,7 +41,7 @@ A quick start guide to setting up a Parse server hosted on [Back4App](https://ww
 1. Visit the [Parse iOS Docs - Getting Started Tab](https://docs.parseplatform.org/ios/guide/#getting-started) and scroll down to the section titled "_Initialise Parse SDK_"
 1. In the code snippet, tap the "_Swift_" button to toggle the snippet to show in Swift.
 1. As the description mentions, you'll need to configure the Parse SDK in the `application:didFinishLaunchingWithOptions:` method of your app's `AppDelegate.swift` file. (This is a common place for initializing stuff in your app since this method is called very early in the app's lifecycle, right after your app initializes itself).
-   - ⚠️ Make sure you `import Parse` in any file you want to use Parse. In this case, at the top of the `AppDelegate`.
+   - ⚠️ Make sure you `import ParseCore` in any file you want to use Parse. In this case, at the top of the `AppDelegate`.
    - ⚠️ The snippet shown in the Parse docs also includes the `application:didFinishLaunchingWithOptions:` method, however that method is already provided by default in the app delegate. So you only need to reference the part related to the configuration and initialization of Parse. Add that inside the `application:didFinishLaunchingWithOptions:` that already exists in the `AppDelegate`. 
 
    ```swift

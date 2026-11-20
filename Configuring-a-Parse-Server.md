@@ -42,33 +42,15 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 
 ## 4. Add Parse client to an Xcode project
 
-1. Create a Podfile file:
+The [Parse Apple SDK](https://github.com/parse-community/Parse-SDK-iOS-OSX) is installed with Swift Package Manager, which is built into Xcode. Avoid `pod 'Parse'`: the last release published to CocoaPods is 1.19.4 (October 2022), so a CocoaPods install gives you an outdated SDK.
+
+1. In Xcode, choose **File > Add Package Dependencies...** and enter the package URL:
 
     ```
-    pod init
+    https://github.com/parse-community/Parse-SDK-iOS-OSX
     ```
-2. Add dependencies in your Podfile (Don't forget to save your Podfile):
-
-    ```ruby
-    # Uncomment the next line to define a global platform for your project
-    # platform :ios, '9.0'
-
-    target 'YOUR_APP' do
-      # Comment the next line if you're not using Swift and don't want to use dynamic frameworks
-      use_frameworks!
-
-      # Pods for YOUR_APP
-      pod 'Parse'
-
-      ...
-    ```
-
-3. Install the new pods:
-
-    ```bash
-    pod install
-    ```
-   - 💡 Remember to open and work from the `.xcworkspace` file (rather than the .xcodeproj file) after installing any frameworks via CocoaPods.
+2. Choose a version-based dependency rule (Apple's recommended package requirement), then add the **ParseObjC** library product to your app target. Also add **ParseLiveQuery** if you plan to use [Live Queries](#5-optional-adding-support-for-live-queries).
+3. Import the SDK at the top of any file that uses it: `import ParseCore` in Swift, or `@import ParseCore;` in Objective-C. (SDK releases before 2.0.0 used `import Parse` instead.)
 
 ## 4.1 Configure Parse SDK in Xcode Project
 
@@ -86,8 +68,8 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 	```swift
 	// AppDelegate.swift
 
-	// Don't forget to install Parse pods!
-	import Parse
+	// Don't forget to add the Parse SDK package first!
+	import ParseCore
 
 	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 		// Override point for customization after application launch.
@@ -110,7 +92,7 @@ What's also good about Back4app.com is that it provides the dashboard for you so
 	```  
 	```objc
 	#import "AppDelegate.h"
-	#import "Parse/Parse.h"
+	@import ParseCore;
 
 	@interface AppDelegate ()
 
