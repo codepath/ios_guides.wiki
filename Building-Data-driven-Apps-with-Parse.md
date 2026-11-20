@@ -69,7 +69,7 @@ This tutorial assumes you already have a Parse Server running — none of the sn
 
 Once the server is up, connect your app by following the [Add Parse client to an Xcode project](https://guides.codepath.org/ios/Configuring-a-Parse-Server#4-add-parse-client-to-an-xcode-project) section of that guide.
 
-All snippets on this page use the classic [Parse Apple SDK](https://github.com/parse-community/Parse-SDK-iOS-OSX) (`PFUser`, `PFObject`, `PFQuery`), which remains actively maintained. The recommended way to install it is Swift Package Manager: in Xcode choose File > Add Packages..., enter the repository URL above, and select the submodules you need (at minimum `ParseObjC`). The Parse community also publishes [ParseSwift](https://github.com/parse-community/Parse-Swift), a separate protocol-oriented, pure-Swift SDK — note that it is not a port of the Apple SDK and is not backwards compatible with the `PF*` classes used here.
+All snippets on this page use the classic [Parse Apple SDK](https://github.com/parse-community/Parse-SDK-iOS-OSX) (`PFUser`, `PFObject`, `PFQuery`), which remains actively maintained. The recommended way to install it is Swift Package Manager: in Xcode choose File > Add Package Dependencies..., enter the repository URL above, and select the submodules you need (at minimum `ParseObjC`, imported in code as `ParseCore`). The Parse community also publishes [ParseSwift](https://github.com/parse-community/Parse-Swift), a separate protocol-oriented, pure-Swift SDK — note that it is not a port of the Apple SDK and is not backwards compatible with the `PF*` classes used here.
 
 ### 3.1 Parse User (`PFUser`)
 
@@ -251,7 +251,7 @@ Storing data on Parse is built around the `ParseObject`. Each `ParseObject` cont
 Each `ParseObject` has a class name that you can use to distinguish different sorts of data. In our application, the class storing uploaded posts is named `Post` — the Objective-C snippet below creates one, while the Swift snippet uses an `Armor` class borrowed from the Parse documentation:
 
 ```swift
-import Parse
+import ParseCore
 
 var shield = PFObject(className: "Armor")
 shield["displayName"] = "Wooden Shield"
@@ -272,7 +272,7 @@ You can also declare models that subclass PFObject to make it more convenient to
 
 ```swift
 // needs to be imported 
-import Parse
+import ParseCore
 
 // subclassing PFObject will automatically register with Parse SDK now
 // See https://github.com/parse-community/Parse-SDK-iOS-OSX/pull/967
@@ -293,7 +293,7 @@ class Armor: PFObject, PFSubclassing {
 ```
 ```objc
 //Post.h
-#import "Parse/Parse.h"
+@import ParseCore;
 @interface Post : PFObject<PFSubclassing>
 
     @property (nonatomic, strong) NSString *postID;
@@ -484,7 +484,7 @@ In this example, we will create and save an object to Parse for an image that th
 ```objc
 //  Post.h
 #import <Foundation/Foundation.h>
-#import "Parse/Parse.h"
+@import ParseCore;
 @interface Post : PFObject<PFSubclassing>
 
 @property (nonatomic, strong) NSString *postID;
@@ -715,7 +715,7 @@ if let imageFile = post["image"] as? PFFileObject {
 }
 ```
 
-The `PFImageView` instructions below only apply if your project is pinned to Parse Apple SDK 3.x or earlier (the era when the SDK was distributed via CocoaPods with a `pod 'Parse/UI'` subspec).
+The `PFImageView` instructions below only apply if your project is pinned to Parse Apple SDK 3.x or earlier. Releases from 2.0.0 onward ship through Swift Package Manager, and the last release published to CocoaPods (where ParseUI was the `pod 'Parse/UI'` subspec) is 1.19.4.
 
 ### Displaying images via `PFImageView` (SDK 3.x and earlier)
 
@@ -822,8 +822,8 @@ Add these functions to listen to notifications:
 @objc func receiveWillSendURLRequestNotification(notification: Notification) {
    let request = notification.userInfo?[PFNetworkNotificationURLRequestUserInfoKey];
 
-   if let nsRequest = request as? NSMutableURLRequest {
-      print("URL: \(nsRequest.url?.absoluteString ?? "")")
+   if let urlRequest = request as? URLRequest {
+      print("URL: \(urlRequest.url?.absoluteString ?? "")")
    }
 }
 
@@ -847,8 +847,8 @@ Add these functions to listen to notifications:
     
     id request = notification.userInfo[PFNetworkNotificationURLRequestUserInfoKey];
     
-    if ([request isKindOfClass:[NSMutableURLRequest class]]) {
-        NSMutableURLRequest *urlRequest = (NSMutableURLRequest *)request;
+    if ([request isKindOfClass:[NSURLRequest class]]) {
+        NSURLRequest *urlRequest = (NSURLRequest *)request;
         NSLog(@"URL: %@", urlRequest.URL.absoluteString);
     }
 }
