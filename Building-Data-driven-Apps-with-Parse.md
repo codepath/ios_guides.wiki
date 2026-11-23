@@ -715,7 +715,7 @@ if let imageFile = post["image"] as? PFFileObject {
 }
 ```
 
-The `PFImageView` instructions below only apply if your project is pinned to Parse Apple SDK 3.x or earlier. Releases from 2.0.0 onward ship through Swift Package Manager, and the last release published to CocoaPods (where ParseUI was the `pod 'Parse/UI'` subspec) is 1.19.4.
+The `PFImageView` instructions below only apply if your project is pinned to Parse Apple SDK 3.x or earlier. Releases from 2.0.0 onward ship through Swift Package Manager, and the last release published to CocoaPods (where ParseUI was the `pod 'Parse/UI'` subspec) is 1.19.4. On SDK 2.x and 3.x, add the `ParseUI` package product alongside `ParseObjC`, and import the `ParseUI` module next to `ParseCore` as shown below. On 1.19.4 and earlier, replace both imports with the single `Parse` module (`import Parse` in Swift, `@import Parse;` in Objective-C).
 
 ### Displaying images via `PFImageView` (SDK 3.x and earlier)
 
@@ -725,7 +725,8 @@ Following code snippet show how to use a `PFImageView` to display images stored 
 
 ```swift
 import UIKit
-import Parse
+import ParseCore
+import ParseUI
 
 class InstagramPostTableViewCell: UITableViewCell {
 
@@ -743,7 +744,8 @@ class InstagramPostTableViewCell: UITableViewCell {
 //  InstagramPostTableViewCell.h
 #import <UIKit/UIKit.h>
 #import "Post.h"
-@import Parse;
+@import ParseCore;
+@import ParseUI;
 
 @interface InstagramPostTableViewCell : UITableViewCell
 @property (strong, nonatomic) IBOutlet PFImageView *photoImageView;
@@ -782,18 +784,13 @@ Please refer to [this section](https://guides.codepath.org/ios/Configuring-a-Par
 
 ## Debugging
 
-If you need to troubleshoot network calls to the Parse server, you can monitor the requests and responses.  First, add a few custom notification types:
+If you need to troubleshoot network calls to the Parse server, you can monitor the requests and responses. The Parse SDK's `PFConstants.h` header already declares the `PFNetworkWillSendURLRequestNotification` and `PFNetworkDidReceiveURLResponseNotification` notification names and the `userInfo` keys used below, so Objective-C code can use them directly. In Swift, first wrap the two notification names in `Notification.Name` values:
 
 ```swift
 extension Notification.Name {
     static let ParseWillSendURLRequestNotification = Notification.Name(rawValue: "PFNetworkWillSendURLRequestNotification")
     static let ParseDidReceiveURLResponseNotification = Notification.Name(rawValue: "PFNetworkDidReceiveURLResponseNotification")
 }
-```
-```objc
-//  Constant.h
-#import <UIKit/UIKit.h>
-extern NSNotificationName const PFNetworkWillSendURLRequestNotification;
 ```
 
 Enable Parse debugging logs and add notification observers in your application delegate:

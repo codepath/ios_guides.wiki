@@ -2115,7 +2115,7 @@ Using a basic `UIRefreshControl` requires the following steps:
 1. Initialize an instance of UIRefreshControl
 2. Implement an action to handle updating your table view
 3. Bind the action to the instance of UIRefreshControl
-4. Insert the UIRefreshControl as a subview of your table view
+4. Attach the UIRefreshControl to your table view's `refreshControl` property
 
 #### Initializing a UIRefreshControl
 In order to implement a `UIRefreshControl`, we need an instance of `UIRefreshControl`. Update the `viewDidLoad` function to include the following code:
