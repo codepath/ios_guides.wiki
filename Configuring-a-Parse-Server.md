@@ -138,11 +138,11 @@ let api = new ParseServer({
 
 See [this guide](https://docs.parseplatform.org/parse-server/guide/#live-queries) and [this spec](https://github.com/parse-community/parse-server/wiki/Parse-LiveQuery-Protocol-Specification) for more details. Parse Live Queries rely on the websocket protocol, which creates a bidirectional channel between the client and server and periodically exchanges ping/pong frames to validate the connection is still alive.
 
-Websocket URLs are usually prefixed with the ws:// or wss:// (secure) scheme.  Heroku instances already provide websocket support, but if you are deploying to a different server (Amazon), you may need to make sure that TCP port 80 or TCP port 443 are available.
+Websocket URLs are usually prefixed with the ws:// or wss:// (secure) scheme.  On Back4App, enable Live Query from the dashboard instead: go to **My Apps > Server Settings**, open the settings of the **Server URL and Live Query** block, turn on Live Query, and select the classes that should support it (see [Back4App's Live Query guide](https://www.back4app.com/docs/platform/parse-live-query)). If you self-host Parse Server on a different host (for example, Amazon), you may need to make sure that TCP port 80 or TCP port 443 are available.
 
 ## 6. (Optional) Troubleshooting
 
-* If you see `Application Error` or `An error occurred in the application and your page could not be served. Please try again in a few moments.`, double-check that you set a `MASTER_KEY` in the environment settings for that app.
+* If you self-host Parse Server instead of using Back4App and the server fails to start, check its configuration: Parse Server throws an error at startup when its options omit `appId`, `masterKey`, or `serverURL`. In the [parse-server-example](https://github.com/parse-community/parse-server-example/blob/master/config.ts) project these come from the `APP_ID`, `MASTER_KEY`, and `SERVER_URL` environment variables, and the master key falls back to an empty string, so set `MASTER_KEY` explicitly in your host's environment settings.
 
 * Check out the [**Help section**](https://dashboard.back4app.com/apidocs?swift#introduction) to troubleshoot your Back4App parse server
 
