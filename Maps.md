@@ -137,7 +137,7 @@ A simulated device has no GPS, so you give it a location to report. Core Locatio
 The older standalone Simulator app's **Debug > Location** menu, which earlier versions of this guide described, comes from Apple's Simulator guide. Apple marked that guide deprecated as of Xcode 9.
 
 ## Add Map Annotations
-MKAnnotation is used for annotations in a map. It contains the coordinate of the annotation only. A MKAnnotationView is used to display an annotation.
+MKAnnotation is the protocol for annotations in a map. It holds an annotation's data, not its look: an adopting object must provide the annotation's `coordinate`, and the `title` and `subtitle` properties are optional. An MKAnnotationView is used to display an annotation.
 We'll go over different ways to display an annotation:
 ### MKPointAnnotation
 MKPointAnnotation is a simple annotation and supports a title.

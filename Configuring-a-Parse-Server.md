@@ -157,7 +157,9 @@ Check out [**Back4App's push notifications guide**](https://www.back4app.com/doc
 
 Some things to keep in mind when enabling push notifications: 
 
-* Make sure your bundle ID matches what you specified in your `index.js`.  If you get `Invalid Token` responses, it means that you may have a mismatch issue.
-* If you are using a development certificate, make sure it is marked as `production: false` in your Parse server configuration.
-* Verify you can connect to Apple's APNS service by following [these instructions](https://github.com/node-apn/node-apn/wiki/Preparing-Certificates).
+* On Back4App, you export your push certificates as `.p12` files and upload them on your app's **iOS Push notification** page. Upload both the development certificate and the production certificate: you need the development one for testing and the production one for release.
+* The next three tips apply only if you self-host Parse Server, where push is configured in the `push` option of the server configuration through the [Parse Server push adapter](https://github.com/parse-community/parse-server-push-adapter):
+    * Make sure your bundle ID matches the `topic` value in the adapter's `ios` options.  If you get `Invalid Token` responses, it means that you may have a mismatch issue.
+    * If you are using a development certificate, make sure it is marked as `production: false` in the adapter's `ios` options.
+    * The adapter's default APNs implementation uses `@parse/node-apn`, a fork of node-apn. Verify you can connect to Apple's APNs service by following [node-apn's certificate instructions](https://github.com/node-apn/node-apn/wiki/Preparing-Certificates).
 * Enable network logging on your iOS client by reviewing [this Parse guide](https://github.com/parse-community/Parse-SDK-iOS-OSX/wiki/Network-Debug-Tool).
