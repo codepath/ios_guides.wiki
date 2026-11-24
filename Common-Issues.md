@@ -84,9 +84,9 @@ Breakpoints are an essential debugging tool, however it's easy to accidentally s
 - **Translation:** There is a word that Xcode does not recognize entered as a variable or constant. (Older Xcode / Swift toolchains phrased the same problem as "Use of unresolved identifier".)
 - **Common Causes:** 
    - 1. You forgot to define the variable first using **var** or as a constant using **let**.
-   - 2. You did not define the variable or constant up top as a "global" variable and are trying to reference the variable in different places throughout your Swift file.
+   - 2. You did not define the variable or constant up top as a property of your class and are trying to reference the variable from different methods throughout your Swift file.
    - 3. You misspelled the variable or constant. 
-- **Solution:** Define your variable or constant using ``var`` or ``let`` respectively. If you define your variable up top above the ``viewDidLoad`` method, you can access that variable anywhere in your Swift file. If you define your variable within a method, you will only be able to access it within that method.
+- **Solution:** Define your variable or constant using ``var`` or ``let`` respectively. If you define your variable up top inside the class, above the ``viewDidLoad`` method, it becomes a stored property of the class, and you can access it from any method of that class. If you define your variable within a method, you will only be able to access it within that method.
 
 ![unresolved identifier gif](https://i.imgur.com/LtK2MgR.gif)  
 
