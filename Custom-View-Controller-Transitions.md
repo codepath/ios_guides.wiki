@@ -60,7 +60,7 @@ func animateTransition(using transitionContext: UIViewControllerContextTransitio
 
 The final step is to implement the animateTransition method above which controls the custom transition. In animateTransition, you have access to a containerView which will contain the views of both the source and destination view controller. You also have access to the source and destination view controller.
 
-In order to animate the transition, you generally have to add the view of the destination view controller to the container view and schedule the desired animations. In the completion block of the animation, it's important to call `completeTransition` on the transitionContext to return it to a consistent state.
+In order to animate the transition, you generally have to add the view of the destination view controller to the container view and schedule the desired animations. In the completion block of the animation, it's important to call `completeTransition` on the transitionContext to return it to a consistent state. Pass `true` only if the transition actually finished; `!transitionContext.transitionWasCancelled` covers interactive transitions that the user cancels.
 
 For example, to fade the view controller, do the following:
 
@@ -78,7 +78,8 @@ func animateTransition(using transitionContext: UIViewControllerContextTransitio
         UIView.animate(withDuration: 0.4, animations: {
             toViewController.view.alpha = 1
         }, completion: { _ in
-            transitionContext.completeTransition(true)
+            // Report false if an interactive presentation (see below) was canceled
+            transitionContext.completeTransition(!transitionContext.transitionWasCancelled)
         })
     } else {
         UIView.animate(withDuration: 0.4, animations: {
