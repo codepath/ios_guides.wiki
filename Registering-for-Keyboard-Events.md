@@ -80,7 +80,10 @@ let frame = (notification.userInfo![UIResponder.keyboardFrameEndUserInfoKey] as!
     // do stuff based on the keyboard frame
 ```
  
-Note: If your keyboard does not show when you click within the text field, go to the Simulator menu and choose: I/O -> Keyboard -> Toggle Software Keyboard, or use **cmd + k**.
+Note: If the onscreen keyboard doesn't appear when you click in the text field, the simulator is probably treating your Mac's keyboard as a connected hardware keyboard. While a device is in hardware-keyboard mode, the software keyboard doesn't appear when you select a text field. To bring it back:
+
+- **Xcode 27 and later:** Running your app on a simulator opens it in Device Hub. Choose the **Toggle Software Keyboard** menu item, or turn off the **Simulate Hardware Keyboard** menu item. Xcode 27.2 also adds a Hardware Keyboard Simulation option to Device Hub's app settings.
+- **Xcode 26 and earlier:** In the Simulator app, choose I/O > Keyboard > Toggle Software Keyboard, or press **cmd + k**.
 
 ### Step 7: Move View Back When Keyboard is Hidden
 
