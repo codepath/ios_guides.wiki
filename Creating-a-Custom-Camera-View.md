@@ -211,6 +211,8 @@ Once the live view starts let's set the Preview layer to fit, but we must return
 
 ```swift
 DispatchQueue.main.async {
+    // Step 12's closure captures `self` weakly, so `self` is optional here
+    guard let self = self else { return }
     self.videoPreviewLayer.frame = self.previewView.bounds
 }
 ```

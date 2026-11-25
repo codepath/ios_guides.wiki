@@ -42,7 +42,7 @@ Ctrl-drag from your Gesture Recognizer to the ViewController swift file to creat
 
 When the gesture recognizer detects the gesture, it will call the event handler method on the target. Declare the method you want called by the gesture recognizer.
 
-A gesture recognizer calls the same selector as it transitions through various states. For example, a pan gesture recognizer calls the selector when the user first touches down on the view, and then it calls the selector repeatedly as the user drags their finger across the screen, and finally it calls the selector one last time when the user lifts their finger off the screen.
+A gesture recognizer calls the same selector as it transitions through various states. For example, a pan gesture recognizer calls the selector once the user's finger has moved far enough on the view to count as a pan, and then it calls the selector repeatedly as the user drags their finger across the screen, and finally it calls the selector one last time when the user lifts their finger off the screen.
 
 #### Example: Tap gesture recognizer
 
@@ -183,7 +183,7 @@ Below are some common tasks that you might have with gesture recognizers.
 
 ### Using Simultaneous Gesture Recognizers
 
-By default, it won't work if you add multiple gesture recognizers to the same view. In order to do that, you have to specifically enable it.
+By default, no two gesture recognizers can recognize their gestures at the same time, so a pinch and a rotation on the same view won't both respond at once. To allow simultaneous recognition, you have to specifically enable it.
 
 #### Step 1: Set the Gesture Recognizer delegate
 
