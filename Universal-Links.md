@@ -1,6 +1,6 @@
 ### Overview
 
-In the past, most iOS apps used custom URL scheme (i.e `fb://auth`).  The problem is that two apps can claim the same URL scheme and there is no way to protect against which app should launch.  Second, if the app was not installed, the URL doesn't open and there needs to be custom code to handle it.  Universal links try to solve both of these problems, first by requiring verifiable ownership and also providing graceful fallback mechanism.
+In the past, most iOS apps used custom URL schemes (e.g. `fb://auth`).  The problem is that two apps can claim the same URL scheme and there is no way to protect against which app should launch.  Second, if the app was not installed, the URL doesn't open and there needs to be custom code to handle it.  Universal links try to solve both of these problems, first by requiring verifiable ownership and also by providing a graceful fallback mechanism.
 
 ### Setup
 
@@ -12,7 +12,7 @@ Inside your Xcode project, add the associated link in the format `applinks:my.ex
 
 <img src="https://cdn-images-1.medium.com/max/2000/1*gpKxDQbEYD9QrPutkpsEgw.png"/>
 
-The final step requires hosting an `apple-app-site-association` file over HTTPS (no redirects) at either `https://<your-domain>/.well-known/apple-app-site-association` (preferred — iOS checks this location first) or at the site root `https://<your-domain>/apple-app-site-association`. The file must be served with `Content-Type: application/json` and must not have a `.json` extension. The `apps` key under `applinks` must be present and an empty array — the actual app configuration goes in `details`. Each entry in `details` lists the apps it applies to and the URL components those apps should handle. Each app identifier is `<Team ID>.<Bundle Identifier>` — visit https://developer.apple.com/account/ → Membership to find your Team ID. In the example below, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
+The final step requires hosting an `apple-app-site-association` file over HTTPS (with a valid certificate and no redirects) at either `https://<your-domain>/.well-known/apple-app-site-association` (the `.well-known` location Apple's documentation specifies) or at the site root `https://<your-domain>/apple-app-site-association`. Starting with iOS 14, devices don't request this file from your web server directly; they get it from an Apple-managed content delivery network (CDN), which requests the file from your domain within 24 hours. During development, if your server isn't reachable from the public internet, add an alternate mode to the entitlement (for example `applinks:my.example.com?mode=developer`) to bypass the CDN; developer mode works only for apps signed with a development profile, on devices where the user has opted in. The file must be served with `Content-Type: application/json` and must not have a `.json` extension. The `apps` key under `applinks` must be present and an empty array — the actual app configuration goes in `details`. Each entry in `details` lists the apps it applies to and the URL components those apps should handle. Each app identifier is `<Team ID>.<Bundle Identifier>` — visit https://developer.apple.com/account/ → Membership to find your Team ID. In the example below, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
 
 ```json
 {

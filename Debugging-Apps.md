@@ -29,7 +29,7 @@ There are also third-party tools that have been created to aid in coding for iOS
 * [Reveal](https://revealapp.com/)
 * [Xcode source editor extensions](https://developer.apple.com/documentation/xcodekit) — the supported way to add third-party commands to Xcode's editor; the older Xcode "plugin" mechanism stopped loading in Xcode 8
 
-Additionally, in a perfect world, the tools we are given would work flawlessly, but that is not the case. Xcode, itself, will some times be buggy. Please see [this section](#am-i-going-crazy-or-does-xcode-just-hate-me) for common gotchas and possible fixes.
+Additionally, in a perfect world, the tools we are given would work flawlessly, but that is not the case. Xcode itself will sometimes be buggy. Please see [this section](#am-i-going-crazy-or-does-xcode-just-hate-me) for common gotchas and possible fixes.
 
 Above everything, **always** test with an actual device. There is no substitute.
 
@@ -106,9 +106,9 @@ Below is an example of where it would become informative. The variable array cle
 
 Without the exception breakpoint, Xcode will show you the AppDelegate file in the editor and simply print in the console:
 
-`
-	2016-02-12 15:16:27.908 Tip Calculator[27799:1365479] *** Terminating app due to uncaught exception 'NSRangeException', reason: '*** -[__NSArray0 objectAtIndex:]: index 2 beyond bounds for empty NSArray'
-`
+```text
+2016-02-12 15:16:27.908 Tip Calculator[27799:1365479] *** Terminating app due to uncaught exception 'NSRangeException', reason: '*** -[__NSArray0 objectAtIndex:]: index 2 beyond bounds for empty NSArray'
+```
 
 This is useful, and we can examine the stack trace to figure out where this array is. But with the exception breakpoint, Xcode will pause at line 18 exactly, to let us know something is wrong with this line of code. Now we know exactly where the NSRangeException occurs.
 
@@ -141,11 +141,13 @@ If we use `print("testing")` in our code, "testing" will be printed out in the [
 
 The [console][usingconsole] is mainly used to interact with [lldb][lldbxcode], the debugger that Xcode utilizes. We can use the console to control the debugger and step through the code, instead of using the bar at the top of the Debug Area.
 
-The two common commands for displaying variable data are `p` and `po`, or print and print-object.
+The three common commands for displaying variable data are `v`, `p`, and `po`.
 
-The print command (**p**) allows you to print information about an address, a variable, or a method.
+The frame variable command (**v**, short for `frame variable`) prints a variable in the current stack frame straight from memory. It doesn't evaluate expressions, so it can't print the result of a method call or a computed property.
 
-The print-object command (**po**) takes an Objective-C object as its argument, and calls the object's description method.
+The print command (**p**) evaluates an expression and prints the result, so it also handles function calls and computed properties.
+
+The print-object command (**po**) also evaluates an expression, but prints the result's object description, which the type can customize. In Swift, conform the type to `CustomDebugStringConvertible` and implement `debugDescription`; for Objective-C classes that inherit from `NSObject`, override `debugDescription`. If no custom description is available, `po` falls back on the output `p` would show.
 
 ## Using the native Debug View Hierarchy
 
