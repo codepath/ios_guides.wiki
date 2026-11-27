@@ -175,7 +175,7 @@ The basic setup for this Use Case will include two UIViewControllers with a UINa
 <img src="https://i.imgur.com/DdPMHDZ.gif " width="500"/> 
   
 #### Step 3: Embed in Navigation Controller
-In this Use Case, we will Embed in a **Navigation Controller** to our **TableViewViewController**.  
+In this Use Case, we will embed our **CustomTableViewController** in a **Navigation Controller**.  
   
 <img src="https://i.imgur.com/ueHh4h7.png" width="250" /> <img src="https://i.imgur.com/1Xw7uRM.png" width="300" />  
   
@@ -208,9 +208,9 @@ if let index = index {
 ```
 
 #### Step 6: Create a Segue from the Cell to the Detail ViewController
-Since we have embedded in a navigation controller, we will want to create a **Push Segue** from the **Cell** in the CustomTableViewController to the **DetailViewController**  
+Since we have embedded in a navigation controller, we will want to create a **Show** segue from the **Cell** in the CustomTableViewController to the **DetailViewController**. When the source view controller is in a navigation controller, a Show segue pushes the new view controller onto the navigation stack.  
   
-- ctrl + drag from the **Cell** in the Document Outline to the **DetailViewController** and choose **Push** to create a Push Segue.  
+- ctrl + drag from the **Cell** in the Document Outline to the **DetailViewController** and choose **Show**. Apple recommends choosing an adaptive segue such as Show whenever possible; the older non-adaptive **Push** option exists for apps that must also run on iOS 7.  
   
 <img src="https://i.imgur.com/RWaTyXT.gif" width="500"/>  
   

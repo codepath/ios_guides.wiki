@@ -2263,27 +2263,22 @@ _to be completed..._
 As a user is going through the table view, they will eventually reach the end. When they reach the end, the service may still have more data for them. There's two ways we can accomplish this:
 
 ## 1. Using the `willDisplayCell` method
-###
-Add the following method and its contents to your view controller:
+
+Add the following `UITableViewDelegate` method and its contents to your view controller. It calls a `loadMoreData` method like the one shown in the next section:
 ```swift
-   override func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath:IndexPath) {
-    
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         if indexPath.row + 1 == self.data.count {
-            loadMoreTweets()
+            loadMoreData()
         }
     }
- 
-
-
 ```
 
 ```objc
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
     if(indexPath.row + 1 == [self.data count]){
-        [self loadMoreData:[self.data count] + 20];
+        [self loadMoreData];
     }
 }
-
 ```
 Don’t forget to reload your tableview.
   
