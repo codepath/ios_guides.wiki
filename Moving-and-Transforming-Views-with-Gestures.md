@@ -82,13 +82,25 @@ var trayUp: CGPoint!
 var trayDown: CGPoint!
 ```
      
-- Within the `viewDidLoad` method, assign values to the `trayDownOffset`, `trayUp` and `trayDown` variables. The `trayDownOffset` will dictate how much the tray moves down. 160 worked for my tray, but you will have to adjust this value to accommodate the specific size of your tray. 
+- Assign values to the `trayDownOffset`, `trayUp` and `trayDown` variables once Auto Layout has positioned the tray. The `trayDownOffset` will dictate how much the tray moves down. 160 worked for my tray, but you will have to adjust this value to accommodate the specific size of your tray.
+   - Don't capture the positions in `viewDidLoad`. At that point the view hierarchy has been loaded, but Auto Layout hasn't run its layout pass yet, so `trayView.center` can still be the position from the storyboard rather than where the tray appears on the current device.
+   - Instead, override `viewDidLayoutSubviews()`, which UIKit calls after the view controller's view lays out its subviews. UIKit calls it again whenever the view's bounds change, so guard the assignment to run only once. Because `trayUp` starts out as `nil`, checking it is enough.
 
 ```swift
-trayDownOffset = 160
-trayUp = trayView.center
-trayDown = CGPoint(x: trayView.center.x, y: trayView.center.y + trayDownOffset)
+override func viewDidLayoutSubviews() {
+    super.viewDidLayoutSubviews()
+
+    // Capture the tray's positions once, after the first layout pass.
+    if trayUp == nil {
+        trayDownOffset = 160
+        trayUp = trayView.center
+        trayDown = CGPoint(x: trayView.center.x, y: trayView.center.y + trayDownOffset)
+    }
+}
 ```
+
+> **Note:** If the tray is positioned with Auto Layout constraints, each later layout pass (for example, after the device rotates) sets the tray's frame back to the position its constraints calculate, and the stored `trayUp` and `trayDown` points still describe the first layout. This tutorial assumes a single orientation. If your app supports rotation or resizing, recalculate the positions after each bounds change, or move the tray by updating a constraint's `constant` instead of its `center`.
+
 - Back in your `didPanTray` method, within the gesture state, `.ended`, create a conditional statement to check the y component of the velocity. In the case that the tray is moving down, animate the tray position to the `trayDown` point, otherwise, animate it towards the `trayUp` point. [Animating View Properties](https://guides.codepath.org/ios/Animating-View-Properties)
 
 ```swift
