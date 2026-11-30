@@ -50,16 +50,21 @@ sudo xcodebuild -runFirstLaunch
 
 ### Install additional simulator runtimes
 
-A new Xcode normally ships with the matching iOS simulator runtime built in, but older OS runtimes (iOS 17 simulators in Xcode 16, etc.) must be downloaded separately.
+Since Xcode 15, simulator runtimes are installed separately from Xcode itself: you pick the platforms you need when you download Xcode or launch it for the first time, and you can add or remove runtimes later. Xcode 26 and later also download components such as simulator runtimes when they detect you need them. Older OS runtimes (iOS 17 simulators in Xcode 16, etc.) always have to be added yourself.
 
-- **From the GUI**: choose *Xcode > Settings…* (called *Preferences* on macOS 12 and earlier), open the *Platforms* tab (called *Components* in Xcode 14 and earlier), and click *Get* next to the runtime you need.
-- **From the command line**, after downloading the runtime `.dmg` from the same [developer.apple.com/download/all](https://developer.apple.com/download/all/) page:
+- **From the GUI**: choose *Xcode > Settings…* (called *Preferences* on macOS 12 and earlier) and click *Components* in the sidebar (Xcode 16 and later; Xcode 15 called this pane *Platforms*). Click *Get* next to a component to install it. For a previously released runtime, click the *Add Platforms* button under *Other Installed Platforms*, select the versions you want, and click *Download & Install*.
+- **From the command line**, `xcodebuild` can download a runtime and install it:
 
   ```bash
-  xcrun simctl runtime add ~/Downloads/iOS_17.5_Simulator_Runtime.dmg
+  # Download the iOS 18.0 simulator runtime to ~/Downloads
+  xcodebuild -downloadPlatform iOS -exportPath ~/Downloads -buildVersion 18.0
+
+  # Install a downloaded runtime .dmg into the Xcode that xcode-select points at
+  # (replace the file name with the name of the .dmg you downloaded)
+  xcodebuild -importPlatform ~/Downloads/Simulator-Runtime.dmg
   ```
 
-  `xcrun simctl runtime list` shows what is installed; `xcrun simctl runtime delete <identifier>` removes one.
+  You can also add a runtime `.dmg` downloaded from the same [developer.apple.com/download/all](https://developer.apple.com/download/all/) page with `xcrun simctl runtime add`. `xcrun simctl runtime list` shows what is installed; `xcrun simctl runtime delete <identifier>` removes one.
 
 ### Useful third-party tools
 
