@@ -3,7 +3,7 @@ _Updated with iOS 27, Xcode 27 and Swift 6.4_
 
 ![Simulator Screen Recording - iPhone 15 Pro - 2023-11-13 at 13 42 27](https://github.com/codepath/ios_guides/assets/74223402/eb6fc26f-459b-43d2-9353-dbf2098e54c5)
 
-Tab bars controllers provide a simple interface for a users to switch
+Tab bar controllers provide a simple interface for users to switch
 between a set of view controllers.  This quickstart covers the basic
 procedure for setting up a tab bar controller and setting up the view
 controllers for each tab.
@@ -23,9 +23,9 @@ Controller`.
 ### Step 2: Add a view controller for each tab
 The tab bar controller is configured with two tabs by default.  You can
 delete a tab by selecting the corresponding view controller (or segue) and deleting
-it the storyboard.  To add a tab, first drag a new `View Controller`
-object to the storybard.  Next control-drag from the tab bar controller
-to new view controller and select `view controllers` under `Relationship
+it from the storyboard.  To add a tab, first drag a new `View Controller`
+object to the storyboard.  Next control-drag from the tab bar controller
+to the new view controller and select `view controllers` under `Relationship
 Segue`.  Your tab bar controller will update with a new tab.
 
 <img src="https://github.com/codepath/ios_guides/assets/74223402/b6f0758d-ae85-46b1-8161-87f854dff8be">
@@ -140,7 +140,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 ## Further reading
 * [Apple Documentation: UITabBarController](https://developer.apple.com/documentation/uikit/uitabbarcontroller)
-* [Apple Human Interface Guidelines: Tabs bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
+* [Apple Human Interface Guidelines: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
 * [Apple Documentation Archive: Tab Bar Controllers][appleguide]
 
 [appleguide]: https://developer.apple.com/library/archive/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/TabBarControllers.html

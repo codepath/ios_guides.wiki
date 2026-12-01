@@ -13,7 +13,7 @@ This guide is designed to be concise. For in-depth details, check out the offici
 ```swift
 var myArray: [AnyObject] = Array()
 myArray.append(Dog()) // Legal
-myArray.append(Homework.inProgress)   // Illegal. An enum is not a class instance
+myArray.append(HomeworkState.inProgress)   // Illegal. An enum is not a class instance
 ```
 
 While strong typing is preferred, sometimes it's unavoidable. For instance, a JSON dictionary can have mixed types of values.
@@ -190,7 +190,7 @@ This can be edited further with implicit argument names:
 array.sort(by: { $0 < $1 })
 ```
 
-Finally, If the last parameter to a method is a closure, it can be written outside the parenthesis, as a *trailing closure*.
+Finally, if the last parameter to a method is a closure, it can be written outside the parentheses, as a *trailing closure*.
 
 ```swift
 array.sort { $0 < $1 }
@@ -299,7 +299,7 @@ switch point {
   case (0, 0):
     print("Origin")
   case (let x, 0):
-    print("X-Axis:\(x)")
+    print("X-Axis: \(x)")
   case (0, let y):
     print("Y-Axis: \(y)")
   case (let x, let y):

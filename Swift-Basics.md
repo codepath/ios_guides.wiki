@@ -220,16 +220,16 @@ func sayHello(personName: String) -> String {
 let greeting: String = sayHello(personName: "Bob")
 ```
 
-Things get a little more interesting when you start to have multiple parameters as Swift has the concept of **external** and **local** parameter names. An external parameter name is used to label arguments passed to a function call. A local parameter name is the name used in the implementation of the function.
+Things get a little more interesting when you start to have multiple parameters, as each parameter in Swift has both an **argument label** and a **parameter name**. The argument label is used to label arguments passed to a function call. The parameter name is the name used in the implementation of the function. By default, a parameter uses its parameter name as its argument label, which is why the call above is written `sayHello(personName: "Bob")`.
 
 ```swift
-// "to" + "and" are the external parameter names
-// "person" + "anotherPerson" are the local parameter names
+// "to" + "and" are the argument labels
+// "person" + "anotherPerson" are the parameter names
 func sayHello(to person: String, and anotherPerson: String) -> String {
     return "Hello \(person) and \(anotherPerson)!"
 }
 
-// Calls this function using the "external" parameter names
+// Calls this function using the argument labels
 let greeting: String = sayHello(to: "Bill", and: "Ted")
 ```
 
@@ -253,9 +253,9 @@ if temperatureInFahrenheit <= 32 {
 
 ### Loops
 
-The two most common types of loops you'll need in Swift are **for loops** and **for-in loops**. 
+The most common type of loop you'll need in Swift is the **for-in loop**. (Swift removed C-style `for` loops with a condition and an incrementer in Swift 3.)
 
-**For loops** work well when you want to do something until a particular condition is met (in the case below until `index >= 3`):
+**For-in loops over a numeric range** work well when you want to do something a fixed number of times (in the case below, 3 times):
 
 ```swift
 // Simple for loop that prints "Hello" 3 times
@@ -421,7 +421,7 @@ The return type of `makeIncrementer` is `() -> Int`. This means that it returns 
 
 The `makeIncrementer(forIncrement:)` function defines an integer variable called `runningTotal`, to store the current running total of the incrementer that will be returned. This variable is initialized with a value of 0.
 
-The `makeIncrementer(forIncrement:)` function has a single Int parameter with an external name of `forIncrement`, and a local name of `amount`. The argument value passed to this parameter specifies how much `runningTotal` should be incremented by each time the returned `incrementer` function is called.
+The `makeIncrementer(forIncrement:)` function has a single Int parameter with an argument label of `forIncrement`, and a parameter name of `amount`. The argument value passed to this parameter specifies how much `runningTotal` should be incremented by each time the returned `incrementer` function is called.
 
 `makeIncrementer` defines a nested function called `incrementer`, which performs the actual incrementing. This function simply adds `amount` to `runningTotal`, and returns the result.
 

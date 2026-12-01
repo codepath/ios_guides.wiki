@@ -24,7 +24,7 @@ depth guide by Apple can be found [here][tabbarcontrollers]
 
 In order to demonstrate basic functionality of the `UITabBarController`
 we will build a very basic clone of the standard iOS "Clock" app.  Our
-app will have only two tabs one to display the current time, and the
+app will have only two tabs: one to display the current time, and the
 other will implement the stopwatch functionality.
 
 ## Using tab bar controllers in storyboards
@@ -41,7 +41,7 @@ pregenerated view controller.  Dragging a "Tab Bar Controller" from the
 Object Library into the storyboard automatically creates two view
 controllers that are already in the tab bar controller's array of view
 controllers.  We also set the tab bar controller to be our
-application's root view controller selecting it and by ticking the `Is
+application's root view controller by selecting it and ticking the `Is
 Initial View Controller` checkbox.
 
 <a href="https://imgur.com/WgiEuBZ"><img src="https://i.imgur.com/WgiEuBZ.png" title="source: imgur.com" /></a>
@@ -350,7 +350,7 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
     // Make sure you set Storyboard ID for both the viewcontrollers in
     // Interface Builder -> Identity Inspector -> Storyboard ID
     ClockViewController *clockViewController = [storyboard instantiateViewControllerWithIdentifier:@"ClockViewController"];
-    StopWatchViewController *stopWatchViewController = [storyboard instantiateViewControllerWithIdentifier:@"StopWatchViewController"];
+    StopwatchViewController *stopWatchViewController = [storyboard instantiateViewControllerWithIdentifier:@"StopWatchViewController"];
     
     // Set up the Tab Bar Controller to have two tabs
     UITabBarController *tabBarController = [[UITabBarController alloc]init];
