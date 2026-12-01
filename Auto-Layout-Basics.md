@@ -1,5 +1,5 @@
 This guide provides a quick overview and basic examples of the most
-common uses cases for using Auto Layout in Interface Builder. You can also check out [Apple's
+common use cases for using Auto Layout in Interface Builder. You can also check out [Apple's
 official Auto Layout documentation](https://developer.apple.com/documentation/uikit/view-layout).
 
 ## What is Auto Layout and why use it?
@@ -39,7 +39,7 @@ the view controller's root view.
 <a href="https://i.imgur.com/BPagJvq.png"><img src="https://i.imgur.com/BPagJvq.png" title="source: imgur.com" /></a>
 
 Without adding any layout constraints here is what this interface looks
-likes in some situations where this app might run.
+like in some situations where this app might run.
 
 <a href="https://i.imgur.com/FSrESJ6.png"><img src="https://i.imgur.com/FSrESJ6.png" title="source: imgur.com" /></a>
 

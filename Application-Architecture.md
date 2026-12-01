@@ -1,5 +1,5 @@
 An iOS project is composed of many files that define different aspects
-of the application.  This guide presents high level overview of the most
+of the application.  This guide presents a high level overview of the most
 common components of an application and how they fit together.  A more
 comprehensive guide by Apple can be found [here][appguide].
 
@@ -146,7 +146,7 @@ doesn't try to load the storyboard's initial view controller.
 
 ### Other hooks in the application lifecycle
 The `UIApplicationDelegate` protocol provides many other hooks into the
-application's lifecycle giving you opportunities to things like respond
+application's lifecycle giving you opportunities to do things like respond
 differently depending on how your application was launched, set up and
 tear down temporary state depending whether your app is in the
 foreground, and persist data before exiting. A detailed discussion of
@@ -183,7 +183,7 @@ other models.  For example, a "Photo" might have been "posted by" a
 "User".  The model layer will generally contain any domain specific
 logic for manipulating your data and relationships.  For example if a
 User has a field keeping track of the number of Photos she has posted,
-this field will have to updated once she posts a new Photo.
+this field will have to be updated once she posts a new Photo.
 
 Often in an iOS application, much of the core logic around manipulating
 models and their relationships is offloaded to a remote API (e.g. a REST
@@ -193,7 +193,7 @@ the API.
 
 The model layer is responsible for knowing how to perform [CRUD][crud]
 operations on models.  This can include having Swift (or Objective-C)
-bindings to right API endpoints and implementing logic to
+bindings to the right API endpoints and implementing logic to
 serialize/deserialize models from/into the different data formats.
 In modern Swift this serialization/deserialization logic is handled by
 the built-in [`Codable`](https://developer.apple.com/documentation/swift/codable)
@@ -238,10 +238,10 @@ the view's class.
 
 You'll find yourself working with two kinds of views: reusable
 components that are fairly generic (e.g. `UITableView`) and specific
-views that meant for presenting a specific model (e.g. a [custom cell
+views that are meant for presenting a specific model (e.g. a [custom cell
 class](Table-View-Guide#creating-customized-cells) in a `UITableView`).
 In the former case you'll want to design a good interface so that your
-view can be reused in many situations.  In the later case, it is OK for
+view can be reused in many situations.  In the latter case, it is OK for
 your view to be tightly coupled to your model since its only purpose is
 to present a visual representation of the model.
 
@@ -261,7 +261,7 @@ appropriately, for example by updating the model.
 
 Often views will translate a low level event into a semantic event.  For
 example a table cell view responsible for displaying a Tweet might
-translate the low level of the event button tap on the "star button"
+translate the low level event of a button tap on the "star button"
 into the semantic event of "user favorited Tweet".  The view would then
 pass this high level message to the view controller who might then have
 the model layer make an API call to complete the "favoriting".

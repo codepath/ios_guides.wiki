@@ -67,12 +67,14 @@ The results will show you whether default connections will fail, and whether usi
 <dict>
    <key>NSExceptionAllowsInsecureHTTPLoads</key>
    <false/>
-   <key>NSTemporaryExceptionMinimumTLSVersion</key>
-   <string>1.0</string>
-   <key>NSTemporaryExceptionRequiresForwardSecrecy</key>
+   <key>NSExceptionMinimumTLSVersion</key>
+   <string>TLSv1.0</string>
+   <key>NSExceptionRequiresForwardSecrecy</key>
    <false/>
 </dict>
 ```
+
+Setting `NSExceptionMinimumTLSVersion` to a version lower than `TLSv1.2` requires a justification during App Store review.
 
 ### Further Troubleshooting
 
@@ -80,7 +82,7 @@ Troubleshooting ATS-related issues can be difficult to do.  The error codes you 
 
 #### Error codes
 
-The different CFError codes such as -9800 are defined in Apple's [open source code](https://opensource.apple.com/source/libsecurity_ssl/libsecurity_ssl-36800/lib/SecureTransport.h).  You can review these error codes to see if there is an obvious error.
+The different CFError codes such as -9800 (`errSSLProtocol`) are defined in the Security framework's [`SecBase.h` header](https://github.com/apple-oss-distributions/Security/blob/main/base/SecBase.h) and listed in Apple's [Secure Transport Result Codes](https://developer.apple.com/documentation/security/secure-transport-result-codes) documentation.  You can review these error codes to see if there is an obvious error.
 
 #### Network Traffic
 
@@ -96,7 +98,7 @@ lo0 gif0 stf0 en0 en1 p2p0 fw0 ppp0 utun0
 
 **Older macOS (with iTunes):** Open iTunes on the Mac and click on the icon for the iPhone device.
 
-Click the Serial number text to display the UDID.  Record the UDID by using Ctrl-Click to copy the UDID.
+Click the Serial number text to display the UDID.  Record the UDID by using Ctrl-Click to copy the UDID.  You can also find the device's UDID in Xcode's Devices and Simulators window.
 
 <img src="https://imgur.com/MLWsrsl.png"/>
 
