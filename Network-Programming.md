@@ -1,7 +1,7 @@
 Many iOS applications are clients of a REST API.  This guide gives an
 overview of common ways to accomplish tasks associated with making
 *HTTP* requests and handling responses.  Low level socket programming,
-although possible to do in iOS is out of the scope of this guide.
+although possible to do in iOS, is out of the scope of this guide.
 
 ## Overview of popular network programming methods
 There is a wide variety of ways to make HTTP requests in iOS with which
@@ -59,7 +59,7 @@ author as AFNetworking.  It is written in Swift.
 In iOS much of the code that runs in your application is triggered by an
 event on the [main event loop][maineventloop].  The main event loop is
 responsible for executing code to respond to things like user
-interaction (e.g triggering an `@IBAction`) or events in a view
+interaction (e.g. triggering an `@IBAction`) or events in a view
 controller's lifecycle (e.g.  `viewDidLoad`).  Code executed from the
 main event loop is run on the _main thread_.  This is convenient for us
 because __any updates to an application's UI elements must happen on the

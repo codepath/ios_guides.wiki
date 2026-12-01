@@ -175,6 +175,6 @@ class ColorPickerViewController: UIViewController {
 ```
 
 ## Further reading
-* [Our Navigation Controller guide](Navigation-Controller#) provides a more in depth look at navigation controllers
+* [Our Navigation Controller guide](Navigation-Controller) provides a more in depth look at navigation controllers
 * [Apple Documentation: UINavigationController](https://developer.apple.com/documentation/uikit/uinavigationcontroller)
 * [Apple Documentation Archive: Navigation Controllers](https://developer.apple.com/library/archive/documentation/WindowsViews/Conceptual/ViewControllerCatalog/Chapters/NavigationControllers.html) covers some of the more technical aspects of navigation controllers

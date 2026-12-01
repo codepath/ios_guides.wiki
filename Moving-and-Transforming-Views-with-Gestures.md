@@ -3,7 +3,7 @@ Interactive Gestures can really bring your UI to life! In this guide we will exp
 ## Use Case: Slide Out Tray
 ![Slide Out Tray Example gif](https://i.imgur.com/P4v6iHa.gif)  
 
-Slide out trays, Hamburger menus, and any other view you want to move by sliding your finger can be configured using a UIPanGesture Recognizer.
+Slide out trays, Hamburger menus, and any other view you want to move by sliding your finger can be configured using a UIPanGestureRecognizer.
 
 ### Step 1: Add a UIView to Serve as Your Tray
 - You can [add a View in Storyboard](https://guides.codepath.org/ios/Creating-Nested-Views#step-1-add-the-superview) or [add a view programmatically](https://guides.codepath.org/ios/Programmatically-Creating-Views)

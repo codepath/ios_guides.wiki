@@ -17,7 +17,7 @@
    - **Interface** - This is how you will be graphically building your user interfaces. **SwiftUI** is Apple's recommended choice for new projects. Select **Storyboard** if you are following a course or guide that targets UIKit.
    - **Language** - Use Swift or Objective-C, depending on your preferences, the course you are enrolled in, or your app requirements.
    - **Storage** - Leave it as None. Selecting Core Data will add the boilerplate setup code for you.
-   - **Include Tests** - This is optional. Read more about Unit Tests from [Apple](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode).<br>
+   - **Testing System** - This is optional. In Xcode 16 and later, choose a testing system from this pop-up menu (Swift Testing or XCTest for unit tests, with XCTest for UI tests), and Xcode adds a unit test target and a UI test target to the project. Earlier versions of Xcode had an **Include Tests** checkbox here instead. Read more in Apple's [Adding tests to your Xcode project](https://developer.apple.com/documentation/xcode/adding-tests-to-your-xcode-project) and [Testing your apps in Xcode](https://developer.apple.com/documentation/xcode/testing-your-apps-in-xcode).<br>
 
    <br><img width="400" alt="Xcode_project_details" src="https://github.com/codepath/ios_guides/assets/74223402/5d3bde1b-f2d2-4325-95db-ea61ae2d3d98">
 
