@@ -18,7 +18,7 @@ events between objects:
 This guide gives a high-level overview of each of these mechanisms with
 a focus on passing data and propagating events between two different
 view controllers and between view controllers and views.  Generally when
-working with view controllers and views, the following steps are typical
+working with view controllers and views, the following steps are typical:
 
 1. A view controller `VC1` configures a view or another view controller
    `V2`.  This can be done by calling an initializer or by
@@ -44,7 +44,7 @@ color picker view controller.
 The [delegate pattern](https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html) is a common pattern in iOS. It can be used to communicate events between multiple
 view controllers, between view controllers and views, etc. If you've implemented a TableView, then you've used the delegate pattern when you implemented [UITableViewDataSource](https://developer.apple.com/documentation/uikit/uitableviewdatasource) and [UITableViewDelegate](https://developer.apple.com/documentation/uikit/uitableviewdelegate).
 
-It can be really useful to create your own delegate. To do so, requires the following 4 steps:
+It can be really useful to create your own delegate. Doing so requires the following 4 steps:
 
 1. Create a [protocol](https://guides.codepath.org/ios/Understanding-Swift#protocols) that has methods for each event:
 
