@@ -94,4 +94,4 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 }
 ```
 
-If you instead want to observe the default behavior (notification appears only when the app is in the background or terminated), skip the delegate and, after scheduling, press Cmd+Shift+H in the simulator to send the app to the background.
+If you instead want to observe the default behavior (notification appears only when the app is in the background or terminated), skip the delegate and, after scheduling, send the app to the background. In Xcode 27 and later, where simulators run in Device Hub, click the Home button below the device bezel or choose **Controls > Home**. In the Simulator app of earlier Xcode versions, press Shift-Command-H.

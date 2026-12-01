@@ -27,11 +27,11 @@ override func viewDidLayoutSubviews() {
 In the Storyboard, add a UIPageControl to the view controller. Often, you will place it on top of, not inside of, the UIScrollView.   
 
 - Add a UIPageControl to the Storyboard.
-- Create an outlet from the Page Control
+- Create an outlet from the Page Control.
 
 ### Step 3: Register for scroll events
 
-Register for the UIScrollView scroll event, for example, you can update the UIPageControl every time the UIScrollView stops moving.
+Register for UIScrollView scroll events. For example, you can update the UIPageControl every time the UIScrollView stops moving.
 
 ```swift
 func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
@@ -50,9 +50,9 @@ func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
 You can configure the number of dots as well as the color of the unselected or selected dots.  
 
 **Number of dots to display:** You can set the number of pages for the page control to show as dots.
-If I had four pages, I would set...
+The scroll view in Step 1 is three pages wide, so set:
 ```swift
-pageControl.numberOfPages = 4
+pageControl.numberOfPages = 3
 ```
 
 **Color of current page dot:**

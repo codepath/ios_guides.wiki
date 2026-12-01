@@ -50,7 +50,7 @@ segue in the Attributes Inspector after selecting it.
 ### Step 5: Prepare view controller before navigating to it
 
 To configure the new view controller to which we are navigating, we can
-override the [`prepareForSegue`][prepareforsegue] method in the current
+override the [`prepare(for:sender:)`][prepareforsegue] method in the current
 view controller.  In this case, we check which segue was triggered and
 change the background color of the destination view controller
 appropriately.
@@ -100,7 +100,7 @@ controllers from the storyboard manually, as shown below.
 In this case we load the color picker view controller from our example
 above.  In a non-storyboard application we would instantiate a view
 controller here directly or by loading a nib with
-[`initWithNibName`][initwithnibname].
+[`init(nibName:bundle:)`][initwithnibname].
 
 [initwithnibname]: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
 
