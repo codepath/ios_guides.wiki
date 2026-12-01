@@ -3,7 +3,7 @@
 
 Often, you will have to rearrange views when the keyboard is shown or hidden to ensure that the appropriate views and controls are visible while the user is typing. To achieve this, we will register for the keyboard events which are fired when the keyboard is shown or hidden.
 
-This mechanism is called NSNotifications. It is commonly used for system events like keyboard, device rotation, and coming back from or going into standby. For example, when coming back from standby, it's common to refresh the network data of the view controller.
+The system posts these events as notifications through [`NotificationCenter`](https://developer.apple.com/documentation/foundation/notificationcenter), which broadcasts them to registered observers. This mechanism is commonly used for system events like keyboard, device rotation, and coming back from or going into standby. For example, when coming back from standby, it's common to refresh the network data of the view controller.
 
 ### Step 1: Register for the keyboard events
 
@@ -52,14 +52,24 @@ var offset: CGFloat!
 ![Define Variables](https://i.imgur.com/1kLmcGm.gif)
 
 ### Step 5: Assign Values to Variables
-Within the `viewDidLoad( )` method... 
-- Record the initial y position of the `fieldSuperview`
-- Give your `offset` variable a value. This is the amount that your view will be offset when the keyboard is shown. Remember, going "up" on the screen is *decreasing*  the Y value amount. 
+Within the `viewDidLoad()` method, give your `offset` variable a value. This is the amount that your view will be offset when the keyboard is shown. Remember, going "up" on the screen is *decreasing* the Y value amount.
 
 ```swift
-initialY = fieldSuperview.frame.origin.y
 offset = -50
 ```
+
+Next, record the initial y position of the `fieldSuperview`. Wait until the view has been laid out to do this: in `viewDidLoad()`, views still have the default size they were loaded with, which can differ from their final on-screen layout. Override [`viewDidLayoutSubviews()`](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewdidlayoutsubviews()) and record the position the first time it runs, so later layout passes don't overwrite it.
+
+```swift
+override func viewDidLayoutSubviews() {
+    super.viewDidLayoutSubviews()
+    if initialY == nil {
+        initialY = fieldSuperview.frame.origin.y
+    }
+}
+```
+
+The GIF below shows an earlier version of this step that recorded `initialY` in `viewDidLoad()`.
 
 ![Give Variables Values](https://i.imgur.com/3oWcRjI.gif)
 
@@ -72,6 +82,8 @@ Inside the `keyboardWillShow(_:)` method from Step 1, offset the y position of t
 ```swift
 fieldSuperview.frame.origin.y = initialY + offset
 ```
+
+NOTE: Setting the frame directly works when `fieldSuperview` isn't positioned with Auto Layout constraints. If it is, the next layout pass moves it back, because by default [`layoutSubviews()` sets each subview's frame to the rectangle the Auto Layout engine calculates](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/ModifyingConstraints.html). On iOS 15 and later, you can instead constrain your views to the view's [`keyboardLayoutGuide`](https://developer.apple.com/documentation/uikit/uiview/keyboardlayoutguide), which tracks the keyboard's position, and Auto Layout moves them as the keyboard appears and disappears. See Apple's [Adjusting your layout with keyboard layout guide](https://developer.apple.com/documentation/uikit/adjusting-your-layout-with-keyboard-layout-guide) for examples.
 
 NOTE: In this example, we are offsetting our views by an arbitrary amount. Sometimes you will want to offset your views based on the actual dimensions of the keyboard. In that case, you can get the frame of the keyboard, (a CGRect), like this...
 

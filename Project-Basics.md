@@ -26,11 +26,11 @@ Note that new Swift projects created with the SwiftUI interface contain neither 
 * Info: This is a Property list file `.plist`. 
 
 ### Assets:
-Say you have a home button in your app that is 44x44 pixels. On a retina display, you would want one at twice the resolution. If you want to take advantage of the larger iPad screen, you would want one at yet another set of dimensions. In total there are four image assets-- iPhone, iPhone Retina, iPad, and iPad Retina.
+Say you have a home button in your app that is 44x44 points. Displays have different pixel densities, so a bitmap image needs a version for each *scale factor*: @2x has two pixels per point and @3x has three. Apple's [image guidelines](https://developer.apple.com/design/human-interface-guidelines/images) recommend @2x and @3x versions for iOS and @2x for iPadOS, so the button would need an 88x88-pixel image and a 132x132-pixel image.
 
-This can be daunting to track in code, so instead, it's managed by an **Asset Catalogue.** You add one image, "Home", which would contain four assets. At runtime, you would just ask for the "Home" image, and iOS will supply the appropriate asset for the current device.
+This can be daunting to track in code, so instead, it's managed by an **[asset catalog](https://developer.apple.com/documentation/xcode/managing-assets-with-asset-catalogs).** You add one image set, "Home", which contains a version of the image for each scale factor. At runtime, you just ask for the "Home" image, and iOS picks the appropriate version for the current device.
 
-The asset catalogue is the `Assets` folder. If you select this folder in Xcode, it will bring up the *Asset Editor* for managing assets. The screen capture below shows how to add App Icons and how to create new *Image Sets*. Xcode is smart enough to detect the image files you add, if the names are formatted as: `appicon@2x.png` and `appicon@3x.png` and so on. The App Icon set shows the size of each icon that is expected for each slot.
+The asset catalog is the `Assets` folder (`Assets.xcassets`). If you select this folder in Xcode, it will bring up the *Asset Editor* for managing assets. The screen capture below shows how to add App Icons and how to create new *Image Sets*. Xcode is smart enough to detect the image files you add, if the names are formatted as: `appicon@2x.png` and `appicon@3x.png` and so on. Since Xcode 14, an App Icon set can use a single 1024x1024 image that Xcode resizes automatically (the **Single Size** option in the Attributes inspector). Choose **All Sizes** instead if you want to provide individual sizes yourself.
 
 <img src="https://i.imgur.com/rP1nNxT.gif" />
 
@@ -43,8 +43,8 @@ The Info file is a Property List or `.plist` file. The
 [plist](http://en.wikipedia.org/wiki/Property_list) is a human-readable format that predates JSON, going all the way back to [NeXTSTEP](http://en.wikipedia.org/wiki/NeXTSTEP). It is the preferred file format of Apple. It is built with key-value pairs, with a type category as well. 
 
 ## Core Files:
-Core files can be modified by top-level of your Project in the left Navigator panel. 
-Your project file contains all the details of your project, such as the source files to compile and build settings. You will use the *General* tab to set the versions of iOS and devices to support as well as orientation. You will need to use the *Build Settings* and *Signing Capabilities* when you are ready to deploy your app to the store, should you get to that point.<br/>
+You can edit core project settings by selecting the top-level project in the left Navigator panel. 
+Your project file contains all the details of your project, such as the source files to compile and build settings. You will use the *General* tab to set the versions of iOS and devices to support as well as orientation. You will need to use the *Build Settings* and [*Signing & Capabilities*](https://developer.apple.com/documentation/xcode/adding-capabilities-to-your-app) tabs when you are ready to deploy your app to the store, should you get to that point.<br/>
 
 <img src="https://i.imgur.com/Js9lEgU.gif" />
 
