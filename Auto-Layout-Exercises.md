@@ -10,7 +10,7 @@ These are a few basic and more complicated Auto Layout exercises that demonstrat
    - The blue view is pinned below the gray view and to the right side of the superview. It has a fixed height and width.
    - The label is pinned to the left side of the superview and the left side of the blue view.
    - The red view is pinned to the bottom of the superview and is horizontally centered.
-- SecondViewController is created using programmatic view code. Add the same constraints as above using the visual formatting language.
+- SecondViewController is created using programmatic view code. Add the same constraints as above using the Visual Format Language.
 
 ### Exercise 2 - Yelp
 
