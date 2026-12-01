@@ -8,7 +8,7 @@ Cocoa-based) projects.  It is very similar in function and usage to
 
 ## Installing CocoaPods
 
-CocoaPods is packaged as a Ruby gem. Since Ruby comes with new OS X installations, you can install CocoaPods simply by running the following commands in a terminal:
+CocoaPods is packaged as a Ruby gem. Since macOS includes a default Ruby, you can install CocoaPods simply by running the following commands in a terminal:
 
 
 ### Non-M1 Macbook Installation
@@ -58,7 +58,7 @@ pod install
 
 > **Note:** Older guides recommended prefixing every command with `arch -x86_64` and force-installing the `ffi` gem under Rosetta. With current Homebrew + CocoaPods 1.16.x, `brew install cocoapods` provides a native arm64 install and these workarounds are no longer needed in the main install path — they are kept under [Common Issues](#-common-issues) below only as troubleshooting fallback for setups that ended up with x86_64 Ruby. See [Moncef Belyamani's native ffi guide](https://www.moncefbelyamani.com/how-to-install-ffi-on-apple-silicon-m1-in-native-mode/) for the modern native-Ruby setup.
 
-Note: There are alternate instructions if you need to perform a [sudo-less install](http://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](http://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
+Note: There are alternate instructions if you need to perform a [sudo-less install](https://guides.cocoapods.org/using/getting-started.html#sudo-less-installation) or [install a beta version](https://guides.cocoapods.org/using/getting-started.html#updating-cocoapods) of CocoaPods. 
 
 ## Adding a Pod
 You can find available Pods using the search box on the [official CocoaPods site](https://cocoapods.org/). When you find a pod you want to add to your project, follow these steps:
@@ -167,13 +167,9 @@ What lets Swift import an Objective-C pod without a bridging header is **modular
 
 ## Removing CocoaPods
 
-If you want to **fully remove all traces of CocoaPods** from your Xcode project, there's a [tool](https://github.com/CocoaPods/cocoapods-deintegrate) that can do this for you. Run the following command to install the tool:
+If you want to **fully remove all traces of CocoaPods** from your Xcode project, there's a [tool](https://github.com/CocoaPods/cocoapods-deintegrate) that can do this for you. The `cocoapods` gem already depends on `cocoapods-deintegrate`, so the `pod deintegrate` command is available as soon as CocoaPods is installed.
 
-```shell
-sudo gem install cocoapods-deintegrate
-```
-
-And then navigate to the directory that contains your project (the same directory that has the `.xcodeproj` and `Podfile` files) and run the following command:
+Navigate to the directory that contains your project (the same directory that has the `.xcodeproj` and `Podfile` files) and run the following command:
 
 ```shell
 pod deintegrate

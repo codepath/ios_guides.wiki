@@ -123,7 +123,7 @@ func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMe
 }
 ```
 
-✅  When the user finishes taking the picture, `UIImagePickerController` returns a dictionary that contains the image and some other meta data. The full set of keys are listed [here](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/infokey).
+✅  When the user finishes taking the picture, `UIImagePickerController` returns a dictionary that contains the image and some other metadata. The full set of keys is listed [here](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/infokey).
 
 ## Picking a Picture from the Camera Roll
 
@@ -193,4 +193,4 @@ func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMe
 }
 ```
 
-✅  When the user finishes selecting a picture from the gallery, `UIImagePickerController` returns a dictionary that contains the image and some other meta data. The full set of keys are listed [here](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/infokey).
+✅  When the user finishes selecting a picture from the gallery, `UIImagePickerController` returns a dictionary that contains the image and some other metadata. The full set of keys is listed [here](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/infokey).

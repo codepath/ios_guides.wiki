@@ -20,7 +20,7 @@ In covering Parse SDK functionality, we will be using the example of building an
 * User can take a photo, add a caption, and post it to "Instagram"
 * User can view the last 20 posts submitted to "Instagram"
 
-The final application should look something like following:
+The final application should look something like the following:
 
 <img src="https://i.imgur.com/EjhojU6.gif" alt="Instagram app demo"/>
 
@@ -52,7 +52,7 @@ For this app, we will be using just 1 additional data class (represented by `PFO
 ```
 *default field - created automatically by parse SDK, no need to explicitly specify in `PFObject` for the class
 
-Here is how data model would look like: (`field_name`: `field_type`)
+Here is what the data model looks like: (`field_name`: `field_type`)
 
 <img src="https://i.imgur.com/ekvdstz.gif" alt="Data Model"/>
 
@@ -146,15 +146,15 @@ Once the user has signed up, the next step is to have them log in to your app. T
 ```swift
 func loginUser() {
 
-   let username = usernameLabel.text ?? ""
-   let password = passwordLabel.text ?? ""
+   let username = usernameField.text ?? ""
+   let password = passwordField.text ?? ""
 
    PFUser.logInWithUsername(inBackground: username, password: password) { (user: PFUser?, error: Error?) in
         if let error = error {
           print("User log in failed: \(error.localizedDescription)")
         } else {
           print("User logged in successfully")
-          // display view controller that needs to shown after successful login
+          // display view controller that needs to be shown after successful login
         }
      }   
 }
@@ -170,7 +170,7 @@ func loginUser() {
         } else {
             NSLog(@"User logged in successfully");
             
-            // display view controller that needs to shown after successful login
+            // display view controller that needs to be shown after successful login
         }
     }];
 }
@@ -179,7 +179,7 @@ func loginUser() {
 ###### Notes:
 1. `??` used in above code snippet is a <a href="https://guides.codepath.org/ios/Understanding-Swift#understanding-the-question-mark" target="_blank">*nil coalescing operator*</a>
 2. `logInWithUsernameInBackground` - Makes an *asynchronous* request to log in a user with specified credentials.
-Returns an instance of the successfully logged in `PFUser`. This also caches the user locally so that calls to `PFUser.current()` (in Objective-C, `[PFUser current]`) will use the latest logged in user.
+Returns an instance of the successfully logged in `PFUser`. This also caches the user locally so that calls to `PFUser.current()` (in Objective-C, `[PFUser currentUser]`) will use the latest logged in user.
 
  - Parameters:
     - username: The username of the user.
@@ -227,7 +227,7 @@ The check goes in the scene delegate's [`scene(_:willConnectTo:options:)`](https
 
 ## 7. User Logout
 
-You can clear the current user by calling following class function on `PFUser`:
+You can clear the current user by calling the following class function on `PFUser`:
 
 ```swift
 PFUser.logOutInBackground { (error: Error?) in
@@ -236,7 +236,7 @@ PFUser.logOutInBackground { (error: Error?) in
 ```
 ```objc
 [PFUser logOutInBackgroundWithBlock:^(NSError * _Nullable error) {
-    // PFUser.current() will now be nil
+    // [PFUser currentUser] will now be nil
 }];
 ```
 The above code should be added to the action associated with the logout button (or any other event that needs to log out the current user).
@@ -244,11 +244,11 @@ The above code should be added to the action associated with the logout button (
 ## 8. Parse Data Objects (`PFObject`) & Parse Files (`PFFileObject`)
 
 ### 8.1 `PFObject`
-Storing data on Parse is built around the `ParseObject`. Each `ParseObject` contains key-value pairs of JSON-compatible data. This data is schemaless, which means that you don't need to specify ahead of time what keys exist on each `ParseObject`. You simply set whatever key-value pairs you want, and Parse backend will store it.
+Storing data on Parse is built around the `PFObject`. Each `PFObject` contains key-value pairs of JSON-compatible data. This data is schemaless, which means that you don't need to specify ahead of time what keys exist on each `PFObject`. You simply set whatever key-value pairs you want, and Parse backend will store it.
 
 #### 8.1.1 Creating Parse Objects
 
-Each `ParseObject` has a class name that you can use to distinguish different sorts of data. In our application, the class storing uploaded posts is named `Post` — the Objective-C snippet below creates one, while the Swift snippet uses an `Armor` class borrowed from the Parse documentation:
+Each `PFObject` has a class name that you can use to distinguish different sorts of data. In our application, the class storing uploaded posts is named `Post` — the Objective-C snippet below creates one, while the Swift snippet uses an `Armor` class borrowed from the Parse documentation:
 
 ```swift
 import ParseCore
@@ -415,7 +415,7 @@ subscription = client.subscribe(armorQuery)
 
 
 ### `PFFileObject`
-`PFFileObject` lets you store application files in the cloud that would otherwise be too large or cumbersome to fit into a regular `PFObject`. The most common use case is storing images but you can also use it for documents, videos, music, and any other binary data (up to 10 megabytes).
+`PFFileObject` lets you store application files in the cloud that would otherwise be too large or cumbersome to fit into a regular `PFObject`. The most common use case is storing images but you can also use it for documents, videos, music, and any other binary data. Parse Server limits upload size with its `maxUploadSize` option, which defaults to 20 MB.
 
 [Parse Documentation on handling Images using `PFFileObject`](https://docs.parseplatform.org/ios/guide/#images)
 
@@ -594,7 +594,7 @@ More examples and a list of other methods supported by `PFQuery` for specifying 
 
 ### Using `NSPredicate`
 
-A `NSPredicate` can be passed to `PFQuery` constructor to specify query constraints. Below example shows how to construct a query to fetch all instagram posts with more than 100 likes on them.
+An `NSPredicate` can be passed to `PFQuery` constructor to specify query constraints. Below example shows how to construct a query to fetch all instagram posts with more than 100 likes on them.
 
 ```swift
 // construct query
@@ -663,7 +663,7 @@ Please see below example for more context.
 
 ### (Use Case) View the last 20 posts submitted to "Instagram"
 
-Based on above discussion, we can easily construct a `PFQuery` to fetch most recent posts from Parse as following:
+Based on above discussion, we can easily construct a `PFQuery` to fetch most recent posts from Parse as follows:
 
 ```swift
 // construct PFQuery
@@ -721,7 +721,7 @@ The `PFImageView` instructions below only apply if your project is pinned to Par
 
 Many apps need to display images stored in the Parse Cloud as `PFFileObject`s. However, to load remote images with the built-in `UIImageView` involves writing many lines of boilerplate code. `PFImageView` simplifies this task by abstracting away these parts.
 
-Following code snippet show how to use a `PFImageView` to display images stored as `PFFileObject`
+The following code snippet shows how to use a `PFImageView` to display images stored as `PFFileObject`
 
 ```swift
 import UIKit

@@ -26,7 +26,7 @@ create XIB file`.
 
 ## Step 2: Design container view controller in Interface Builder
 You'll generally want a way for the user to control or navigate between
-the child view controllers.  You'll probably also want add one or more
+the child view controllers.  You'll probably also want to add one or more
 blank view elements to serve as placeholders for the views of the child
 view controllers.  Add `@IBOutlets` for any components you'll need to
 programmatically manipulate and `@IBActions` for any events to which you
@@ -35,7 +35,7 @@ want to respond.
 <a href="https://imgur.com/vEx95BQ"><img src="https://i.imgur.com/vEx95BQ.gif" title="source: imgur.com" /></a>
 
 ## Step 3: Add code to keep track of child view controllers
-You'll need a way to track of all the view controllers you are
+You'll need a way to keep track of all the view controllers you are
 "containing".  For example the navigation controller maintains a stack
 of view controllers.  In our two tab example, we keep a separate
 property to reference each of the child view controllers.
@@ -53,10 +53,12 @@ class TwoTabViewController: UIViewController {
 ## Step 4: Add logic to add and remove child views
 The main responsibility of a container view controller is to display the
 child view controllers' views.  You'll need to add code to keep track of
-which child views are currently being shown.  You'll also need to help iOS
-propagate events (such as `viewDidLoad`) to the child view controllers
-by calling certain methods before and after adding/removing a child view
-controller's view.
+which child views are currently being shown.  You'll also need to
+establish the container-child relationship by calling certain methods
+before and after adding/removing a child view controller's view.  While
+that relationship exists, UIKit routes many requests through the
+container first, which lets the container alter behavior for its
+children (for example, by overriding their traits).
 
 In our two tab example we keep a variable `activeViewController`.
 Whenever `activeViewController` is set we remove the old one's view and
@@ -129,10 +131,9 @@ class TwoTabViewController: UIViewController {
 ```
 
 ## Step 6: Use custom container in your application
-As of this writing, there is no easy way to use and configure custom
-container view controllers in a storyboard.  Your best bet is to
-instantiate and configure any custom container view controllers
-programmatically.  If your custom container is the root view
+Storyboard container views suit containers whose child content doesn't
+change.  Because this container swaps its children at runtime, it's
+easier to instantiate and configure it programmatically.  If your custom container is the root view
 controller, a good place to do this is the scene delegate's
 [`scene(_:willConnectTo:options:)`][scenewillconnect] method, which is
 where a UIKit app targeting iOS 13+ sets up its window (see the
