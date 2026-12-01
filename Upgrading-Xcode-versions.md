@@ -8,6 +8,8 @@ See [[Troubleshooting Xcode Issues|Fixing Xcode]] for general "Xcode is in a bad
 
 1. Sign in at [developer.apple.com/download/all](https://developer.apple.com/download/all/) with your Apple Developer account and download the `.xip` (or `.dmg` for very old releases) for the Xcode version you want. The "More" / "All downloads" page is the canonical source for older and beta releases; the Mac App Store usually only offers the current stable version. The community-maintained [xcodereleases.com](https://xcodereleases.com/) catalog links directly to each Apple-hosted download if you need to find a specific build number.
 2. Double-click the `.xip` to expand it into an `Xcode.app` bundle next to the file. Do *not* open it yet.
+
+   > **Note:** The [Xcode 27.3 beta 2 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes) say that Xcode is now available as an Apple Encrypted Archive (`.aea`), that you extract it from the command line with `archiveutil extractXcodeAEA`, and that Xcode 27.3 is the final release supporting the `.xip` format. These are beta notes, and they don't describe opening an `.aea` from Finder. If your download is an `.aea` rather than a `.xip`, check the release notes for that Xcode version for current install steps.
 3. Rename the freshly extracted bundle to something descriptive **before** moving it into `/Applications` (so it does not collide with the Xcode you already have). For example:
 
    ```bash
