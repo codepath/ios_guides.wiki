@@ -4,7 +4,7 @@ These are the most common views used on iOS.
 
 ### UILabel
 
-Labels display text. It defaults to a single line, but if you set the line count to 0, it will use multiple lines.
+Labels display text. A label defaults to a single line, but if you set the line count to 0, it will use multiple lines.
 
 * [UIKit Catalog: Labels](https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls)
 * [UILabel Class Reference](https://developer.apple.com/documentation/uikit/uilabel)
@@ -39,7 +39,7 @@ UITextView is for long blocks of (possibly editable) text.
 
 ### UIScrollView
 
-Unlike a webpage, if your view is too large to fit on screen, it won't automatically become scrollable. If you want to make a large view scrollable, place it inside a scrollview.
+Unlike a webpage, if your view is too large to fit on screen, it won't automatically become scrollable. If you want to make a large view scrollable, place it inside a scroll view.
 
 * [UIKit Catalog: Scroll Views](https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls)
 * [UIScrollView Class Reference](https://developer.apple.com/documentation/uikit/uiscrollview)

@@ -202,7 +202,7 @@ Build and run the demo app. Your collection view should show 100 colored cells, 
 
 In the `UICollectionView` setup demo, we're left with gaps between each cell. In order to adjust that, we need to change the `UICollectionViewLayout`.
 
-[`UICollectionViewLayout`][layoutlink] is where the `UICollectionView` defines how it will layout its data. `UICollectionView` are not constrained to a strict, single column, vertical format, unlike `UITableView`. `UICollectionView` can display items in any fashion, provided they are specified by a `UICollectionViewLayout`. In order to do this, a developer needs to subclass `UICollectionViewLayout` and specify the layout rules inside.
+[`UICollectionViewLayout`][layoutlink] is where the `UICollectionView` defines how it will lay out its data. Unlike `UITableView`, collection views are not constrained to a strict, single column, vertical format. A `UICollectionView` can display items in any fashion, provided they are specified by a `UICollectionViewLayout`. `UICollectionViewLayout` itself is an abstract base class, so you either use one of UIKit's concrete layouts, such as `UICollectionViewFlowLayout` (covered below) or [`UICollectionViewCompositionalLayout`](https://developer.apple.com/documentation/uikit/uicollectionviewcompositionallayout), or subclass `UICollectionViewLayout` and specify the layout rules yourself. Apple recommends considering whether `UICollectionViewCompositionalLayout` fits your needs before you write a custom subclass.
 
 [layoutlink]:https://developer.apple.com/documentation/uikit/uicollectionviewlayout
 
@@ -241,14 +241,14 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var flowLayout: UICollectionViewFlowLayout!
     
-	override func viewDidLoad() {
+    override func viewDidLoad() {
         super.viewDidLoad()
         
         collectionView.delegate = self
         collectionView.dataSource = self
     }
 
-        override func viewDidLayoutSubviews() {
+    override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
 
         flowLayout.scrollDirection = .horizontal
@@ -337,10 +337,10 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     override func viewDidLoad() {
         super.viewDidLoad()
 
-	self.collectionView.dataSource = self
+        self.collectionView.dataSource = self
         self.collectionView.delegate = self
-   }
-	
+    }
+
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
 
@@ -348,7 +348,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         flowLayout.minimumLineSpacing = 0
         flowLayout.minimumInteritemSpacing = 0
         flowLayout.sectionInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 10)
-   }
+    }
 
     // MARK: UICollectionViewDelegateFlowLayout methods 
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {

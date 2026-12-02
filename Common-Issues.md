@@ -13,7 +13,7 @@ There are two main categories of errors, Compiler Errors and Run-Time Errors.
 #### Run-Time Errors
    - **Symptoms:** Your app builds fine, but at a certain point it "crashes".
    - **Diagnose:** Go to the Debug area pane at the bottom of Xcode.
-      - 1:  The **Console**, (bottom right window), will likely have a long list of confusing "computer talk", fortunately, the useful information is found in the first paragraph all the way at the top, so get scrolling! 
+      - 1:  The **Console** (bottom right window) will likely have a long list of confusing "computer talk"; fortunately, the useful information is found in the first paragraph all the way at the top, so get scrolling! 
       - 2: The second place to look is in the **Variables View** to the left of the console. 
 
 ![Run-Time Error gif](https://i.imgur.com/nciIGwV.gif) 
@@ -29,7 +29,7 @@ The console will be our first source for error printouts. Scroll all the way to 
    
 ### 1. Error: unexpectedly found nil while unwrapping an Optional value
 - **Translation:** This basically means that sometime while your app was running, it was looking for something and instead got nothing, **nil**.
-- **Common Cause** An outlet was created but got disconnected.
+- **Common Cause:** An outlet was created but got disconnected.
 - **Diagnose:**   
    - **Step 1:** We find our first clue is in the console. It tells us that something has no (nil) value.
    - **Step 2:** We check the Variables Window next. When we expand the **self** heading, we see that, **pigImageView** = (UIImageView!) nil, "nil" being the keyword. This means ``pigImageView`` has no value, and Xcode is telling us that it should.
@@ -45,15 +45,15 @@ The console will be our first source for error printouts. Scroll all the way to 
    - **Step 1:** Scroll all the way to the top of the Console to find the useful information.
       - The ViewController where the error is occurring.
       - The Key **Value Coding-compliant** tells you there is a **connections issue**.
-      - the name after **for the key** is what you will be looking for when you investigate connections.
+      - The name after **for the key** is what you will be looking for when you investigate connections.
    - **Step 2:** Select the offending ViewController by clicking on the *yellow dot*. Open the **Utilities** pane and select the **Connections Inspector**.
 - **Solution:** Delete the bad connection by clicking the little "x" between the connections. The bad connection should have an "!" on the right side instead of a little circle.
 
 ![key value coding gif](https://i.imgur.com/aLwKVKa.gif)
 
 ### 3. Error: Unknown class (Some ViewController) in Interface Builder File.
-- **Translation** A custom ViewController Swift file you made is not configured right.
-- **Common Cause** You assigned your ViewController to a Custom Class (In Utilities -> Identity Inspector) before actually creating the Custom Swift ViewController File.
+- **Translation:** A custom ViewController Swift file you made is not configured right.
+- **Common Cause:** You assigned your ViewController to a Custom Class (In Utilities -> Identity Inspector) before actually creating the Custom Swift ViewController File.
 - **Diagnose:**
    - **Step 1:** Check the console to see which ViewController file is having the issue.
 - **Solution:** Click on the offending ViewController's yellow dot in Storyboard. Navigate to the Identity Inspector in the Utilities Pane. In the "Custom Class" section, click in the **Module** field. Press Enter, the Module field should change to "Current (Your App Name)" in a light grey text. Run your app.  
@@ -74,7 +74,7 @@ The console will be our first source for error printouts. Scroll all the way to 
 
 #### 3. App stops due to accidental breakpoint.  
 Breakpoints are an essential debugging tool, however it's easy to accidentally set a breakpoint and cause what appears to be a crash at run-time.  
-- **Solution:** Navigate to the "gutter" of the ViewController file that has the accidental break point (Far left side of the file). *Right Click* or *ctrl + click* on the blue breakpoint tag and select, "Delete Breakpoint" from the dropdown menu.  
+- **Solution:** Navigate to the "gutter" of the ViewController file that has the accidental breakpoint (Far left side of the file). *Right Click* or *ctrl + click* on the blue breakpoint tag and select, "Delete Breakpoint" from the dropdown menu.  
 
 ![Accidental breakpoint gif](https://i.imgur.com/IhcZluj.gif)
 

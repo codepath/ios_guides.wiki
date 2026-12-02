@@ -26,7 +26,7 @@ If you are interested in hosting your Parse dashboard in another platform (i.e. 
 
 ### Sign up to back4app
 
-Back4app is a platform that helps minimize the workload of setting up the backend. Basically, they set up all the backend for you. Due to the nature of our course, we will mainly focus on how to connect an iOS app to your own backend server rather than teach the nitty gritties of creating a backend from scratch. 
+Back4app is a platform that helps minimize the workload of setting up the backend. Basically, they set up all the backend for you. Due to the nature of our course, we will mainly focus on how to connect an iOS app to your own backend server rather than teach the nitty-gritty of creating a backend from scratch. 
 
 1. Sign Up for [Back4app](https://www.back4app.com)
 2. Create a new Parse App
@@ -138,7 +138,7 @@ let api = new ParseServer({
 
 See [this guide](https://docs.parseplatform.org/parse-server/guide/#live-queries) and [this spec](https://github.com/parse-community/parse-server/wiki/Parse-LiveQuery-Protocol-Specification) for more details. Parse Live Queries rely on the websocket protocol, which creates a bidirectional channel between the client and server and periodically exchanges ping/pong frames to validate the connection is still alive.
 
-Websocket URLs are usually prefixed with the ws:// or wss:// (secure) scheme.  On Back4App, enable Live Query from the dashboard instead: go to **My Apps > Server Settings**, open the settings of the **Server URL and Live Query** block, turn on Live Query, and select the classes that should support it (see [Back4App's Live Query guide](https://www.back4app.com/docs/platform/parse-live-query)). If you self-host Parse Server on a different host (for example, Amazon), you may need to make sure that TCP port 80 or TCP port 443 are available.
+Websocket URLs are usually prefixed with the ws:// or wss:// (secure) scheme.  On Back4App, enable Live Query from the dashboard instead: go to **My Apps > Server Settings**, open the settings of the **Server URL and Live Query** block, turn on Live Query, and select the classes that should support it (see [Back4App's Live Query guide](https://www.back4app.com/docs/platform/parse-live-query)). If you self-host Parse Server on a different host (for example, Amazon), you may need to make sure that TCP port 80 or TCP port 443 is available.
 
 ## 6. (Optional) Troubleshooting
 
