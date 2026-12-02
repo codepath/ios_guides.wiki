@@ -2,7 +2,7 @@ You can choose whether to display as an alert or action sheet style.
 
 ## Using Alert style
 
-The alert style presents modally in the center of their presenting view controllers. 
+The alert style presents modally in the center of its presenting view controller. 
 
 ![Alert|250](https://i.imgur.com/cMAZh9H.gif)
 
