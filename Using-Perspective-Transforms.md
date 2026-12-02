@@ -2,11 +2,11 @@ View transforms allow you to scale, rotate, and translate a view, but its also i
 
 ### Step 1: Define the Transform
 
-Create the CATransform3D and set the m34 property. The m34 property controls the amount of foreshortening. The code snippet below uses 500. If you increase that number, you'll get less foreshortening. Try values of 2000 or 250.
+Create the CATransform3D and set the m34 property. The m34 property controls the amount of foreshortening. Set it to `-1.0` divided by a positive viewing distance, as Apple's Core Animation Programming Guide does, so the layer stays oriented the expected way. The code snippet below uses 500. If you increase that number, you'll get less foreshortening. Try values of 2000 or 250.
 
 ```swift
 var transform = CATransform3DIdentity
-transform.m34 = 1.0 / 500.0
+transform.m34 = -1.0 / 500.0
 
 ```
 
