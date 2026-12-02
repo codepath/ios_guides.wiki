@@ -1,5 +1,5 @@
 ## Overview
-This guide covers 1) setting-up CocoaPods, and 2) adding and installing Pods into your Xcode project. By the end of it you'll be ready for guides on *actually using* the Pods you need. 
+This guide covers 1) setting up CocoaPods, and 2) adding and installing Pods into your Xcode project. By the end of it you'll be ready for guides on *actually using* the Pods you need. 
 
 > **New project?** Consider [Swift Package Manager (SPM)](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) first — it ships with Xcode (supported for iOS since Xcode 11), needs no external install, and is Apple's recommended dependency manager for new projects. The CocoaPods Trunk [permanently stops accepting new pods and versions on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/); existing builds keep working, but pods published through Trunk will receive no further updates. The [[CocoaPods]] guide compares SPM with CocoaPods.
 
@@ -60,7 +60,7 @@ end
 
 **Note: Your Pods and target name will be different.** These are two examples.
 
-* Next have CocoaPods install typing the following into terminal
+* Next, have CocoaPods install your Pods by typing the following into Terminal
 
 ```bash
 pod install
@@ -77,7 +77,7 @@ After your first `pod install`, CocoaPods will create a new `.xcworkspace` file 
 * Close your `.xcodeproj` file
 * Open your new `.xcworkspace` file, which you can find in your project's folder
 
-If you later need to change your `Podfile` to bring-in new Pods, simply run `pod install` again.
+If you later need to change your `Podfile` to bring in new Pods, simply run `pod install` again.
 
 ### Step 5 - Importing your pod
 

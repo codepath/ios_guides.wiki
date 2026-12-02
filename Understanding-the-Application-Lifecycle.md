@@ -16,7 +16,7 @@ An iOS application can transition between the following states:
 
 # The application delegate
 
-App-level lifecycle events — launch and termination of the entire app — flow through the application delegate. On iOS 13 and later, scene-level state changes (and the window / root view controller setup) moved to the [scene delegate](#the-scene-delegate) covered below; the snippet that follows shows the pre-scene pattern for setting up the window in `application(_:didFinishLaunchingWithOptions:)` without a storyboard:
+App-level lifecycle events — launch and termination of the entire app — flow through the application delegate. On iOS 13 and later, scene-level state changes (and the window / root view controller setup) moved to the [scene delegate](#the-scene-delegate) covered below; the snippet that follows shows the pre-scene pattern for setting up the window in `application(_:didFinishLaunchingWithOptions:)` without a storyboard.
 
 For example:
 
