@@ -46,7 +46,7 @@ Finally, implement the method that actually controls the transition.
 
 ```swift
 func transitionDuration(using transitionContext: UIViewControllerContextTransitioning?) -> TimeInterval {
-    // The value here should be the duration of the animations scheduled in the animationTransition method
+    // The value here should be the duration of the animations scheduled in the animateTransition method
     return 0.4
 }
     
@@ -98,7 +98,7 @@ Interactive transitions are a great way to add control to the transition. For ex
 
 ### Step 1: Setup
 
-You should have followed the steps above, now you just need to add a variable `interactiveTransition` as a class variable. You can see it below:
+You should have followed the steps above, now you just need to add an `interactiveTransition` property to the class. You can see it below:
 
 ```swift
 class MyViewController: UIViewController, UIViewControllerTransitioningDelegate, UIViewControllerAnimatedTransitioning {

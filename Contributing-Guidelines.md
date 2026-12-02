@@ -36,8 +36,8 @@ Check the [issues](https://github.com/codepath/ios_guides/issues) for this repos
     * **Overview** => Brief introduction to the topic and why it is important 
     * **Images** => Include a couple screen captures of the topic (if applicable)
     * **Basic Use Case** => Walk through the steps to get a simple use case working
-    * **Additional Use Cases** => Build on top of the basic use case to add additional helpful use cases (i.e. How to handle cell selection in a TableView)
-       * Use plain English instead of technical terms when creating additional use cases (i.e. "Excluding certain files from source control" instead of "Create a .gitignore")
+    * **Additional Use Cases** => Build on top of the basic use case to add additional helpful use cases (e.g. how to handle cell selection in a TableView)
+       * Use plain English instead of technical terms when creating additional use cases (e.g. "Excluding certain files from source control" instead of "Create a .gitignore")
     * **References** => Add links to any references used while building the guide 
 
  * **Don't** include a [doctoc](https://github.com/thlorenz/doctoc) table of contents. The section links are automatically generated when the guide is published.

@@ -108,7 +108,7 @@ Once you've finished your custom view you can now use it pretty much as
 you would any other view.
 
 ### Using a custom view in storyboards
-Open up your story board and drag a `View` (colored orange below for
+Open up your storyboard and drag a `View` (colored orange below for
 visibility) from the Object Library into your view controller.  Set the
 view's custom class to your custom view's class.
 
@@ -157,5 +157,5 @@ class ViewController: UIViewController {
 * [Our custom views guide](Custom-Views) for a more in depth discussion
 * [Apple's official view programming guide][appleguide]
 
-[appleguide]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/CreatingViews/CreatingViews.html#//apple_ref/doc/uid/TP40009503-CH5-SW23
+[appleguide]: https://developer.apple.com/library/archive/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/CreatingViews/CreatingViews.html#//apple_ref/doc/uid/TP40009503-CH5-SW23
 

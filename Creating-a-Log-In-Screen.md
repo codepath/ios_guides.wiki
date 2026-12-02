@@ -57,7 +57,7 @@ When the user taps the "Log In" Button, we will want to check what they typed in
 
 ### Step 7: Use Conditional Statement to Check TextField Contents
 
-Within our `didPressLogin` method, we want to check to see what was entered into the `emailField` and `passwordField`. If the contents of both fields match the email and password we are looking for, we will run some code. If either of the fields do not match, we will run some other code
+Within our `didPressLogin` method, we want to check to see what was entered into the `emailField` and `passwordField`. If the contents of both fields match the email and password we are looking for, we will run some code. If either of the fields do not match, we will run some other code.
 
 - We can access the text property of a TextField using `textField.text`
 - To check if the contents of just the email TextField matches what we are looking for, we can create a conditional if statement,  `if emailField.text == "Text we are looking for" {  }`.

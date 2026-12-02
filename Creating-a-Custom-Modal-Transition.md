@@ -22,7 +22,7 @@ var fadeTransition: FadeTransition!
 
 ### Step 4: Setup the prepare method 
 
-The ``prepare()`` method runs any code that we want right before the segue happens. It's kind of like the ``viewWillAppear`` of the segue world.
+The ``prepare(for:sender:)`` method runs any code that we want right before the segue happens. It's kind of like the ``viewWillAppear`` of the segue world.
 
 - Remove the comment ``/* */`` to activate the ``prepare`` method and add the following code within the ``prepare`` method.  
 
@@ -38,7 +38,7 @@ destinationViewController.modalPresentationStyle = .custom
 // Create a new instance of your fadeTransition.
 fadeTransition = FadeTransition()
 
-// Tell the destinationViewController's  transitioning delegate to look in fadeTransition for transition instructions.
+// Tell the destinationViewController's transitioning delegate to look in fadeTransition for transition instructions.
 destinationViewController.transitioningDelegate = fadeTransition
 
 // Adjust the transition duration. (seconds)

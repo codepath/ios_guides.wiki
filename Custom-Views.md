@@ -5,8 +5,9 @@ comes with a [catalog of views][viewcatalog] that can be used to build
 many kinds of user interfaces.  However, you can also define your own
 [custom view][applecustomview] classes.  You might want to create a
 custom view:
+
 [viewcatalog]: https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls
-[applecustomview]: https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/CreatingViews/CreatingViews.html#//apple_ref/doc/uid/TP40009503-CH5-SW23
+[applecustomview]: https://developer.apple.com/library/archive/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/CreatingViews/CreatingViews.html#//apple_ref/doc/uid/TP40009503-CH5-SW23
 
 1. to create a reusable component that appears in many places in your
    application(s).  The view can encapsulate both the visual appearance
@@ -37,11 +38,11 @@ naming here is for historical reasons.
 
 _NB: Many of the things we describe for nibs will also apply to
 storyboards, which are essentially nibs that can contain segues and can
-only have view controllers at top-level objects.  In particular, the
+only have view controllers as top-level objects.  In particular, the
 process by which a storyboard instantiates its objects is mostly the
 same._
 
-[nibfile]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html
+[nibfile]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html
 [uiview]: https://developer.apple.com/documentation/uikit/uiview
 
 Views are generally created in one of two ways:
@@ -62,7 +63,7 @@ hierarchy.
 
 [initwithframe]: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
 [initwithcoder]: https://developer.apple.com/documentation/foundation/nscoding/init(coder:)
-[toplevelobjects]: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html#//apple_ref/doc/uid/10000051i-CH4-SW17
+[toplevelobjects]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html#//apple_ref/doc/uid/10000051i-CH4-SW17
 
 If we want our custom views to support both use cases we'll have to
 override both `init(frame:)` and `init(coder:)` in custom view
@@ -73,7 +74,7 @@ To illustrate the different situations we'll come across when working
 with custom views, we will implement a simple example.  Suppose our
 application has many places where we need to display an image with a
 caption.  We'll create a custom view `CaptionableImageView` that
-contains a image view with a caption over a translucent gray background.
+contains an image view with a caption over a translucent gray background.
 
 This is an example of encapsulating a reusable component with a custom
 view.  For example, in a production application, you might add more
@@ -160,7 +161,7 @@ class ViewController: UIViewController {
 ### Embedding in a nib or storyboard
 To use our custom view inside a nib we simply drag in a `View` (colored
 orange below for visibility) from the Object Library and set the view's
-custom class in the attributes inspector.
+custom class in the Identity inspector.
 
 <a href="https://imgur.com/BnVinUM"><img src="https://i.imgur.com/BnVinUM.png" title="source: imgur.com" /></a>
 
@@ -199,7 +200,7 @@ Nibs also contain information about how these objects are related to
 each other.  In particular, a nib can set a property on an object to
 point to another object via [outlets][outlets].
 
-[outlets]: https://developer.apple.com/library/ios/documentation/General/Conceptual/CocoaEncyclopedia/Outlets/Outlets.html
+[outlets]: https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/Outlets/Outlets.html
 
 ### The file's owner object
 Of particular importance is the ability to have outlets to and from
@@ -229,7 +230,7 @@ and nib.  In particular, creating an instance of your custom class will
 not load elements from the nib for you, and vice-versa loading the nib
 will not create an instance of the custom class for you.
 
-[filesowner]: https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html#//apple_ref/doc/uid/10000051i-CH4-SW15
+[filesowner]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/LoadingResources/CocoaNibs/CocoaNibs.html#//apple_ref/doc/uid/10000051i-CH4-SW15
 
 ### Nib loading process
 A nib can be manually loaded by creating an instance of [`UINib`][uinib] and
@@ -286,7 +287,7 @@ be set to the corresponding objects in the nib.  If we pass in an object
 that does not contain one of these properties we will have a runtime
 error.  This is the source of the common error
 
-```
+```text
 ... 'NSUnknownKeyException', reason: '[<...> setValue:forUndefinedKey:]: this class is not key value coding-compliant for the key ...
 
 ```
@@ -318,7 +319,7 @@ the same name as your class, so we'll also name it
 `CaptionableImageView` (the `.xib` extension gets added automatically).
 
 We can now open the nib and add the image view, label background, and label
-to our top-level view in interface builder.  In this case we'll also add
+to our top-level view in Interface Builder.  In this case we'll also add
 auto layout constraints so that our image expands with the
 top-level view and the label and label background are pinned to the
 bottom of the top-level view.
@@ -375,7 +376,7 @@ we load the nib with this `CaptionableImageView` as the owner.  This
 will set the `label` and `imageView` properties to point to the ones
 described in the nib.
 
-It will also set `contentView` to the only top level-view in our nib.
+It will also set `contentView` to the only top-level view in our nib.
 Note however that the top-level objects returned from
 `instantiate(withOwner:options:)` are not added to any view hierarchy.  Therefore
 we add `contentView` as a subview of our `CaptionableImageView` and tell
