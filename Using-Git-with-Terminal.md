@@ -95,7 +95,7 @@ This file allows us to tell Git how we want certain files to be treated. We will
 " target="_blank"><img src="https://img.youtube.com/vi/G9l7YJ6K0zc/0.jpg" 
 alt="Loading" width="240" height="180" border="10" /></a>  
   
-Now that your local Git is all setup from the last step, you can update your local Git repository with any changes you make to your project.
+Now that your local Git is all set up from the last step, you can update your local Git repository with any changes you make to your project.
 - Navigate to your Xcode Project folder in Terminal.
 - Check for any changes that have been made to files since your last commit
 
@@ -218,7 +218,7 @@ Inevitably, there will come a time when you AND a collaborator will make changes
 
    <img src="https://i.imgur.com/yWEhJdu.png" width="600" />
   
-- As, the error message suggests in the "Hint", the next step is to perform a `git pull`. The pull will likely result in a message similar to the following. 
+- As the error message suggests in the "Hint", the next step is to perform a `git pull`. The pull will likely result in a message similar to the following. 
    - NOTE: The error message confirms we have a Merge Conflict in the Main.storyboard file and tells us that we need to fix the conflict and commit the changes.   
   
    <img src="https://i.imgur.com/pqoEIP3.png" width="600" />

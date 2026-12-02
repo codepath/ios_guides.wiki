@@ -77,7 +77,7 @@ if let logger = AFNetworkActivityLogger.shared().loggers.first as? AFNetworkActi
 AFNetworkActivityLogger.shared().startLogging()
 ```
 
-Here are how the different log levels compare.  Mostly debug levels will include the headers and request/response bodies.
+Here is how the different log levels compare.  Mostly debug levels will include the headers and request/response bodies.
 
 | Debug level        |  Description  |
 |--------------------|---------------|
@@ -87,7 +87,7 @@ Here are how the different log levels compare.  Mostly debug levels will include
 
 ## Setting up a Proxy
 
-It is also often useful to monitor the network traffic to help diagnose these issues.  One way to do so is to setup an HTTP proxy that can intercept the network requests.  The process requires two parts: one on the PC that will act as the proxy, and the other on the iOS device.  
+It is also often useful to monitor the network traffic to help diagnose these issues.  One way to do so is to set up an HTTP proxy that can intercept the network requests.  The process requires two parts: one on the PC that will act as the proxy, and the other on the iOS device.  
 
 **Note**: one drawback of this approach is that if you are using a network where the IP address of your PC changes, you will need to re-update the proxy settings on the device each time.
 
@@ -101,7 +101,7 @@ It is also often useful to monitor the network traffic to help diagnose these is
 
      <img src="https://imgur.com/Ac5QR0x.png"/>
 
-3. SSL sites that must be inspected must be explicitly declared by going to `Proxy` -> `SSL Proxying Settings`.  Type the domain name and port 443 assuming the site is connecting to a standard SSL port.  You can also use wildcards (i.e. `*.twitter.com`, port 443)
+3. SSL sites that must be inspected must be explicitly declared by going to `Proxy` -> `SSL Proxying Settings`.  Type the domain name and port 443 assuming the site is connecting to a standard SSL port.  You can also use wildcards (e.g. `*.twitter.com`, port 443)
 
      <img src="https://imgur.com/YXTqq93.png"/>
 

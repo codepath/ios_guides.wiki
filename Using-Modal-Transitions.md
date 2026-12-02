@@ -29,6 +29,8 @@ Below is an example of the built-in transition styles Cross Dissolve, Partial Cu
 |---|---|---|---|
 | <img src="https://i.imgur.com/WPRmx5y.gif" width="250" height="443" />  |  <img src="https://i.imgur.com/DuU50x7.gif" width="250" height="443" /> | <img src="https://i.imgur.com/omFPemo.gif" width="250" height="443" />  |  <img src="https://i.imgur.com/k7iBM8D.gif" width="250" height="443" /> |
 
+> **Note:** [Partial Curl](https://developer.apple.com/documentation/uikit/uimodaltransitionstyle/partialcurl) works only when the presenting view controller is showing a full-screen view and the presented view controller uses the Full Screen presentation style ([`.fullScreen`](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/fullscreen)). Any other presentation style, including the `.automatic` default described above, triggers an exception. A view controller presented with Partial Curl also can't present any further view controllers.
+
 The standard transition styles for presenting the view controller can be supplemented with custom transitions of your own.
 
 #### Triggering the Transition Manually

@@ -28,7 +28,7 @@ defaults.set(data, forKey: "myData")
 NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
 // Set a String value for some key.
-[defaults setObject:@"Hello World" forKey:@"myString"];
+[defaults setObject:@"Hello World!" forKey:@"myString"];
 // Set an Integer value for some key.
 [defaults setInteger:123 forKey:@"myInt"];
 // Set a Double value for some key.

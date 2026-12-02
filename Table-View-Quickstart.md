@@ -270,11 +270,11 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
 ```
 
 ### Respond to row selection
-The most common event you'll need respond to is the user selecting a row
+The most common event you'll need to respond to is the user selecting a row
 in the table.
 
 #### Segue to another view controller
-A common behavior when a row is selected, is to push a new view
+A common behavior when a row is selected is to push a new view
 controller with details about that row.  You can do this in a storyboard
 by control-dragging from the cell and selecting the appropriate segue
 under the `Selection Segue` section.

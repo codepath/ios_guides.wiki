@@ -71,11 +71,10 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 
 ### Wildcard Links
 
-To use wildcard app links, you must make sure that the subdomain and sub subdomains can serve the `apple-app-site-association` file.    For instance:
+Prefixing a domain in the entitlement with `*.` matches all of its subdomains, per Apple's [Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains). According to [TN3155: Debugging universal links](https://developer.apple.com/documentation/technotes/tn3155-debugging-universal-links), the `apple-app-site-association` file for a wildcard entry is hosted on the root domain, not on each subdomain. For instance:
 
-* app.domain.com (must serve the apple-app-site-association file)
-* server1.app.domain.com (must serve the apple-app-site-association)
-* server2.app.domain.com (must serve the apple-app-site-association)
+* `applinks:*.domain.com` (and `applinks:domain.com`) use the file at `https://domain.com/.well-known/apple-app-site-association`, so `server1.domain.com` and `server2.domain.com` don't need to serve their own copies.
+* A specific subdomain entry such as `applinks:app.domain.com` isn't covered by that root file. It needs its own file at `https://app.domain.com/.well-known/apple-app-site-association`.
 
 ### Troubleshooting
 
@@ -83,7 +82,7 @@ Use the Console app, click on the Devices, and look for `applinks` in the system
 
 ### Testing on Simulator
 
-Click on the Home button and make sure the app is currently not in the foreground.  To launch the simulator, you can type this command at the Terminal prompt:
+Go to the Home Screen so the app isn't in the foreground. In Device Hub, click the Home button below the device bezel or choose Controls > Home ([Interacting with your app in Device Hub](https://developer.apple.com/documentation/xcode/interacting-with-your-app-in-device-hub)). Then, to open the link in the booted simulator, type this command at the Terminal prompt:
 
 ```bash
 xcrun simctl openurl booted "https://www.example.com/content?id=2"
