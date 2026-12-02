@@ -44,7 +44,7 @@ root view set to be a `UITableView`.  This class does a small amount of
 work for you (e.g.  it already implements the `UITableViewDataSource`
 and `UITableViewDelegate` protocols), but the requirement that your view
 controller's root view be a `UITableView` ends up being too inflexible
-if you need to layout other views in the same screen.
+if you need to lay out other views in the same screen.
 
 ### The `dataSource` and `delegate` properties
 
@@ -64,7 +64,7 @@ actual [`UITableViewCells`][uitableviewcell] that will be shown.
 2. The [`delegate`][delegate] property must be set to an object that implements
 the [`UITableViewDelegate`][uitableviewdelegate] protocol.  This object
 controls the basic visual appearance of and user interactions with the table.
-It is not technically mandatory for you provide your own `delegate`, but in
+It is not technically mandatory for you to provide your own `delegate`, but in
 practice you will almost always want to do something that requires implementing
 your own `UITableViewDelegate`.
 
@@ -194,13 +194,13 @@ of the table.  Since we only have one section, we simply return the length of
 our `data` array which corresponds to the number of total cells we want.  To
 create tables with multiple sections we would implement the
 [`numberOfSections(in:)`][numberofsections] method and possibly return different
-values in our [`tableView(_:numberOfRowsInSection:)`][numberofrowsinsection] method depending
+values in our [`tableView(_:numberOfRowsInSection:)`][numberofrowsinsection] method depending on
 the `section` that was passed in.
 
 2. `func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell` is responsible for
 returning a preconfigured cell that will be used to render the row in
 the table specified by the `indexPath`.   The [`indexPath`][nsindexpath]
-identifies a specific row in a specific section of the table the via the
+identifies a specific row in a specific section of the table via the
 `indexPath.section` and `indexPath.row`.  Since we are only working with
 one section, we can ignore `section` for now.
 
@@ -357,7 +357,7 @@ methods that wrap the configuration logic within the custom cell class.
   `dequeueReusableCell(withIdentifier:for:)`.  __The cell will not necessarily
 be in the newly initialized state.__  In general, it will have
 properties that were previously set when configuring it with the data of
-another row.  Be sure reconfigure __all__ properties to match the data of
+another row.  Be sure to reconfigure __all__ properties to match the data of
 the current row!
 
 
@@ -414,7 +414,7 @@ state initials.
 To use prototype cells you must be in the Storyboard and have already
 placed a table view in your view controller.  In order to create a prototype
 cell, you simply drag a `Table View Cell` from the Object Library onto your table
-view.  You can now layout and add objects your prototype cell as you would with
+view.  You can now lay out and add objects to your prototype cell as you would with
 any other view.
 
 <a href="https://i.imgur.com/Mizr8fl.gif"><img src="https://i.imgur.com/Mizr8fl.gif" title="Creating a Prototype Cell" /></a>
@@ -434,7 +434,7 @@ show up under the Assistant Editor's automatic matching.
 
 <a href="https://i.imgur.com/DhltfJY.png"><img src="https://i.imgur.com/DhltfJY.png" title="Connecting Outlets in a Prototype Cell" /></a>
 
-One you are satisfied with the design of your cell and the corresponding code in
+Once you are satisfied with the design of your cell and the corresponding code in
 your custom class, you must register your cell for reuse by providing it with a
 reuse identifier.  In the storyboard editor, select your prototype cell and then
 select the Attributes Inspector.  Set the Identifier field (Reuse Identifier) to
@@ -556,7 +556,7 @@ Make sure to import your `DemoPrototypeCell.h` file so your Table View can acces
 ### Creating a separate NIB for your cell
 
 There may be times when you do not want to use prototype cells, but
-still want to use Interface Builder to layout the design of your custom
+still want to use Interface Builder to lay out the design of your custom
 cell.  For example, you may be working on a project without storyboards
 or you may want to isolate your custom cell's complexity from the rest
 of your storyboard.  In these cases, you will create a separate Interface
@@ -691,7 +691,7 @@ In order to be able to register your custom cell for reuse, you must
 implement the [`init(style:reuseIdentifier:)`][initwithstyle] method
 since this is the one that will be called by the `UITableView` when
 instantiating cells.  As with any other `UIView`, you can also take
-the advantage of other entry points in the view's lifecycle (e.g.
+advantage of other entry points in the view's lifecycle (e.g.
 [`draw(_:)`][drawrect]) when programming your custom cell.
 
 Once you are ready to use the cell, you must then register your custom
@@ -849,7 +849,7 @@ NSArray *data;
 
 Depending on design you may want the height of rows in your table to be
 fixed across all cells or to vary depending on the content of the cells.
-There are a few pitfalls to aware of when manipulating the height of
+There are a few pitfalls to be aware of when manipulating the height of
 rows in a table.
 
 One of the implementation strategies that keeps `UITableViews`
@@ -863,7 +863,7 @@ logic for each cell until it needs to appear on the screen.
 
 
 ### Fixed row height
-If you want all the cells in your table to the same height you should
+If you want all the cells in your table to be the same height you should
 set the [`rowHeight`][rowheight] property on your `UITableView`.  You
 should __not__ implement the [`tableView(_:heightForRowAt:)`][heightforrow]
 method in your `UITableViewDelegate`.
@@ -906,8 +906,10 @@ class ViewController: UIViewController, UITableViewDataSource {
 
 ### Variable row height
 There are two ways to have different row heights on a per cell basis.
-If project is targeted only for iOS 8 and above, you can simply have
-Auto Layout adjust your row heights as necessary.  In other cases, you
+If you lay out your cells with Auto Layout, you can simply have
+Auto Layout adjust your row heights as necessary.  (This requires iOS 8
+or later, which every deployment target that current Xcode supports
+meets.)  In other cases, you
 will need to manually compute the height of each row in your
 `UITableViewDelegate`.
 
@@ -959,7 +961,7 @@ the
 [`tableView(_:estimatedHeightForRowAt:)`][estimatedrowheightforindexpath]
 method in your `UITableViewDelegate`.  This is rare in practice and is
 only useful if you have a way of estimating the individual row heights
-that are significantly faster than computing the exact height.
+that is significantly faster than computing the exact height.
 
 [estimatedrowheight]: https://developer.apple.com/documentation/uikit/uitableview/estimatedrowheight
 [estimatedrowheightforindexpath]: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:estimatedheightforrowat:)
@@ -1016,7 +1018,7 @@ In other situations, you will need to manually compute the height of each row in
 `UITableViewDelegate`.
 
 If you are using Auto Layout, you may wish to still have Auto Layout
-figure out the row height for you.  One way you accomplish this is to
+figure out the row height for you.  One way to accomplish this is to
 instantiate a reference cell that is not in your view hierarchy and use
 it to compute the height of each row after configuring it with the data
 for the row.  You can call [`setNeedsLayout()`][setneedslayout] and
@@ -1073,6 +1075,7 @@ DemoNibTableViewCell *referenceCell;
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.tableView.dataSource = self;
+    self.tableView.delegate = self;
     self.tableView.estimatedRowHeight = 50;
 
     UINib *cellNib = [UINib nibWithNibName:@"DemoNibTableViewCell" bundle: NSBundle.mainBundle];
@@ -1221,7 +1224,7 @@ handling logic (see how to propagate events below).  For more complex
 situations, you might opt to simply include this custom "accessory view"
 as part of your main content view.
 
-Setup your prototype cell as follows:
+Set up your prototype cell as follows:
 
 ```swift
 class DemoPrototypeCell: UITableViewCell {
@@ -1359,7 +1362,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         ("Florida", ["Miami", "Jacksonville"]),
         ("Illinois", ["Chicago"]),
         ("New York", ["Buffalo", "New York"]),
-        ("Pennsylvania", ["Pittsburg", "Philadelphia"]),
+        ("Pennsylvania", ["Pittsburgh", "Philadelphia"]),
         ("Texas", ["Houston", "San Antonio", "Dallas", "Austin", "Fort Worth"])]
 
     let CellIdentifier = "TableViewCell", HeaderViewIdentifier = "TableViewHeaderView"
@@ -1406,7 +1409,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
 
 #import <UIKit/UIKit.h>
 
-@interface ViewController : UIViewController <UITableViewDataSource>
+@interface ViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
 @property (weak, nonatomic) IBOutlet UITableView *tableView;
 
@@ -1428,7 +1431,7 @@ NSString *HeaderViewIdentifier = @"TableViewHeaderView";
     self.tableView.dataSource = self;
     self.tableView.delegate = self;
 
-    data = @[@[@"Arizona", @[@"Phoenix"]], @[@"California", @[@"Los Angeles", @"San Francisco", @"San Jose", @"San Diego"]], @[@"Florida", @[@"Miami", @"Jacksonville"]], @[@"Illinois", @[@"Chicago"]], @[@"New York", @[@"Buffalo", @"New York"]], @[@"Pennsylvania", @[@"Pittsburg", @"Philadelphia"]], @[@"Texas", @[@"Houston", @"San Antonio", @"Dallas", @"Austin", @"Fort Worth"]]];
+    data = @[@[@"Arizona", @[@"Phoenix"]], @[@"California", @[@"Los Angeles", @"San Francisco", @"San Jose", @"San Diego"]], @[@"Florida", @[@"Miami", @"Jacksonville"]], @[@"Illinois", @[@"Chicago"]], @[@"New York", @[@"Buffalo", @"New York"]], @[@"Pennsylvania", @[@"Pittsburgh", @"Philadelphia"]], @[@"Texas", @[@"Houston", @"San Antonio", @"Dallas", @"Austin", @"Fort Worth"]]];
     
     [self.tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:CellIdentifier];
     [self.tableView registerClass:[UITableViewHeaderFooterView class] forHeaderFooterViewReuseIdentifier:HeaderViewIdentifier];
@@ -1482,7 +1485,7 @@ the Attributes Inspector or can be set when the table view is
 
 ## Handling row selection
 `UITableView` and `UITableViewCell` have several built-in facilities for
-responding to a cell being selected a cell and changing a cell's visual
+responding to a cell being selected and changing a cell's visual
 appearance when it is selected.
 
 ### Handling cell selection at the table level
@@ -1512,7 +1515,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        checked = [Bool](count: data.count, repeatedValue: false)
+        checked = [Bool](repeating: false, count: data.count)
         tableView.dataSource = self
         tableView.delegate = self
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: CellIdentifier)
@@ -1560,7 +1563,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
 
 NSArray *data;
 NSString *CellIdentifier = @"TableCellView";
-bool checked[];
+NSMutableArray<NSNumber *> *checked;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -1571,7 +1574,11 @@ bool checked[];
              @"Jacksonville, FL", @"San Francisco, CA", @"Columbus, OH", @"Austin, TX",
              @"Memphis, TN", @"Baltimore, MD", @"Charlotte, NC", @"Fort Worth, TX"];
 
-    checked[data.count] = false;
+    // One NO per row, matching the Swift [Bool](repeating: false, count: data.count)
+    checked = [NSMutableArray arrayWithCapacity:data.count];
+    for (NSUInteger i = 0; i < data.count; i++) {
+        [checked addObject:@NO];
+    }
     self.tableView.dataSource = self;
     self.tableView.delegate = self;
     [self.tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:CellIdentifier];
@@ -1579,14 +1586,14 @@ bool checked[];
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:true];
-    checked[indexPath.row] = !checked[indexPath.row];
+    checked[indexPath.row] = @(![checked[indexPath.row] boolValue]);
     [tableView reloadRowsAtIndexPaths:[[NSArray alloc] initWithObjects: indexPath, nil] withRowAnimation:UITableViewRowAnimationAutomatic];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier forIndexPath:indexPath];
     cell.textLabel.text = data[indexPath.row];
-    if (checked[indexPath.row]){
+    if ([checked[indexPath.row] boolValue]){
         cell.accessoryType = UITableViewCellAccessoryCheckmark;
     }
     else{
@@ -1602,10 +1609,10 @@ bool checked[];
 @end
 ```
 
-Notice that we deselect the cell immediately after selection event.
+Notice that we deselect the cell immediately after the selection event.
 [Selection is not a good way to store or indicate
 state][selectionuiguidelines].  Also, notice that we reload the row once
-we've modified our `checked` data model.  This necessary so that the
+we've modified our `checked` data model.  This is necessary so that the
 table knows to reconfigure and rerender the corresponding cell to have a
 checkmark.  More info on [handling updates to your
 data](#handling-updates-to-your-data) can be found below.
@@ -1876,6 +1883,7 @@ class StoryCell: UITableViewCell {
     [self.headlineLabel sizeToFit];
 }
 
+@end
 ```
 
 Here is the model for parsing from the network:
@@ -1906,7 +1914,7 @@ class Story {
         }
     }
 
-    class func fetchStories(successCallback: @escaping ([Story]) -> Void, error: ((Error?) -> Void)?) {
+    class func fetchStories(_ successCallback: @escaping ([Story]) -> Void, error: ((Error?) -> Void)?) {
         URLSession.shared.dataTask(with: resourceUrl) { (data, response, requestError) in
             if let requestError = requestError {
                 error?(requestError)
@@ -2170,10 +2178,13 @@ We need to implement an action to update our list. It's common to fire a network
 
         // Create NSURL and NSURLRequest
 
-        NSURLSession *session = [NSURLSession sessionWithConfiguration:[NSURLSessionConfiguration defaultSessionConfiguration]
+        // Set the cache policy before creating the session; a session copies its configuration,
+        // so changing session.configuration afterwards has no effect
+        NSURLSessionConfiguration *configuration = [NSURLSessionConfiguration defaultSessionConfiguration];
+        configuration.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
+        NSURLSession *session = [NSURLSession sessionWithConfiguration:configuration
                                                               delegate:nil
                                                          delegateQueue:[NSOperationQueue mainQueue]];
-        session.configuration.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
     
         NSURLSessionDataTask *task = [session dataTaskWithRequest:request
                                                 completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
@@ -2242,7 +2253,8 @@ override func viewDidLoad() {
 The `UIRefreshControl` is a subclass of `UIView`, and consequently a view, so it can be added as a subview to another view. Its behavior and interaction are already built in. `UIRefreshControl` is a subclass of `UIControl`, and pulling down on the parent view will initiate a `UIControlEventValueChanged` event. When the event is triggered, a bound action will be fired. In this action, we update the data source and reset the `UIRefreshControl`. 
 
 ### Creating a custom pull-to-refresh
-For now, see the following [reference][customRefreshControl]
+For now, see the following [reference][customRefreshControl].
+
 [customRefreshControl]: https://www.jackrabbitmobile.com/blog/ios-custom-pull-to-refresh-control/
 
 ### Gotchas
@@ -2260,7 +2272,7 @@ _to be completed..._
 
 ## Adding Infinite Scroll
 
-As a user is going through the table view, they will eventually reach the end. When they reach the end, the service may still have more data for them. There's two ways we can accomplish this:
+As a user is going through the table view, they will eventually reach the end. When they reach the end, the service may still have more data for them. There are two ways we can accomplish this:
 
 ## 1. Using the `willDisplayCell` method
 
@@ -2445,7 +2457,7 @@ Define a separate function to request more data, and call this function in `scro
 ```swift
 func loadMoreData() {
 
-    // ... Create the NSURLRequest (myRequest) ...
+    // ... Create the URLRequest (myRequest) ...
 
     // Configure session so that completion handler is executed on main UI thread
     let session = URLSession(configuration: URLSessionConfiguration.default,
@@ -2525,7 +2537,7 @@ func scrollViewDidScroll(_ scrollView: UIScrollView) {
         
         // When the user has scrolled past the threshold, start requesting
         if(scrollView.contentOffset.y > scrollOffsetThreshold && self.tableView.isDragging) {
-            isMoreDataLoading = true;
+            self.isMoreDataLoading = true;
             [self loadMoreData];
         }
     }
@@ -2547,7 +2559,7 @@ We make use of Apple's [`UIActivityIndicatorView`][activityindicatorlink] to sho
 
 [activityindicatorlink]:https://developer.apple.com/documentation/uikit/uiactivityindicatorview
 
-<img src="https://i.sstatic.net/9fmTG.png" title="Spinner" /></a>
+<img src="https://i.sstatic.net/9fmTG.png" title="Spinner" />
 
 
 ```swift
@@ -2677,10 +2689,16 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
 //  ViewController.m
 
 #import "ViewController.h"
+#import "InfiniteScrollActivityView.h"
+
+@interface ViewController()
+
+@property (assign, nonatomic) BOOL isMoreDataLoading;
+
+@end
 
 @implementation ViewController
 
-bool isMoreDataLoading = false;
 InfiniteScrollActivityView* loadingMoreView;
 
 // ...
@@ -2751,14 +2769,14 @@ func scrollViewDidScroll(_ scrollView: UIScrollView) {
 
 ```objc
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView{
-    if(!isMoreDataLoading){
+    if(!self.isMoreDataLoading){
         // Calculate the position of one screen length before the bottom of the results
         int scrollViewContentHeight = self.tableView.contentSize.height;
         int scrollOffsetThreshold = scrollViewContentHeight - self.tableView.bounds.size.height;
         
         // When the user has scrolled past the threshold, start requesting
         if(scrollView.contentOffset.y > scrollOffsetThreshold && self.tableView.isDragging) {
-            isMoreDataLoading = true;
+            self.isMoreDataLoading = true;
             
             // Update position of loadingMoreView, and start loading indicator
             CGRect frame = CGRectMake(0, self.tableView.contentSize.height, self.tableView.bounds.size.width, InfiniteScrollActivityView.defaultHeight);
@@ -2777,7 +2795,7 @@ Finally, update the `loadMoreData` function to stop the indicator, when the requ
 ```swift
 func loadMoreData() {
 
-    // ... Create the NSURLRequest (myRequest) ...
+    // ... Create the URLRequest (myRequest) ...
     // Configure session so that completion handler is executed on main UI thread
     let session = URLSession(configuration: URLSessionConfiguration.default,
                             delegate:nil,
@@ -2850,7 +2868,7 @@ Infinite Scroll can also be implemented with the following cocoapod: [SVPullToRe
 
 * **Table updates appear late or in the wrong order?** Use UIKit classes, including your table view, only from the main thread ([UIKit][uikitmainthread] documents this requirement). The examples above pass `OperationQueue.main` as the session's [`delegateQueue`][urlsessiondelegatequeue], which is the queue that runs the session's completion handlers. If you pass `nil` instead, the session creates its own serial queue, so dispatch back to the main queue (`DispatchQueue.main.async { ... }`) before you update the data source and call `reloadData()`.
 
-* **"Method does not override any method from its superclass" in the `willDisplay` example?** That snippet assumes a `UITableViewController` subclass. In a `UIViewController` that adopts `UITableViewDelegate`, remove the `override` keyword and make sure `tableView.delegate` is set (see [`UITableView` vs `UITableViewController`](#uitableview-vs-uitableviewcontroller)).
+* **"Method does not override any method from its superclass" on `tableView(_:willDisplay:forRowAt:)`?** Code copied from a `UITableViewController` subclass marks delegate methods with `override`, and Swift reports this error when the superclass has no matching declaration. In a `UIViewController` that adopts `UITableViewDelegate`, as in the `willDisplay` example above, remove the `override` keyword and make sure `tableView.delegate` is set (see [`UITableView` vs `UITableViewController`](#uitableview-vs-uitableviewcontroller)).
 
 [uikitmainthread]: https://developer.apple.com/documentation/uikit
 [urlsessiondelegatequeue]: https://developer.apple.com/documentation/foundation/urlsession/init(configuration:delegate:delegatequeue:)
