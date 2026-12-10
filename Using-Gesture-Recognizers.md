@@ -208,7 +208,7 @@ Implement the following UIGestureRecognizerDelegate method in your Swift file.
 
 ```swift
 func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
-return true
+    return true
 }
 ```
 

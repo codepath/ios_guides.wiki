@@ -74,7 +74,7 @@ captureSession.sessionPreset = .photo
 self.captureSession = [AVCaptureSession new];
 self.captureSession.sessionPreset = AVCaptureSessionPresetPhoto;
 ```
-- NOTE: If you plan to upload your photo to Parse, you will likely need to change your preset to `AVCaptureSession.Preset.high` or `AVCaptureSession.Preset.medium` to keep the size under the 10mb Parse max.
+- NOTE: If you plan to upload your photo to Parse, you may need to change your preset to `AVCaptureSession.Preset.high` or `AVCaptureSession.Preset.medium` to keep the file under your Parse Server's upload limit. Parse Server's `maxUploadSize` option defaults to 20 MB, and whoever runs the server can change it.
 
 ### Step 7: Select Input Device
 In this example, we will be using the **rear camera**. The front camera and microphone are additional input devices at your disposal.  We print a debug message in case fetching the rear camera fails.
