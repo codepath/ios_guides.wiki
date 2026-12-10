@@ -600,14 +600,12 @@ the same navigation controller.
 
 _NB: Technically in Swift, prefixing a property with `self.` is not
 required and is specifically recommended against by both
-[github's][githubstyleguide] and [Ray
-Wenderlich's][raywenderlichstyleguide] style guides.  We include it here
+[GitHub's][githubstyleguide] and [Kodeco's (formerly Ray
+Wenderlich)][raywenderlichstyleguide] style guides.  We include it here
 to emphasize that this is a built-in property on the view controller._
 
 [githubstyleguide]: https://github.com/github/swift-style-guide#only-explicitly-refer-to-self-when-required
-[raywenderlichstyleguide]: https://github.com/raywenderlich/swift-style-guide#use-of-self
-
-Running the application at this stage gives us the following behavior.
+[raywenderlichstyleguide]: https://github.com/kodecocodes/swift-style-guide#use-of-self
 
 #### Passing information back up the stack with a delegate
 
@@ -867,6 +865,22 @@ somewhat frequently in recent iOS versions, so you may have to
 experiment a bit to achieve the effect you want.
 
 [navbarproperites]: https://developer.apple.com/documentation/uikit/uinavigationbar
+
+> **Note:** The `setBackgroundImage(_:for:)`, `tintColor` and
+> `titleTextAttributes` members used below are what Apple now groups as the
+> navigation bar's
+> [legacy customizations](https://developer.apple.com/documentation/uikit/uinavigationbar-legacy-customizations).
+> They still work, but in iOS 13 and later Apple recommends configuring a
+> [`UINavigationBarAppearance`](https://developer.apple.com/documentation/uikit/uinavigationbarappearance)
+> and assigning it to the bar's `standardAppearance`, `compactAppearance` and
+> `scrollEdgeAppearance` properties. With the legacy accessors you must update
+> the appearance for different bar configurations yourself. Apple's current
+> [`UINavigationBar`](https://developer.apple.com/documentation/uikit/uinavigationbar)
+> reference also describes navigation bars as transparent with Liquid Glass bar
+> button items, and advises against adding a background or applying a tint
+> color to the bar, since that may interfere with the Liquid Glass
+> presentation. To color a button, set that `UIBarButtonItem`'s `tintColor`
+> instead.
 
 Continuing with our example from above we can customize our navigation
 bar as follows.

@@ -177,9 +177,15 @@ class MapViewController: UIViewController, MKMapViewDelegate {
   ...
 }
 ```
-Also implement the following in the view controller:
+The map view only calls these methods once the view controller is its delegate, so set `mapView.delegate = self` in `viewDidLoad()` (the overlay example below does the same).
+
+Also implement the following in the view controller. When Shows User Location is on, the map view asks for a view for the user's location too (an `MKUserLocation` annotation), so return `nil` for it to keep the standard user-location view:
 ```swift
 func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+    if annotation is MKUserLocation {
+        return nil
+    }
+
     let identifier = "customAnnotationView"
 
     // custom image annotation
@@ -198,11 +204,15 @@ func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnota
 ![MKAnnotationView](https://i.imgur.com/J4MJYFm.png)
 
 ### MKPinAnnotationView
-> **Note:** `MKPinAnnotationView` is deprecated. Use [`MKMarkerAnnotationView`](https://developer.apple.com/documentation/mapkit/mkmarkerannotationview) (available since iOS 11) for new code; the marker style is also the current Apple-recommended look.
+> **Note:** `MKPinAnnotationView` is deprecated as of iOS 16. Use [`MKMarkerAnnotationView`](https://developer.apple.com/documentation/mapkit/mkmarkerannotationview) (available since iOS 11) for new code; the marker style is also the current Apple-recommended look.
 
 MKPinAnnotationView is a subclass of MKAnnotationView. It uses the pin graphic as the annotation image, and you can set the pin color and drop animation.
 ```swift
 func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+    if annotation is MKUserLocation {
+        return nil
+    }
+
     let identifier = "customAnnotationView"
     // custom pin annotation
     var annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: identifier) as? MKPinAnnotationView
