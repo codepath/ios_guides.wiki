@@ -46,29 +46,31 @@ The console will be our first source for error printouts. Scroll all the way to 
       - The ViewController where the error is occurring.
       - The Key **Value Coding-compliant** tells you there is a **connections issue**.
       - The name after **for the key** is what you will be looking for when you investigate connections.
-   - **Step 2:** Select the offending ViewController by clicking on the *yellow dot*. Open the **Utilities** pane and select the **Connections Inspector**.
+   - **Step 2:** Select the offending ViewController by clicking on the *yellow dot*. Open the **inspector area** and select the **Connections Inspector**.
 - **Solution:** Delete the bad connection by clicking the little "x" between the connections. The bad connection should have an "!" on the right side instead of a little circle.
 
 ![key value coding gif](https://i.imgur.com/aLwKVKa.gif)
 
 ### 3. Error: Unknown class (Some ViewController) in Interface Builder File.
 - **Translation:** A custom ViewController Swift file you made is not configured right.
-- **Common Cause:** You assigned your ViewController to a Custom Class (In Utilities -> Identity Inspector) before actually creating the Custom Swift ViewController File.
+- **Common Cause:** You assigned your ViewController to a Custom Class (in the Identity Inspector) before actually creating the Custom Swift ViewController File.
 - **Diagnose:**
    - **Step 1:** Check the console to see which ViewController file is having the issue.
-- **Solution:** Click on the offending ViewController's yellow dot in Storyboard. Navigate to the Identity Inspector in the Utilities Pane. In the "Custom Class" section, click in the **Module** field. Press Enter, the Module field should change to "Current (Your App Name)" in a light grey text. Run your app.  
+- **Solution:** Click on the offending ViewController's yellow dot in Storyboard. Navigate to the Identity Inspector in the inspector area. In the "Custom Class" section, click in the **Module** field. Press Enter, the Module field should change to "Current (Your App Name)" in a light grey text. Run your app.  
 
 ![Unknown Class](https://i.imgur.com/in2kY8A.gif)
 
 ## Unintended Run-Time Behaviors
 
 #### 1. Scroll View has weird gap.
-- **Solution:** Click on View Controller that contains the Scroll View, navigate to the Attributes Inspector (DJ Slider) inside the Utilities Pane. **Uncheck, "Adjust Scroll View Insets"**. Note: the view controller's `automaticallyAdjustsScrollViewInsets` property (which that checkbox toggles) was deprecated in iOS 11. On iOS 11+, control this on the scroll view directly via its [`contentInsetAdjustmentBehavior`](https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior) property (set it to `.never` to opt out of automatic inset adjustment).
+- **Common Cause:** A scroll view's [`contentInsetAdjustmentBehavior`](https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.property) property defaults to `.automatic`, so UIKit uses the [safe area insets](https://developer.apple.com/documentation/uikit/uiview/safeareainsets) (for example, the space taken by a navigation bar or tab bar) to adjust the scroll view's content inset. If your layout already keeps the content clear of those areas, the extra inset shows up as a gap.
+- **Solution:** Set the scroll view's `contentInsetAdjustmentBehavior` to [`.never`](https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum/never) so it doesn't adjust its insets. For example, in `viewDidLoad()` write `scrollView.contentInsetAdjustmentBehavior = .never`, where `scrollView` is the outlet for your scroll view. The other options are `.automatic`, `.scrollableAxes` (adjust only in the directions the view scrolls) and `.always`.
+- **Older approach:** Before iOS 11, this was controlled on the view controller by unchecking **"Adjust Scroll View Insets"** in its Attributes inspector, as the GIF below shows in an older version of Xcode. That checkbox corresponds to the view controller's [`automaticallyAdjustsScrollViewInsets`](https://developer.apple.com/documentation/uikit/uiviewcontroller/automaticallyadjustsscrollviewinsets) property, which was deprecated in iOS 11. Use the scroll view's `contentInsetAdjustmentBehavior` instead.
 
 ![Adjust Scroll View Insets gif](https://i.imgur.com/lQH6X5r.gif)
 
 #### 2. Image Views don't respond to your gestures.
-- **Solution:** Click on the Image View where the Gesture Recognizer has been added and navigate to the Attributes Inspector (DJ Slider) inside the Utilities Pane. **Check, "User Interaction Enabled"**.  
+- **Solution:** Click on the Image View where the Gesture Recognizer has been added and navigate to the Attributes Inspector (DJ Slider) in the inspector area. **Check, "User Interaction Enabled"**.  
 
 ![User Interaction Enabled](https://i.imgur.com/GciPd8b.gif)  
 
