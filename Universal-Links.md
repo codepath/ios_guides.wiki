@@ -12,12 +12,11 @@ Inside your Xcode project, add the associated link in the format `applinks:my.ex
 
 <img src="https://cdn-images-1.medium.com/max/2000/1*gpKxDQbEYD9QrPutkpsEgw.png"/>
 
-The final step requires hosting an `apple-app-site-association` file over HTTPS (with a valid certificate and no redirects) at either `https://<your-domain>/.well-known/apple-app-site-association` (the `.well-known` location Apple's documentation specifies) or at the site root `https://<your-domain>/apple-app-site-association`. Starting with iOS 14, devices don't request this file from your web server directly; they get it from an Apple-managed content delivery network (CDN), which requests the file from your domain within 24 hours. During development, if your server isn't reachable from the public internet, add an alternate mode to the entitlement (for example `applinks:my.example.com?mode=developer`) to bypass the CDN; developer mode works only for apps signed with a development profile, on devices where the user has opted in. The file must be served with `Content-Type: application/json` and must not have a `.json` extension. The `apps` key under `applinks` must be present and an empty array — the actual app configuration goes in `details`. Each entry in `details` lists the apps it applies to and the URL components those apps should handle. Each app identifier is `<Team ID>.<Bundle Identifier>` — visit https://developer.apple.com/account/ → Membership to find your Team ID. In the example below, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
+The final step requires hosting an `apple-app-site-association` file over HTTPS (with a valid certificate and no redirects) at `https://<your-domain>/.well-known/apple-app-site-association`, the location Apple's [Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains) specifies. Older guides also mention the site root (`https://<your-domain>/apple-app-site-association`), but Apple's WWDC19 session [What's New in Universal Links](https://developer.apple.com/videos/play/wwdc2019/717/) says other paths are deprecated and that support for them will be removed in a future release. Starting with iOS 14, devices don't request this file from your web server directly; they get it from an Apple-managed content delivery network (CDN), which requests the file from your domain within 24 hours. During development, if your server isn't reachable from the public internet, add an alternate mode to the entitlement (for example `applinks:my.example.com?mode=developer`) to bypass the CDN; developer mode works only for apps signed with a development profile, on devices where the user has opted in. The file must be served with `Content-Type: application/json` and must not have a `.json` extension. The app configuration goes in the `details` array under `applinks`; Apple's [`applinks` reference](https://developer.apple.com/documentation/bundleresources/applinks) lists only `defaults`, `details`, and `substitutionVariables` as its keys. Each entry in `details` lists the apps it applies to and the URL components those apps should handle. Each app identifier is `<Team ID>.<Bundle Identifier>` — visit https://developer.apple.com/account/ → Membership to find your Team ID. In the example below, `9JA89QQLNQ` is the Team ID and `com.apple.wwdc` is the Bundle ID.
 
 ```json
 {
     "applinks": {
-        "apps": [],
         "details": [
             {
                 "appIDs": [ "9JA89QQLNQ.com.apple.wwdc" ],
@@ -31,7 +30,7 @@ The final step requires hosting an `apple-app-site-association` file over HTTPS 
 }
 ```
 
-The modern syntax shown above — `appIDs` (plural) with a `components` array — was introduced in iOS 13 and is what Apple now recommends. Each `components` entry can match against the path (`/`), query (`?`), or fragment (`#`) and can carry an `exclude: true` flag to subtract patterns. The older syntax with a singular `appID` and a flat `paths` array is still supported if you need to serve devices running iOS 12 or earlier, but new files should prefer `components`. `components` patterns don't support regular expressions, but support `*` and `?` wildcards. See Apple's [Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains) for the full grammar.
+The modern syntax shown above — `appIDs` (plural) with a `components` array — was introduced in iOS 13 and is what Apple now recommends. Each `components` entry can match against the path (`/`), query (`?`), or fragment (`#`) and can carry an `exclude: true` flag to subtract patterns. The older syntax with a singular `appID` and a flat `paths` array is still supported if you need to serve devices running iOS 12 or earlier, but new files should prefer `components`. `components` patterns don't support regular expressions, but support `*` and `?` wildcards. Older examples also put an `apps` key under `applinks`: according to [What's New in Universal Links](https://developer.apple.com/videos/play/wwdc2019/717/), apps targeting iOS 13 and later don't need it and can remove it, while a file that still supports iOS 12 or earlier needs `"apps": []` (always an empty array for universal links). See Apple's [Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains) for the full grammar.
 
 How your app receives the link depends on its life cycle. In an app still using the app-delegate-only life cycle, the `application` method in `AppDelegate.swift` that has the `restorationHandler` parameter will get called when the link is triggered. Note that the `restorationHandler` closure takes `[UIUserActivityRestoring]?` (the legacy `[Any]?` form was updated in Swift 4.2). This app delegate method is [deprecated as of iOS 26](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:continue:restorationhandler:)), and Apple's replacement is the scene-based `scene(_:continue:)` shown below:
 
@@ -98,7 +97,9 @@ You will need to either expose a URL with a different domain (e.g. deeplink.exam
 
 ### References
 
-* <https://objectivetidbits.com/working-with-universal-links-on-ios-simulator-adffb7767801>
+* <https://medium.com/objective-tidbits/working-with-universal-links-on-ios-simulator-adffb7767801>
 * <https://developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content/>
+* <https://developer.apple.com/documentation/xcode/supporting-associated-domains>
+* <https://developer.apple.com/documentation/technotes/tn3155-debugging-universal-links>
 * <https://medium.com/@abhimuralidharan/universal-links-in-ios-79c4ee038272/>
-* <https://developer.apple.com/videos/play/wwdc2015/509/>
+* <https://developer.apple.com/videos/play/wwdc2019/717/>
